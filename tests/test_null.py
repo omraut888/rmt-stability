@@ -47,3 +47,58 @@ def test_correlated_noise_inflates_bottom_overlap(null_rho09):
     # iid noise: bottom directions are random, overlap ~ (2w + 1) / m
     floor = (2 * WINDOW + 1) / M
     assert null_rho09[3] > 5 * floor
+
+
+# bias checks use spikes near the BBP edge, where the residual method matters
+WEAK = np.array([3.0, 2.0, 1.5, 1.2, 1.0, 0.85])
+
+
+def rotated_pair(x, rho, seed, c2=0.7):
+    """Like correlated_pair, but Yb's directions have squared overlap c2 with Ya's."""
+    rng = np.random.default_rng(seed)
+    k = len(x)
+    B = np.linalg.qr(rng.standard_normal((M, 2 * k)))[0]
+    C = np.linalg.qr(rng.standard_normal((N, 2 * k)))[0]
+    U, Uperp, V, Vperp = B[:, :k], B[:, k:], C[:, :k], C[:, k:]
+    Ub = np.sqrt(c2) * U + np.sqrt(1 - c2) * Uperp
+    Vb = np.sqrt(c2) * V + np.sqrt(1 - c2) * Vperp
+    Za = rng.standard_normal((M, N)) / np.sqrt(N)
+    Zb = rho * Za + np.sqrt(1 - rho ** 2) * rng.standard_normal((M, N)) / np.sqrt(N)
+    return (U * x) @ V.T + Za, (Ub * x) @ Vb.T + Zb
+
+
+def test_own_method_matches_rank_r_removal():
+    Ya, Yb = correlated_pair(WEAK, 0.5, seed=0)
+    k = len(WEAK)
+
+    def resid(Y):
+        U, s, Vt = np.linalg.svd(Y, full_matrices=False)
+        R = (Y - (U[:, :k] * s[:k]) @ Vt[:k]).ravel()
+        return R - R.mean()
+    Ra, Rb = resid(Ya), resid(Yb)
+    old = Ra @ Rb / np.sqrt((Ra @ Ra) * (Rb @ Rb))
+    assert residual_correlation(Ya, Yb, r=k, method="own") == pytest.approx(old, abs=1e-10)
+
+
+def test_unknown_method_raises():
+    Ya, Yb = correlated_pair(WEAK, 0.5, seed=0)
+    with pytest.raises(ValueError):
+        residual_correlation(Ya, Yb, r=2, method="nope")
+
+
+@pytest.mark.parametrize("rho", [0.5, 0.8])
+def test_union_bias_small_same_spikes(rho):
+    # mean over seeds; one draw has sd ~4e-4
+    errs = [residual_correlation(*correlated_pair(WEAK, rho, seed=s), r=len(WEAK)) - rho
+            for s in range(8)]
+    assert abs(np.mean(errs)) < 0.001
+
+
+@pytest.mark.parametrize("rho", [0.5, 0.8])
+def test_union_less_biased_than_own_under_rotation(rho):
+    union, own = [], []
+    for s in range(2):
+        Ya, Yb = rotated_pair(WEAK, rho, seed=s)
+        union.append(residual_correlation(Ya, Yb, r=len(WEAK), method="union") - rho)
+        own.append(residual_correlation(Ya, Yb, r=len(WEAK), method="own") - rho)
+    assert abs(np.mean(union)) < abs(np.mean(own))

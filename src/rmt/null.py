@@ -9,15 +9,35 @@ import numpy as np
 from rmt.overlap import squared_overlaps, windowed_overlap
 
 
-def residual_correlation(Ya: np.ndarray, Yb: np.ndarray, r: int) -> float:
-    """Entrywise correlation of Ya, Yb after removing each one's own top-r SVD part.
+def _project_out(Y: np.ndarray, Q: np.ndarray, P: np.ndarray) -> np.ndarray:
+    """(I - QQ^T) Y (I - PP^T) for column-orthonormal Q, P."""
+    Y = Y - Q @ (Q.T @ Y)
+    return Y - (Y @ P) @ P.T
+
+
+def residual_correlation(Ya: np.ndarray, Yb: np.ndarray, r: int, method: str = "union") -> float:
+    """Entrywise correlation of Ya, Yb after removing their top-r signal subspaces.
 
     Estimates the correlation of their noise; checkpoints of one run are not independent.
+
+    method="union": remove the span of both copies' top-r singular vectors
+    (up to 2r directions per side) from both. Least biased when the signal
+    rotates between copies.
+    method="own": each copy removes only its own top-r part. Biased low,
+    more so under rotation; kept for comparison.
     """
-    def resid(Y):
-        U, s, Vt = np.linalg.svd(Y, full_matrices=False)
-        return Y - (U[:, :r] * s[:r]) @ Vt[:r]
-    Ra, Rb = resid(Ya).ravel(), resid(Yb).ravel()
+    Ua, _, Vta = np.linalg.svd(Ya, full_matrices=False)
+    Ub, _, Vtb = np.linalg.svd(Yb, full_matrices=False)
+    if method == "own":
+        Ra = _project_out(Ya, Ua[:, :r], Vta[:r].T)
+        Rb = _project_out(Yb, Ub[:, :r], Vtb[:r].T)
+    elif method == "union":
+        Q = np.linalg.qr(np.hstack([Ua[:, :r], Ub[:, :r]]))[0]
+        P = np.linalg.qr(np.hstack([Vta[:r].T, Vtb[:r].T]))[0]
+        Ra, Rb = _project_out(Ya, Q, P), _project_out(Yb, Q, P)
+    else:
+        raise ValueError(f"unknown method {method!r}")
+    Ra, Rb = Ra.ravel(), Rb.ravel()
     Ra = Ra - Ra.mean()
     Rb = Rb - Rb.mean()
     return float(Ra @ Rb / np.sqrt((Ra @ Ra) * (Rb @ Rb)))
