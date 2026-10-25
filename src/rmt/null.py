@@ -43,12 +43,15 @@ def residual_correlation(Ya: np.ndarray, Yb: np.ndarray, r: int, method: str = "
     return float(Ra @ Rb / np.sqrt((Ra @ Ra) * (Rb @ Rb)))
 
 
-def simulated_cross_overlap_null(x_a, x_b, m, n, rho, trials=20, rng=None, window=2, n_bottom=40):
+def simulated_cross_overlap_null(x_a, x_b, m, n, rho, trials=20, rng=None, window=2, n_bottom=40,
+                                 top_window=0):
     """Simulated null for cross-copy overlap: fixed spikes in noise with correlation rho.
 
-    Returns (top_mean, top_lo, top_hi, bottom_mean, bottom_hi): diagonal squared
-    overlaps of the top-k directions (mean, 2.5%, 97.5%) and windowed overlap of
-    the bottom n_bottom directions (mean, 97.5%).
+    Returns (top_mean, top_lo, top_hi, bottom_mean, bottom_hi): windowed overlap
+    (half-width top_window) of the top-k directions (mean, 2.5%, 97.5%) and
+    windowed overlap (half-width window) of the bottom n_bottom directions
+    (mean, 97.5%). top_window=0 is the diagonal squared overlap; set it to match
+    the observed-side statistic.
     """
     rng = rng or np.random.default_rng(0)
     x_a = np.nan_to_num(np.asarray(x_a, float))
@@ -65,7 +68,7 @@ def simulated_cross_overlap_null(x_a, x_b, m, n, rho, trials=20, rng=None, windo
         Ua = np.linalg.svd((U * x_a) @ V.T + Za, full_matrices=False)[0]
         Ub = np.linalg.svd((U * x_b) @ V.T + Zb, full_matrices=False)[0]
         O = squared_overlaps(Ua, Ub)
-        top[t] = np.diag(O)[:k]
+        top[t] = [windowed_overlap(O, i, top_window) for i in range(k)]
         bot[t] = np.mean([windowed_overlap(O, i, window) for i in range(m - n_bottom, m)])
     return (top.mean(0), np.percentile(top, 2.5, 0), np.percentile(top, 97.5, 0),
             float(bot.mean()), float(np.percentile(bot, 97.5)))

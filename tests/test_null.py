@@ -102,3 +102,68 @@ def test_union_less_biased_than_own_under_rotation(rho):
         union.append(residual_correlation(Ya, Yb, r=len(WEAK), method="union") - rho)
         own.append(residual_correlation(Ya, Yb, r=len(WEAK), method="own") - rho)
     assert abs(np.mean(union)) < abs(np.mean(own))
+
+
+def _old_null(x_a, x_b, m, n, rho, trials=20, rng=None, window=2, n_bottom=40):
+    """Frozen copy of simulated_cross_overlap_null before top_window was added."""
+    from rmt.overlap import squared_overlaps, windowed_overlap
+    rng = rng or np.random.default_rng(0)
+    x_a = np.nan_to_num(np.asarray(x_a, float))
+    x_b = np.nan_to_num(np.asarray(x_b, float))
+    k = len(x_a)
+    top = np.zeros((trials, k))
+    bot = np.zeros(trials)
+    for t in range(trials):
+        U = np.linalg.qr(rng.standard_normal((m, k)))[0]
+        V = np.linalg.qr(rng.standard_normal((n, k)))[0]
+        Za = rng.standard_normal((m, n)) / np.sqrt(n)
+        Zb = rho * Za + np.sqrt(1 - rho ** 2) * rng.standard_normal((m, n)) / np.sqrt(n)
+        Ua = np.linalg.svd((U * x_a) @ V.T + Za, full_matrices=False)[0]
+        Ub = np.linalg.svd((U * x_b) @ V.T + Zb, full_matrices=False)[0]
+        O = squared_overlaps(Ua, Ub)
+        top[t] = np.diag(O)[:k]
+        bot[t] = np.mean([windowed_overlap(O, i, window) for i in range(m - n_bottom, m)])
+    return (top.mean(0), np.percentile(top, 2.5, 0), np.percentile(top, 97.5, 0),
+            float(bot.mean()), float(np.percentile(bot, 97.5)))
+
+
+# small sizes: these tests check bookkeeping, not asymptotics
+M_S, N_S, N_BOTTOM_S = 80, 200, 20
+
+
+@pytest.mark.parametrize("kwargs", [{}, {"top_window": 0}])
+def test_top_window_0_reproduces_old_null(kwargs):
+    new = simulated_cross_overlap_null(SPIKES, SPIKES, M_S, N_S, rho=0.5, trials=4,
+                                       rng=np.random.default_rng(3), window=WINDOW,
+                                       n_bottom=N_BOTTOM_S, **kwargs)
+    old = _old_null(SPIKES, SPIKES, M_S, N_S, rho=0.5, trials=4,
+                    rng=np.random.default_rng(3), window=WINDOW, n_bottom=N_BOTTOM_S)
+    for a, b in zip(new, old):
+        np.testing.assert_array_equal(a, b)
+
+
+def test_top_window_matches_windowed_overlap(monkeypatch):
+    import rmt.null
+    from rmt.overlap import squared_overlaps, windowed_overlap
+    captured = []
+
+    def capture(Ua, Ub):
+        O = squared_overlaps(Ua, Ub)
+        captured.append(O)
+        return O
+    monkeypatch.setattr(rmt.null, "squared_overlaps", capture)
+
+    w, k = 2, len(SPIKES)
+    trials = 1  # one trial: mean and both percentiles equal the per-trial statistic
+    top_mean, top_lo, top_hi, _, _ = simulated_cross_overlap_null(
+        SPIKES, SPIKES, M_S, N_S, rho=0.5, trials=trials, rng=np.random.default_rng(4),
+        window=WINDOW, n_bottom=N_BOTTOM_S, top_window=w)
+    assert len(captured) == trials
+    O = captured[0]
+    expected = np.array([windowed_overlap(O, i, w) for i in range(k)])
+    for a in (top_mean, top_lo, top_hi):
+        np.testing.assert_array_equal(a, expected)
+    # edge truncation: direction 0 sums columns 0..w only
+    assert expected[0] == O[0, :w + 1].sum()
+    # and the window actually differs from the diagonal
+    assert np.all(expected >= np.diag(O)[:k]) and np.any(expected > np.diag(O)[:k])
