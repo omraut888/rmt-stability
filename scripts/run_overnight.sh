@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Overnight run: heavy-tail validation, band stability, checkpoint download.
+# Overnight run: the scripts listed in STEPS below.
 # Each step logs to results/overnight/<step>.log; a failed step is logged and
 # the next one still runs. results/overnight/SUMMARY.txt collects status,
 # runtime and each step's summary table.
@@ -16,7 +16,8 @@ command -v caffeinate >/dev/null && KEEP_AWAKE=(caffeinate -i)
 mkdir -p "$OUT"
 cd "$ROOT" || exit 1
 SUMMARY="$OUT/SUMMARY.txt"
-STEPS=(validate_heavy_tail validate_band_stability download_checkpoints)
+# STEPS=(validate_heavy_tail validate_band_stability download_checkpoints)  # run 2026-10-25
+STEPS=(validate_resampled_null)
 declare -a STATUS RUNTIME
 
 stamp() { date '+%Y-%m-%d %H:%M:%S'; }
