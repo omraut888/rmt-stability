@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Overnight run: the scripts listed in STEPS below.
-# Each step logs to results/overnight/<step>.log; a failed step is logged and
+# A step is "script" or "label:script args"; the label names its log.
+# Each step logs to results/overnight/<label>.log; a failed step is logged and
 # the next one still runs. results/overnight/SUMMARY.txt collects status,
 # runtime and each step's summary table.
 set -u
@@ -17,18 +18,24 @@ mkdir -p "$OUT"
 cd "$ROOT" || exit 1
 SUMMARY="$OUT/SUMMARY.txt"
 # STEPS=(validate_heavy_tail validate_band_stability download_checkpoints)  # run 2026-10-25
-STEPS=(validate_resampled_null)
-declare -a STATUS RUNTIME
+STEPS=(
+    "validate_resampled_null_fixed_r:validate_resampled_null --fixed-r"  # null alone, true rank
+    "validate_resampled_null:validate_resampled_null"                    # full pipeline, parallel-analysis r
+)
+declare -a LABEL STATUS RUNTIME
 
 stamp() { date '+%Y-%m-%d %H:%M:%S'; }
 
 for i in "${!STEPS[@]}"; do
-    step="${STEPS[$i]}"
+    entry="${STEPS[$i]}"
+    step="${entry%%:*}"
+    read -ra cmd <<< "${entry#*:}"
+    LABEL[$i]="$step"
     log="$OUT/$step.log"
     start=$(date +%s)
     echo "start $(stamp)" > "$log"
     echo "[$(stamp)] $step: running, log $log"
-    ${KEEP_AWAKE[@]+"${KEEP_AWAKE[@]}"} "$PY" -u "scripts/$step.py" >> "$log" 2>&1
+    ${KEEP_AWAKE[@]+"${KEEP_AWAKE[@]}"} "$PY" -u "scripts/${cmd[0]}.py" "${cmd[@]:1}" >> "$log" 2>&1
     code=$?
     end=$(date +%s)
     echo "end $(stamp) exit $code" >> "$log"
@@ -42,10 +49,10 @@ done
     echo "python $PY"
     echo
     for i in "${!STEPS[@]}"; do
-        printf '%-26s %-20s %6ds\n' "${STEPS[$i]}" "${STATUS[$i]}" "${RUNTIME[$i]}"
+        printf '%-32s %-20s %6ds\n' "${LABEL[$i]}" "${STATUS[$i]}" "${RUNTIME[$i]}"
     done
     for i in "${!STEPS[@]}"; do
-        step="${STEPS[$i]}"
+        step="${LABEL[$i]}"
         log="$OUT/$step.log"
         echo
         echo "===== $step: ${STATUS[$i]}, ${RUNTIME[$i]}s ====="
