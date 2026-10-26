@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 
-from rmt.null import residual_correlation, simulated_cross_overlap_null
+from rmt.null import (_union_residuals, residual_correlation, resampled_cross_overlap_null,
+                      shared_permutation, simulated_cross_overlap_null)
 
 M, N = 768, 3072
 SPIKES = np.array([5.0, 4.0, 3.0, 2.5, 2.0, 1.5])
@@ -167,3 +168,61 @@ def test_top_window_matches_windowed_overlap(monkeypatch):
     assert expected[0] == O[0, :w + 1].sum()
     # and the window actually differs from the diagonal
     assert np.all(expected >= np.diag(O)[:k]) and np.any(expected > np.diag(O)[:k])
+
+
+# resampled null; mid sizes keep these quick while the bulk is still MP-like
+M_R, N_R = 300, 1200
+
+
+def small_pair(x, rho, seed, m=M_R, n=N_R):
+    rng = np.random.default_rng(seed)
+    k = len(x)
+    U = np.linalg.qr(rng.standard_normal((m, k)))[0]
+    V = np.linalg.qr(rng.standard_normal((n, k)))[0]
+    X = (U * x) @ V.T
+    Za = rng.standard_normal((m, n)) / np.sqrt(n)
+    Zb = rho * Za + np.sqrt(1 - rho ** 2) * rng.standard_normal((m, n)) / np.sqrt(n)
+    return X + Za, X + Zb
+
+
+def test_resampled_null_shapes_and_ordering():
+    Ya, Yb = small_pair(SPIKES, 0.5, seed=0)
+    top_mean, top_lo, top_hi, bottom_mean, bottom_hi = resampled_cross_overlap_null(
+        Ya, Yb, SPIKES, SPIKES, r=len(SPIKES), trials=5, rng=np.random.default_rng(1),
+        n_bottom=20)
+    for a in (top_mean, top_lo, top_hi):
+        assert a.shape == SPIKES.shape
+    assert np.all(top_lo <= top_mean) and np.all(top_mean <= top_hi)
+    assert bottom_hi >= bottom_mean
+
+
+def test_shared_permutation_preserves_residual_singular_values():
+    Ya, Yb = small_pair(SPIKES, 0.5, seed=0)
+    Ra, Rb, _, _ = _union_residuals(Ya, Yb, r=len(SPIKES))
+    Na, Nb = shared_permutation(Ra, Rb, np.random.default_rng(2))
+    # equal up to SVD rounding; a permutation is orthogonal on both sides
+    for R, N_ in ((Ra, Na), (Rb, Nb)):
+        np.testing.assert_allclose(np.linalg.svd(N_, compute_uv=False),
+                                   np.linalg.svd(R, compute_uv=False), rtol=1e-12, atol=1e-12)
+        assert not np.array_equal(N_, R)
+    # same permutation for both copies: entries stay paired
+    Pa, Pb = shared_permutation(Ra, Ra, np.random.default_rng(2))
+    np.testing.assert_array_equal(Pa, Pb)
+    np.testing.assert_array_equal(Pa, Na)
+    assert np.sum(Na * Nb) == pytest.approx(np.sum(Ra * Rb), rel=1e-12)
+
+
+def test_resampled_null_agrees_with_parametric_on_gaussian():
+    # measured at 100 trials: means within 0.18 band widths, limits within 0.31
+    Ya, Yb = small_pair(WEAK, 0.5, seed=0)
+    k = len(WEAK)
+    rho_hat = residual_correlation(Ya, Yb, r=k)
+    par = simulated_cross_overlap_null(WEAK, WEAK, M_R, N_R, rho_hat, trials=40,
+                                       rng=np.random.default_rng(10), n_bottom=20)
+    res = resampled_cross_overlap_null(Ya, Yb, WEAK, WEAK, r=k, trials=40,
+                                       rng=np.random.default_rng(11), n_bottom=20)
+    width = par[2] - par[1]
+    assert np.all(np.abs(res[0] - par[0]) < 0.25 * width)
+    assert np.all(np.abs(res[1] - par[1]) < 0.5 * width)
+    assert np.all(np.abs(res[2] - par[2]) < 0.5 * width)
+    assert res[3] == pytest.approx(par[3], rel=0.25)
