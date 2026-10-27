@@ -4,3 +4,4 @@ matplotlib>=3.8
 torch>=2.1
 transformers>=4.40
 pytest
+pyarrow
