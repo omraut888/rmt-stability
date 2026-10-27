@@ -135,3 +135,91 @@ The noise model is Y = X + (σ/√n)·Z, where Y is m×n with m ≤ n and β = m
 6. **Union-subspace residuals for ρ̂.** The original estimator, where each copy removed its own top-r subspace, was biased low: −0.0007 to −0.0020 with the same signal in both copies, up to −0.0047 when the signal rotated between copies, and up to −0.0129 when r was over-selected (6 true spikes, r = 12). The cause is that each copy removed a subspace partly fitted to its own noise. A controlled check isolated this: removing the true signal subspace from both copies gave no measurable bias (at most 0.0001 in size, within one standard error, at all four ρ). Three fixes were compared (own; shared, the top-r of Ya + Yb; union of both copies' top-r) across same-signal, rotated-signal (squared overlap 0.7) and over-selected-r scenarios at ρ ∈ {0.3, 0.5, 0.8, 0.95}, 12 repetitions each. Union was adopted: it was least biased under rotation (−0.0005 to −0.0011), the case the study targets. Shared was slightly less biased than union without rotation at ρ ≥ 0.5, but it leaves signal in the residuals when directions rotate. Numbers from `scripts/rho_bias_experiments.py` (labels E6a to E6f).
 7. **Sensitivity runs for ρ̂ and r.** Union still leaves a small negative bias: −0.0005 to −0.0011 under rotation, and up to −0.0032 with r over-selected. A low ρ̂ lowers the null's bottom-direction threshold, so the bias favours false stability claims. Checked at ρ = 0.8 with 6 spikes and 100 trials: a ρ̂ 0.005 too low lowers the 97.5% threshold by 3.1% (0.0428 to 0.0415). Under-selecting r errs the other way. With 6 true spikes and r = 4, ρ̂ was biased up by 0.0010 at ρ = 0.5 and by 0.0002 at ρ = 0.8, because the two weakest spikes stay in the residuals. This was tested only with weak leftover spikes (x = 1.0 and 0.85); stronger leftover spikes are untested. So every null comparison also gets a sensitivity run at ρ̂ + 0.005 and at r ± 2 (§5). Numbers from `scripts/rho_bias_experiments.py` (labels E6e, E7a to E7c).
 8. **Reproducibility rule.** Every number reported in this document or the paper must be reproducible from a committed script. The original trap figure (0.038 vs 0.040) came from an unreproducible run and was replaced with the three-seed validation output.
+
+---
+
+## Amendment 1 — October 26, 2026
+
+Everything above this line is the original pre-registration and is unchanged. This amendment records the Stage 1b and Stage 1c synthetic results and the decisions they led to. No real-model weights had been read when it was written: Pythia-160M checkpoints were downloaded but not loaded, and the matrix shapes below come from `config.json` alone. Every number cites the committed script that produced it and its committed output JSON in `results/synthetic/`.
+
+All coverage figures below use the design of `validate_rho.py`: 6 spikes (x = 3.0 / 2.0 / 1.5 / 1.2 / 1.0 / 0.85) × 5 values of ρ (0, 0.3, 0.5, 0.8, 0.95) × 3 data seeds = 90 comparisons, with 100 null trials each. Coverage is the share of the 90 observed top-direction overlaps inside the null's 95% band, given with a 95% Wilson CI. All Stage 1b and Stage 1c runs compared the diagonal overlap (top_window = 0) on both the observed and the null side.
+
+### A1.1 Stage 1b: the Gaussian null under non-Gaussian noise
+
+Script `scripts/validate_heavy_tail.py`, output `validate_heavy_tail.json`. The noise was replaced (all scaled to entry variance 1/n), the parametric Gaussian null was left unchanged, and r was fixed at the true rank 6. "Noise > TW99" is the mean number of singular values of the pure-noise matrix above the Gaussian TW99 threshold (15 matrices per condition).
+
+| Condition | m × n | Coverage | Wilson 95% | Below / above band | Noise > TW99 |
+|---|---|---|---|---|---|
+| Gaussian | 768 × 3072 | 84/90 (0.933) | [0.862, 0.969] | 4 / 2 | 0.00 |
+| t₅ | 768 × 3072 | 80/90 (0.889) | [0.807, 0.939] | 9 / 1 | 0.07 |
+| t₃ | 768 × 3072 | 8/90 (0.089) | [0.046, 0.166] | 63 / 19 | 11.27 |
+| power-law bulk (s_i ∝ i^−0.25) | 768 × 3072 | 2/90 (0.022) | [0.006, 0.077] | 77 / 11 | 39.00 |
+| Gaussian, square | 768 × 768 | 83/90 (0.922) | [0.848, 0.962] | 3 / 4 | 0.00 |
+| t₃, square | 768 × 768 | 26/90 (0.289) | [0.205, 0.390] | 47 / 17 | 7.40 |
+
+**r inflation.** With Gaussian noise no pure-noise singular value crossed TW99. Under t₃, about 11 per matrix did (7 at the square shape), and under the power-law bulk 39 did. TW99 would therefore count noise directions as signal in those regimes.
+
+**Band stability** (`scripts/validate_band_stability.py`, output `validate_band_stability.json`). These runs use Gaussian noise, ρ = 0.8 and seeds 0 to 2, and compare 100 against 500 null trials. Across spikes, the mean change in a band limit was at most 0.098 of the 500-trial band width (lower limit, x = 1.5). None of the 18 inside/outside decisions changed (coverage 18/18 at both trial counts). 100 null trials are therefore enough.
+
+### A1.2 Stage 1c: a resampled null
+
+Script `scripts/validate_resampled_null.py`, with the same conditions, seeds and data draws as Stage 1b. The band comes from `rmt.null.resampled_cross_overlap_null`, which builds the noise from the observed union residuals rather than from Gaussian noise. Each trial applies a shared row and column permutation to both copies and plants spikes along random shared directions. The script ran twice:
+- **Fixed r** (`--fixed-r`, output `validate_resampled_null_fixed_r.json`): r = 6, which tests the null alone.
+- **Parallel analysis** (output `validate_resampled_null.json`): r chosen per pair by `rmt.rank.parallel_analysis_rank`, with 20 entry shuffles, the 0.99 quantile and the maximum over the two copies. This tests the full pipeline.
+
+| Condition | Fixed r: coverage | Wilson 95% | Below / above | PA: coverage | Wilson 95% | Below / above | PA r on data (pure noise) |
+|---|---|---|---|---|---|---|---|
+| Gaussian | 84/90 (0.933) | [0.862, 0.969] | 5 / 1 | 86/90 (0.956) | [0.891, 0.983] | 3 / 1 | 5.67 (0.00) |
+| t₅ | 80/90 (0.889) | [0.807, 0.939] | 10 / 0 | 79/90 (0.878) | [0.794, 0.930] | 11 / 0 | 5.47 (0.07) |
+| t₃ | 31/90 (0.344) | [0.254, 0.447] | 37 / 22 | 49/90 (0.544) | [0.442, 0.643] | 27 / 14 | 1.33 (0.07) |
+| power-law | 39/90 (0.433) | [0.336, 0.536] | 22 / 29 | 19/90 (0.211) | [0.140, 0.306] | 58 / 13 | 40.73 (39.00) |
+| Gaussian, square | 83/90 (0.922) | [0.848, 0.962] | 5 / 2 | 83/90 (0.922) | [0.848, 0.962] | 5 / 2 | 3.80 (0.00) |
+| t₃, square | 34/90 (0.378) | [0.285, 0.481] | 38 / 18 | 64/90 (0.711) | [0.610, 0.795] | 22 / 4 | 1.13 (0.07) |
+
+In the t₃ and power-law rows of the parallel-analysis run, r was far from 6, so those rows do not test the null at the true rank.
+
+**Conclusion.** Under noise with an infinite fourth moment (t₃) or structured noise (the power-law bulk), the top singular directions are dominated by noise outliers. Three results show this:
+- Many pure-noise singular values exceed TW99 (A1.1).
+- Under t₃, the parallel-analysis edge from entry-shuffled copies lies above all but about one of the observed outliers, so parallel analysis keeps r ≈ 1 (1.33, and 1.13 at the square shape).
+- A null built from the matrix's own noise also fails: fixed-r coverage is 31/90 for t₃, 39/90 for power-law and 34/90 for square t₃.
+
+The spiked-model null is therefore outside its domain in these regimes. **This is a scope condition, not a defect of the null.** It is handled by the regime gate (A1.5), not by changing the null.
+
+**t₅.** t₅ has a finite fourth moment. Its coverage is slightly low under all three runs (80, 80 and 79 of 90), and the misses are systematically below the band: 9 of 10, 10 of 10 and 11 of 11. Under a correct null each run would expect about 2.25 below-band misses.
+
+### A1.3 Fallback trigger
+
+The fallback trigger, top-direction coverage ≤ 81/90, was proposed before Stage 1b was run, but it is committed to this document only now, after Stage 1b and 1c were seen. By the Stage 1b Gaussian-null results it is met under t₅ (80/90), t₃, the power-law bulk and square t₃. It is not met under Gaussian (84/90) or square Gaussian (83/90) noise. The fallback action is exclusion. No alternative null is adopted. Matrices that fail the regime gate (A1.5) are excluded from the confirmatory tests and reported.
+
+### A1.4 Decisions
+
+1. **Null.** The parametric Gaussian null of §2 stays primary. The resampled null (`resampled_cross_overlap_null`) is a robustness check.
+2. **Rank.** TW99 (§2) stays the rank rule. Parallel analysis (`parallel_analysis_rank`) is added as a sensitivity run.
+3. **ρ̂ sensitivity.** This becomes two-sided at ρ̂ ± 0.01, replacing the one-sided ρ̂ + 0.005 of §5. The r ± 2 runs are unchanged.
+4. **Null parity.** The null's top-direction statistic uses the same window as the observed side (top_window = w), so both sides compare the same windowed overlap. The Stage 1b and 1c coverage figures above were measured at w = 0 on both sides. The w = 2 case was validated with `scripts/validate_rho.py --top-window 2` (Gaussian noise, 768 × 3072, 100 null trials, seeds 0 to 2; output `synthetic_validation_rho_w2.json`). Its coverage was 82/90 (0.911), Wilson 95% CI [0.834, 0.954], with 3 misses below the band and 5 above (printed by `validate_rho.py --summarize`). **Rule:** the headline analysis uses w = 2 only if this coverage is ≥ 82/90; otherwise it falls back to w = 0. 82/90 meets the threshold exactly, so the headline analysis uses w = 2.
+5. **Stability residual.** The spread in s_i (§3) is the standard deviation of the null trials.
+6. **Framing.** The study tests persistence against a calibrated null. Out-of-sample factor validation in finance (§1) is motivation only. No equivalence to finance practice is claimed.
+7. **Coverage intervals.** Coverage is reported with Wilson 95% CIs.
+
+### A1.5 Regime gate
+
+The gate is applied to every trained matrix before any persistence statistic is computed. A matrix must pass all three criteria:
+
+- **(a) Bulk fit.** σ is estimated from the median singular value. The squared normalised singular values at or below TW99 form the bulk. Its KS distance to MP(β) must be at or below the shape's threshold. Statistic: `bulk_ks` in `scripts/derive_regime_thresholds.py`.
+- **(b) Delocalised bulk vector.** The statistic is max(m·Σu⁴, n·Σv⁴) for the left and right singular vectors of the largest bulk singular value, meaning the first one at or below the TW99 edge after the normalisation in (a). It is scaled so that a delocalised vector gives about 3. It must fall within the noise range consistent with delocalisation, meaning at or below the shape's threshold; the test is one-sided. Top singular vectors of trained transformers can be legitimately localised (outlier features, massive activations), so the regime test must target noise directions. Statistic: `bulk_ipr` in the same script.
+- **(c) Matched-noise calibration.** Synthetic noise is built by iid resampling of the residual entries of that matrix type, and spikes are planted in it. Over the 90-comparison design above, the primary parametric Gaussian null must reach coverage ≥ 82/90.
+
+**Thresholds for (a) and (b).** These were to be derived by `scripts/derive_regime_thresholds.py` before any real-model run. Each is the 99th percentile of the statistic under pure Gaussian noise plus the 6 spikes above (1000 simulated matrices per shape), at each oriented matrix shape in Pythia-160M. The 768 × 768 shape covers Q, K and V after splitting query_key_value, plus attention.dense. The 768 × 3072 shape covers mlp.dense_h_to_4h (transposed) and mlp.dense_4h_to_h. Output: `regime_thresholds.json`.
+
+| Shape | (a) KS threshold | 95% CI | (b) bulk IPR threshold | 95% CI |
+|---|---|---|---|---|
+| 768 × 768 | 0.00885 | [0.00856, 0.00945] | 3.499 | [3.441, 3.629] |
+| 768 × 3072 | 0.01025 | [0.01011, 0.01107] | 3.428 | [3.388, 3.562] |
+
+Matrices that fail any criterion are excluded from H1 and H2 and reported separately. If more than half the matrices of a model fail, confirmatory claims for that model are withdrawn and the failure is reported as a primary finding.
+
+### A1.6 Hypotheses
+
+- **H4 is dropped.**
+- **H1** is confirmatory on outlier directions only. Results for other directions, if reported, are exploratory.
+- **H2.** The layer score is the mean stability residual over the layer's outlier directions. Pruning sensitivity is the change in perplexity under 50% unstructured magnitude pruning of one layer at a time.

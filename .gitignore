@@ -7,8 +7,9 @@ __pycache__/
 # Virtual environment
 .venv/
 
-# Outputs
-results/
+# Outputs: ignored except the synthetic validation results, which the pre-registration cites
+results/*
+!results/synthetic/
 
 # macOS
 .DS_Store
