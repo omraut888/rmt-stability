@@ -18,10 +18,11 @@ mkdir -p "$OUT"
 cd "$ROOT" || exit 1
 SUMMARY="$OUT/SUMMARY.txt"
 # STEPS=(validate_heavy_tail validate_band_stability download_checkpoints)  # run 2026-10-25
-STEPS=(
-    "validate_resampled_null_fixed_r:validate_resampled_null --fixed-r"  # null alone, true rank
-    "validate_resampled_null:validate_resampled_null"                    # full pipeline, parallel-analysis r
-)
+# STEPS=(
+#     "validate_resampled_null_fixed_r:validate_resampled_null --fixed-r"  # null alone, true rank
+#     "validate_resampled_null:validate_resampled_null"                    # full pipeline, parallel-analysis r
+# )  # run 2026-10-25
+STEPS=(stage1_gate_and_regime)
 declare -a LABEL STATUS RUNTIME
 
 stamp() { date '+%Y-%m-%d %H:%M:%S'; }
