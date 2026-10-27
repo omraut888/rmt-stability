@@ -1,0 +1,27 @@
+{
+  "description": "Frozen evaluation set for perplexity (PREREGISTRATION.md §4). Config only: nothing has been tokenised or evaluated.",
+  "dataset": {
+    "repo": "Salesforce/wikitext",
+    "config": "wikitext-103-raw-v1",
+    "split": "test",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "file": "wikitext-103-raw-v1/test-00000-of-00001.parquet",
+    "text_field": "text",
+    "join": "\n\n"
+  },
+  "tokenizer": {
+    "repo": "EleutherAI/pythia-160m",
+    "revision": "step143000",
+    "revision_sha": "b56d9bee36300031aeea723b73c4d62ac7fa71a2",
+    "add_special_tokens": false
+  },
+  "windows": {
+    "length": 512,
+    "stride": 512,
+    "overlap": "none",
+    "selection": "first",
+    "n_windows": 200,
+    "drop_last_partial": true
+  },
+  "seed": 0
+}
