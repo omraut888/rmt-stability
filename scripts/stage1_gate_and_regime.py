@@ -1,4 +1,4 @@
-"""Stage 1: step-0 gate (§6) and regime gate (Amendment 1, A1.5) for Pythia-160M.
+"""Stage 1: step-0 gate (§6) and regime gate (Amendment 1, A1.5) for a Pythia model.
 
 Gate and regime diagnostics only. No cross-checkpoint overlap, persistence
 statistic, stability residual, rho_hat between checkpoints, perplexity or
@@ -8,8 +8,9 @@ ablation is computed on real weights.
                 spectrum to MP and the count above TW99. Pass = KS < 0.02 and 0.
   (a), (b)      every matrix at step72000 and step143000: bulk_ks and bulk_ipr
                 (scripts/derive_regime_thresholds.py) against the per-shape
-                thresholds in results/synthetic/regime_thresholds.json. Entry
-                excess kurtosis and the TW99 outlier count r are descriptive.
+                thresholds for the matrix's shape (load_thresholds, which reads
+                every results/synthetic/regime_thresholds*.json).
+                Entry excess kurtosis and the TW99 outlier count r are descriptive.
   (c)           per matrix type: union residuals of the (step72000, step143000)
                 pair, the headline pair of §5, with r = max of the two TW99
                 counts; the step143000 copy's residual entries are pooled across
@@ -18,11 +19,17 @@ ablation is computed on real weights.
                 (6 spikes x 5 rho x 3 seeds, parametric Gaussian null,
                 top_window = 2). Pass = coverage >= 82/90. Only synthetic pairs
                 are compared; the residuals supply entries, nothing else.
+                With --skip-c-if-ab-fail (Amendment 2), (c) is skipped for a
+                type when no matrix of that type passes (a)+(b) at both
+                checkpoints, since (c) cannot change the outcome; the skip is
+                recorded in the output.
 
-Matrices (oriented m <= n): Q, K, V split per head from query_key_value as in
-transformers' GPTNeoXAttention (heads x 3 * head_size, then thirds), attention.dense,
-mlp.dense_h_to_4h, mlp.dense_4h_to_h. Weights come from the local Hugging Face
+Matrices and loading: scripts/pythia.py. Weights come from the local Hugging Face
 cache (scripts/download_checkpoints.py); nothing is downloaded.
+
+Outputs: the full record (stage1_gate_and_regime[_<model>].json, ignored by git)
+and a small summary_<model>.json with the summary table and per-matrix
+statistics (tracked). --summarize PATH rewrites the summary from a full record.
 
 Generators: (c) data seed + 1000 * type index, null seed + 10_000 on top of that,
 resampling seed + 20_000 on top of that.
@@ -33,12 +40,11 @@ import time
 from pathlib import Path
 
 import numpy as np
-from huggingface_hub import try_to_load_from_cache
-from safetensors import safe_open
 from scipy.stats import kurtosis
 
-from derive_regime_thresholds import bulk_ipr, bulk_ks
-from rmt.mp import estimate_sigma, ks_vs_mp, orient
+from derive_regime_thresholds import bulk_ipr, bulk_ks, load_thresholds
+from pythia import TYPES, config, load_layer, open_rev, shapes
+from rmt.mp import estimate_sigma, ks_vs_mp
 from rmt.null import _union_residuals, residual_correlation, simulated_cross_overlap_null
 from rmt.overlap import squared_overlaps, windowed_overlap
 from rmt.spiked import tw_edge_threshold
@@ -46,12 +52,8 @@ from validate_heavy_tail import wilson
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "results" / "stage1"
-THRESHOLDS = ROOT / "results" / "synthetic" / "regime_thresholds.json"
 
-REPO = "EleutherAI/pythia-160m"
-N_LAYERS, N_HEADS = 12, 12
 GATE_REV, REGIME_REVS, PAIR = "step0", ["step72000", "step143000"], ("step72000", "step143000")
-TYPES = ["Q", "K", "V", "attention.dense", "mlp.dense_h_to_4h", "mlp.dense_4h_to_h"]
 
 # coverage design of validate_rho.py
 xs = np.array([3.0, 2.0, 1.5, 1.2, 1.0, 0.85])
@@ -59,25 +61,6 @@ k = len(xs)
 RHOS = [0.0, 0.3, 0.5, 0.8, 0.95]
 WINDOW, TOP_WINDOW, N_BOTTOM = 2, 2, 40
 GATE_KS, PASS_C = 0.02, 82
-
-
-def load_layer(f, i):
-    """{type: oriented float64 matrix} for layer i of an open safetensors file."""
-    pre = f"gpt_neox.layers.{i}."
-    qkv = f.get_tensor(pre + "attention.query_key_value.weight").astype(np.float64)
-    hidden = qkv.shape[1]
-    per_head = qkv.reshape(N_HEADS, 3, hidden // N_HEADS, hidden)  # heads x (q, k, v) x head_size x in
-    mats = {t: per_head[:, j].reshape(hidden, hidden) for j, t in enumerate("QKV")}
-    for t in TYPES[3:]:
-        mats[t] = f.get_tensor(pre + t + ".weight").astype(np.float64)
-    return {t: orient(W)[0] for t, W in mats.items()}
-
-
-def open_rev(rev):
-    path = try_to_load_from_cache(REPO, "model.safetensors", revision=rev)
-    if not isinstance(path, str):
-        raise FileNotFoundError(f"{REPO}@{rev} not in the local cache; run scripts/download_checkpoints.py")
-    return safe_open(path, "np")
 
 
 def spectrum(Y):
@@ -89,11 +72,11 @@ def spectrum(Y):
     return lam, tw, int(np.sum(lam > tw))
 
 
-def step0_gate(layers):
+def step0_gate(model, layers, n_heads):
     out = {}
-    with open_rev(GATE_REV) as f:
+    with open_rev(model, GATE_REV) as f:
         for i in layers:
-            for t, Y in load_layer(f, i).items():
+            for t, Y in load_layer(f, i, n_heads).items():
                 m, n = Y.shape
                 lam, _, r = spectrum(Y)
                 ks = ks_vs_mp(lam, m / n)
@@ -104,13 +87,13 @@ def step0_gate(layers):
     return out
 
 
-def regime_ab(layers, thresholds):
+def regime_ab(model, layers, n_heads, thresholds):
     out = {}
     for rev in REGIME_REVS:
         out[rev] = {}
-        with open_rev(rev) as f:
+        with open_rev(model, rev) as f:
             for i in layers:
-                for t, Y in load_layer(f, i).items():
+                for t, Y in load_layer(f, i, n_heads).items():
                     m, n = Y.shape
                     shape = f"{m}x{n}"
                     th = thresholds[shape]
@@ -127,22 +110,29 @@ def regime_ab(layers, thresholds):
     return out
 
 
-def pooled_residuals(layers):
-    """{type: standardised step143000 union-residual entries pooled over layers, plus per-layer r}."""
-    pooled, rs = {t: [] for t in TYPES}, {t: {} for t in TYPES}
-    with open_rev(PAIR[0]) as fa, open_rev(PAIR[1]) as fb:
+def pooled_residuals(model, layers, n_heads, types):
+    """{type: standardised step143000 union-residual entries pooled over layers}, per-layer r, shapes."""
+    pooled, rs, shape = {t: [] for t in types}, {t: {} for t in types}, {}
+    with open_rev(model, PAIR[0]) as fa, open_rev(model, PAIR[1]) as fb:
         for i in layers:
-            A, B = load_layer(fa, i), load_layer(fb, i)
-            for t in TYPES:
+            A, B = load_layer(fa, i, n_heads), load_layer(fb, i, n_heads)
+            for t in types:
                 r = max(spectrum(A[t])[2], spectrum(B[t])[2])
                 _, Rb, _, _ = _union_residuals(A[t], B[t], r)
                 pooled[t].append(Rb.ravel())
                 rs[t][i] = r
+                shape[t] = B[t].shape
     out = {}
-    for t in TYPES:
+    for t in types:
         e = np.concatenate(pooled[t])
         out[t] = (e - e.mean()) / e.std()
-    return out, rs
+    return out, rs, shape
+
+
+def ab_passes(ab, t, layers):
+    """Layers whose matrix of type t passes (a) and (b) at every regime checkpoint."""
+    return [i for i in layers if all(ab[rev][f"{t}/{i}"]["pass_a"] and ab[rev][f"{t}/{i}"]["pass_b"]
+                                     for rev in REGIME_REVS)]
 
 
 def calibrate_type(entries, m, n, seeds, null_trials, base_seed):
@@ -181,11 +171,20 @@ def calibrate_type(entries, m, n, seeds, null_trials, base_seed):
                 passed=bool(hits >= PASS_C * total / 90), cells=cells)
 
 
-def regime_c(layers, seeds, null_trials):
-    entries, rs = pooled_residuals(layers)
+def regime_c(model, layers, n_heads, seeds, null_trials, skip=()):
     out = {}
-    for j, t in enumerate(TYPES):
-        m, n = (768, 3072) if t.startswith("mlp") else (768, 768)
+    for t in skip:
+        out[t] = dict(skipped=True, reason="(a)+(b) fail every matrix of this type at "
+                      + " and ".join(REGIME_REVS) + "; (c) cannot change the outcome")
+        print(f"(c) {t}: skipped, {out[t]['reason']}", flush=True)
+    run = [t for t in TYPES if t not in skip]
+    if not run:
+        yield out
+        return
+    entries, rs, shape = pooled_residuals(model, layers, n_heads, run)
+    for t in run:
+        j = TYPES.index(t)
+        m, n = shape[t]
         e = entries[t]
         print(f"(c) {t}: {e.size} pooled entries from layers {layers}, r per layer {rs[t]},"
               f" excess kurtosis {kurtosis(e):.2f}", flush=True)
@@ -215,43 +214,91 @@ def summary_table(gate, ab, c, layers):
             both = sum(x["pass_a"] and x["pass_b"] for x in cells)
             cc = ""
             if rev == PAIR[1] and t in c:
-                cc = f"{c[t]['coverage_hits']}/{c[t]['coverage_total']} {'pass' if c[t]['passed'] else 'FAIL'}"
+                cc = ("skipped" if c[t].get("skipped") else
+                      f"{c[t]['coverage_hits']}/{c[t]['coverage_total']} {'pass' if c[t]['passed'] else 'FAIL'}")
             print(f"{'':<18} {rev:<11} {'':>11} {f'{a}/{n}':>7} {f'{b}/{n}':>8} {f'{both}/{n}':>8} {cc:>17}")
+
+
+def summarize(full):
+    """Small summary of a full record: pass counts per type and checkpoint, per-matrix statistics, (c) without cells."""
+    st, gate, ab, c = full["settings"], full["step0_gate"], full["regime_ab"], full.get("regime_c", {})
+    layers = st["layers"]
+    table = {}
+    for t in TYPES:
+        row = {GATE_REV: dict(gate_pass=sum(gate[f"{t}/{i}"]["passed"] for i in layers))}
+        for rev in REGIME_REVS:
+            cells = [ab[rev][f"{t}/{i}"] for i in layers]
+            row[rev] = dict(pass_a=sum(x["pass_a"] for x in cells), pass_b=sum(x["pass_b"] for x in cells),
+                            pass_ab=sum(x["pass_a"] and x["pass_b"] for x in cells))
+        table[t] = row
+    keep = ["bulk_ks", "bulk_ipr", "pass_a", "pass_b", "excess_kurtosis", "r_tw99"]
+    matrices = {key: dict(type=g["type"], layer=g["layer"], shape=g["shape"],
+                          step0=dict(ks=g["ks"], n_above_tw99=g["n_above_tw99"], passed=g["passed"]),
+                          **{rev: {f: ab[rev][key][f] for f in keep} for rev in REGIME_REVS})
+                for key, g in gate.items()}
+    regime_c = {t: {f: v for f, v in res.items() if f != "cells"} for t, res in c.items()}
+    settings = {f: v for f, v in st.items() if f != "thresholds"}
+    return dict(settings=settings, thresholds=st["thresholds"], n_layers=len(layers), table=table,
+                regime_c=regime_c, matrices=matrices)
+
+
+def write_summary(full, path):
+    with open(path, "w") as f:
+        json.dump(summarize(full), f, indent=1)
+    print(f"summary JSON written to {path}")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--layers", type=int, nargs="+", default=list(range(N_LAYERS)))
+    p.add_argument("--model", default="160m", help="Pythia size, e.g. 70m, 160m, 410m (default 160m)")
+    p.add_argument("--layers", type=int, nargs="+", help="default: every layer")
     p.add_argument("--null-trials", type=int, default=100)
     p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-    p.add_argument("--out", default=str(OUT_DIR / "stage1_gate_and_regime.json"))
+    p.add_argument("--skip-c-if-ab-fail", action="store_true",
+                   help="skip (c) for a type when no matrix of it passes (a)+(b) at both checkpoints")
+    p.add_argument("--out", help="full record (default results/stage1/stage1_gate_and_regime[_<model>].json)")
+    p.add_argument("--summary-out", help="summary JSON (default results/stage1/summary_<model>.json)")
+    p.add_argument("--summarize", metavar="PATH", help="write the summary JSON of an existing full record and exit")
     args = p.parse_args()
+    summary_path = Path(args.summary_out or OUT_DIR / f"summary_{args.model}.json")
+
+    if args.summarize:
+        with open(args.summarize) as f:
+            full = json.load(f)
+        write_summary(full, summary_path)
+        return
 
     t0 = time.time()
-    with open(THRESHOLDS) as f:
-        thresholds = json.load(f)["thresholds"]
-    print(f"layers {args.layers}, null trials {args.null_trials}, seeds {args.seeds}, top window {TOP_WINDOW}")
-    out_path = Path(args.out)
+    cfg = config(args.model)
+    n_heads = cfg["num_attention_heads"]
+    layers = args.layers if args.layers is not None else list(range(cfg["num_hidden_layers"]))
+    thresholds = load_thresholds(shapes(cfg))
+    print(f"model pythia-{args.model}, layers {layers}, null trials {args.null_trials}, seeds {args.seeds},"
+          f" top window {TOP_WINDOW}")
+    suffix = "" if args.model == "160m" else f"_{args.model}"
+    out_path = Path(args.out or OUT_DIR / f"stage1_gate_and_regime{suffix}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    settings = dict(repo=REPO, layers=args.layers, null_trials=args.null_trials, seeds=args.seeds,
+    settings = dict(repo=f"EleutherAI/pythia-{args.model}", layers=layers, null_trials=args.null_trials, seeds=args.seeds,
                     gate_rev=GATE_REV, regime_revs=REGIME_REVS, residual_pair=PAIR, x=xs.tolist(), rhos=RHOS,
                     window=WINDOW, top_window=TOP_WINDOW, n_bottom=N_BOTTOM, gate_ks=GATE_KS, pass_c=PASS_C,
-                    thresholds=thresholds)
+                    skip_c_if_ab_fail=args.skip_c_if_ab_fail, thresholds=thresholds)
 
     def save(**parts):
         # saved after every part so a long run can be interrupted
         with open(out_path, "w") as f:
             json.dump(dict(settings=settings, **parts), f, indent=2)
 
-    gate = step0_gate(args.layers)
+    gate = step0_gate(args.model, layers, n_heads)
     save(step0_gate=gate)
-    ab = regime_ab(args.layers, thresholds)
+    ab = regime_ab(args.model, layers, n_heads, thresholds)
     save(step0_gate=gate, regime_ab=ab)
+    skip = [t for t in TYPES if not ab_passes(ab, t, layers)] if args.skip_c_if_ab_fail else []
     c = {}
-    for c in regime_c(args.layers, args.seeds, args.null_trials):
+    for c in regime_c(args.model, layers, n_heads, args.seeds, args.null_trials, skip):
         save(step0_gate=gate, regime_ab=ab, regime_c=c)
 
-    summary_table(gate, ab, c, args.layers)
+    summary_table(gate, ab, c, layers)
+    write_summary(dict(settings=settings, step0_gate=gate, regime_ab=ab, regime_c=c), summary_path)
     print(f"\ntotal runtime {time.time() - t0:.1f}s")
 
 
