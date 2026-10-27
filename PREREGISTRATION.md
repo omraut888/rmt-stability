@@ -279,3 +279,69 @@ Everything in this section is exploratory and descriptive. None of it is confirm
 Each checkpoint is analysed on its own, and nothing is compared across checkpoints. Pass flags for (a) and (b) are descriptive here. Script `scripts/regime_trajectory.py --model <size>`; outputs `results/stage1/summary_trajectory_<size>.json`.
 
 **(iii) No persistence-vs-importance tests are planned.** Any persistence statistic shown later is descriptive only. It carries the explicit caveat that the null is uncalibrated in this regime.
+
+---
+
+## Amendment 3 — October 27, 2026
+
+Everything above this line, including Amendments 1 and 2, is unchanged. This amendment records the descriptive Stage 1 observations for Pythia-70M and Pythia-410M, which were run under A2.3 (i) and (ii). It also declares one exploratory robustness analysis of gate (a), before it is run.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 2.
+- Pythia-70M and Pythia-410M at all six checkpoints of §4, all layers: the step-0 gate and gates (a) and (b) (`stage1_gate_and_regime.py --model 70m --skip-c-if-ab-fail` and `--model 410m --skip-c-if-ab-fail`), and the regime trajectory (`regime_trajectory.py --model <size>`).
+- Pythia-160M at all six checkpoints, all layers: the regime trajectory.
+No cross-checkpoint overlap, persistence statistic, stability residual, perplexity or ablation has been computed on real weights.
+
+### A3.1 Stage 1 observations (Pythia-70M and Pythia-410M)
+
+These are descriptive, under A2.3. They come from the committed summaries `results/stage1/summary_70m.json` and `summary_410m.json` (pass counts, step-0 gate) and `results/stage1/summary_trajectory_70m.json`, `summary_trajectory_160m.json` and `summary_trajectory_410m.json` (trajectory). Thresholds are those of `results/synthetic/regime_thresholds_70m_410m.json`: (a) 0.01277 (512 × 512), 0.01412 (512 × 2048), 0.00714 (1024 × 1024), 0.00783 (1024 × 4096).
+
+**Pass counts.** Entries are pass counts out of 6 layers (70M) or 24 layers (410M), as (a) / (b) / (a)+(b).
+
+| Type | 70M step-0 gate | 70M 72k | 70M 143k | 410M step-0 gate | 410M 72k | 410M 143k |
+|---|---|---|---|---|---|---|
+| Q | 6/6 | 0 / 1 / 0 | 0 / 2 / 0 | 24/24 | 0 / 8 / 0 | 0 / 2 / 0 |
+| K | 6/6 | 0 / 1 / 0 | 0 / 0 / 0 | 24/24 | 0 / 3 / 0 | 0 / 2 / 0 |
+| V | 5/6 | 0 / 3 / 0 | 0 / 3 / 0 | 23/24 | 0 / 17 / 0 | 0 / 10 / 0 |
+| attention.dense | 5/6 | 0 / 3 / 0 | 0 / 4 / 0 | 23/24 | 0 / 11 / 0 | 0 / 11 / 0 |
+| mlp.dense_h_to_4h | 6/6 | 0 / 4 / 0 | 0 / 3 / 0 | 24/24 | 0 / 20 / 0 | 0 / 15 / 0 |
+| mlp.dense_4h_to_h | 6/6 | 0 / 5 / 0 | 0 / 3 / 0 | 24/24 | 0 / 11 / 0 | 0 / 11 / 0 |
+
+- **(a) fails for every trained matrix of both models.** Bulk KS ranges from 0.0312 to 0.2397 across the 72 matrix-checkpoints of 70M, and from 0.0105 to 0.2248 across the 288 of 410M.
+- **(a)+(b).** 0 of 36 (70M) and 0 of 144 (410M) matrices pass at either checkpoint. The A1.5 rule is met for both models, as it was for 160M (A2.2).
+- **(c)** was skipped for every type of both models under `--skip-c-if-ab-fail` (A2.3 (i)); the skip is recorded in each summary's `regime_c`.
+
+**Step-0 gate.** The step-0 full-spectrum KS ranges from 0.0042 to 0.0093 (70M) and from 0.0020 to 0.0047 (410M), all below 0.02. Each failure has exactly 1 value above TW99.
+- 70M: 2 of 36 fail (V layer 3, attention.dense layer 5). At the nominal 1% per matrix, the expected count is 0.36, and P(at least 2) = 0.050.
+- 410M: 2 of 144 fail (V layer 5, attention.dense layer 14). The expected count is 1.44, and P(at least 2) = 0.423.
+The 70M count is at the edge of what chance explains. It is reported, not explained, and it does not affect the outcome above.
+
+**Trajectory: first checkpoint at which most layers fail (a).** Counts are matrices failing (a), i.e. bulk KS above the shape's threshold, from the `per_layer` bulk KS in the trajectory summaries. No matrix of any model fails (a) at step0.
+
+| Model | step1000, all types | First checkpoint where more than half the layers fail, per type |
+|---|---|---|
+| 70M | 27/36 | step1000 for Q, K, attention.dense and both MLP types; step8000 for V (2/6 at step1000) |
+| 160M | 52/72 | step1000 for Q, K, attention.dense and mlp.dense_4h_to_h; step8000 for V (3/12) and mlp.dense_h_to_4h (6/12) |
+| 410M | 81/144 | step1000 for Q, K, attention.dense and mlp.dense_4h_to_h; step8000 for V (0/24) and mlp.dense_h_to_4h (0/24) |
+
+From step8000 on, every matrix of every model fails (a).
+
+### A3.2 Exploratory robustness analysis: best-case MP fit, declared before running
+
+This is exploratory. It does not change gate (a), and it reinstates no confirmatory claim for any model, whatever its result.
+
+**Question.** σ̂ comes from the median singular value (§2). When the TW99 outlier count r is large, signal inflates the median, so σ̂ is biased up and the normalised bulk is compressed. Could that bias alone be why gate (a) fails?
+
+**Statistic.** For every trained matrix at step72000 and step143000 in Pythia-70M, 160M and 410M:
+- For a trial σ, the bulk is the squared normalised singular values s²/(σ²n) at or below that σ's TW99 edge, and its KS distance to MP(β) is computed as in `bulk_ks` (`rmt.mp.ks_vs_mp`).
+- The best-case KS is the minimum of this KS over σ, a 1D search. The grid is 401 log-spaced values of σ/σ̂ over [0.25, 2.0], plus σ/σ̂ = 1 exactly. The search is then refined with 201 evenly spaced values between the two grid neighbours of the minimum. Because σ̂ itself is in the grid, the best-case KS is never above `bulk_ks`.
+- A matrix passes best-case (a) if its best-case KS is at or below its shape's (a) threshold (the same thresholds as A1.5 and A2.3).
+- Also recorded per matrix: the optimal σ/σ̂, the bulk size at the optimum, and the TW99 outlier count r at the optimum.
+
+**Report.** Best-case (a) pass counts per model, matrix type and checkpoint.
+
+**Interpretation, fixed now.**
+- If no matrix passes, gate (a)'s failures do not come from bias in σ̂: no single noise level makes the bulk MP-like.
+- If some matrices pass, this does not show that they are in the spiked-model regime. The thresholds were calibrated for the median-σ̂ statistic, and minimising over σ lowers KS under pure noise too, so the best-case test is lenient. The passing matrices are reported with their optimal σ/σ̂ and bulk size.
+
+**Script and output.** `scripts/robustness_best_mp_fit.py`; output `results/stage1/summary_best_mp_fit.json`. Weights come from the local cache.
