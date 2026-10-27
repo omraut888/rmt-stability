@@ -223,3 +223,59 @@ Matrices that fail any criterion are excluded from H1 and H2 and reported separa
 - **H4 is dropped.**
 - **H1** is confirmatory on outlier directions only. Results for other directions, if reported, are exploratory.
 - **H2.** The layer score is the mean stability residual over the layer's outlier directions. Pruning sensitivity is the change in perplexity under 50% unstructured magnitude pruning of one layer at a time.
+
+---
+
+## Amendment 2 — October 27, 2026
+
+Everything above this line, including Amendment 1, is unchanged. This amendment records the Stage 1 outcome for Pythia-160M and its consequence under A1.5. It also declares the analyses that follow as exploratory and descriptive, before any of them is run.
+
+**What had been read when this was written.**
+- Pythia-160M at step0, step72000 and step143000 (Stage 1, all 12 layers).
+- Pythia-160M layer 0 at all six checkpoints of §4: the smoke test of `scripts/regime_trajectory.py`. Those outputs were deleted and are not used.
+- Pythia-70M step0 layer 0: loaded once to check the loader's matrix shapes. No statistic was computed.
+- No Pythia-410M weights.
+No cross-checkpoint overlap, persistence statistic, stability residual, perplexity or ablation has been computed on real weights.
+
+### A2.1 Stage 1 outcome (Pythia-160M)
+
+Script `scripts/stage1_gate_and_regime.py` (default arguments; 100 null trials, seeds 0 to 2, top_window = 2). The full record is not committed. Its summary, `results/stage1/summary_160m.json`, is committed; it holds the table below and the per-matrix statistics, and was written by `stage1_gate_and_regime.py --summarize`. The run was started twice, at 00:26 and 02:10, and the two copies ran concurrently. Both printed identical summary tables, and the record comes from the second.
+
+Entries are pass counts out of 12 layers. (c) is one test per matrix type, on step143000 residuals, and counts out of 90 comparisons.
+
+| Type | Step-0 gate | (a) 72k | (b) 72k | (a)+(b) 72k | (a) 143k | (b) 143k | (a)+(b) 143k | (c) coverage | Wilson 95% | Below / above |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q | 12/12 | 0 | 2 | 0 | 0 | 0 | 0 | 82/90 pass | [0.834, 0.954] | 3 / 5 |
+| K | 12/12 | 0 | 1 | 0 | 0 | 1 | 0 | 87/90 pass | [0.907, 0.989] | 1 / 2 |
+| V | 12/12 | 0 | 4 | 0 | 0 | 1 | 0 | 86/90 pass | [0.891, 0.983] | 0 / 4 |
+| attention.dense | 11/12 | 0 | 5 | 0 | 0 | 5 | 0 | 83/90 pass | [0.848, 0.962] | 3 / 4 |
+| mlp.dense_h_to_4h | 12/12 | 0 | 6 | 0 | 0 | 6 | 0 | 80/90 FAIL | [0.807, 0.939] | 6 / 4 |
+| mlp.dense_4h_to_h | 12/12 | 0 | 1 | 0 | 0 | 4 | 0 | 79/90 FAIL | [0.794, 0.930] | 6 / 5 |
+
+**(a) fails for every trained matrix.** Bulk KS ranges from 0.0358 to 0.1883 across the 144 matrix-checkpoints, against thresholds of 0.00885 (768 × 768) and 0.01025 (768 × 3072). The step-0 full-spectrum KS ranges from 0.0025 to 0.0069.
+
+**Step-0 gate.** 71 of 72 matrices pass. The failure is attention.dense in layer 7: KS 0.0048 (below 0.02), but 1 value above TW99. At the nominal 1% rate per matrix, 72 matrices give an expected 0.72 matrices with an outlier, and P(at least 1) = 1 − 0.99⁷² = 0.515. One failure is consistent with chance, so the instrument check is taken as passed. It does not affect the outcome below.
+
+### A2.2 Consequence under A1.5
+
+The A1.5 rule triggered for Pythia-160M: 0 of 72 matrices pass (a)+(b) at both checkpoints, and 0 of 72 pass at either. Confirmatory claims for H1, H2 and H3 are withdrawn for this model, and the regime-gate failure is reported as a primary finding. The (c) results stand as reported, but they cannot change this outcome, because a matrix must pass all three criteria.
+
+### A2.3 Exploratory analyses, declared before running
+
+Everything in this section is exploratory and descriptive. None of it is confirmatory, and none of it reinstates a confirmatory claim for any model.
+
+**(i) Regime gate on Pythia-70M and Pythia-410M.**
+- *Checkpoints.* Gates (a) and (b) are evaluated on every matrix at step72000 and step143000, with `stage1_gate_and_regime.py --model 70m` and `--model 410m`. The step-0 gate runs at step0 as part of the same script.
+- *Thresholds.* The 160M thresholds cover only 160M's shapes. The new shapes are 512 × 512 and 512 × 2048 for 70M, and 1024 × 1024 and 1024 × 4096 for 410M. Their thresholds are derived first, before any 70M or 410M gate is evaluated, with `scripts/derive_regime_thresholds.py --shapes 512x512 512x2048 1024x1024 1024x4096` (output `results/synthetic/regime_thresholds_70m_410m.json`). The procedure is the one in A1.5: 1000 matrices per shape, Gaussian noise plus the same 6 spikes, the 99th percentile, seed 0, and one generator per shape (seed + its position in that list). The gate code takes each matrix's thresholds by shape from the `regime_thresholds*.json` files, and it refuses to run if a shape is missing or two files disagree.
+- *Skipping (c).* (c) is skipped for a matrix type when no matrix of that type passes (a)+(b) at both checkpoints (`--skip-c-if-ab-fail`). A matrix must pass all three criteria, so (c) cannot change the outcome. The skip is recorded in the output and reported. For a type where some matrix passes, (c) runs as it did for 160M.
+- *Outputs.* `results/stage1/summary_70m.json` and `summary_410m.json`.
+
+**(ii) Regime trajectory.** For every matrix of Pythia-70M, 160M and 410M, at steps 0, 1000, 8000, 36000, 72000 and 143000, the script computes:
+- bulk KS (gate a);
+- bulk-vector IPR (gate b);
+- the TW99 outlier count r;
+- the excess kurtosis of the entries.
+
+Each checkpoint is analysed on its own, and nothing is compared across checkpoints. Pass flags for (a) and (b) are descriptive here. Script `scripts/regime_trajectory.py --model <size>`; outputs `results/stage1/summary_trajectory_<size>.json`.
+
+**(iii) No persistence-vs-importance tests are planned.** Any persistence statistic shown later is descriptive only. It carries the explicit caveat that the null is uncalibrated in this regime.
