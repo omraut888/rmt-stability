@@ -345,3 +345,123 @@ This is exploratory. It does not change gate (a), and it reinstates no confirmat
 - If some matrices pass, this does not show that they are in the spiked-model regime. The thresholds were calibrated for the median-σ̂ statistic, and minimising over σ lowers KS under pure noise too, so the best-case test is lenient. The passing matrices are reported with their optimal σ/σ̂ and bulk size.
 
 **Script and output.** `scripts/robustness_best_mp_fit.py`; output `results/stage1/summary_best_mp_fit.json`. Weights come from the local cache.
+
+---
+
+## Amendment 4 — October 27, 2026
+
+Everything above this line, including Amendments 1 to 3, is unchanged. This amendment records the outcome of the A3.2 robustness analysis and pre-registers a new confirmatory hypothesis, H5, before any code for it exists. It also declares three exploratory analyses before they are run. Nothing in this amendment may be changed after any H5 perplexity is computed.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 3.
+- The A3.2 best-case MP fit for Pythia-70M, 160M and 410M at step72000 and step143000 (`robustness_best_mp_fit.py`, output `results/stage1/summary_best_mp_fit.json`).
+- The TW99 outlier counts r of every matrix at all six checkpoints, from the trajectory summaries. These counts set the size of the bulk that H5 randomizes.
+- Hugging Face metadata only, for A4.6 (ii) and (iii): repository lists, branch names, file sizes, and the OLMo-1B-0724 `config.json` and model card. No PolyPythia or OLMo weights.
+
+No forward pass with checkpoint weights has been run, and the frozen eval set (`configs/eval.json`) has not been tokenised. The only forward passes were runtime benchmarks on randomly initialised Pythia-70M and 160M architectures with random token ids. No perplexity, ablation, cross-checkpoint overlap, persistence statistic or stability residual has been computed on real weights.
+
+### A4.1 A3.2 outcome
+
+0 of 504 trained matrix-checkpoints pass gate (a) under the best-case σ: 72 for 70M, 144 for 160M and 288 for 410M, at step72000 and step143000. The smallest best-case KS is 1.09 times its shape's threshold (410M); the smallest for 70M is 1.83 and for 160M 2.28. Source: `results/stage1/summary_best_mp_fit.json`. Under the interpretation fixed in A3.2, gate (a)'s failures do not come from bias in σ̂: no single noise level makes the bulk MP-like.
+
+### A4.2 Why H5, and why the primary comparison uses subspace-matched noise
+
+The regime gate failed for every trained matrix of all three models (A2.2, A3.1, A4.1), so H1 to H3 have no confirmatory claims. H5 does not use the spiked-model null, ρ̂ or any cross-checkpoint statistic. It asks a functional question directly: does the trained model depend on the specific orientation of its bulk singular vectors, beyond the singular values? Staats et al. (arXiv:2410.17770) showed that *removing* small singular values raises perplexity. H5 keeps every singular value and destroys only the bulk directions, so a positive result cannot come from lost spectral mass.
+
+**The baseline.** Bulk randomization is compared against a random disturbance of equal Frobenius norm. Comparing it against the unmodified model would be close to guaranteed to succeed, because the bulk is most of the spectrum (see below). The disturbance is chosen so that, under the noise hypothesis, it should be at least as damaging as the bulk randomization. The noise hypothesis says the bulk directions carry no function beyond the spectrum.
+
+**Why not isotropic noise.** Isotropic Gaussian noise E spreads its energy over all input directions. The change made by bulk randomization, W′ − W, lies entirely in the complement of the top-r input directions. Suppose a layer's input activations concentrate in that complement. Then the bulk randomization changes the layer's outputs more than isotropic noise of equal norm does: the output energy is larger by up to about d_in/(d_in − r), where d_in is the matrix's input dimension. The orientation of the bulk need not carry any function for this to happen.
+
+This concentration is plausible. Staats et al. report considerable overlap between the eigenvectors of the activation covariance and the singular vectors of the smallest singular values, mainly in non-square matrices, though not in the MLP down-projection. Under isotropic noise, D > 0 could therefore arise under the noise hypothesis from activation geometry alone.
+
+**Subspace-matched noise.** The primary comparison restricts the noise to the bulk subspace, E = P_U⊥ G P_V⊥ (A4.3). Both disturbances then act only on the complements of the top-r left and right singular subspaces. Activation geometry affects them equally, and the top-r singular pairs are untouched by either. One difference remains:
+- Bulk randomization preserves every singular value.
+- Subspace noise inflates the bulk spectrum. The bulk block becomes W_bulk + E, with ‖W_bulk + E‖²_F ≈ ‖W_bulk‖²_F + ‖E‖²_F.
+
+So under the noise hypothesis, D ≤ 0 is expected, and D > 0 requires the bulk's specific orientation to carry function. This expectation is not a guarantee. Equal Frobenius norm is not equal functional size, and the network is nonlinear.
+
+**Isotropic noise as a secondary comparison.** Isotropic matched noise is kept as a secondary comparison, with no significance claims. It is conservative with respect to the top directions. It moves them, and the bulk randomization does not. The share of its energy that falls on the top-r singular subspaces (rows or columns) is r(m + n − r)/(mn). For example, this is 0.33 for a 160M Q matrix at its median r = 140, and 0.15 for a 160M mlp.dense_h_to_4h matrix at its median r = 93.5. But it is confounded by activation geometry, as above.
+
+The regime gate does not apply to H5. H5 is tested on every matrix, whether it passed the gate or not.
+
+**Top-r is an operational definition.** r is the TW99 outlier count, computed with median σ̂ exactly as in the gate code (§2, A1.5). In this regime, TW99 is not a valid split between signal and noise: it counts noise as signal under heavy tails (A1.1), and gate (a) fails even at the best-case σ (A4.1). H5 therefore claims nothing about the kept directions being "the signal". They are the r largest singular directions. At step143000 the median r ranges from 45 to 146 across matrix types and models (minimum 2, maximum 206; trajectory summaries), so the bulk is most of the spectrum.
+
+### A4.3 Interventions
+
+Each matrix W (m × n, oriented so that m ≤ n as in the gate code) has SVD W = U S Vᵀ, with singular values in descending order. Fused QKV is split into Q, K and V first (§4). Only the block being treated is modified, and it is written back into the fused weight. Biases, LayerNorms, embeddings and the unembedding are left unchanged. Models run in float32. All conditions of one model run on the same device (Apple MPS locally), and the device is logged.
+
+**(i) Bulk randomization.**
+- *Bulk.* The bulk is indices r+1, …, m, with r computed on that matrix at its own checkpoint.
+- *Dose.* d ∈ {10%, 25%, 50%, 100%}. A subset B of k = round(d · (m − r)) bulk indices is drawn uniformly without replacement. At 100%, B is the whole bulk.
+- *Replacement.* The kept columns are the top r and the bulk indices outside B. The columns U_B are replaced by a Haar-random orthonormal basis of the orthogonal complement of the kept columns of U. The columns V_B are replaced, independently, by k Haar-random orthonormal vectors in the orthogonal complement of the kept columns of V. Bases are drawn by QR of a Gaussian matrix, with signs fixed so that R has a positive diagonal.
+- *Result.* The modified matrix is W′ = U′ S V′ᵀ. Its singular values equal those of W, its top-r singular pairs equal those of W, and so do its untreated bulk pairs.
+
+**(ii) Subspace-matched noise (primary baseline).**
+- *Construction.* W″ = W + E, with E = P_U⊥ G P_V⊥. G is an m × n matrix with iid Gaussian entries. P_U⊥ = I − U_r U_rᵀ and P_V⊥ = I − V_r V_rᵀ project onto the orthogonal complements of the top-r left and right singular subspaces of W.
+- *Scaling.* E is rescaled so that ‖E‖_F = ‖W′ − W‖_F exactly. W′ here is from the same draw of (i), on the same matrix, at the same dose.
+
+**(iii) Isotropic matched noise (secondary baseline).** As (ii), but with E = G, unprojected, and the same rescaling.
+
+**Draws.** There are 3 draws per (model, checkpoint, scope, dose). Draw j has its own seed, which sets the subset B, the Haar bases and both noise matrices. Seeds are logged. For each intervention, per-window NLL is averaged over the 3 draws before testing, and the spread between draws is reported.
+
+**Scopes.**
+- *Unit (primary).* One matrix type in one layer. There are 6 types (Q, K, V, attention.dense, mlp.dense_h_to_4h, mlp.dense_4h_to_h). That gives 36 units for 70M, 72 for 160M and 144 for 410M.
+- *Per type (secondary).* One matrix type in all layers at once, with the matched norm set matrix by matrix.
+
+### A4.4 Outcome and test statistic
+
+- **Evaluation.** The frozen eval set in `configs/eval.json`: wikitext-103 test, 200 non-overlapping windows of 512 tokens, the Pythia tokenizer as pinned there.
+- **Per-window effect.** NLL(w) is the mean token NLL of window w. For intervention X ∈ {bulk, subspace noise, isotropic noise}, Δ_X(w) = NLL_X(w) − NLL_unmodified(w), with NLL_X averaged over the 3 draws.
+- **Primary statistic.** D(w) = Δ_bulk(w) − Δ_subspace(w).
+- **Secondary statistic.** D_iso(w) = Δ_bulk(w) − Δ_isotropic(w).
+- **Paired bootstrap.** 10,000 resamples of the 200 windows. Each resample uses the same window indices for all interventions. The one-sided p-value for D > 0 is (1 + #{resamples with mean D ≤ 0}) / 10,001. The seed is logged.
+- **Resolution.** The smallest attainable p is 1/10,001 ≈ 1.0 × 10⁻⁴. This does not bind the criterion in A4.5. At k ≥ N/2 rejections, the BH threshold is kq/N ≥ 0.005.
+- **Effect sizes (descriptive).** Every unit and every dose gets the relative perplexity increase exp(mean_w Δ_X) − 1 for all three interventions, at both checkpoints, with the spread between draws. All windows have equal length, so this is the change in perplexity over the eval set. No threshold on these effect sizes is part of H5.
+
+### A4.5 Hypothesis H5 (confirmatory)
+
+**Prediction.** At step143000, randomizing the bulk at 100% dose raises NLL more than subspace-matched noise does, per unit: D > 0.
+
+**Criterion.** For each model, the 100%-dose unit tests of D (A4.4) are Benjamini–Hochberg corrected across all of the model's units at q = 0.01. A model meets H5 if D > 0 is significant after correction in at least half of its units: at least 18 of 36 (70M), 36 of 72 (160M) and 72 of 144 (410M).
+
+**Kill criterion.** H5 fails if fewer than 2 of the 3 model sizes meet the criterion.
+
+**Models.** Pythia-70M and 160M locally, and 410M once cluster access is available. If 410M has not been evaluated by November 22, 2026 (the end of Stage 4), H5 is decided on 70M and 160M alone and must meet the criterion in both. 410M results that arrive later are reported as a replication and do not overturn that decision.
+
+**Step-0 sanity check (not part of the kill).**
+- *Test.* The same per-unit comparison of D runs on the step-0 weights of each model, with r computed at step0. Nearly every step-0 matrix has r = 0 (max r = 1; trajectory summaries). So at step0 the bulk randomization rotates both singular bases of the whole matrix, and subspace-matched noise is, in effect, isotropic.
+- *Rule.* A majority of units must show no significant D > 0, under the same one-sided test and BH correction at q = 0.01. If they do not, the pipeline is debugged and the check rerun before any trained result is interpreted. Every run of the check is reported.
+- *Why one-sided.* At step0 the matched noise has about √2 times the norm of W, so W + E has about three times the entry variance of the init. Noise can therefore be systematically, and correctly, more harmful than a rotation (D < 0). A two-sided check would flag that as a pipeline fault when it is not one.
+
+**Secondary (reported, not part of the kill, no significance claims).**
+- *Isotropic comparison.* Per unit, D_iso at 100% dose, at step143000 and step0, with its bootstrap interval.
+- *Dose-response.* The all-layers per-type scope: bulk randomization, subspace-matched noise and isotropic noise, all at matched norms, at doses 10%, 25%, 50% and 100%, at step143000 and step0. Reported are the effect sizes of A4.4, and D and D_iso with their bootstrap intervals.
+
+### A4.6 Exploratory analyses, declared before running
+
+These are descriptive. They reinstate no confirmatory claim for H1 to H3, and they do not bear on H5.
+
+**(i) The real-data trap.** This is the naive comparison that §2 and §8 (entry 4) warn against, run on real weights to show the trap, not to test stability.
+- *Statistic.* For every matrix of Pythia-70M, 160M and 410M, the bottom 40 singular directions are compared between step72000 and step143000 using the windowed overlap at w = 2, as in `validate_rho.py` (`rmt.overlap.windowed_overlap`). The result is compared against the iid floor (2w + 1)/m. Reported: observed/floor ratio per matrix, summarised per model and type.
+- *Also recorded.* The union-subspace ρ̂ (§2) between the two checkpoints. Without it, the trap cannot be shown, because the point is that correlated noise alone inflates the ratio.
+- *Not run.* No ρ-null comparison, because the null is uncalibrated in this regime (A2.3 (iii)). Any ratio above 1 is not evidence of learned stable structure.
+
+**(ii) PolyPythia regime check.**
+- *Question.* Does the gate (a) failure of A2.2 and A3.1 replicate across training seeds?
+- *Models.* `EleutherAI/pythia-{70m,160m,410m}-seed{1,…,9}`, all 9 published seeds of each size.
+- *Checkpoints.* Hugging Face lists all six §4 checkpoints (step0, 1000, 8000, 36000, 72000, 143000) as branches of each of the 27 repositories (checked October 27, 2026).
+- *Excluded.* The `neox-ckpt-*` repositories (raw GPT-NeoX format) and the 160M-only `data-seed` and `weight-seed` variants. Seed 0 is the standard Pythia already analysed.
+- *Statistics.* Gates (a) and (b) and the A2.3 (ii) trajectory statistics at all six checkpoints, using the existing thresholds for these shapes.
+- *Storage.* The total download is about 78 GB, which is more than the local free space. Each checkpoint is therefore downloaded, analysed and deleted before the next. Only the per-matrix statistics are kept.
+
+**(iii) OLMo regime check.**
+- *Question.* Does the gate (a) failure appear outside the Pythia family? This bears on threat §6, "a single model family".
+- *Model.* `allenai/OLMo-1B-0724-hf`: 16 layers, hidden size 2048, MLP width 8192, no biases.
+- *Checkpoints.* Four are used. The model card describes staged training with a final annealing stage, and `main` is not byte-identical to the last step branch. Including both separates the annealing stage from pre-training.
+  - `step0-tokens0B`.
+  - `step727000-tokens1524B`, the midpoint of the 1,454,000 published steps, mirroring Pythia's step72000 of 143000.
+  - `step1454000-tokens3048B`, the last step branch.
+  - `main`, the released final model.
+- *Matrices.* q, k, v and o (2048 × 2048), and gate, up and down (2048 × 8192 after orientation).
+- *Thresholds.* Thresholds for 2048 × 2048 and 2048 × 8192 are derived first with `derive_regime_thresholds.py`, by the A1.5 procedure, before any OLMo gate is evaluated (as in A2.3 (i)).
+- *Storage.* Each checkpoint is about 5.1 GB in float32, and is downloaded, analysed and deleted in turn.
