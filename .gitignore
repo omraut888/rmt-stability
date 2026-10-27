@@ -7,9 +7,13 @@ __pycache__/
 # Virtual environment
 .venv/
 
-# Outputs: ignored except the synthetic validation results, which the pre-registration cites
+# Outputs: ignored except the synthetic validation results and the small Stage 1
+# summaries (summary_*.json), which the pre-registration cites; full Stage 1 records stay ignored
 results/*
 !results/synthetic/
+!results/stage1/
+results/stage1/*
+!results/stage1/summary_*.json
 
 # macOS
 .DS_Store
