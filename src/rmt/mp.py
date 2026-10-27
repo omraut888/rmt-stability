@@ -5,6 +5,8 @@ Noise model Y = X + sigma Z, Z_ij iid with mean 0, var 1.
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import numpy as np
 from scipy import integrate, optimize
 
@@ -50,14 +52,23 @@ def mp_median(beta: float) -> float:
     return float(optimize.brentq(lambda x: mp_cdf(x, beta) - 0.5, a + 1e-12, b - 1e-12))
 
 
+@lru_cache(maxsize=None)
+def _mp_cdf_grid(beta: float, grid: int) -> tuple[np.ndarray, np.ndarray]:
+    """(xs, MP CDF at xs) on an even grid over the support; quadrature runs once per (beta, grid)."""
+    a, b = mp_edges(beta)
+    xs = np.linspace(a, b, grid)
+    theo = np.array([mp_cdf(x, beta) for x in xs])
+    # cached arrays are shared between callers
+    xs.flags.writeable = theo.flags.writeable = False
+    return xs, theo
+
+
 def ks_vs_mp(sq_sv: np.ndarray, beta: float, grid: int = 400) -> float:
     """KS distance between squared, noise-normalised singular values and MP(beta).
 
     Mass above the upper edge counts against the fit (outliers are deviation).
     """
-    a, b = mp_edges(beta)
-    xs = np.linspace(a, b, grid)
-    theo = np.array([mp_cdf(x, beta) for x in xs])
+    xs, theo = _mp_cdf_grid(float(beta), grid)
     emp = np.searchsorted(np.sort(sq_sv), xs, side="right") / len(sq_sv)
     return float(np.max(np.abs(emp - theo)))
 
