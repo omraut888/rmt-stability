@@ -19,8 +19,10 @@ Outputs in results/h5/<model>/<checkpoint>/:
   draws.jsonl     one line per draw: seed, r, k, ||W' - W||_F and checks
   evals.jsonl     one line per eval: file, seconds, device, time stamp
   manifest.json   design, eval-token hash, device, batch size, versions, git commit
+  .lock           holder of the run folder (pid, host, start time); empty when free
 Resumable: an eval whose .npy exists is skipped, and files are written
-atomically. A restart with a different design, eval set, device or batch size is
+atomically through a temp file unique to the process. Only one process may use
+a run folder: a second run_h5 on the same folder refuses to start. A restart with a different design, eval set, device or batch size is
 refused. Batch size is fixed per model (BATCH_SIZE); it is not part of the
 registered design and changes the per-window NLL only by float rounding.
 Nothing here prints an NLL; scripts/analyze_h5.py reads the outputs.
@@ -29,9 +31,12 @@ Nothing here prints an NLL; scripts/analyze_h5.py reads the outputs.
 manifest records the restriction and analyze_h5.py treats the run as incomplete.
 """
 import argparse
+import atexit
+import fcntl
 import hashlib
 import json
 import os
+import socket
 import subprocess
 import sys
 import time
@@ -53,6 +58,7 @@ OUT_ROOT = ROOT / "results" / "h5"
 DRAWS = 3
 PRIMARY_DOSE = 1.0
 DOSES = [0.1, 0.25, 0.5, 1.0]
+LOCK_NAME = ".lock"
 BATCH_SIZE = {"70m": 2, "160m": 2, "410m": 1}  # windows per forward pass, fixed per model
 
 
@@ -76,9 +82,44 @@ def type_file(out, t, dose, x, j):
 
 def save_atomic(path, arr):
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp.npy")
+    tmp = path.with_name(f"{path.name}.{socket.gethostname()}.{os.getpid()}.tmp.npy")
     np.save(tmp, arr)
     os.replace(tmp, path)
+
+
+class RunLocked(RuntimeError):
+    pass
+
+
+def acquire_lock(out):
+    """Hold an exclusive flock on out/.lock until the process exits; returns (file, stale holder or None).
+
+    The kernel drops a flock when its holder dies, so a lock file that still names
+    a holder but can be locked is stale (that run crashed or was killed): it is
+    taken over and the stale holder returned. The file is never deleted, only
+    emptied on exit, so every process locks the same inode.
+    """
+    fh = open(out / LOCK_NAME, "a+")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        fh.seek(0)
+        holder = fh.read().strip() or "unknown holder"
+        fh.close()
+        raise RunLocked(f"{out} is in use by another run_h5 ({holder}); refusing to start") from None
+    fh.seek(0)
+    stale = fh.read().strip() or None
+    fh.truncate(0)
+    fh.write(json.dumps(dict(pid=os.getpid(), host=socket.gethostname(),
+                             started=datetime.now().isoformat(timespec="seconds"))))
+    fh.flush()
+
+    def release():
+        if not fh.closed:
+            fh.truncate(0)
+            fh.close()  # closing drops the flock
+    atexit.register(release)
+    return fh, stale
 
 
 def git_commit():
@@ -225,13 +266,20 @@ def main():
     ap.add_argument("--draws", type=int, default=DRAWS, help="smoke tests only: fewer draws")
     args = ap.parse_args()
 
+    out = args.out / args.model / args.checkpoint
+    out.mkdir(parents=True, exist_ok=True)
+    try:
+        _lock, stale = acquire_lock(out)  # before anything in out is read or written
+    except RunLocked as e:
+        sys.exit(str(e))
+    if stale:
+        print(f"stale lock in {out} ({stale}): its holder is no longer running; taking over", flush=True)
+
     model = load_model(args.model, args.checkpoint, args.device)
     n_layers = model.config.num_hidden_layers
     layers = args.layers if args.layers is not None else list(range(n_layers))
     types = args.types or TYPES
     restricted = args.layers is not None or args.types is not None or args.draws != DRAWS
-    out = args.out / args.model / args.checkpoint
-    out.mkdir(parents=True, exist_ok=True)
 
     tokens = eval_tokens()
     ev = Evaluator(model, tokens, BATCH_SIZE[args.model])

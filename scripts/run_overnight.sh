@@ -4,6 +4,10 @@
 # Each step logs to results/overnight/<label>.log; a failed step is logged and
 # the next one still runs. results/overnight/SUMMARY.txt collects status,
 # runtime and each step's summary table.
+# Only one runner at a time: results/overnight/.lock, a symlink whose target is
+# the runner's pid (created atomically with it), is taken before any log is
+# touched, and a second runner refuses to start. A lock whose pid is no longer a
+# running run_overnight.sh is stale and is taken over.
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,6 +20,25 @@ command -v caffeinate >/dev/null && KEEP_AWAKE=(caffeinate -i)
 
 mkdir -p "$OUT"
 cd "$ROOT" || exit 1
+
+LOCK="$OUT/.lock"
+holder_alive() {  # is pid $1 a running run_overnight.sh (not a reused pid)?
+    [ -n "$1" ] && kill -0 "$1" 2>/dev/null && ps -p "$1" -o command= | grep -q "run_overnight\.sh"
+}
+if ! ln -s "$$" "$LOCK" 2>/dev/null; then
+    holder=$(readlink "$LOCK")
+    if holder_alive "$holder"; then
+        echo "another run_overnight.sh is running (pid $holder, lock $LOCK); refusing to start" >&2
+        exit 1
+    fi
+    echo "stale lock $LOCK (pid ${holder:-unknown} is not running); taking over" >&2
+    [ "$(readlink "$LOCK")" = "$holder" ] && rm -f "$LOCK"
+    if ! ln -s "$$" "$LOCK" 2>/dev/null; then
+        echo "another run_overnight.sh took $LOCK first; refusing to start" >&2
+        exit 1
+    fi
+fi
+trap '[ "$(readlink "$LOCK")" = "$$" ] && rm -f "$LOCK"' EXIT
 SUMMARY="$OUT/SUMMARY.txt"
 # STEPS=(validate_heavy_tail validate_band_stability download_checkpoints)  # run 2026-10-25
 # STEPS=(
