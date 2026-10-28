@@ -18,9 +18,11 @@ Outputs in results/h5/<model>/<checkpoint>/:
   type/<type>/<intervention>.d<dose>.draw<j>.npy
   draws.jsonl     one line per draw: seed, r, k, ||W' - W||_F and checks
   evals.jsonl     one line per eval: file, seconds, device, time stamp
-  manifest.json   design, eval-token hash, device, versions, git commit
+  manifest.json   design, eval-token hash, device, batch size, versions, git commit
 Resumable: an eval whose .npy exists is skipped, and files are written
-atomically. A restart with a different design, eval set or device is refused.
+atomically. A restart with a different design, eval set, device or batch size is
+refused. Batch size is fixed per model (BATCH_SIZE); it is not part of the
+registered design and changes the per-window NLL only by float rounding.
 Nothing here prints an NLL; scripts/analyze_h5.py reads the outputs.
 
 --layers, --types and --draws restrict the run, for smoke tests only; the
@@ -51,6 +53,7 @@ OUT_ROOT = ROOT / "results" / "h5"
 DRAWS = 3
 PRIMARY_DOSE = 1.0
 DOSES = [0.1, 0.25, 0.5, 1.0]
+BATCH_SIZE = {"70m": 2, "160m": 2, "410m": 1}  # windows per forward pass, fixed per model
 
 
 def seed_for(*parts):
@@ -200,7 +203,7 @@ def check_manifest(out, manifest):
     path = out / "manifest.json"
     if path.exists():
         old = json.loads(path.read_text())
-        keys = ["model", "checkpoint", "design", "eval_tokens_sha256", "device"]
+        keys = ["model", "checkpoint", "design", "eval_tokens_sha256", "device", "batch_size"]
         diff = [k for k in keys if old.get(k) != manifest.get(k)]
         if diff:
             sys.exit(f"{path} differs in {diff}; refusing to mix runs (move the old outputs first)")
@@ -231,18 +234,18 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     tokens = eval_tokens()
-    ev = Evaluator(model, tokens)
+    ev = Evaluator(model, tokens, BATCH_SIZE[args.model])
     device = str(ev.device)
     design = dict(amendment="A4", draws=args.draws, primary_dose=PRIMARY_DOSE, interventions=list(INTERVENTIONS),
                   layers=layers, types=types, n_layers=n_layers, secondary_doses=DOSES, restricted=restricted)
     manifest = dict(model=args.model, checkpoint=args.checkpoint, design=design, device=device,
-                    secondary=args.secondary,
+                    batch_size=ev.batch_size, secondary=args.secondary,
                     eval_tokens_sha256=tokens_sha256(tokens),
                     eval_config_sha256=hashlib.sha256(EVAL_CONFIG.read_bytes()).hexdigest(),
                     torch=torch.__version__, transformers=transformers.__version__, numpy=np.__version__,
                     git=git_commit(), started=datetime.now().isoformat(timespec="seconds"))
     check_manifest(out, manifest)
-    print(f"pythia-{args.model}@{args.checkpoint} on {device}: {len(layers)} layers x {len(types)} types x "
+    print(f"pythia-{args.model}@{args.checkpoint} on {device}, batch {ev.batch_size}: {len(layers)} layers x {len(types)} types x "
           f"{len(INTERVENTIONS)} interventions x {args.draws} draws{' + secondary' if args.secondary else ''}"
           f"{' (RESTRICTED: smoke test)' if restricted else ''} -> {out}", flush=True)
 

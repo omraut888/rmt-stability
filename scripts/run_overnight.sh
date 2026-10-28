@@ -35,7 +35,8 @@ SUMMARY="$OUT/SUMMARY.txt"
 #     "stage1_gate_and_regime_410m:stage1_gate_and_regime --model 410m --skip-c-if-ab-fail"
 # )  # run 2026-10-27
 # Amendment 4 (H5): each model's step-0 sanity run before its trained run. run_h5 is resumable,
-# so rerunning this script continues where it stopped.
+# so rerunning this script continues where it stopped. Batch size is fixed per model in run_h5.py
+# (BATCH_SIZE: 70m and 160m at 2, 410m at 1) and recorded in each run's manifest.json.
 STEPS=(
     "h5_70m_step0:run_h5 --model 70m --checkpoint step0"
     "h5_70m_step143000:run_h5 --model 70m --checkpoint step143000 --secondary"

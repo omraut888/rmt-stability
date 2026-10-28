@@ -4,7 +4,9 @@ The eval set is the wikitext-103 test split at the pinned dataset revision: its
 rows joined with "\\n\\n", tokenised with the pinned Pythia tokenizer (no special
 tokens), and cut into the first 200 non-overlapping 512-token windows; a final
 partial window is dropped. NLL(w) is the mean NLL of window w's 511 next-token
-predictions. Models run on MPS (CPU if MPS is unavailable), batch 1, float32.
+predictions. Models run on MPS (CPU if MPS is unavailable), float32, in batches
+of whole windows (no padding: every window is full length). Batch size is not
+part of the registered design; run_h5.py fixes it per model and records it.
 
 Hidden-state caching for per-unit evals: changing a matrix in layer L leaves the
 residual stream entering L unchanged, so that stream is computed once on the
@@ -64,19 +66,20 @@ def load_model(model, rev, device=None):
 
 
 class Evaluator:
-    """Per-window NLL of `model` on `tokens` (n_windows x length), one window at a time."""
+    """Per-window NLL of `model` on `tokens` (n_windows x length), `batch_size` windows at a time."""
 
-    def __init__(self, model, tokens):
+    def __init__(self, model, tokens, batch_size=1):
         self.model, self.base = model, model.gpt_neox
         self.device = next(model.parameters()).device
-        self.tokens = tokens.to(self.device)
+        self.tokens, self.batch_size = tokens.to(self.device), batch_size
+        self.batches = self.tokens.split(batch_size)
         self._stream_layer, self._stream = None, None
 
-    def _window_nll(self, h, x):
-        """Mean NLL of one window from its final hidden state (before the final LayerNorm)."""
-        h = self.base.final_layer_norm(h)
-        logits = self.model.get_output_embeddings()(h[0, :-1])
-        return F.cross_entropy(logits, x[1:], reduction="none").mean()
+    def _logits_nll(self, h, x):
+        """Per-window mean NLL of a batch from its final-LayerNorm hidden states."""
+        logits = self.model.get_output_embeddings()(h[:, :-1])
+        nll = F.cross_entropy(logits.flatten(0, 1), x[:, 1:].flatten(), reduction="none")
+        return nll.view(len(x), -1).mean(1)
 
     def _layers(self, h, start, stop=None):
         """Run layers [start, stop) on the residual stream h, as GPTNeoXModel.forward does."""
@@ -91,23 +94,20 @@ class Evaluator:
 
     @torch.inference_mode()
     def nll(self):
-        """Uncached: the model's own full forward pass per window."""
-        out = []
-        for x in self.tokens:
-            h = self.base(input_ids=x[None], use_cache=False).last_hidden_state  # includes the final LayerNorm
-            logits = self.model.get_output_embeddings()(h[0, :-1])
-            out.append(F.cross_entropy(logits, x[1:], reduction="none").mean())
-        return torch.stack(out).cpu().double().numpy()
+        """Uncached: the model's own full forward pass per batch."""
+        out = [self._logits_nll(self.base(input_ids=x, use_cache=False).last_hidden_state, x)  # includes final LN
+               for x in self.batches]
+        return torch.cat(out).cpu().double().numpy()
 
     @torch.inference_mode()
     def stream(self, layer):
-        """Residual stream entering `layer` for every window, computed on the model as it is now.
+        """Residual stream entering `layer` for every batch, computed on the model as it is now.
 
         Call it on the unmodified model. Advancing to a later layer reuses the
         cached stream; going back recomputes from the embeddings.
         """
         if self._stream_layer is None or layer < self._stream_layer:
-            self._stream = [self.base.emb_dropout(self.base.embed_in(x[None])) for x in self.tokens]
+            self._stream = [self.base.emb_dropout(self.base.embed_in(x)) for x in self.batches]
             self._stream_layer = 0
         if layer > self._stream_layer:
             self._stream = [self._layers(h, self._stream_layer, layer) for h in self._stream]
@@ -120,8 +120,9 @@ class Evaluator:
         if self._stream_layer != layer:
             raise RuntimeError(f"stream cached for layer {self._stream_layer}, not {layer}; call stream({layer})"
                                " on the unmodified model first")
-        out = [self._window_nll(self._layers(h, layer), x) for h, x in zip(self._stream, self.tokens)]
-        return torch.stack(out).cpu().double().numpy()
+        out = [self._logits_nll(self.base.final_layer_norm(self._layers(h, layer)), x)
+               for h, x in zip(self._stream, self.batches)]
+        return torch.cat(out).cpu().double().numpy()
 
 
 def main():
@@ -129,9 +130,10 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--checkpoint", required=True)
     ap.add_argument("--device", default=None)
+    ap.add_argument("--batch-size", type=int, default=1)
     args = ap.parse_args()
     tokens = eval_tokens()
-    ev = Evaluator(load_model(args.model, args.checkpoint, args.device), tokens)
+    ev = Evaluator(load_model(args.model, args.checkpoint, args.device), tokens, args.batch_size)
     nll = ev.nll()
     print(f"pythia-{args.model}@{args.checkpoint} on {ev.device}: {len(nll)} windows, tokens sha256 "
           f"{tokens_sha256(tokens)[:16]}, mean NLL {nll.mean():.5f}, perplexity {np.exp(nll.mean()):.3f}")

@@ -77,3 +77,15 @@ def test_eval_tokens():
         pytest.skip(f"eval set not available: {e}")
     assert tokens.shape == (200, 512) and tokens.dtype == torch.long
     assert torch.equal(tokens, eval_tokens())
+
+
+def test_batch_2_matches_batch_1_on_one_unit(ev):
+    from eval_ppl import Evaluator
+    ev2 = Evaluator(ev.model, ev.tokens, batch_size=2)
+    ev.stream(LAYER)
+    ev2.stream(LAYER)
+    with modified(ev.model, [(LAYER, "Q", unit_draw(ev, "Q"))]):
+        one, two = ev.nll_from(LAYER), ev2.nll_from(LAYER)
+        assert np.abs(ev2.nll() - one).max() <= TOL
+    print(f"max |batch 2 - batch 1| = {np.abs(two - one).max():.2e}")
+    assert two.shape == one.shape and np.abs(two - one).max() <= TOL
