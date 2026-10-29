@@ -60,11 +60,20 @@ SUMMARY="$OUT/SUMMARY.txt"
 # Amendment 4 (H5): each model's step-0 sanity run before its trained run. run_h5 is resumable,
 # so rerunning this script continues where it stopped. Batch size is fixed per model in run_h5.py
 # (BATCH_SIZE: 70m and 160m at 2, 410m at 1) and recorded in each run's manifest.json.
+# STEPS=(
+#     "h5_70m_step0:run_h5 --model 70m --checkpoint step0"
+#     "h5_70m_step143000:run_h5 --model 70m --checkpoint step143000 --secondary"
+#     "h5_160m_step0:run_h5 --model 160m --checkpoint step0"
+#     "h5_160m_step143000:run_h5 --model 160m --checkpoint step143000"
+# )  # run 2026-10-27
+# Amendment 4, A4.6: exploratory analyses in the declared order. PolyPythia and OLMo stream one checkpoint
+# at a time (scripts/streaming.py: free-disk check before each download, then analyse, then delete) and
+# are resumable per checkpoint. The OLMo thresholds come before any OLMo gate; olmo_regime refuses without them.
 STEPS=(
-    "h5_70m_step0:run_h5 --model 70m --checkpoint step0"
-    "h5_70m_step143000:run_h5 --model 70m --checkpoint step143000 --secondary"
-    "h5_160m_step0:run_h5 --model 160m --checkpoint step0"
-    "h5_160m_step143000:run_h5 --model 160m --checkpoint step143000"
+    "trap_real_data:trap_real_data"
+    "polypythia_regime:polypythia_regime"
+    "derive_regime_thresholds_olmo:derive_regime_thresholds --shapes 2048x2048 2048x8192 --out regime_thresholds_olmo_1b.json"
+    "olmo_regime:olmo_regime"
 )
 declare -a LABEL STATUS RUNTIME
 

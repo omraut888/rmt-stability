@@ -1,5 +1,6 @@
 """run_overnight.sh's single-runner lock, on a copy of the script whose steps are dummies."""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -12,12 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DUMMY = "import os, time; time.sleep(float(os.environ.get('DUMMY_SLEEP', '0')))\n"
 
 
+def steps():
+    """(label, script) of the active STEPS entries of run_overnight.sh."""
+    text = (ROOT / "scripts" / "run_overnight.sh").read_text()
+    block = re.search(r"^STEPS=\((.*?)^\)", text, re.S | re.M).group(1)
+    entries = re.findall(r'"([^"]+)"', block) or block.split()
+    return [(e.split(":")[0], e.split(":", 1)[-1].split()[0]) for e in entries]
+
+
 @pytest.fixture
 def repo(tmp_path):
     """tmp_path/scripts/run_overnight.sh, with every step script replaced by a sleep."""
     (tmp_path / "scripts").mkdir()
     shutil.copy(ROOT / "scripts" / "run_overnight.sh", tmp_path / "scripts")
-    (tmp_path / "scripts" / "run_h5.py").write_text(DUMMY)
+    for _, script in steps():
+        (tmp_path / "scripts" / f"{script}.py").write_text(DUMMY)
     return tmp_path
 
 
@@ -41,7 +51,7 @@ def wait_for(cond, timeout=20):
 def test_second_runner_refuses_without_touching_logs(repo):
     first = start(repo, 3)
     try:
-        log = repo / "results" / "overnight" / "h5_70m_step0.log"
+        log = repo / "results" / "overnight" / f"{steps()[0][0]}.log"
         wait_for(log.exists)
         before = log.read_text()
         second = start(repo, 0)
@@ -65,4 +75,4 @@ def test_stale_lock_is_taken_over(repo):
         _, err = r.communicate(timeout=60)
         assert r.returncode == 0 and "stale lock" in err and f"pid {pid} is not running" in err
         assert not os.path.lexists(lock(repo))
-        assert "h5_160m_step143000" in (repo / "results" / "overnight" / "SUMMARY.txt").read_text()
+        assert steps()[-1][0] in (repo / "results" / "overnight" / "SUMMARY.txt").read_text()
