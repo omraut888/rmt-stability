@@ -1,0 +1,571 @@
+{
+ "time": "2026-10-29T08:39:14",
+ "amendment": "A5.3",
+ "n_boot": 10000,
+ "boot_seed": 0,
+ "q": 0.01,
+ "alpha": 0.01,
+ "rule": 0.05,
+ "results": {
+  "70m/step0": {
+   "status": "complete",
+   "pooled": {
+    "n_units": 648,
+    "frac_bh": 0.39814814814814814,
+    "frac_p01": 0.4089506172839506,
+    "median_p": 0.5000499950005
+   },
+   "anticonservative": true,
+   "per_intervention": {
+    "bulk": {
+     "n_units": 216,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.36574074074074076,
+     "median_p": 0.5000499950005
+    },
+    "subspace": {
+     "n_units": 216,
+     "frac_bh": 0.4027777777777778,
+     "frac_p01": 0.4212962962962963,
+     "median_p": 0.5000499950005
+    },
+    "isotropic": {
+     "n_units": 216,
+     "frac_bh": 0.4305555555555556,
+     "frac_p01": 0.4398148148148148,
+     "median_p": 0.5000499950005
+    }
+   },
+   "families": {
+    "bulk/draw0-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.2777777777777778,
+     "frac_p01": 0.2777777777777778,
+     "median_p": 0.6748825117488251
+    },
+    "bulk/draw0-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.3888888888888889,
+     "median_p": 0.30461953804619535
+    },
+    "bulk/draw1-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4444444444444444,
+     "median_p": 0.3252174782521748
+    },
+    "bulk/draw1-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.4722222222222222,
+     "frac_p01": 0.4722222222222222,
+     "median_p": 0.10188981101889812
+    },
+    "bulk/draw2-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.3055555555555556,
+     "frac_p01": 0.3055555555555556,
+     "median_p": 0.6954804519548046
+    },
+    "bulk/draw2-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.3055555555555556,
+     "frac_p01": 0.3055555555555556,
+     "median_p": 0.8982601739826017
+    },
+    "subspace/draw0-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.9968503149685031
+    },
+    "subspace/draw0-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.4673032696730327
+    },
+    "subspace/draw1-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.5,
+     "frac_p01": 0.5277777777777778,
+     "median_p": 0.0032496750324967506
+    },
+    "subspace/draw1-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.3055555555555556,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.7421257874212579
+    },
+    "subspace/draw2-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.5327967203279672
+    },
+    "subspace/draw2-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.4444444444444444,
+     "frac_p01": 0.4444444444444444,
+     "median_p": 0.257974202579742
+    },
+    "isotropic/draw0-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.2216778322167783
+    },
+    "isotropic/draw0-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.26787321267873215
+    },
+    "isotropic/draw1-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.4444444444444444,
+     "frac_p01": 0.4722222222222222,
+     "median_p": 0.7784721527847216
+    },
+    "isotropic/draw1-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.5,
+     "frac_p01": 0.5,
+     "median_p": 0.1446855314468553
+    },
+    "isotropic/draw2-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3888888888888889,
+     "median_p": 0.7322267773222678
+    },
+    "isotropic/draw2-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.4444444444444444,
+     "frac_p01": 0.4444444444444444,
+     "median_p": 0.8554144585541446
+    }
+   }
+  },
+  "70m/step143000": {
+   "status": "complete",
+   "pooled": {
+    "n_units": 648,
+    "frac_bh": 0.33796296296296297,
+    "frac_p01": 0.35185185185185186,
+    "median_p": 0.5000499950005
+   },
+   "anticonservative": true,
+   "per_intervention": {
+    "bulk": {
+     "n_units": 216,
+     "frac_bh": 0.3101851851851852,
+     "frac_p01": 0.32407407407407407,
+     "median_p": 0.5000499950005
+    },
+    "subspace": {
+     "n_units": 216,
+     "frac_bh": 0.36574074074074076,
+     "frac_p01": 0.37037037037037035,
+     "median_p": 0.5000499950005
+    },
+    "isotropic": {
+     "n_units": 216,
+     "frac_bh": 0.33796296296296297,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.5000499950005
+    }
+   },
+   "families": {
+    "bulk/draw0-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.20437956204379562
+    },
+    "bulk/draw0-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.2222222222222222,
+     "frac_p01": 0.25,
+     "median_p": 0.7017298270172982
+    },
+    "bulk/draw1-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.3055555555555556,
+     "frac_p01": 0.3333333333333333,
+     "median_p": 0.7957204279572043
+    },
+    "bulk/draw1-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.25,
+     "frac_p01": 0.2777777777777778,
+     "median_p": 0.3178182181781822
+    },
+    "bulk/draw2-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.3055555555555556,
+     "frac_p01": 0.3055555555555556,
+     "median_p": 0.29837016298370167
+    },
+    "bulk/draw2-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.6822817718228177
+    },
+    "subspace/draw0-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.4722222222222222,
+     "frac_p01": 0.4722222222222222,
+     "median_p": 0.07269273072692731
+    },
+    "subspace/draw0-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.3888888888888889,
+     "median_p": 0.10478952104789521
+    },
+    "subspace/draw1-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3888888888888889,
+     "median_p": 0.9274072592740725
+    },
+    "subspace/draw1-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.4447055294470553
+    },
+    "subspace/draw2-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.25,
+     "frac_p01": 0.25,
+     "median_p": 0.8953104689531046
+    },
+    "subspace/draw2-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.5553944605539446
+    },
+    "isotropic/draw0-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.2832216778322168
+    },
+    "isotropic/draw0-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.3333333333333333,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.3885111488851115
+    },
+    "isotropic/draw1-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.2777777777777778,
+     "frac_p01": 0.2777777777777778,
+     "median_p": 0.7168783121687832
+    },
+    "isotropic/draw1-draw2": {
+     "n_units": 36,
+     "frac_bh": 0.16666666666666666,
+     "frac_p01": 0.2222222222222222,
+     "median_p": 0.9726527347265274
+    },
+    "isotropic/draw2-draw0": {
+     "n_units": 36,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3888888888888889,
+     "median_p": 0.6115888411158884
+    },
+    "isotropic/draw2-draw1": {
+     "n_units": 36,
+     "frac_bh": 0.4722222222222222,
+     "frac_p01": 0.5,
+     "median_p": 0.027447255274472553
+    }
+   }
+  },
+  "160m/step0": {
+   "status": "complete",
+   "pooled": {
+    "n_units": 1296,
+    "frac_bh": 0.4027777777777778,
+    "frac_p01": 0.41435185185185186,
+    "median_p": 0.5000499950005
+   },
+   "anticonservative": true,
+   "per_intervention": {
+    "bulk": {
+     "n_units": 432,
+     "frac_bh": 0.4097222222222222,
+     "frac_p01": 0.41435185185185186,
+     "median_p": 0.5000499950005
+    },
+    "subspace": {
+     "n_units": 432,
+     "frac_bh": 0.3958333333333333,
+     "frac_p01": 0.4097222222222222,
+     "median_p": 0.5000499950005
+    },
+    "isotropic": {
+     "n_units": 432,
+     "frac_bh": 0.4027777777777778,
+     "frac_p01": 0.41898148148148145,
+     "median_p": 0.5000499950005
+    }
+   },
+   "families": {
+    "bulk/draw0-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.3472222222222222,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.8984601539846016
+    },
+    "bulk/draw0-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4305555555555556,
+     "median_p": 0.8909109089091092
+    },
+    "bulk/draw1-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.4444444444444444,
+     "frac_p01": 0.4444444444444444,
+     "median_p": 0.10163983601639837
+    },
+    "bulk/draw1-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.3888888888888889,
+     "median_p": 0.5865413458654135
+    },
+    "bulk/draw2-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.4444444444444444,
+     "frac_p01": 0.4444444444444444,
+     "median_p": 0.10918908109189082
+    },
+    "bulk/draw2-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.41355864413558646
+    },
+    "subspace/draw0-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.7341265873412659
+    },
+    "subspace/draw0-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3472222222222222,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.9104089591040896
+    },
+    "subspace/draw1-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.375,
+     "frac_p01": 0.4027777777777778,
+     "median_p": 0.266023397660234
+    },
+    "subspace/draw1-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.2638888888888889,
+     "frac_p01": 0.2638888888888889,
+     "median_p": 1.0
+    },
+    "subspace/draw2-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.4444444444444444,
+     "frac_p01": 0.4583333333333333,
+     "median_p": 0.0896910308969103
+    },
+    "subspace/draw2-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.5555555555555556,
+     "frac_p01": 0.5555555555555556,
+     "median_p": 9.999000099990002e-05
+    },
+    "isotropic/draw0-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.4027777777777778,
+     "median_p": 0.9003099690030998
+    },
+    "isotropic/draw0-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3194444444444444,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.6850814918508149
+    },
+    "isotropic/draw1-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.4861111111111111,
+     "frac_p01": 0.4861111111111111,
+     "median_p": 0.0997900209979002
+    },
+    "isotropic/draw1-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.4027777777777778,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.6014898510148985
+    },
+    "isotropic/draw2-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.375,
+     "frac_p01": 0.3888888888888889,
+     "median_p": 0.315018498150185
+    },
+    "isotropic/draw2-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.4444444444444444,
+     "frac_p01": 0.4583333333333333,
+     "median_p": 0.3986101389861014
+    }
+   }
+  },
+  "160m/step143000": {
+   "status": "complete",
+   "pooled": {
+    "n_units": 1296,
+    "frac_bh": 0.3317901234567901,
+    "frac_p01": 0.35108024691358025,
+    "median_p": 0.5000499950005
+   },
+   "anticonservative": true,
+   "per_intervention": {
+    "bulk": {
+     "n_units": 432,
+     "frac_bh": 0.3425925925925926,
+     "frac_p01": 0.35648148148148145,
+     "median_p": 0.5000499950005
+    },
+    "subspace": {
+     "n_units": 432,
+     "frac_bh": 0.3425925925925926,
+     "frac_p01": 0.36342592592592593,
+     "median_p": 0.5000499950005
+    },
+    "isotropic": {
+     "n_units": 432,
+     "frac_bh": 0.3101851851851852,
+     "frac_p01": 0.3333333333333333,
+     "median_p": 0.5000499950005
+    }
+   },
+   "families": {
+    "bulk/draw0-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.25,
+     "frac_p01": 0.2638888888888889,
+     "median_p": 0.837016298370163
+    },
+    "bulk/draw0-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3194444444444444,
+     "frac_p01": 0.3333333333333333,
+     "median_p": 0.6771822817718228
+    },
+    "bulk/draw1-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.4305555555555556,
+     "frac_p01": 0.4305555555555556,
+     "median_p": 0.1630836916308369
+    },
+    "bulk/draw1-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.4166666666666667,
+     "frac_p01": 0.4444444444444444,
+     "median_p": 0.08794120587941207
+    },
+    "bulk/draw2-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.375,
+     "frac_p01": 0.4027777777777778,
+     "median_p": 0.3229177082291771
+    },
+    "bulk/draw2-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.2638888888888889,
+     "frac_p01": 0.2638888888888889,
+     "median_p": 0.9121587841215878
+    },
+    "subspace/draw0-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.3055555555555556,
+     "frac_p01": 0.3194444444444444,
+     "median_p": 0.7706729327067293
+    },
+    "subspace/draw0-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3333333333333333,
+     "frac_p01": 0.375,
+     "median_p": 0.5032496750324967
+    },
+    "subspace/draw1-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.3333333333333333,
+     "frac_p01": 0.375,
+     "median_p": 0.22942705729427057
+    },
+    "subspace/draw1-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.4166666666666667,
+     "median_p": 0.48525147485251474
+    },
+    "subspace/draw2-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.4968503149685032
+    },
+    "subspace/draw2-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.3333333333333333,
+     "frac_p01": 0.3333333333333333,
+     "median_p": 0.5148485151484852
+    },
+    "isotropic/draw0-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.3611111111111111,
+     "frac_p01": 0.3611111111111111,
+     "median_p": 0.3725127487251275
+    },
+    "isotropic/draw0-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3888888888888889,
+     "frac_p01": 0.4027777777777778,
+     "median_p": 0.11313868613138686
+    },
+    "isotropic/draw1-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.2777777777777778,
+     "frac_p01": 0.3472222222222222,
+     "median_p": 0.6275872412758725
+    },
+    "isotropic/draw1-draw2": {
+     "n_units": 72,
+     "frac_bh": 0.3194444444444444,
+     "frac_p01": 0.3472222222222222,
+     "median_p": 0.3376162383761624
+    },
+    "isotropic/draw2-draw0": {
+     "n_units": 72,
+     "frac_bh": 0.18055555555555555,
+     "frac_p01": 0.19444444444444445,
+     "median_p": 0.886961303869613
+    },
+    "isotropic/draw2-draw1": {
+     "n_units": 72,
+     "frac_bh": 0.3333333333333333,
+     "frac_p01": 0.3472222222222222,
+     "median_p": 0.6624837516248374
+    }
+   }
+  }
+ }
+}

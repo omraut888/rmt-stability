@@ -14,6 +14,10 @@ results/*
 !results/stage1/
 results/stage1/*
 !results/stage1/summary_*.json
+!results/h5/
+results/h5/*
+!results/h5/aa_diagnostic.json
+!results/h5/draw_level.json
 
 # macOS
 .DS_Store
