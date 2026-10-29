@@ -465,3 +465,75 @@ These are descriptive. They reinstate no confirmatory claim for H1 to H3, and th
 - *Matrices.* q, k, v and o (2048 × 2048), and gate, up and down (2048 × 8192 after orientation).
 - *Thresholds.* Thresholds for 2048 × 2048 and 2048 × 8192 are derived first with `derive_regime_thresholds.py`, by the A1.5 procedure, before any OLMo gate is evaluated (as in A2.3 (i)).
 - *Storage.* Each checkpoint is about 5.1 GB in float32, and is downloaded, analysed and deleted in turn.
+
+## Amendment 5 — October 29, 2026
+
+Everything above this line, including Amendments 1 to 4, is unchanged. This amendment records the outcome of H5 and declares one diagnostic and one exploratory reanalysis before either is run. Neither can change the outcome recorded in A5.1 and A5.2.
+
+**What had been read when this was written.**
+- The H5 outputs of `scripts/run_h5.py` for Pythia-70M and 160M at step0 and step143000, and the `scripts/analyze_h5.py` report for 160M (`results/h5/analysis.json`, written 2026-10-28T12:12).
+- The 70M step-0 sanity check (20 of 36). It was reproduced on October 29 from the stored files, with only the count printed. `results/h5/analysis.json` holds 160M only, because a later 160M-only run of `analyze_h5.py` overwrote the file.
+- An integrity check of all four run folders (October 28). Two overnight runners overlapped, and 303 160M evals were computed twice. Every expected file is present exactly once, with 200 finite windows. Every draw's seed is the registered one. A recomputed sample of 22 evals is bit-identical to the stored files.
+
+The 70M step143000 result has not been shown. `analyze_h5.py` withheld it because the 70M step-0 check failed. No sanity override has been run (`results/h5/override_log.jsonl` does not exist). 410M has not been run.
+
+### A5.1 H5 outcomes
+
+- **160M step-0 sanity check: passed.** D > 0 is significant after BH (q = 0.01) in 30 of 72 units, a minority.
+- **160M H5: criterion not met.** D > 0 is significant after BH in 24 of 72 units at step143000. The criterion needs 36.
+- **70M step-0 sanity check: failed.** D > 0 is significant after BH in 20 of 36 units, a majority. Under A4.5, the 70M step143000 result is withheld. It is not reported or interpreted here.
+
+### A5.2 Consequence under A4.5
+
+**H5 fails.** 160M does not meet the criterion. 70M cannot be counted as meeting it unless its step-0 failure traces to a pipeline bug that is found and fixed, and the check is rerun and passes. Without that, at most one of three sizes (410M) could meet the criterion, and the kill rule needs two.
+
+With 410M demoted to a descriptive replication (A5.5), H5 is decided on 70M and 160M alone and must meet the criterion in both. 160M does not, so **H5 fails whatever a 70M debug finds.**
+
+The A5.3 diagnostic cannot rescue either size:
+- If it shows the per-unit test is anticonservative, then 70M's test is not valid, and an invalid test cannot meet the criterion.
+- An anticonservative test inflates rejections, so the 160M shortfall (24 of 36) stands.
+
+### A5.3 Diagnostic, declared before running: an A/A test of the per-unit procedure
+
+**Hypothesis.** The A4.4 bootstrap resamples windows and treats the 3 draws as fixed. It therefore ignores draw-to-draw variance and is anticonservative. Two draws of the *same* intervention differ only in their seed. Conditional on those seeds, their mean NLL difference over windows is not zero. A window bootstrap tests that conditional difference, and with 200 windows it can find it significant. A high A/A significance rate would confirm the hypothesis, and would explain the 70M step-0 failure without a pipeline bug.
+
+**Procedure.** Only the existing unit files at 100% dose are used. No new eval is run.
+- *Scope.* Each model (70M, 160M), checkpoint (step0, step143000), intervention (bulk, subspace, isotropic), and ordered pair of draws (j, k) with j ≠ k: 6 ordered pairs.
+- *Statistic.* A(w) = NLL_{X,j}(w) − NLL_{X,k}(w).
+- *Test.* The one-sided paired bootstrap of A4.4 for mean A > 0: 10,000 resamples, the same index matrix (seed 0), p = (1 + #{mean A ≤ 0}) / 10,001.
+- *Correction.* BH at q = 0.01 across the model's units, within each family (model, checkpoint, intervention, ordered pair). This is the same correction as A4.5.
+- *Reported.* Per family and pooled per model and checkpoint:
+  - the fraction of units significant after BH;
+  - the unadjusted fraction with p ≤ 0.01;
+  - the median p.
+
+**Expected under a valid procedure.** The draws are exchangeable, so every unit is null. BH then bounds the chance of any rejection in a family at q, so the BH-significant fraction should be near 0. The unadjusted fraction with p ≤ 0.01 should be near 0.01.
+
+**Rule.** The per-unit procedure is called anticonservative for a model and checkpoint if the pooled unadjusted fraction with p ≤ 0.01 exceeds 0.05, five times nominal.
+
+**Limits.**
+- A difference of single draws carries twice the per-draw variance. A4.4's D compares two 3-draw means and carries 2/3 of it, if draws are independent with equal variance. So the A/A rate overstates the primary test's excess false-positive rate. It shows the direction and rough size of the problem, not a calibration.
+- Including 70M step143000 is acceptable because A/A compares draws within one intervention and contains no bulk-versus-noise contrast. It reveals nothing about H5.
+
+### A5.4 Exploratory draw-level reanalysis, declared before running
+
+This is descriptive only. It cannot overturn A5.1 or A5.2, and it makes no significance claims.
+
+**Statistic.** The 3 draws are treated as replicates.
+- For unit u and draw j: d_{u,j} = mean_w (NLL_{bulk,j}(w) − NLL_{subspace,j}(w)). The baseline cancels.
+- The same with isotropic noise in place of subspace noise, as a secondary.
+- Per unit: the mean over draws, d̄_u (equal to the A4.4 mean D); the between-draw standard deviation s_u; t_u = d̄_u / (s_u / √3), with 2 degrees of freedom; and whether all three d_{u,j} > 0.
+
+**Reference.** For each model, the step-0 values of the same statistics. Reported for each model and checkpoint:
+- the median and range of t_u;
+- the fraction of units with all three d_{u,j} > 0;
+- the fraction of step143000 units with t_u above the 95th percentile of that model's step-0 t_u;
+- per type, the median d̄_u and the per-draw relative perplexity increases exp(mean_w Δ_{X,j}) − 1.
+
+Step0 is a reference for the same statistic, not a null. Matched noise at step0 is expected to be the more harmful (D < 0, A4.5), which shifts the reference downwards.
+
+**Scope.** 70M step0, 160M step0 and 160M step143000. 70M step143000 is excluded while the 70M step-0 check stands failed, as A4.5 requires.
+
+### A5.5 410M
+
+410M is deferred until the A5.3 diagnostic is done. It will then be run only as a descriptive replication, or not at all. Under either choice it is not part of the kill rule. That decision, and the reason for it, will be recorded in a later amendment before any 410M evaluation.
