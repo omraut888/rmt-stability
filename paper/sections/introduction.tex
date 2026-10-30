@@ -1,0 +1,62 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[hb]
+  \centering
+  \placeholderfig{Figure 1 (teaser), not built yet. Planned: the whole story in one
+  row: (i) the trap, where correlated noise makes information-free directions look
+  stable; (ii) the regime gate, where step-0 weights fit MP and trained weights do
+  not; (iii) H5, bulk randomization vs matched noise. Every panel will be drawn from
+  committed JSONs only.}{1.6in}
+  \caption{\TODO{lead with the finding.} Teaser placeholder.}
+  \label{fig:teaser}
+\end{figure}
+
+\begin{scaffold}
+  \item \textbf{Point of the paper, in one sentence (draft the claim, not the prose):} checks of
+  whether a transformer's singular directions are stable, or carry learned structure, need a
+  null that is calibrated for the noise they actually contain. For trained weights of the models
+  tested, no such null exists within the spiked random-matrix model, because the weights leave
+  that model's domain early in training.
+  \item \textbf{Motivation.} Out-of-sample factor validation in quantitative finance
+  \citep{laloux1999noise,plerou1999universal,bun2016rotational,potters2020first} is the
+  \emph{motivation only}; no equivalence is claimed (PREREGISTRATION A1.4 item 6).
+  \item \textbf{Gap} (PREREGISTRATION \S1): spectral-shape diagnostics at one checkpoint
+  \citep{lu2024alphapruning,thamm2022random,staats2024small,hu2025farms}, and reports that singular
+  vectors are ``stable'' \citep{yunis2024spectral,yu2026pretraining,zhang2026stability}, without a null
+  for how stable noise would look between correlated checkpoints.
+  \item \textbf{What changed from the pre-registered plan (say it up front).} H1--H3 (persistence
+  predicts importance) were pre-registered but have no confirmatory claims: the regime gate
+  failed for every trained matrix (A2.2, A3.1). H5 was pre-registered afterwards (A4) and fails
+  (A5.2). The paper reports this sequence, not a cleaned-up version of it.
+  \item \textbf{Contributions}, in story order; each points to its section:
+  \begin{enumerate}
+    \item \emph{The correlated-noise trap} (\S\ref{sec:val-trap}, \S\ref{sec:res-trap}).
+    Synthetic: bottom-40 overlap is 5.1$\times$ the iid floor at $\rho=0.8$ and 22$\times$ at
+    $\rho=0.95$, and the $\rho$-null absorbs it in 15 of 15 runs \src{results/synthetic/synthetic_validation_rho.json}.
+    Real: all 252 Pythia matrices sit 1.9--117$\times$ above the floor, with $\hat\rho$ 0.64--0.98
+    \src{results/exploratory/trap_real_data.json}.
+    \item \emph{Calibration domain of the Gaussian and resampled nulls} (\S\ref{sec:val-domain}):
+    coverage 84/90 under Gaussian noise, 80/90 under $t_5$, 8/90 under $t_3$, 2/90 under a power-law
+    bulk \src{results/synthetic/validate_heavy_tail.json}; a resampled null does not rescue $t_3$ or
+    power-law (31/90, 39/90 at fixed $r$) \src{results/synthetic/validate_resampled_null_fixed_r.json}.
+    \item \emph{The regime finding} (\S\ref{sec:res-regime}, \S\ref{sec:res-replication}):
+    0 of 504 trained matrix-checkpoints pass gate (a) even under the best-case $\sigma$
+    \src{results/stage1/summary_best_mp_fit.json}; a majority fails at step 1000 and all but 1 of 9792
+    fail from step 8000, across 3 Pythia sizes and 10 seeds
+    \src{results/exploratory/summary_polypythia_excl_restarts.json}; OLMo-1B: 0 of 112 at each trained
+    checkpoint \src{results/exploratory/summary_olmo.json}.
+    \item \emph{H5, pre-registered and negative} (\S\ref{sec:res-h5}): 24 of 72 units at 160M, against
+    36 needed. \TODO{source: \texttt{results/h5/analysis.json} is not committed (gitignored); commit it,
+    or cite PREREGISTRATION A5.1.} Attention output is the exploratory exception: 9 of 12 units have
+    $D>0$ in all three draws \src{results/h5/draw_level.json}.
+    \item \emph{A/A diagnostic} (\S\ref{sec:res-aa}): the window bootstrap rejects 35--41\% of
+    same-intervention A/A comparisons at $p\le0.01$ \src{results/h5/aa_diagnostic.json}.
+    \item \emph{Transparency} (\S\ref{sec:res-transparency}, App.~\ref{app:amendments},
+    \ref{app:integrity}): six dated amendments; PolyPythia 410M seeds 3 and 4 restart from their own
+    step-0 weights \src{results/exploratory/integrity_polypythia.json}.
+  \end{enumerate}
+  \item \textbf{Scope sentence}: Pythia 70M/160M/410M \citep{biderman2023pythia}, PolyPythia seeds
+  1--9 \citep{vanderwal2025polypythias}, OLMo-1B-0724 \citep{groeneveld2024olmo}; perplexity on
+  wikitext-103 \citep{merity2016pointer}. No claim beyond these.
+\end{scaffold}

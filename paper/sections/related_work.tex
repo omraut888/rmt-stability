@@ -1,0 +1,30 @@
+\section{Related work}
+\label{sec:related}
+
+\begin{scaffold}
+  \item \TODO{Table 1 (positioning)}: rows = prior spectral diagnostics; columns = what is measured, at
+  how many checkpoints, against which null, whether the null's domain is checked. Rows from
+  PREREGISTRATION \S1 only, until more are verified.
+  \item \textbf{Spectral shape and pruning}: heavy-tail $\alpha$ predicts layerwise prunability
+  \citep{lu2024alphapruning}; aspect-ratio bias in heavy-tail metrics \citep{hu2025farms}.
+  \item \textbf{RMT of trained weights}: init matches RMT, trained weights deviate by layer type
+  \citep{thamm2022random,staats2024small}; removing small singular values raises perplexity
+  \citep{staats2024small}. Our gate failure agrees with ``trained weights deviate''; H5 asks the
+  orientation question they leave open.
+  \item \textbf{Stability of singular vectors / spectra over training}: \citet{yunis2024spectral};
+  leading singular vectors stable under fine-tuning \citep{yu2026pretraining}; normalised spectrum
+  stabilises early in pre-training \citep{zhang2026stability}. None calibrates against correlated noise.
+  \item \textbf{Spiked-model theory in deep learning}: BGN-type spiked theory for LoRA updates
+  \citep{xie2026intruder}. Our result bounds where such theory applies to trained base weights.
+  \item \textbf{Finance}: noise dressing and out-of-sample factor validation
+  \citep{laloux1999noise,plerou1999universal}; rotationally invariant estimators \citep{bun2016rotational};
+  textbook \citep{potters2020first}. Motivation only (A1.4 item 6).
+  \item \textbf{Shrinkage}: \citet{gavish2017optimal}, OptShrink \citep{nadakuditi2014optshrink}; only
+  relevant to the dropped H4 (A1.6). \TODO{keep or cut}.
+  \item \textbf{Multiple testing and intervals}: BH \citep{benjamini1995controlling}, Wilson
+  \citep{wilson1927probable}; cite in method instead if Related Work gets long.
+  \item \TODO{unverified, not cited}: work on outlier features and massive activations (A1.5 (b)
+  mentions them, no paper is cited there). Add only with an arXiv ID or DOI.
+  \item \TODO{unverified, not cited}: literature on bootstrap anticonservatism with fixed random draws or
+  seeds (the A/A lesson). Find and verify before citing.
+\end{scaffold}

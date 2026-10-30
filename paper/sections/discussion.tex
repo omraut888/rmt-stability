@@ -1,0 +1,24 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\begin{scaffold}
+  \item \textbf{What the regime finding means}: spiked-model nulls (BBP overlaps, MP bulk, TW edges) are
+  outside their calibrated domain for trained weights of every model tested, from early in training
+  (\S\ref{sec:res-regime}, \S\ref{sec:res-replication}). Claims built on them about trained weights need a
+  domain check first; the gate is a cheap one.
+  \item \textbf{What it does not mean}: it does not say the weights are ``all signal''; TW99 $r$ is
+  operational, and noise outliers inflate it under heavy tails (A1.1, A4.2).
+  \item \textbf{Trap}: real checkpoints have $\hat\rho$ 0.64--0.98 (\S\ref{sec:res-trap}). Any ``stable
+  small directions'' claim judged against an iid floor is uninterpretable at these $\rho$. This bears on
+  reconciling \citet{staats2024small} (H3), which this study could not test confirmatorily.
+  \item \textbf{H5}: no evidence that bulk orientation matters beyond matched noise at 160M, as tested.
+  Attention output (9/12 units all draws positive) is a hypothesis for a pre-registered follow-up, not
+  a finding.
+  \item \textbf{Method lesson}: resample the unit of randomness (draws), not only evaluation windows
+  (\S\ref{sec:res-aa}).
+  \item \TODO{practitioner protocol box} (from the old plan, rewritten for the current story): run the
+  step-0 check; run gates (a), (b); only then a $\rho$-null; for interventions, $\ge$3 draws and a
+  draw-level test.
+  \item Pre-registration value: two decisions (H1--H3 withdrawn; H5 fails) were fixed by rules
+  committed before the data.
+\end{scaffold}

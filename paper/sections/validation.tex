@@ -1,0 +1,85 @@
+\section{Validation on synthetic data}
+\label{sec:validation}
+
+\subsection{The instrument recovers what theory predicts}
+\label{sec:val-instrument}
+\begin{scaffold}
+  \item All synthetic matrices $768\times3072$ (the shape of 160M \texttt{mlp.dense\_h\_to\_4h}).
+  \item Pure noise: $\hat\sigma$ relative error 0.10\%, KS to MP 0.0045, largest eigenvalue 2.2456 vs
+  edge 2.2500 and TW99 2.2702 \src{results/synthetic/synthetic_validation.json} (key \texttt{T1}).
+  \item Spikes $x=3.0/2.0/1.5/1.2/1.0/0.85$: recovered $\hat x=2.986/1.996/1.491/1.186/0.983/0.828$;
+  empirical $c^2$ 0.970/0.926/0.855/0.743/0.579/0.370 vs predicted 0.970/0.926/0.856/0.749/0.600/0.387;
+  shortfall grows near the BBP threshold 0.707 (key \texttt{T2}).
+  \item Independent copies ($\rho=0$): cross-copy overlap 0.941/0.859/0.731 vs $c_a^2c_b^2$
+  0.941/0.858/0.732 for $x=3.0/2.0/1.5$ (keys \texttt{T3T4\_rho*}).
+  \item $\hat\rho$ recovery: within 0.0012 of $\rho$ over 15 runs (3 seeds $\times$ 5 $\rho$)
+  \src{results/synthetic/synthetic_validation_rho.json}.
+  \item Null coverage (Gaussian, $w=0$): 84/90 (0.933), Wilson [0.862, 0.969], 4 below / 2 above;
+  per $\rho$ 0.89--1.00 (same file). 100 null trials suffice: no inside/outside decision changes
+  between 100 and 500 trials (18/18), largest band-limit change 0.098 of the band width
+  \src{results/synthetic/validate_band_stability.json}.
+  \item \TODO{decide}: an instrument-validation figure (theory vs simulation, from
+  \texttt{synthetic\_validation.json}) is in the figure plan as optional; not built.
+\end{scaffold}
+
+\subsection{The correlated-noise trap}
+\label{sec:val-trap}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{trap.pdf}
+  \caption{\TODO{caption, lead with the finding:} correlated noise alone makes information-free
+  directions look stable, and real checkpoints sit in that regime. (a) Synthetic, $768\times3072$,
+  bottom-40 windowed overlap / iid floor vs $\rho$: observed (3 seeds), $\rho$-null mean and 97.5\%.
+  (b) Pythia, step 72000 vs 143000, per matrix vs $\hat\rho$; synthetic curve for scale only.
+  Script \texttt{scripts/figures/trap.py}.}
+  \label{fig:trap}
+\end{figure}
+
+\begin{scaffold}
+  \item \textbf{Finding}: with no signal in the bottom directions, overlap rises far above the iid floor
+  $(2w+1)/m = 0.0065$ as $\rho$ grows. Mean over 3 seeds:
+  $\rho=0.8$: 0.0332 (5.1$\times$ floor), null mean 0.0345, null 97.5\% 0.0414;
+  $\rho=0.95$: 0.1452 (22$\times$), null 0.1387, 97.5\% 0.1641
+  \src{results/synthetic/synthetic_validation_rho.json}. (Fig.~\ref{fig:trap}a.)
+  \item \textbf{The $\rho$-null absorbs it}: observed bottom overlap exceeds the null's 97.5\% value in
+  0 of 15 runs (same file).
+  \item \textbf{Rule stated in the paper}: any claim that small singular directions are ``stable'' must
+  clear the $\rho$-null, not the iid floor (\S2; \S8 entry 4).
+  \item History for transparency (\S8 entry 8): the original 0.038 vs 0.040 trap number came from
+  an unreproducible run and was replaced. \TODO{decide whether this belongs in the appendix.}
+\end{scaffold}
+
+\subsection{Calibration domain of the Gaussian and resampled nulls}
+\label{sec:val-domain}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{coverage.pdf}
+  \caption{\TODO{caption, lead with the finding:} both nulls are calibrated for Gaussian and,
+  marginally, $t_5$ noise, and fail when the noise has an infinite fourth moment or a structured bulk.
+  (a) Coverage of the null's 95\% band, Wilson 95\% CI, per noise condition and null.
+  (b) Gate (c) on Pythia-160M residual noise. Script \texttt{scripts/figures/coverage.py}.}
+  \label{fig:coverage}
+\end{figure}
+
+\begin{scaffold}
+  \item Design: 6 spikes $\times$ 5 $\rho$ $\times$ 3 seeds $=90$ comparisons, 100 null trials, $w=0$.
+  \item \textbf{Gaussian null, $r=6$} \src{results/synthetic/validate_heavy_tail.json}: Gaussian 84/90
+  [0.862, 0.969]; $t_5$ 80/90 [0.807, 0.939] (9 of 10 misses below the band); $t_3$ 8/90 [0.046, 0.166];
+  power-law bulk 2/90 [0.006, 0.077]; square Gaussian 83/90; square $t_3$ 26/90.
+  \item \textbf{Rank inflation}: pure-noise singular values above TW99, per matrix: 0 (Gaussian),
+  0.07 ($t_5$), 11.27 ($t_3$), 39.00 (power-law), 7.40 (square $t_3$) (same file,
+  \texttt{n\_noise\_above\_tw99\_mean}).
+  \item \textbf{Resampled null, $r=6$} \src{results/synthetic/validate_resampled_null_fixed_r.json}:
+  84, 80, 31, 39, 83, 34 of 90. \textbf{With parallel analysis} \citep{horn1965rationale}
+  \src{results/synthetic/validate_resampled_null.json}: 86, 79, 49, 19, 83, 64 of 90; PA keeps $r\approx1$
+  under $t_3$ (1.33; 1.13 square), so those rows do not test the null at the true rank.
+  \item \textbf{Conclusion} (A1.2): under $t_3$ or a structured bulk the top directions are noise
+  outliers, and a null built from the matrix's own noise also fails. This is a scope condition,
+  handled by the regime gate, not a defect of the null.
+  \item \textbf{Gate (c) on real residual noise}, 160M step 143000 \src{results/stage1/summary_160m.json}
+  (\texttt{regime\_c}): Q 82, K 87, V 86, attn.\ output 83 pass; MLP up 80, MLP down 79 fail (of 90).
+  (c) was skipped for 70M and 410M because no matrix passed (a)+(b) (A2.3 (i)).
+  \item Fallback trigger ($\le81/90$) was committed only after Stage 1b was seen (A1.3): say so.
+\end{scaffold}

@@ -1,0 +1,26 @@
+\section{Background: the spiked model and what it predicts}
+\label{sec:background}
+
+\begin{scaffold}
+  \item \textbf{Noise model} (PREREGISTRATION \S2): $Y = X + (\sigma/\sqrt{n})Z$, $Y$ is $m\times n$,
+  $m\le n$, $\beta=m/n$; conventions of \citet{benaych2012singular} and \citet{gavish2017optimal}.
+  Follow each equation with one plain-language sentence (writing rule).
+  \item \textbf{Marchenko--Pastur} bulk \citep{marchenko1967distribution}: edge $(1+\sqrt\beta)^2$
+  for squared normalised singular values.
+  \item \textbf{Edge fluctuations}: Tracy--Widom 99\% margin \citep{johnstone2001distribution}.
+  Exact only for Gaussian noise, so reported as a heuristic.
+  \item \textbf{BBP transition} \citep{baik2005phase,benaych2012singular}: outliers above the
+  threshold $\beta^{1/4}$ (0.707 at $\beta=1/4$, \src{results/synthetic/synthetic_validation.json},
+  key \texttt{T2.bbp\_threshold}); the inverted map gives $\hat x$ and the predicted overlap $c^2(\hat x)$.
+  \item \textbf{Noise level} $\hat\sigma$ from the median singular value \citep{gavish2014optimal,gavish2017optimal}.
+  \TODO{PREREGISTRATION cites Gavish \& Donoho (2017) for this; the median-based estimator is
+  introduced in their 2014 hard-threshold paper. Decide which to cite.}
+  \item \textbf{Two checkpoints of one run share noise.} Define $\rho$ as the entrywise correlation
+  of the two noise matrices. Under iid noise, the windowed overlap of a bulk direction has
+  floor $(2w+1)/m$; correlated noise raises it with no signal present. This is the trap
+  (\S\ref{sec:val-trap}).
+  \item \textbf{Why a regime gate is needed}: every quantity above assumes the noise is iid with
+  finite fourth moment and the bulk is MP. If trained weights violate that, the null is out of
+  domain (\S\ref{sec:val-domain}).
+  \item Keep it short (about half a page); details go to \S\ref{sec:method} and the appendix.
+\end{scaffold}

@@ -1,0 +1,92 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{The calibrated persistence test}
+\label{sec:method-instrument}
+\begin{scaffold}
+  \item \TODO{Algorithm 1 box}: two checkpoints $\to$ SVD and $\hat\sigma$ $\to$ TW99 rank $r$
+  $\to$ $\hat\rho$ from union-subspace residuals $\to$ windowed overlaps $\to$ parametric null
+  (plant $\hat x$ in noise with $\hat\rho$, $\ge100$ trials) $\to$ sensitivity runs
+  ($\hat\rho\pm0.01$, $r\pm2$; A1.4 item 3).
+  \item \textbf{$\hat\rho$ uses the union} of both copies' top-$r$ subspaces (\S8 entry 6). Own-subspace
+  removal is biased low by $-0.0007$ to $-0.0020$, up to $-0.0047$ under rotation and $-0.0129$
+  with $r$ over-selected; union: $-0.0005$ to $-0.0011$ under rotation
+  \src{results/synthetic/rho_bias_experiments.json} (labels E6a--E6f, E7a--E7c).
+  \item \textbf{Window}: headline $w=2$ only if Gaussian coverage at $w=2$ is $\ge 82/90$; it is
+  82/90 exactly, Wilson [0.834, 0.954], 3 below / 5 above \src{results/synthetic/synthetic_validation_rho_w2.json}
+  (A1.4 item 4).
+  \item Null parity: the null's top-direction statistic uses the same window as the observed side.
+  \item State plainly: on real trained weights this test was never run as a confirmatory test,
+  because the gate (\S\ref{sec:method-gate}) failed first.
+\end{scaffold}
+
+\subsection{The regime gate}
+\label{sec:method-gate}
+\begin{scaffold}
+  \item \textbf{Step-0 instrument check} (\S6): init must fit MP with full-spectrum KS $<0.02$ and
+  0 values above TW99.
+  \item \textbf{Gate (a), bulk fit}: KS of the sub-TW99 bulk to MP($\beta$) $\le$ the shape threshold.
+  \textbf{(b), delocalised bulk vector}: $\max(m\sum u^4, n\sum v^4)$ of the largest bulk
+  singular pair $\le$ threshold (about 3 when delocalised; one-sided).
+  \textbf{(c), matched-noise calibration}: Gaussian-null coverage $\ge82/90$ on noise resampled iid
+  from the type's residual entries (A1.5).
+  \item \textbf{Thresholds}: 99th percentile under Gaussian noise plus the 6 spikes, 1000 matrices per
+  shape, derived before any real-model gate. Table~\ref{tab:thresholds} (all values from the JSONs named
+  in its rows).
+  \item \textbf{Rule}: a matrix failing any criterion is excluded; if more than half of a model's
+  matrices fail, its confirmatory claims are withdrawn and the failure is a primary finding (A1.5).
+  \item \textbf{Best-case robustness for (a)} (A3.2): minimise KS over $\sigma/\hat\sigma\in[0.25,2]$
+  (401 log-spaced values plus 1, refined with 201); lenient by construction.
+\end{scaffold}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\TODO{caption leads with the point.} Regime-gate thresholds per oriented shape: 99th
+  percentile (bootstrap 95\% CI) over 1000 Gaussian-plus-6-spike matrices.}
+  \label{tab:thresholds}
+  \begin{tabular}{llll}
+    \toprule
+    Shape & Model & (a) KS threshold [95\% CI] & (b) IPR threshold [95\% CI] \\
+    \midrule
+    $512\times512$   & 70M  & 0.01277 [0.01258, 0.01301] & 3.669 [3.614, 3.864] \\
+    $512\times2048$  & 70M  & 0.01412 [0.01400, 0.01479] & 3.697 [3.609, 3.898] \\
+    $768\times768$   & 160M & 0.00885 [0.00856, 0.00945] & 3.499 [3.441, 3.629] \\
+    $768\times3072$  & 160M & 0.01025 [0.01011, 0.01107] & 3.428 [3.388, 3.562] \\
+    $1024\times1024$ & 410M & 0.00714 [0.00667, 0.00725] & 3.448 [3.399, 3.537] \\
+    $1024\times4096$ & 410M & 0.00783 [0.00766, 0.00808] & 3.390 [3.340, 3.452] \\
+    $2048\times2048$ & OLMo-1B & 0.00366 [0.00358, 0.00388] & 3.296 [3.272, 3.375] \\
+    $2048\times8192$ & OLMo-1B & 0.00404 [0.00395, 0.00421] & 3.272 [3.247, 3.313] \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  {\scriptsize Sources: \src{results/synthetic/regime_thresholds.json} (160M),
+  \src{results/synthetic/regime_thresholds_70m_410m.json}, \src{results/synthetic/regime_thresholds_olmo_1b.json}.}
+\end{table}
+
+\subsection{H5: does the model depend on its bulk orientation?}
+\label{sec:method-h5}
+\begin{scaffold}
+  \item \textbf{Why H5} (A4.2): H5 uses no spiked-model null, no $\hat\rho$, no cross-checkpoint
+  statistic, so it is still testable after the gate failure. It keeps every singular value and
+  destroys only bulk directions, unlike singular-value removal \citep{staats2024small}.
+  \item \textbf{Interventions} (A4.3), on $W=USV^\top$, bulk $=$ indices $r{+}1..m$, $r$ = TW99 count:
+  (i) bulk randomization (Haar bases in the complements; singular values and top-$r$ pairs kept);
+  (ii) subspace-matched noise $E=P_{U^\perp}GP_{V^\perp}$, $\|E\|_F=\|W'-W\|_F$ (primary baseline);
+  (iii) isotropic noise, same norm (secondary). 3 draws, seeds logged.
+  \item \textbf{Why subspace-matched, not isotropic}: activation geometry. Bulk randomization changes
+  outputs by up to $d_\text{in}/(d_\text{in}-r)$ more than isotropic noise without any function in the
+  bulk orientation. Isotropic energy share on the top-$r$ subspaces is $r(m+n-r)/(mn)$: 0.33 for 160M Q
+  at median $r=140$, 0.15 for 160M MLP up at median $r=93.5$ (A4.2;
+  \src{results/stage1/summary_trajectory_160m.json}).
+  \item \textbf{$r$ is operational}, not a signal/noise split. Median $r$ at step 143000 is 45--146
+  across types and models (min 2, max 206) \src{results/stage1/summary_trajectory_70m.json},
+  \src{results/stage1/summary_trajectory_160m.json}, \src{results/stage1/summary_trajectory_410m.json}.
+  \item \textbf{Outcome} (A4.4): wikitext-103 test, 200 windows $\times$ 512 tokens; $D(w)=\Delta_\text{bulk}(w)-\Delta_\text{subspace}(w)$;
+  paired bootstrap over windows, 10{,}000 resamples, one-sided.
+  \item \textbf{Criterion and kill} (A4.5): BH at $q=0.01$ across units; a model meets H5 if
+  $\ge$ half its units are significant (18/36, 36/72, 72/144); H5 fails if fewer than 2 of 3 sizes meet it.
+  Step-0 sanity: a majority of units must show no significant $D>0$.
+  \item \textbf{A/A diagnostic} (A5.3) and \textbf{draw-level reanalysis} (A5.4): declared after
+  the H5 outcome, before running; neither can change it.
+\end{scaffold}

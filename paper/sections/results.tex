@@ -1,0 +1,200 @@
+\section{Results}
+\label{sec:results}
+
+\begin{scaffold}
+  \item Order follows the story. Failed hypotheses stay here, not in the appendix (writing rule).
+  \item \TODO{Table 2: pre-registered hypotheses with verdicts.} H1, H2, H3: no confirmatory claim
+  (gate failed, A2.2, A3.1). H4: dropped (A1.6). H5: fails (A5.2).
+\end{scaffold}
+
+\subsection{The trap on real checkpoints}
+\label{sec:res-trap}
+\begin{scaffold}
+  \item Descriptive only (A4.6 (i)); no $\rho$-null is run because the null is uncalibrated in this regime.
+  \item All 252 matrices (36 + 72 + 144), step 72000 vs 143000: bottom-40 overlap / iid floor
+  1.94 (70M V L4) to 116.8 (410M MLP down L0); none at or below 1. $\hat\rho$ 0.644--0.982
+  \src{results/exploratory/trap_real_data.json}. (Fig.~\ref{fig:trap}b; per type in
+  App.~\ref{app:pertype}, Fig.~\ref{fig:trap-type}.)
+  \item Medians, ratio ($\hat\rho$), same file, \texttt{models.<size>.summary}:
+  70M: Q 5.1 (0.78), K 6.8 (0.82), V 3.8 (0.85), attn.\ out 4.0 (0.85), MLP up 22.2 (0.88), MLP down 15.9 (0.87);
+  160M: 5.7 (0.87), 6.5 (0.89), 5.8 (0.89), 5.0 (0.89), 45.0 (0.92), 32.1 (0.91);
+  410M: 7.4 (0.92), 8.4 (0.92), 8.0 (0.94), 8.0 (0.94), 94.6 (0.95), 78.0 (0.95).
+  \item The point: a naive iid-floor comparison would call every bottom direction ``stable'';
+  $\hat\rho$ is 0.64--0.98, the range where the synthetic trap gives 5.1$\times$ ($\rho=0.8$) to
+  22$\times$ ($\rho=0.95$) from noise alone.
+  \item \TODO{interpretation check}: MLP ratios (up to 117$\times$) exceed the synthetic noise-only
+  curve at the same $\rho$ (22$\times$ at 0.95). The synthetic curve is for one shape and Gaussian
+  noise, and no null is run, so this is not evidence of structure (A4.6 (i)); say only that.
+\end{scaffold}
+
+\subsection{Trained weights leave the random-matrix regime early}
+\label{sec:res-regime}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{gate_stats.pdf}
+  \caption{\TODO{caption, lead with the finding:} every step-0 matrix fits the bulk model and no
+  trained matrix does, even at the best-case noise level. (a) Gate (a) vs gate (b), each over its
+  threshold, step 0 and step 143000, Pythia 70M/160M/410M. (b) Best-case vs median-$\hat\sigma$ KS
+  over threshold, 504 trained matrix-checkpoints. Script \texttt{scripts/figures/gate\_stats.py}.}
+  \label{fig:gate}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
+  \caption{\TODO{caption, lead with the finding:} the bulk leaves MP within the first thousand steps.
+  Median (IQR) bulk KS over threshold vs step, per model. Script \texttt{scripts/figures/regime\_trajectory.py}.}
+  \label{fig:trajectory}
+\end{figure}
+
+\begin{scaffold}
+  \item \textbf{Step-0 instrument check passes}: 34/36 (70M), 71/72 (160M), 142/144 (410M); every
+  failure has KS $<0.02$ and exactly one value above TW99. Full-spectrum KS 0.0042--0.0093,
+  0.0025--0.0069, 0.0020--0.0047 \src{results/stage1/summary_70m.json}, \src{results/stage1/summary_160m.json},
+  \src{results/stage1/summary_410m.json} (\texttt{matrices.*.step0}). Chance: P($\ge$1) = 0.515
+  for 160M; P($\ge$2) = 0.050 (70M) and 0.423 (410M) (A2.1, A3.1). 70M is at the edge: report, not explain.
+  \item \textbf{Gate (a) fails for every trained matrix}: 0/72, 0/144, 0/288 matrix-checkpoints at step
+  72000 and 143000. Bulk KS 0.0312--0.2397 (70M), 0.0358--0.1883 (160M), 0.0105--0.2248 (410M)
+  (same files). (a)+(b): 0 of 36, 72, 144 matrices at either checkpoint. A1.5 rule met for all three
+  models: confirmatory H1--H3 withdrawn (A2.2, A3.1).
+  \item \textbf{Gate (b)} passes for some trained matrices (e.g.\ 160M step 143000: Q 0, K 1, V 1,
+  attn.\ out 5, MLP up 6, MLP down 4 of 12; \src{results/stage1/summary_160m.json} \texttt{table}),
+  so the failure is in the bulk shape, not only the bulk vectors. (Fig.~\ref{fig:gate}a.)
+  \item \textbf{Best-case $\sigma$} (A4.1): 0 of 504 pass. Smallest best-case KS / threshold: 1.83 (70M),
+  2.28 (160M), 1.09 (410M) \src{results/stage1/summary_best_mp_fit.json}. No single noise level makes the
+  bulk MP-like. (Fig.~\ref{fig:gate}b.)
+  \item \TODO{check}: the optimum sits on the grid's lower edge ($\sigma/\hat\sigma=0.25$) for 5 of 504
+  (70M K 1; 160M Q 1, K 1, V 2; 410M none). For those the reported minimum is an upper bound; it does
+  not change ``0 pass'' only if KS keeps rising below 0.25. Same file, \texttt{sigma\_ratio}.
+  \item \textbf{When it happens} (A3.1; Fig.~\ref{fig:trajectory}): no matrix fails (a) at step 0;
+  at step 1000 (0.7\% of training) 27/36, 52/72, 81/144 fail; from step 8000 every matrix of every
+  model fails \src{results/stage1/summary_trajectory_70m.json}, \src{results/stage1/summary_trajectory_160m.json},
+  \src{results/stage1/summary_trajectory_410m.json}. V and MLP up lag (first majority at step 8000 in
+  160M and 410M).
+  \item \TODO{wording}: the request framed this as ``within the first $\sim$1\%''. Supported:
+  a majority fails by 0.7\%. Not supported: ``all'' by 1\%; that holds from step 8000 (5.6\%).
+\end{scaffold}
+
+\subsection{The regime failure replicates across seeds and in OLMo}
+\label{sec:res-replication}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{replication.pdf}
+  \caption{\TODO{caption, lead with the finding:} the failure is not a property of one training run
+  or one model family. (a--c) Fraction passing gate (a) vs step, Pythia seeds 0--9, post-restart
+  checkpoints marked and excluded. (d) OLMo-1B bulk KS over threshold, 112 matrices per checkpoint.
+  Script \texttt{scripts/figures/replication.py}.}
+  \label{fig:replication}
+\end{figure}
+
+\begin{scaffold}
+  \item Exploratory, descriptive (A4.6 (ii), (iii)). Report version 2 (post-restart checkpoints excluded,
+  A6.2) as the replication; version 1 alongside.
+  \item \textbf{PolyPythia seeds 1--9}, pass (a) out of all matrices, version 2
+  \src{results/exploratory/summary_polypythia_excl_restarts.json}:
+  step 0: 324/324, 648/648, 1296/1296; step 1000: 102/324, 191/648, 596/1296;
+  step 8000 and 36000: 0 for every size; step 72000: 0, 0, \textbf{1}/1296; step 143000: 0/324, 0/648, 0/1008.
+  \item \TODO{not in PREREGISTRATION}: the one pass is 410M seed 6, attention output, step 72000
+  (min bulk KS 0.0062 vs threshold 0.00714; it fails (b), so (a)+(b) is still 0). It is in
+  \texttt{summary\_polypythia.json} but not mentioned in A6; seed 6 was not checked for a restart (A6.1).
+  Report it.
+  \item \textbf{Version 1} \src{results/exploratory/summary_polypythia.json}: identical except 410M step
+  143000, 34/1296 pass (a), all from seed 4, post-restart (A6.2: a property of a checkpoint $\sim$20k steps
+  after a restart, not of a seed). Seed 3 step 143000: 0/144.
+  \item \textbf{Combined}: from step 8000 on, 1 of 9792 Pythia matrix-checkpoints passes (a), seeds 0--9,
+  version 2 (sum over the two files above and the seed-0 trajectory summaries).
+  \item \textbf{OLMo-1B-0724} \src{results/exploratory/summary_olmo.json}: step 0 112/112 pass (a), 111/112
+  pass (a)+(b); step 727000 and step 1454000: 0/112 pass (a); bulk KS / threshold 6.47--76.5 and
+  5.11--77.5. \texttt{main} equals step 1454000 on every statistic and is reported as one result (A6.3,
+  \src{results/exploratory/olmo_checkpoint_hashes.json}).
+  \item \TODO{inconsistency to resolve before citing OLMo step 0}: in \texttt{summary\_olmo.json} several
+  step-0 matrices have bit-identical bulk KS, bulk IPR and excess kurtosis: q, k, v of layer 0 equal those
+  of layer 14; q L4 = o L7; q L15 = o L1. No such repeats in Pythia or at trained OLMo checkpoints. Either the
+  OLMo init reuses random streams across layers, or the loader maps two layers to one tensor. Check
+  against the weights; if real, the step-0 count is over fewer than 112 distinct matrices.
+\end{scaffold}
+
+\subsection{H5: bulk orientation does not carry function beyond matched noise}
+\label{sec:res-h5}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{h5_effects.pdf}
+  \caption{\TODO{caption, lead with the finding:} bulk randomization is no more damaging than
+  subspace-matched noise in most types; attention output is the exception. Pythia-160M step 143000,
+  100\% dose: relative perplexity increase per unit, mean and range of 3 draws, for bulk
+  randomization, subspace-matched and isotropic noise. Descriptive (A5.4); no significance shown.
+  Script \texttt{scripts/figures/h5\_effects.py}.}
+  \label{fig:h5}
+\end{figure}
+
+\begin{scaffold}
+  \item \textbf{Confirmatory outcome} (A5.1, A5.2): 160M step-0 sanity passed, 30/72 significant;
+  160M H5 \textbf{not met}, 24/72 significant at BH $q=0.01$, needs 36; 70M step-0 sanity
+  \textbf{failed}, 20/36, so 70M step 143000 is withheld. 410M demoted to descriptive replication,
+  not run (A5.5). \textbf{H5 fails} whatever a 70M debug finds.
+  \item \TODO{sources}: 30/72 and 24/72 are in \texttt{results/h5/analysis.json}, which exists locally
+  but is gitignored (it matches \texttt{draw\_level.json} on every unit's mean $D$ to $10^{-15}$).
+  20/36 (70M) is in no file: \texttt{analysis.json} was overwritten by a 160M-only run (A5 preamble).
+  Its \texttt{verdict} field still reads ``pending''. Commit an analysis file with both models, or cite
+  PREREGISTRATION A5.1 for these three counts.
+  \item \textbf{Draw-level description} (A5.4) \src{results/h5/draw_level.json}, 160M step 143000:
+  $t_u$ median $-1.21$ (range $-38.0$ to 123.1); all three $d_{u,j}>0$ in 20/72 units (0.278);
+  15/72 (0.208) above the step-0 95th percentile of $t_u$ (3.39). Step-0 reference: 160M median
+  $t_u$ 0.10, all-positive 15/72; 70M 0.45, 7/36.
+  \item \textbf{Per type}, units with all three draws $D>0$ (of 12) and median $t_u$: Q 4, $-0.64$;
+  K 1, $-0.86$; V 1, $-3.51$; \textbf{attn.\ output 9, 4.31}; MLP up 1, $-18.25$; MLP down 4, $-1.01$
+  (same file, \texttt{units}).
+  \item \textbf{Effect sizes}, median per draw of the relative perplexity increase, bulk vs subspace
+  (\texttt{per\_type.*.rel\_increase\_median\_per\_draw}): attn.\ output 0.093/0.098/0.089 vs
+  0.070/0.073/0.069; MLP up 0.63/0.67/0.64 vs 1.20/1.18/1.13; V 0.43/0.53/0.45 vs 0.57/0.49/0.61.
+  Median $\bar d_u$ (nats): attn.\ output $+0.028$, MLP up $-0.263$, V $-0.078$.
+  \item \textbf{Attention output is exploratory}: it was not singled out in advance, the per-unit
+  test is anticonservative (\S\ref{sec:res-aa}), and A5.4 makes no significance claims. Frame as a
+  hypothesis for a pre-registered follow-up.
+  \item \textbf{Layer-0 MLP outliers} (\texttt{units.*.rel\_increase\_draws}): bulk randomization of
+  MLP up L0 gives a relative increase of up to 445 (perplexity $\times$446), MLP down L0 up to 320; the same
+  units under subspace noise reach 8.5 (MLP up L0). So the two MLP types have strongly bulk-sensitive layer-0
+  units while their type medians favour noise as more harmful. \TODO{mention in the caption; consider a
+  per-layer appendix panel}.
+\end{scaffold}
+
+\subsection{Window-level bootstraps are anticonservative}
+\label{sec:res-aa}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.5\linewidth]{aa_rates.pdf}
+  \caption{\TODO{caption, lead with the finding:} comparing two draws of the same intervention, the
+  window bootstrap rejects about 35--41\% of null units at $p\le0.01$. Per model and checkpoint, per
+  family and pooled. Script \texttt{scripts/figures/aa\_rates.py}.}
+  \label{fig:aa}
+\end{figure}
+
+\begin{scaffold}
+  \item Declared after the H5 outcome, before running (A5.3); it cannot rescue H5 (A5.2).
+  \item Pooled unadjusted fraction with $p\le0.01$, against nominal 0.01 and rule 0.05
+  \src{results/h5/aa_diagnostic.json}: 70M step 0 0.409; 70M step 143000 0.352; 160M step 0 0.414;
+  160M step 143000 0.351. BH-significant fraction: 0.398, 0.338, 0.403, 0.332. Median $p$ 0.500 in all four.
+  All four are anticonservative by the A5.3 rule.
+  \item Explains the 70M step-0 failure without a pipeline bug (A5.3 hypothesis); state it as consistent with,
+  not proof of.
+  \item Limits (A5.3): a single-draw difference has twice the per-draw variance; $D$ compares 3-draw means
+  (2/3 of it). The A/A rate overstates the primary test's excess; it shows direction and rough size only.
+  \item General lesson: in intervention studies with random draws, resampling evaluation windows treats the
+  draws as fixed; the unit of replication is the draw.
+\end{scaffold}
+
+\subsection{Amendments and checkpoint integrity}
+\label{sec:res-transparency}
+\begin{scaffold}
+  \item Six amendments, dated Oct 26--30, 2026, each recording what had been read before it was written
+  (App.~\ref{app:amendments}).
+  \item PolyPythia 410M seeds 3 and 4 restart from their own step-0 weights (seed 3 between step 75000 and
+  76000, seed 4 between 122000 and 123000): cosine(after, own step 0) median 0.975 and 0.996
+  \src{results/exploratory/integrity_polypythia.json}; found from a third-party Hugging Face discussion,
+  checked independently (A6.1). Details in App.~\ref{app:integrity}.
+  \item OLMo \texttt{main} and step 1454000: different files, identical statistics (A6.3).
+\end{scaffold}
