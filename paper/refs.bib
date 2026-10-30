@@ -124,8 +124,7 @@
   archivePrefix = {arXiv}
 }
 
-% PREREGISTRATION.md cites this as "Potters & Bouchaud 2021"; Crossref gives
-% publication 2020-11-30 for this DOI.
+% Year 2020, per Crossref (published 2020-11-30); PREREGISTRATION.md says 2021.
 @book{potters2020first,
   title         = {A First Course in Random Matrix Theory: for Physicists, Engineers and Data Scientists},
   author        = {Potters, Marc and Bouchaud, Jean-Philippe},
@@ -163,9 +162,8 @@
   archivePrefix = {arXiv}
 }
 
-% Not cited by name in PREREGISTRATION.md; it introduces the median-based noise
-% estimate that section 2 attributes to "Gavish-Donoho". Kept so the paper can
-% choose which to cite (see background.tex TODO).
+% The median-based noise estimate sigma_hat (section 2, "Gavish-Donoho") is
+% introduced here; the 2017 paper is cited for shrinkage.
 @article{gavish2014optimal,
   title         = {The Optimal Hard Threshold for Singular Values is $4/\sqrt{3}$},
   author        = {Gavish, Matan and Donoho, David L.},
@@ -306,10 +304,32 @@
 }
 
 % ---------------------------------------------------------------------------
-% TODO: referenced in PREREGISTRATION.md but not added (no arXiv ID or DOI)
+% Outlier features and massive activations (PREREGISTRATION.md A1.5 (b)). Both
+% papers document outlier *activations*; that trained weights then have localised
+% top singular vectors is the pre-registration's inference, not their claim.
 % ---------------------------------------------------------------------------
-% TODO Hugging Face discussion #2 on EleutherAI/pythia-410m-seed3 and -seed4 (A6.1),
-%      opened 2026-10-25 by a third party. Web page only; cite as a URL footnote.
-% TODO allenai/OLMo-1B-0724-hf model card (A4.6 (iii), A6.3). Web page only.
-% TODO "outlier features, massive activations" (A1.5 (b)) names concepts, cites no paper.
-%      Add a specific paper only after verifying its arXiv ID.
+
+@inproceedings{dettmers2022llmint8,
+  title         = {{LLM.int8()}: 8-bit Matrix Multiplication for Transformers at Scale},
+  author        = {Dettmers, Tim and Lewis, Mike and Belkada, Younes and Zettlemoyer, Luke},
+  booktitle     = {Advances in Neural Information Processing Systems},
+  year          = {2022},
+  eprint        = {2208.07339},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2208.07339}
+}
+
+@inproceedings{sun2024massive,
+  title         = {Massive Activations in Large Language Models},
+  author        = {Sun, Mingjie and Chen, Xinlei and Kolter, J. Zico and Liu, Zhuang},
+  booktitle     = {Conference on Language Modeling},
+  year          = {2024},
+  eprint        = {2402.17762},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2402.17762}
+}
+
+% ---------------------------------------------------------------------------
+% Web pages with no arXiv ID or DOI are cited as URL footnotes in the text, not
+% here: Hugging Face discussion #2 on EleutherAI/pythia-410m-seed3 and -seed4
+% (A6.1) and the allenai/OLMo-1B-0724-hf model card (A4.6 (iii), A6.3).
