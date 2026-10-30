@@ -119,3 +119,41 @@ def test_no_significant_effect_when_bulk_equals_subspace(tmp_path, one_layer):
     rep = A.analyze(tmp_path, ["70m"], today=date(2026, 11, 1))
     assert rep["models"]["70m"]["step143000"]["n_significant"] <= 1
     assert not rep["models"]["70m"]["step143000"]["meets"]
+
+
+def test_amendment5_verdict_failed_step0_counts_as_not_meeting(tmp_path, one_layer):
+    # the A5.1 situation: 70M step-0 check fails, 160M passes it but misses the criterion
+    make_run(tmp_path, "70m", "step0", 0.3, 0.1)
+    make_run(tmp_path, "70m", "step143000", 0.3, 0.1)
+    make_run(tmp_path, "160m", "step0", 0.05, 0.05)
+    make_run(tmp_path, "160m", "step143000", 0.1, 0.1)
+    rep = A.analyze(tmp_path, ["70m", "160m"], today=date(2026, 11, 1))
+    v = rep["verdict"]
+    assert v["verdict"] == "fails" and v["replication_only"] == ["410m"]
+    assert v["inputs"]["70m"]["outcome"].startswith("withheld")
+    assert v["inputs"]["70m"]["step0_n_significant"] == 6 and v["inputs"]["70m"]["step0_check"] == "failed"
+    assert v["inputs"]["70m"]["step143000_n_significant"] is None
+    assert v["inputs"]["160m"]["outcome"] == "not met" and v["inputs"]["160m"]["step0_check"] == "passed"
+    # the A4.5 rule alone leaves it pending before the deadline (70M withheld)
+    assert rep["verdict_a4_5"]["verdict"] == "pending"
+
+
+def test_amendment5_verdict_withheld_fails_even_if_160m_meets(tmp_path, one_layer):
+    make_run(tmp_path, "70m", "step0", 0.3, 0.1)
+    make_run(tmp_path, "70m", "step143000", 0.3, 0.1)
+    make_run(tmp_path, "160m", "step0", 0.05, 0.05)
+    make_run(tmp_path, "160m", "step143000", 0.3, 0.1)
+    assert A.analyze(tmp_path, ["70m", "160m"], today=date(2026, 11, 1))["verdict"]["verdict"] == "fails"
+
+
+def test_per_model_reports_carry_both_step0_counts(tmp_path, one_layer):
+    for m in ("70m", "160m"):
+        make_run(tmp_path, m, "step0", 0.05, 0.05)
+        make_run(tmp_path, m, "step143000", 0.3, 0.1)
+    recs = A.per_model_reports(A.analyze(tmp_path, ["70m", "160m"], today=date(2026, 11, 1)))
+    assert set(recs) == {"70m", "160m"}
+    for m, rec in recs.items():
+        assert rec["model"] == m and "sanity" in rec["results"]
+        assert set(rec["verdict"]["inputs"]) == {"70m", "160m"}
+        assert all(rec["verdict"]["inputs"][k]["step0_n_significant"] is not None for k in ("70m", "160m"))
+    assert "models" not in recs["70m"]

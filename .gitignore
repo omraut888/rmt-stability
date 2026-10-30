@@ -18,6 +18,8 @@ results/stage1/*
 results/h5/*
 !results/h5/aa_diagnostic.json
 !results/h5/draw_level.json
+!results/h5/analysis_70m.json
+!results/h5/analysis_160m.json
 !results/exploratory/
 results/exploratory/*
 !results/exploratory/trap_real_data.json

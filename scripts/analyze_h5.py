@@ -24,7 +24,16 @@ and a later 410M result is reported as a replication.
 Finally the secondary per-type dose-response, where present: effect sizes, D
 and D_iso with 95% intervals, no significance.
 
-Output: printed report and results/h5/analysis.json.
+Amendment 5 (A5.2, A5.5) changes only how the per-model outcomes combine: 410M
+is a descriptive replication, H5 is decided on 70M and 160M alone and must be
+met in both, and a model whose step-0 check failed cannot count as meeting it.
+`verdict` applies that rule; `verdict_a4_5` keeps the A4.5 rule for reference.
+No statistic, test or threshold differs between the two. Both decision models
+(70M, 160M) are always analysed, so the verdict never rests on a partial run.
+
+Output: printed report and results/h5/analysis_<model>.json, one per model
+analysed. Each holds that model's results and the cross-size verdict, whose
+inputs list both decision models' step-0 counts and step143000 outcomes.
 """
 import argparse
 import json
@@ -113,6 +122,55 @@ def cross_size_verdict(meets, done_410m, today):
         return "pending", f"70M and 160M split; 410M decides if evaluated by {DEADLINE}, else H5 fails"
     note = "" if c is None else "; 410M arrived after the deadline and is a replication only"
     return ("holds" if a and b else "fails"), f"410M not evaluated by {DEADLINE}: decided on 70M and 160M{note}"
+
+
+A5_MODELS = ("70m", "160m")
+
+
+def a5_outcome(res):
+    """One decision model's outcome under A5.2: meets, not met, withheld or not evaluated."""
+    if "sanity" not in res:
+        return "not evaluated (step0 run " + res.get("step0_status", "not run") + ")"
+    if not res["sanity"]["passed"]:
+        return "withheld: step-0 check failed"
+    trained = res.get("step143000")
+    if not isinstance(trained, dict):
+        return "not evaluated (step143000 run " + res.get("step143000_status", "not run") + ")"
+    return "meets" if trained["meets"] else "not met"
+
+
+def amendment5_verdict(models_res, invalid=False):
+    """Cross-size verdict under A5.2 and A5.5.
+
+    H5 is decided on 70M and 160M and must be met in both; 410M is a replication
+    only. A model withheld after a failed step-0 check cannot count as meeting
+    the criterion (A5.2), so it decides "fails" just as "not met" does.
+    """
+    inputs = {}
+    for m in A5_MODELS:
+        res = models_res.get(m, {})
+        s0 = res.get("sanity")
+        trained = res.get("step143000")
+        inputs[m] = dict(
+            step0_n_significant=s0["n_significant"] if s0 else None,
+            step0_n_units=s0["n_units"] if s0 else None,
+            step0_check="passed" if s0 and s0["passed"] else "failed" if s0 else "not run",
+            step143000_n_significant=trained["n_significant"] if isinstance(trained, dict) else None,
+            step143000_n_units=trained["n_units"] if isinstance(trained, dict) else None,
+            outcome=a5_outcome(res))
+    out = [inputs[m]["outcome"] for m in A5_MODELS]
+    missing = [m for m, o in zip(A5_MODELS, out) if o not in ("meets", "not met") and not o.startswith("withheld")]
+    failing = [m for m, o in zip(A5_MODELS, out) if o == "not met" or o.startswith("withheld")]
+    if failing:
+        verdict = "fails"
+        why = ("decided on 70M and 160M, which must both meet the criterion (A5.2, A5.5); not met: "
+               + ", ".join(f"{m} ({inputs[m]['outcome']})" for m in failing))
+    elif missing:
+        verdict, why = "pending", "not yet evaluated: " + ", ".join(missing)
+    else:
+        verdict, why = "holds", "70M and 160M both meet the criterion (A5.2, A5.5)"
+    return dict(verdict=verdict, explanation=why, rule="PREREGISTRATION.md A5.2, A5.5", inputs=inputs,
+                replication_only=["410m"], invalid=invalid)
 
 
 # --- loading ----------------------------------------------------------------------------------------------
@@ -289,11 +347,20 @@ def analyze(root=H5_ROOT, models=MODELS, override=None, today=None):
 
     verdict, why = cross_size_verdict(meets, done_410m, today)
     invalid = bool(override)
-    report["verdict"] = dict(verdict=verdict, explanation=why, meets=meets, invalid=invalid,
-                             done_410m=str(done_410m) if done_410m else None, today=str(today))
-    print(f"\nH5 across sizes: {verdict.upper()} ({why})"
-          f"{'  [INVALID: printed under a sanity override]' if invalid else ''}")
+    report["verdict_a4_5"] = dict(verdict=verdict, explanation=why, meets=meets, invalid=invalid,
+                                  done_410m=str(done_410m) if done_410m else None, today=str(today))
+    report["verdict"] = amendment5_verdict(report["models"], invalid=invalid)
+    tag = "  [INVALID: printed under a sanity override]" if invalid else ""
+    print(f"\nH5 across sizes, A4.5 rule: {verdict.upper()} ({why}){tag}")
+    print(f"H5 across sizes, A5 rule (operative): {report['verdict']['verdict'].upper()} "
+          f"({report['verdict']['explanation']}){tag}")
     return report
+
+
+def per_model_reports(report):
+    """{model: JSON-able record}: the model's results plus the shared settings and verdicts."""
+    shared = {k: v for k, v in report.items() if k != "models"}
+    return {m: dict(shared, model=m, results=res) for m, res in report["models"].items()}
 
 
 def main():
@@ -303,10 +370,13 @@ def main():
     ap.add_argument("--override-sanity", metavar="REASON",
                     help="debugging only: show step143000 results despite a failed step-0 check (logged)")
     args = ap.parse_args()
-    report = analyze(args.root, args.models, args.override_sanity)
+    models = [m for m in MODELS if m in args.models or m in A5_MODELS]
+    report = analyze(args.root, models, args.override_sanity)
     args.root.mkdir(parents=True, exist_ok=True)
-    (args.root / "analysis.json").write_text(json.dumps(report, indent=1))
-    print(f"\nwritten {args.root / 'analysis.json'}")
+    for m, rec in per_model_reports(report).items():
+        path = args.root / f"analysis_{m}.json"
+        path.write_text(json.dumps(rec, indent=1))
+        print(f"written {path}")
 
 
 if __name__ == "__main__":
