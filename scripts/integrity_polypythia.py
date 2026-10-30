@@ -12,7 +12,8 @@ and per repository the number of distinct config.json files across all branches
 and the open discussion titles. For a few matrices (every type at --layers, and
 embed_in), between every pair of checked revisions and seed 0 (standard Pythia,
 local cache) at step143000: the relative Frobenius distance ||A - B||_F / ||B||_F
-and the cosine similarity of the flattened weights, plus each matrix's norm.
+and the cosine similarity of the flattened weights, plus each matrix's norm; and
+the cosine between the step-0 weights of the checked seeds.
 
 Streamed (scripts/streaming.py): each checkpoint is downloaded after a free-disk
 check, hashed, its matrices extracted, and deleted. The extracted matrices (fp16,
@@ -146,6 +147,14 @@ def main():
         print(f"{repo}: rel_frob vs step0, median over non-output-projection matrices: "
               + ", ".join(f"{r} {s['rel_frob'][f'{r}|step0']['median']:.3f}" for r in revs[1:]), flush=True)
         print(f"{repo}: cosine {a}|{b} median {s['cosine'][f'{a}|{b}']['median']:.3f}", flush=True)
+    steps0 = {f"seed{k}": cache / f"{size}-seed{k}" / "step0.npz" for (size, k) in CHECKS}
+    if all(path.exists() for path in steps0.values()):  # are the restarted runs' initialisations distinct?
+        c = compare({lab: dict(np.load(path)) for lab, path in steps0.items()})
+        pair = "|".join(steps0)
+        v = {k: m["cosine"][pair] for k, m in c.items()}
+        report["cross_seed_step0_cosine"] = dict(pair=pair, n=len(v), min=min(v.values()), max=max(v.values()), per_matrix=v)
+        out_path.write_text(json.dumps(report, indent=1))
+        print(f"step0 cosine {pair}: [{min(v.values()):.4f}, {max(v.values()):.4f}] over {len(v)} matrices", flush=True)
     print(f"\nintegrity: {time.time() - t0:.0f}s, {out_path}")
 
 
