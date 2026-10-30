@@ -587,3 +587,40 @@ A4.6 (iii) included both `main` and `step1454000-tokens3048B`, because `main` is
 - **Not checked.** The weights were not compared directly, and which training stage `main` corresponds to was not established.
 
 **A6.4 Note, October 30, 2026.** The A6.1 sentence "cosine ≤ 0.002 on the compared matrices" for the seed-3 and seed-4 step-0 weights was based on 3 of the 19 compared matrices. Over all 19, the cosine ranges from −0.0007 to 0.0013 (`integrity_polypythia.json`, `cross_seed_step0_cosine`).
+
+## Amendment 7 — October 30, 2026
+
+Everything above this line, including Amendments 1 to 6, is unchanged. This amendment records three checks made after the A4.6 results were read: the OLMo step-0 weights, 410M seed 6, and the H5 record files. It changes no analysis, statistic, threshold or outcome, and it does not bear on H1 to H3 or H5.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 6, and `results/exploratory/summary_olmo.json`, in which several step0-tokens0B matrices have bit-identical bulk KS, bulk IPR and excess kurtosis.
+- The outputs of `scripts/olmo_tensor_hashes.py` (`results/exploratory/olmo_tensor_hashes.json`) and of `scripts/integrity_polypythia.py --seeds 6` (`results/exploratory/integrity_polypythia.json`, key `410m/seed6`).
+
+### A7.1 OLMo step-0 weights repeat; the loader does not
+
+`olmo_tensor_hashes.py` read every tensor of all four A4.6 (iii) revisions over HTTP range requests, at the recorded commits, and ran the loader of `olmo_regime.py` unchanged on them.
+- **Loader.** At every revision, every (type, layer) requests its own tensor, `model.layers.<i>.<proj>.weight`; no name is requested twice; and every yielded matrix equals an independent float64 conversion of the tensor served for that name. It is not a loader bug, and `olmo_regime.py` is not rerun.
+- **Step 0, exact copies in the checkpoint.** The raw bytes of q, k and v in layer 0 equal those of layer 14.
+- **Step 0, scaled copies.** On a fixed sketch of 200,000 entry positions, 12 more pairs of matrices are scaled copies (correlation 1.000000, largest residual ≤ 1.4 × 10⁻⁷ of the maximum entry, float32 rounding): o in layers 0 and 14 copy q in layer 11; o in layers 1 and 15 copy q in layer 15; o3 ← q3, o4 ← q1, o7 ← q4, o9 ← q6, o12 ← q9, o13 ← q10. Every fitted scale equals 1/√(2(L+1)) for the o layer L. Two of them (o7 = q4/4, o1 = q15/2) are exact in floating point, which is why their statistics coincided to the last bit.
+- **Count.** At step0 the 112 matrices are 99 distinct matrices up to scale. The A4.6 (iii) step-0 pass counts (112/112 for (a), 111/112 for (a)+(b)) are therefore not counts over independent matrices.
+- **Step 0, partial copies.** Four more pairs share a fraction of their entries exactly, with the same scale pattern: up1 and up15 (97% of sketch positions), down0 and down14 (76%), o2 and q13 (65%), down1 and down15 (34%). Two pairs are correlated with no shared entries: o5 and q2 (0.32), up0 and up14 (0.20).
+- **Bulk-KS ties.** `rmt.mp.ks_vs_mp` evaluates the CDF difference on a fixed 400-point grid, so bulk KS can tie exactly between matrices of one shape. Of the bulk-KS ties at step0, all but one are the copies above; the exception is k in layer 4, which ties with o12 and q9 without being a copy.
+- **Trained checkpoints.** At step727000, step1454000 and `main` no two tensors are identical in raw bytes, and no pair of projection weights is a scaled copy. The correlations above sketch noise (0.51 or less) are all between matrices of one layer (o and vᵀ, downᵀ and up or gate, q and k), and at most 0.01% of sketch positions agree between any such pair. The trained A4.6 (iii) results are unaffected.
+- **Not established.** How the OLMo initialisation produced these copies. They are consistent with random-number streams reused across tensors, but this was not checked against the training code.
+
+### A7.2 410M seed 6 shows no restart between step0, step72000 and step143000
+
+Gate (a) passes for one trained Pythia matrix from step8000 on (A6.2 version 2): attention.dense of 410M seed 6 at step72000. `integrity_polypythia.py` checked seed 6 at step0, step72000 and step143000, at layers 0, 12, 18 and 23, with the same procedure as A6.1.
+- Each file's SHA-256 equals the LFS sha256, and each commit equals the one recorded in `polypythia_full.json`.
+- The median cosine with the run's own step0, over the 17 matrices other than the output projections (embed_in included), is 0.190 at step72000 and 0.168 at step143000. Seeds 3 and 4 gave 0.16 to 0.19 before their restarts and 0.975 to 0.996 after one (A6.1). Step143000 against step72000 is 0.956.
+- Layer-18 attention.dense has cosine 0.029 with its step0 and norm 31.8, against 2.7 at step0.
+- **Recorded as:** no restart between step0 and step143000 that this window can see. A restart before step72000 followed by long training is not excluded. The pass is a property of a trained matrix. Under A6.2, seed 6 is not added to the exclusion.
+- Seed 6's branch `step88000` has no `config.json`; the other 154 branches share one config.
+
+### A7.3 H5 record files
+
+`results/h5/analysis.json` (A5 preamble) is replaced by tracked per-model records, `results/h5/analysis_70m.json` and `analysis_160m.json`, written by `scripts/analyze_h5.py`. That script now always analyses 70M and 160M together. The statistics, tests and thresholds of A4.4 and A4.5 are unchanged, and the 160M unit statistics equal those of the earlier file. Each record has:
+- a `verdict` field that applies A5.2 and A5.5: decided on 70M and 160M, both must meet the criterion, and a model whose step-0 check failed cannot count as meeting it;
+- the A4.5 rule alone, as `verdict_a4_5`.
+
+Recorded values: 70M step-0 check 20 of 36, failed, step143000 withheld; 160M step-0 check 30 of 72, passed; 160M step143000 24 of 72, not met. `verdict`: fails. `verdict_a4_5`: pending, because 70M is withheld.
