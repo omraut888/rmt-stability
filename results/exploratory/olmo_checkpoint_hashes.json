@@ -1,0 +1,290 @@
+{
+ "repo": "allenai/OLMo-1B-0724-hf",
+ "revisions": {
+  "step0-tokens0B": {
+   "commit": "f4198b342c80f0ec85b2d7caedec977124a8ffb8",
+   "recorded_commit": "f4198b342c80f0ec85b2d7caedec977124a8ffb8",
+   "commit_matches_record": true,
+   "last_commit": "2024-06-18T18:58:48+00:00",
+   "files": {
+    ".gitattributes": {
+     "size": 1519,
+     "lfs_sha256": null,
+     "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+    },
+    "config.json": {
+     "size": 609,
+     "lfs_sha256": null,
+     "blob_id": "44a9d711d25bb69161bce576b89cbb3ec3ef4d6c"
+    },
+    "generation_config.json": {
+     "size": 115,
+     "lfs_sha256": null,
+     "blob_id": "87396a6e474a274ae6434e8872ca35ba516d90af"
+    },
+    "model-00001-of-00002.safetensors": {
+     "size": 4707070632,
+     "lfs_sha256": "268543f7f834a7724cf3bf8033e1d26694b85d1348feb4c9a16cd637462d0c3c",
+     "blob_id": null
+    },
+    "model-00002-of-00002.safetensors": {
+     "size": 412090496,
+     "lfs_sha256": "8a229eddb95869c28cae5c41291de57e2b14c4c89259f20d9e324469700c7c52",
+     "blob_id": null
+    },
+    "model.safetensors.index.json": {
+     "size": 9252,
+     "lfs_sha256": null,
+     "blob_id": "84cbda948fad36753c1aa2f138e3fb50c92c82aa"
+    },
+    "special_tokens_map.json": {
+     "size": 65,
+     "lfs_sha256": null,
+     "blob_id": "3e1d70c16f2640555ba8fd31d3ecd1c63425c6a2"
+    },
+    "tokenizer.json": {
+     "size": 2115417,
+     "lfs_sha256": null,
+     "blob_id": "d861718426ec675fc9a629e91c30a3a427ff31bc"
+    },
+    "tokenizer_config.json": {
+     "size": 5372,
+     "lfs_sha256": null,
+     "blob_id": "00797e612182918e8fd07c15fc58321399cce6d8"
+    }
+   }
+  },
+  "step727000-tokens1524B": {
+   "commit": "93927aeb06fcfa5452d34c053aafce5f13e028e2",
+   "recorded_commit": "93927aeb06fcfa5452d34c053aafce5f13e028e2",
+   "commit_matches_record": true,
+   "last_commit": "2024-06-20T12:19:13+00:00",
+   "files": {
+    ".gitattributes": {
+     "size": 1519,
+     "lfs_sha256": null,
+     "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+    },
+    "config.json": {
+     "size": 609,
+     "lfs_sha256": null,
+     "blob_id": "44a9d711d25bb69161bce576b89cbb3ec3ef4d6c"
+    },
+    "generation_config.json": {
+     "size": 115,
+     "lfs_sha256": null,
+     "blob_id": "87396a6e474a274ae6434e8872ca35ba516d90af"
+    },
+    "model-00001-of-00002.safetensors": {
+     "size": 4707070632,
+     "lfs_sha256": "701d11e137f32a4e886e78a49ec0a4d95f6c6f73df2ac51e74add2fb6ff7f42e",
+     "blob_id": null
+    },
+    "model-00002-of-00002.safetensors": {
+     "size": 412090496,
+     "lfs_sha256": "963863b4a7e93a3e920acafd6b9ba97f00549ee5cc1d38b18b1b30b262c4755c",
+     "blob_id": null
+    },
+    "model.safetensors.index.json": {
+     "size": 9252,
+     "lfs_sha256": null,
+     "blob_id": "84cbda948fad36753c1aa2f138e3fb50c92c82aa"
+    },
+    "special_tokens_map.json": {
+     "size": 65,
+     "lfs_sha256": null,
+     "blob_id": "3e1d70c16f2640555ba8fd31d3ecd1c63425c6a2"
+    },
+    "tokenizer.json": {
+     "size": 2115417,
+     "lfs_sha256": null,
+     "blob_id": "d861718426ec675fc9a629e91c30a3a427ff31bc"
+    },
+    "tokenizer_config.json": {
+     "size": 5372,
+     "lfs_sha256": null,
+     "blob_id": "00797e612182918e8fd07c15fc58321399cce6d8"
+    }
+   }
+  },
+  "step1454000-tokens3048B": {
+   "commit": "5154fabb8c1cc6d0e40baec2afb525d4a8671920",
+   "recorded_commit": "5154fabb8c1cc6d0e40baec2afb525d4a8671920",
+   "commit_matches_record": true,
+   "last_commit": "2024-06-21T22:35:02+00:00",
+   "files": {
+    ".gitattributes": {
+     "size": 1519,
+     "lfs_sha256": null,
+     "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+    },
+    "config.json": {
+     "size": 609,
+     "lfs_sha256": null,
+     "blob_id": "44a9d711d25bb69161bce576b89cbb3ec3ef4d6c"
+    },
+    "generation_config.json": {
+     "size": 115,
+     "lfs_sha256": null,
+     "blob_id": "87396a6e474a274ae6434e8872ca35ba516d90af"
+    },
+    "model-00001-of-00002.safetensors": {
+     "size": 4707070632,
+     "lfs_sha256": "7f0a6dc168cc942e2970155751c2e6a3a6bac52103c1026455edcd14ef3c16c3",
+     "blob_id": null
+    },
+    "model-00002-of-00002.safetensors": {
+     "size": 412090496,
+     "lfs_sha256": "862afccee897dfe54758016d04e5ab9a9d1c3dad4853ea9efa18311f1d473734",
+     "blob_id": null
+    },
+    "model.safetensors.index.json": {
+     "size": 9252,
+     "lfs_sha256": null,
+     "blob_id": "84cbda948fad36753c1aa2f138e3fb50c92c82aa"
+    },
+    "special_tokens_map.json": {
+     "size": 65,
+     "lfs_sha256": null,
+     "blob_id": "3e1d70c16f2640555ba8fd31d3ecd1c63425c6a2"
+    },
+    "tokenizer.json": {
+     "size": 2115417,
+     "lfs_sha256": null,
+     "blob_id": "d861718426ec675fc9a629e91c30a3a427ff31bc"
+    },
+    "tokenizer_config.json": {
+     "size": 5372,
+     "lfs_sha256": null,
+     "blob_id": "00797e612182918e8fd07c15fc58321399cce6d8"
+    }
+   }
+  },
+  "main": {
+   "commit": "d7cbab742d80589e714b1a2d7f838dcd21cbe143",
+   "recorded_commit": "d7cbab742d80589e714b1a2d7f838dcd21cbe143",
+   "commit_matches_record": true,
+   "last_commit": "2024-08-05T20:14:39+00:00",
+   "files": {
+    ".gitattributes": {
+     "size": 1519,
+     "lfs_sha256": null,
+     "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+    },
+    "README.md": {
+     "size": 17125,
+     "lfs_sha256": null,
+     "blob_id": "b432dd4c97ea6e268654a700b745a87fafe47105"
+    },
+    "config.json": {
+     "size": 609,
+     "lfs_sha256": null,
+     "blob_id": "44a9d711d25bb69161bce576b89cbb3ec3ef4d6c"
+    },
+    "generation_config.json": {
+     "size": 115,
+     "lfs_sha256": null,
+     "blob_id": "87396a6e474a274ae6434e8872ca35ba516d90af"
+    },
+    "model-00001-of-00002.safetensors": {
+     "size": 4707070632,
+     "lfs_sha256": "0c3e846f50db22b38cd06e3628b0bfe10f814e01217a5ac837dd2aa39ae18121",
+     "blob_id": null
+    },
+    "model-00002-of-00002.safetensors": {
+     "size": 412090496,
+     "lfs_sha256": "0b45bdac8c7291f3b566d201ba39560d7d1696bbe43a6a0b50666c052c5b42a1",
+     "blob_id": null
+    },
+    "model.safetensors.index.json": {
+     "size": 9252,
+     "lfs_sha256": null,
+     "blob_id": "84cbda948fad36753c1aa2f138e3fb50c92c82aa"
+    },
+    "special_tokens_map.json": {
+     "size": 65,
+     "lfs_sha256": null,
+     "blob_id": "3e1d70c16f2640555ba8fd31d3ecd1c63425c6a2"
+    },
+    "tokenizer.json": {
+     "size": 2115417,
+     "lfs_sha256": null,
+     "blob_id": "d861718426ec675fc9a629e91c30a3a427ff31bc"
+    },
+    "tokenizer_config.json": {
+     "size": 5372,
+     "lfs_sha256": null,
+     "blob_id": "00797e612182918e8fd07c15fc58321399cce6d8"
+    }
+   }
+  }
+ },
+ "identical_files": {
+  "step0-tokens0B|step727000-tokens1524B": {
+   ".gitattributes": true,
+   "config.json": true,
+   "generation_config.json": true,
+   "model-00001-of-00002.safetensors": false,
+   "model-00002-of-00002.safetensors": false,
+   "model.safetensors.index.json": true,
+   "special_tokens_map.json": true,
+   "tokenizer.json": true,
+   "tokenizer_config.json": true
+  },
+  "step0-tokens0B|step1454000-tokens3048B": {
+   ".gitattributes": true,
+   "config.json": true,
+   "generation_config.json": true,
+   "model-00001-of-00002.safetensors": false,
+   "model-00002-of-00002.safetensors": false,
+   "model.safetensors.index.json": true,
+   "special_tokens_map.json": true,
+   "tokenizer.json": true,
+   "tokenizer_config.json": true
+  },
+  "step0-tokens0B|main": {
+   ".gitattributes": true,
+   "config.json": true,
+   "generation_config.json": true,
+   "model-00001-of-00002.safetensors": false,
+   "model-00002-of-00002.safetensors": false,
+   "model.safetensors.index.json": true,
+   "special_tokens_map.json": true,
+   "tokenizer.json": true,
+   "tokenizer_config.json": true
+  },
+  "step727000-tokens1524B|step1454000-tokens3048B": {
+   ".gitattributes": true,
+   "config.json": true,
+   "generation_config.json": true,
+   "model-00001-of-00002.safetensors": false,
+   "model-00002-of-00002.safetensors": false,
+   "model.safetensors.index.json": true,
+   "special_tokens_map.json": true,
+   "tokenizer.json": true,
+   "tokenizer_config.json": true
+  },
+  "step727000-tokens1524B|main": {
+   ".gitattributes": true,
+   "config.json": true,
+   "generation_config.json": true,
+   "model-00001-of-00002.safetensors": false,
+   "model-00002-of-00002.safetensors": false,
+   "model.safetensors.index.json": true,
+   "special_tokens_map.json": true,
+   "tokenizer.json": true,
+   "tokenizer_config.json": true
+  },
+  "step1454000-tokens3048B|main": {
+   ".gitattributes": true,
+   "config.json": true,
+   "generation_config.json": true,
+   "model-00001-of-00002.safetensors": false,
+   "model-00002-of-00002.safetensors": false,
+   "model.safetensors.index.json": true,
+   "special_tokens_map.json": true,
+   "tokenizer.json": true,
+   "tokenizer_config.json": true
+  }
+ }
+}
