@@ -37,10 +37,13 @@ from polypythia_regime import FILES, TorchState
 from streaming import streamed
 
 OUT_DIR = Path(__file__).resolve().parents[1] / "results" / "exploratory"
-CHECKS = {  # (size, seed): revisions; the claimed restart lies between the middle two
+CHECKS = {  # (size, seed): revisions; for seeds 4 and 3 the claimed restart lies between the middle two
     ("410m", 4): ["step0", "step72000", "step122000", "step123000", "step143000"],
     ("410m", 3): ["step0", "step72000", "step75000", "step76000", "step143000"],
+    # no restart claimed; checked because attention.dense layer 18 passes gate (a) at step72000
+    ("410m", 6): ["step0", "step72000", "step143000"],
 }
+CROSS_SEED = [("410m", 4), ("410m", 3)]  # the two restarted runs whose initialisations are compared (A6.4)
 LAYERS = [0, 12, 23]
 REFERENCE = "seed0/step143000"
 OUTPUT_PROJ = ("attention.dense", "mlp.dense_4h_to_h")  # small at init, so distances relative to step0 run large
@@ -87,12 +90,18 @@ def summarize(cmp):
 
 def repo_metadata(api, repo, revs):
     branches = {b.name: b.target_commit for b in api.list_repo_refs(repo).branches}
-    configs = {}
+    configs, no_config = {}, []
     for name in branches:
-        with streamed(repo, name, ["config.json"]) as (folder, _):
-            configs.setdefault(json.dumps(json.loads((folder / "config.json").read_text()), sort_keys=True), []).append(name)
+        try:
+            with streamed(repo, name, ["config.json"]) as (folder, _):
+                configs.setdefault(json.dumps(json.loads((folder / "config.json").read_text()), sort_keys=True),
+                                   []).append(name)
+        except FileNotFoundError:  # a branch without config.json is recorded, not fatal
+            no_config.append(name)
     return dict(n_branches=len(branches), n_distinct_configs=len(configs),
                 config_branch_counts=sorted(len(v) for v in configs.values()),
+                branches_without_config=sorted(no_config, key=lambda b: int(b.removeprefix("step"))
+                                               if b.removeprefix("step").isdigit() else -1),
                 last_commit={r: api.list_repo_commits(repo, revision=r)[0].created_at.isoformat() for r in revs},
                 discussions=[dict(num=d.num, status=d.status, created=d.created_at.isoformat(), title=d.title,
                                   pull_request=d.is_pull_request) for d in api.get_repo_discussions(repo)])
@@ -109,13 +118,16 @@ def main():
     full_path = args.out_dir / "polypythia_full.json"
     recorded = json.loads(full_path.read_text()) if full_path.exists() else {}
     api, t0 = HfApi(), time.time()
-    report["settings"] = dict(layers=args.layers, reference="EleutherAI/pythia-<size>@step143000 (local cache)",
+    # layers can differ between entries (seed 6 adds the layer whose gate (a) passed); each entry records its own
+    report["settings"] = dict(report.get("settings", {}), reference="EleutherAI/pythia-<size>@step143000 (local cache)",
                               rel_frob="||A - B||_F / ||B||_F, key 'A|B'", output_proj=list(OUTPUT_PROJ))
+    report["settings"].setdefault("layers", args.layers)
     for (size, seed), revs in CHECKS.items():
         if seed not in args.seeds:
             continue
         repo, key = f"EleutherAI/pythia-{size}-seed{seed}", f"{size}/seed{seed}"
         entry = report.setdefault(key, dict(repo=repo, files={}))
+        entry["layers"] = args.layers
         (cache / f"{size}-seed{seed}").mkdir(parents=True, exist_ok=True)
         for rev in revs:
             npz = cache / f"{size}-seed{seed}" / f"{rev}.npz"
@@ -143,11 +155,14 @@ def main():
         entry["summary"] = summarize(entry["matrices"])
         out_path.write_text(json.dumps(report, indent=1))
         s = entry["summary"]["other"]
-        a, b = revs[2], revs[3]
         print(f"{repo}: rel_frob vs step0, median over non-output-projection matrices: "
               + ", ".join(f"{r} {s['rel_frob'][f'{r}|step0']['median']:.3f}" for r in revs[1:]), flush=True)
-        print(f"{repo}: cosine {a}|{b} median {s['cosine'][f'{a}|{b}']['median']:.3f}", flush=True)
-    steps0 = {f"seed{k}": cache / f"{size}-seed{k}" / "step0.npz" for (size, k) in CHECKS}
+        print(f"{repo}: cosine vs step0, median over non-output-projection matrices: "
+              + ", ".join(f"{r} {s['cosine'][f'{r}|step0']['median']:.3f}" for r in revs[1:]), flush=True)
+        if len(revs) >= 4:
+            a, b = revs[2], revs[3]
+            print(f"{repo}: cosine {a}|{b} median {s['cosine'][f'{a}|{b}']['median']:.3f}", flush=True)
+    steps0 = {f"seed{k}": cache / f"{size}-seed{k}" / "step0.npz" for (size, k) in CROSS_SEED}
     if all(path.exists() for path in steps0.values()):  # are the restarted runs' initialisations distinct?
         c = compare({lab: dict(np.load(path)) for lab, path in steps0.items()})
         pair = "|".join(steps0)
