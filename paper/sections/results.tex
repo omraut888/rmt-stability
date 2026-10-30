@@ -102,10 +102,17 @@
   \src{results/exploratory/summary_polypythia_excl_restarts.json}:
   step 0: 324/324, 648/648, 1296/1296; step 1000: 102/324, 191/648, 596/1296;
   step 8000 and 36000: 0 for every size; step 72000: 0, 0, \textbf{1}/1296; step 143000: 0/324, 0/648, 0/1008.
-  \item \TODO{not in PREREGISTRATION}: the one pass is 410M seed 6, attention output, step 72000
-  (min bulk KS 0.0062 vs threshold 0.00714; it fails (b), so (a)+(b) is still 0). It is in
-  \texttt{summary\_polypythia.json} but not mentioned in A6; seed 6 was not checked for a restart (A6.1).
-  Report it.
+  \item \textbf{The one pass}: 410M seed 6, attention output layer 18, step 72000: bulk KS 0.0062 against
+  0.00714; it fails (b), so (a)+(b) is still 0 \src{results/exploratory/summary_polypythia_excl_restarts.json}
+  (\texttt{410m.attention.dense.step72000}: \texttt{per\_seed.seed6.pass\_a} = 1, \texttt{bulk\_ks.min} = 0.0062). Layer,
+  $r$ and the neighbouring checkpoints' values are only in the untracked \texttt{polypythia\_full.json}; do not cite them.
+  \item \textbf{Not a restart} \src{results/exploratory/integrity_polypythia.json} (\texttt{410m/seed6}; step 0,
+  72000, 143000; layers 0, 12, 18, 23): files match their LFS hashes; median cosine with own step 0 is 0.190
+  (step 72000) and 0.168 (step 143000), as for seeds 3 and 4 before their restarts (0.16--0.19), against
+  0.975--0.996 after one; step 143000 vs 72000 0.956. Attention output L18 itself: cosine 0.029 with step 0,
+  norm 31.8 against 2.7 at init. A restart before step 72000 followed by long training is not excluded
+  by this window. Also recorded: branch \texttt{step88000} of seed 6 has no \texttt{config.json}
+  (\texttt{metadata.branches\_without\_config}).
   \item \textbf{Version 1} \src{results/exploratory/summary_polypythia.json}: identical except 410M step
   143000, 34/1296 pass (a), all from seed 4, post-restart (A6.2: a property of a checkpoint $\sim$20k steps
   after a restart, not of a seed). Seed 3 step 143000: 0/144.
@@ -116,11 +123,12 @@
   pass (a)+(b); step 727000 and step 1454000: 0/112 pass (a); bulk KS / threshold 6.47--76.5 and
   5.11--77.5. \texttt{main} equals step 1454000 on every statistic and is reported as one result (A6.3,
   \src{results/exploratory/olmo_checkpoint_hashes.json}).
-  \item \TODO{inconsistency to resolve before citing OLMo step 0}: in \texttt{summary\_olmo.json} several
-  step-0 matrices have bit-identical bulk KS, bulk IPR and excess kurtosis: q, k, v of layer 0 equal those
-  of layer 14; q L4 = o L7; q L15 = o L1. No such repeats in Pythia or at trained OLMo checkpoints. Either the
-  OLMo init reuses random streams across layers, or the loader maps two layers to one tensor. Check
-  against the weights; if real, the step-0 count is over fewer than 112 distinct matrices.
+  \item \textbf{OLMo step 0 repeats weights} (A7.1) \src{results/exploratory/olmo_tensor_hashes.json}: the
+  checkpoint, not the loader. q, k, v of layer 0 are byte-identical to layer 14; 12 o/q pairs are scaled copies
+  (scale $1/\sqrt{2(L+1)}$ for o layer $L$); 99 distinct matrices up to scale of 112. So write ``all 112 step-0
+  matrices pass (a), 99 of them distinct'', not 112 independent passes. Four more pairs are partial copies.
+  Trained checkpoints have no copies (same file, \texttt{scaled\_copies}). Pythia shows no repeats
+  (no tied statistics in the trajectory summaries).
 \end{scaffold}
 
 \subsection{H5: bulk orientation does not carry function beyond matched noise}

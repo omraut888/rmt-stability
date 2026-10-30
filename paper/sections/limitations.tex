@@ -13,10 +13,11 @@
   result is withheld; 410M not run (A5.5). One eval set (wikitext-103 test, 200 $\times$ 512 tokens);
   perplexity is a narrow notion of importance (\S6).
   \item \textbf{A/A}: bounds direction and rough size, not calibration (A5.3 limits).
-  \item \textbf{Integrity checks are partial}: restarts checked only for 410M seeds 3 and 4, at layers
-  0, 12, 23 (A6.1); other seeds were not checked, including 410M seed 6, whose step 72000 has the one
-  trained gate-(a) pass. OLMo weights for \texttt{main} vs step 1454000 not compared directly (A6.3).
-  OLMo step-0 repeated statistics not yet explained (\S\ref{sec:res-replication}).
+  \item \textbf{Integrity checks are partial}: restarts checked only for 410M seeds 3 and 4 (layers 0, 12,
+  23; A6.1) and 410M seed 6 (step 0, 72000, 143000; layers 0, 12, 18, 23), whose step 72000 has the one
+  trained gate-(a) pass; no restart in seed 6's window. Other sizes and seeds were not checked. OLMo weights for \texttt{main} vs step 1454000 not compared directly (A6.3).
+  OLMo step-0 weights repeat in the checkpoint (99 distinct of 112 up to scale, A7.1); how the initialisation
+  produced the copies was not checked against the training code.
   \item \textbf{Decisions made after seeing data} are labelled: the A1.3 fallback trigger was committed
   after Stage 1b; A2--A6 analyses are exploratory unless stated.
   \item \textbf{Step-0 gate at 70M}: 2 failures, P($\ge$2) = 0.050 under the nominal rate, unexplained (A3.1).
