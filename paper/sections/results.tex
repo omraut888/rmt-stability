@@ -43,7 +43,7 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
-  \caption{\TODO{caption, lead with the finding:} the bulk leaves MP within the first thousand steps.
+  \caption{\TODO{caption, lead with the finding:} a majority of matrices leave MP by step 1000 (0.7\% of training) and all by step 8000 (5.6\%).
   Median (IQR) bulk KS over threshold vs step, per model. Script \texttt{scripts/figures/regime\_trajectory.py}.}
   \label{fig:trajectory}
 \end{figure}
@@ -64,16 +64,22 @@
   \item \textbf{Best-case $\sigma$} (A4.1): 0 of 504 pass. Smallest best-case KS / threshold: 1.83 (70M),
   2.28 (160M), 1.09 (410M) \src{results/stage1/summary_best_mp_fit.json}. No single noise level makes the
   bulk MP-like. (Fig.~\ref{fig:gate}b.)
-  \item \TODO{check}: the optimum sits on the grid's lower edge ($\sigma/\hat\sigma=0.25$) for 5 of 504
-  (70M K 1; 160M Q 1, K 1, V 2; 410M none). For those the reported minimum is an upper bound; it does
-  not change ``0 pass'' only if KS keeps rising below 0.25. Same file, \texttt{sigma\_ratio}.
+  \item \textbf{Search boundary}: the optimum is on the grid's lower bound ($\sigma/\hat\sigma=0.25$ exactly) for
+  5 of 504 (70M K 1; 160M Q 1, K 1, V 2; 410M none) \src{results/stage1/summary_best_mp_fit.json}
+  (\texttt{sigma\_ratio}). Only for these can a lower KS lie outside the search, so their best-case KS is an
+  upper bound and ``0 of 504'' is not established for them below 0.25. Their best-case KS / threshold is
+  5.24 (70M K L4, step 143000), 7.88 (160M Q L10, step 72000), 5.54, 5.36, 6.39 (160M K L4, V L8, V L9,
+  step 143000), with only 201--293 of 512 or 768 values left in the bulk at that $\sigma$; far from 1, but not
+  bounded. A looser count, $\sigma/\hat\sigma\le0.26$, gives 22 of 504; the other 17 are
+  interior minima (0.2507--0.2600) and are not at the boundary. Report 5.
   \item \textbf{When it happens} (A3.1; Fig.~\ref{fig:trajectory}): no matrix fails (a) at step 0;
   at step 1000 (0.7\% of training) 27/36, 52/72, 81/144 fail; from step 8000 every matrix of every
   model fails \src{results/stage1/summary_trajectory_70m.json}, \src{results/stage1/summary_trajectory_160m.json},
   \src{results/stage1/summary_trajectory_410m.json}. V and MLP up lag (first majority at step 8000 in
   160M and 410M).
-  \item \TODO{wording}: the request framed this as ``within the first $\sim$1\%''. Supported:
-  a majority fails by 0.7\%. Not supported: ``all'' by 1\%; that holds from step 8000 (5.6\%).
+  \item Timing, in these words: a majority of matrices fail (a) by step 1000 (0.7\% of training) and all but 1 of 9792 from step 8000 (5.6\%) across 3 sizes and 10 seeds
+  (\S\ref{sec:res-replication}; \src{results/exploratory/summary_polypythia_excl_restarts.json} with the seed-0
+  trajectory summaries above).
 \end{scaffold}
 
 \subsection{The regime failure replicates across seeds and in OLMo}
@@ -105,7 +111,8 @@
   after a restart, not of a seed). Seed 3 step 143000: 0/144.
   \item \textbf{Combined}: from step 8000 on, 1 of 9792 Pythia matrix-checkpoints passes (a), seeds 0--9,
   version 2 (sum over the two files above and the seed-0 trajectory summaries).
-  \item \textbf{OLMo-1B-0724} \src{results/exploratory/summary_olmo.json}: step 0 112/112 pass (a), 111/112
+  \item \textbf{OLMo-1B-0724}\footnote{Model card: \url{https://huggingface.co/allenai/OLMo-1B-0724-hf}.}
+  \src{results/exploratory/summary_olmo.json}: step 0 112/112 pass (a), 111/112
   pass (a)+(b); step 727000 and step 1454000: 0/112 pass (a); bulk KS / threshold 6.47--76.5 and
   5.11--77.5. \texttt{main} equals step 1454000 on every statistic and is reported as one result (A6.3,
   \src{results/exploratory/olmo_checkpoint_hashes.json}).
@@ -131,15 +138,16 @@
 \end{figure}
 
 \begin{scaffold}
-  \item \textbf{Confirmatory outcome} (A5.1, A5.2): 160M step-0 sanity passed, 30/72 significant;
+  \item \textbf{Confirmatory outcome} (A5.1, A5.2) \src{results/h5/analysis_70m.json},
+  \src{results/h5/analysis_160m.json}: 160M step-0 sanity passed, 30/72 significant;
   160M H5 \textbf{not met}, 24/72 significant at BH $q=0.01$, needs 36; 70M step-0 sanity
   \textbf{failed}, 20/36, so 70M step 143000 is withheld. 410M demoted to descriptive replication,
   not run (A5.5). \textbf{H5 fails} whatever a 70M debug finds.
-  \item \TODO{sources}: 30/72 and 24/72 are in \texttt{results/h5/analysis.json}, which exists locally
-  but is gitignored (it matches \texttt{draw\_level.json} on every unit's mean $D$ to $10^{-15}$).
-  20/36 (70M) is in no file: \texttt{analysis.json} was overwritten by a 160M-only run (A5 preamble).
-  Its \texttt{verdict} field still reads ``pending''. Commit an analysis file with both models, or cite
-  PREREGISTRATION A5.1 for these three counts.
+  \item Counts in \texttt{results.sanity.n\_significant} and \texttt{results.step143000.n\_significant}; the
+  cross-size verdict (A5 rule) is \texttt{verdict.verdict} = ``fails'', with both models' step-0 counts in
+  \texttt{verdict.inputs}. The A4.5 rule alone (\texttt{verdict\_a4\_5}) reads ``pending'', because 70M is
+  withheld; say that A5.2 is what settles it. The 160M unit statistics match \texttt{draw\_level.json}
+  on every unit's mean $D$.
   \item \textbf{Draw-level description} (A5.4) \src{results/h5/draw_level.json}, 160M step 143000:
   $t_u$ median $-1.21$ (range $-38.0$ to 123.1); all three $d_{u,j}>0$ in 20/72 units (0.278);
   15/72 (0.208) above the step-0 95th percentile of $t_u$ (3.39). Step-0 reference: 160M median

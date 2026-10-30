@@ -42,13 +42,12 @@
     power-law (31/90, 39/90 at fixed $r$) \src{results/synthetic/validate_resampled_null_fixed_r.json}.
     \item \emph{The regime finding} (\S\ref{sec:res-regime}, \S\ref{sec:res-replication}):
     0 of 504 trained matrix-checkpoints pass gate (a) even under the best-case $\sigma$
-    \src{results/stage1/summary_best_mp_fit.json}; a majority fails at step 1000 and all but 1 of 9792
-    fail from step 8000, across 3 Pythia sizes and 10 seeds
+    \src{results/stage1/summary_best_mp_fit.json}; a majority of matrices fail (a) by step 1000 (0.7\% of training) and all but 1 of 9792 from step 8000 (5.6\%), across 3 Pythia sizes and 10 seeds
     \src{results/exploratory/summary_polypythia_excl_restarts.json}; OLMo-1B: 0 of 112 at each trained
     checkpoint \src{results/exploratory/summary_olmo.json}.
     \item \emph{H5, pre-registered and negative} (\S\ref{sec:res-h5}): 24 of 72 units at 160M, against
-    36 needed. \TODO{source: \texttt{results/h5/analysis.json} is not committed (gitignored); commit it,
-    or cite PREREGISTRATION A5.1.} Attention output is the exploratory exception: 9 of 12 units have
+    36 needed; 70M's step-0 check failed (20/36), so H5 fails under A5.2 \src{results/h5/analysis_160m.json},
+    \src{results/h5/analysis_70m.json} (\texttt{verdict}). Attention output is the exploratory exception: 9 of 12 units have
     $D>0$ in all three draws \src{results/h5/draw_level.json}.
     \item \emph{A/A diagnostic} (\S\ref{sec:res-aa}): the window bootstrap rejects 35--41\% of
     same-intervention A/A comparisons at $p\le0.01$ \src{results/h5/aa_diagnostic.json}.

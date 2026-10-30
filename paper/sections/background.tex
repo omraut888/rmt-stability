@@ -12,9 +12,8 @@
   \item \textbf{BBP transition} \citep{baik2005phase,benaych2012singular}: outliers above the
   threshold $\beta^{1/4}$ (0.707 at $\beta=1/4$, \src{results/synthetic/synthetic_validation.json},
   key \texttt{T2.bbp\_threshold}); the inverted map gives $\hat x$ and the predicted overlap $c^2(\hat x)$.
-  \item \textbf{Noise level} $\hat\sigma$ from the median singular value \citep{gavish2014optimal,gavish2017optimal}.
-  \TODO{PREREGISTRATION cites Gavish \& Donoho (2017) for this; the median-based estimator is
-  introduced in their 2014 hard-threshold paper. Decide which to cite.}
+  \item \textbf{Noise level} $\hat\sigma$ from the median singular value \citep{gavish2014optimal};
+  shrinkage conventions from \citet{gavish2017optimal}.
   \item \textbf{Two checkpoints of one run share noise.} Define $\rho$ as the entrywise correlation
   of the two noise matrices. Under iid noise, the windowed overlap of a bulk direction has
   floor $(2w+1)/m$; correlated noise raises it with no signal present. This is the trap

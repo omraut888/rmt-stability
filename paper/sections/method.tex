@@ -27,7 +27,9 @@
   0 values above TW99.
   \item \textbf{Gate (a), bulk fit}: KS of the sub-TW99 bulk to MP($\beta$) $\le$ the shape threshold.
   \textbf{(b), delocalised bulk vector}: $\max(m\sum u^4, n\sum v^4)$ of the largest bulk
-  singular pair $\le$ threshold (about 3 when delocalised; one-sided).
+  singular pair $\le$ threshold (about 3 when delocalised; one-sided). It targets a bulk vector because top
+  singular vectors can be legitimately localised in trained transformers, given outlier features and massive
+  activations \citep{dettmers2022llmint8,sun2024massive}.
   \textbf{(c), matched-noise calibration}: Gaussian-null coverage $\ge82/90$ on noise resampled iid
   from the type's residual entries (A1.5).
   \item \textbf{Thresholds}: 99th percentile under Gaussian noise plus the 6 spikes, 1000 matrices per
