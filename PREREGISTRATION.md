@@ -585,3 +585,5 @@ A4.6 (iii) included both `main` and `step1454000-tokens3048B`, because `main` is
 - **The statistics do not.** Across all 112 matrices, bulk KS is identical, bulk IPR and excess kurtosis agree to within 4 × 10⁻⁷ relative, and r and both gate flags are identical.
 - **What follows.** At the precision of the regime statistics, the two checkpoints are the same weights. The pair does not separate annealing from pre-training, and A4.6 (iii) makes no statement about annealing. `main` and step1454000 are reported as one result.
 - **Not checked.** The weights were not compared directly, and which training stage `main` corresponds to was not established.
+
+**A6.4 Note, October 30, 2026.** The A6.1 sentence "cosine ≤ 0.002 on the compared matrices" for the seed-3 and seed-4 step-0 weights was based on 3 of the 19 compared matrices. Over all 19, the cosine ranges from −0.0007 to 0.0013 (`integrity_polypythia.json`, `cross_seed_step0_cosine`).
