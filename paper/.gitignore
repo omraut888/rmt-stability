@@ -1,0 +1,11 @@
+# LaTeX build outputs (latexmk -pdf main.tex)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.run.xml
+main.pdf

@@ -1,0 +1,89 @@
+\documentclass{article}
+
+% NeurIPS 2026 style (vendored from the official Formatting_Instructions_For_NeurIPS_2026.zip),
+% preprint mode: non-anonymous, "Preprint" footer, no line numbers.
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{comment}
+
+\graphicspath{{figures/}}
+
+% ---------------------------------------------------------------------------
+% Scaffold macros. The section files are outlines, not prose: each holds a
+% `scaffold` list of what the section must say, with the exact numbers and the
+% committed results JSON each one comes from. Set \scaffoldfalse to hide them.
+% ---------------------------------------------------------------------------
+\newif\ifscaffold
+\scaffoldtrue
+\ifscaffold
+  \newenvironment{scaffold}%
+    {\par\small\color{black!70}\begin{itemize}\setlength\itemsep{1pt}}%
+    {\end{itemize}\par}
+\else
+  \excludecomment{scaffold}
+\fi
+% source of a number: a committed results JSON (path relative to the repo root)
+\DeclareUrlCommand\src{\def\UrlFont{\scriptsize\ttfamily\color{black!55}}}
+\newcommand{\TODO}[1]{\textcolor{red!70!black}{\textbf{TODO:} #1}}
+% figure placeholder for figures not built yet
+\newcommand{\placeholderfig}[2]{\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\small\color{black!60}#1}}}
+
+\title{\TODO{title}\\
+  {\normalsize\color{black!60}working: Signal or Sample Noise? Testing Transformer Weight
+  Spectra Against Calibrated Random-Matrix Nulls}}
+
+\author{%
+  Om Raut\\
+  Northeastern University\\
+  \texttt{raut.om@northeastern.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\begin{scaffold}
+  \item \TODO{abstract, written last.} One sentence per story element, in this order:
+  (1) the correlated-noise trap; (2) the calibration domain of the nulls; (3) the regime
+  finding; (4) H5 pre-registered and negative, attention output exploratory;
+  (5) A/A diagnostic; (6) amendments and checkpoint integrity.
+  \item Headline numbers allowed in the abstract (each is sourced in its section):
+  0 of 504 trained Pythia matrix-checkpoints (seed 0, step 72000 and 143000) pass gate (a)
+  even at the best-case $\sigma$; from step 8000 on, 1 of 9792 Pythia matrix-checkpoints
+  passes (a) across 3 sizes and 10 seeds (post-restart checkpoints excluded), and OLMo-1B
+  passes 0 of 112 at each trained checkpoint; H5 met in 24 of 72 units (needs 36); A/A
+  unadjusted rate 0.35--0.41 against a nominal 0.01.
+  \item \TODO{wording: ``within the first $\sim$1\% of training'' is only partly supported.
+  At step 1000 (0.7\% of training) a majority fails (a) for every size, but not all:
+  seed 0 fails 27/36, 52/72, 81/144; seeds 1--9 fail 222/324, 457/648, 700/1296 (54\%).
+  ``All'' holds from step 8000 (5.6\%).}
+\end{scaffold}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/method}
+\input{sections/validation}
+\input{sections/results}
+\input{sections/related_work}
+\input{sections/discussion}
+\input{sections/limitations}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}
