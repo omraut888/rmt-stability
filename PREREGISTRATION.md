@@ -537,3 +537,51 @@ Step0 is a reference for the same statistic, not a null. Matched noise at step0 
 ### A5.5 410M
 
 410M is deferred until the A5.3 diagnostic is done. It will then be run only as a descriptive replication, or not at all. Under either choice it is not part of the kill rule. That decision, and the reason for it, will be recorded in a later amendment before any 410M evaluation.
+
+## Amendment 6 — October 30, 2026
+
+Everything above this line, including Amendments 1 to 5, is unchanged. This amendment records two problems with checkpoints used in A4.6 (ii) and (iii), found after their results were read, and fixes how the affected results are reported. It changes no analysis, no statistic and no threshold, and it does not bear on H1 to H3 or H5.
+
+**What had been read when this was written.**
+- The A4.6 outputs: `results/exploratory/trap_real_data.json`, `summary_polypythia.json`, `summary_olmo.json`, and the per-matrix records `polypythia_full.json` and `olmo_full.json`.
+- Hugging Face discussion #2 on `EleutherAI/pythia-410m-seed3` and `EleutherAI/pythia-410m-seed4`, opened October 25, 2026 by a third party: "pythia-410m-seed3 / seed4: weights are reset to their own step0 initialization mid-training (step75000→76000 and step122000→123000)". Its code was not run.
+- The output of `scripts/integrity_polypythia.py` (`results/exploratory/integrity_polypythia.json`), and Hugging Face metadata for `allenai/OLMo-1B-0724-hf`.
+
+### A6.1 PolyPythia 410M seeds 3 and 4 restart from their own step-0 weights
+
+The claim comes from discussion #2. It was checked independently with `scripts/integrity_polypythia.py`. For seed 3 the script streamed step0, step72000, step75000, step76000 and step143000; for seed 4 it streamed step0, step72000, step122000, step123000 and step143000. It compared Q, K, V, attention.dense, mlp.dense_h_to_4h and mlp.dense_4h_to_h at layers 0, 12 and 23, and embed_in.
+
+**The files are intact.** For all ten checkpoints, the SHA-256 of `pytorch_model.bin` equals the LFS sha256 Hugging Face lists. Every commit used in A4.6 (ii) equals the one recorded in `polypythia_full.json`. Each repository has 155 branches with one identical `config.json`. The seed-3 and seed-4 step-0 weights are distinct (cosine ≤ 0.002 on the compared matrices).
+
+**The weights restart.** Medians over the 13 matrices other than the output projections (range in brackets):
+
+| run | cosine(after, own step0) | cosine(after, before) | cosine(before, own step0) |
+|---|---|---|---|
+| seed 3, step75000 → step76000 | 0.975 [0.93, 0.99] | 0.19 [0.06, 0.55] | 0.19 [0.05, 0.55] |
+| seed 4, step122000 → step123000 | 0.996 [0.98, 1.00] | 0.16 [0.05, 0.53] | 0.16 [0.04, 0.52] |
+
+The output projections (attention.dense, mlp.dense_4h_to_h) show the same pattern. Their norms fall back to near their step-0 values at the restart (layer-12 attention.dense: seed 3 from 27.4 to 4.1, seed 4 from 24.1 to 2.7; 2.7 at step0). The checkpoint after each restart is close to the run's own step0, and no closer to the checkpoint before it than step0 is.
+
+This is recorded as follows: seed 3 restarted from its own step-0 weights between step75000 and step76000, and seed 4 between step122000 and step123000. Two things the check cannot tell apart:
+- whether the restart was from step0 itself or from a very early checkpoint;
+- whether training data order and learning rate continued from the pre-restart step.
+
+The checkpoints after each restart, up to step143000, continue from the restarted weights. Seed 4 step143000 has cosine 0.93 [0.83, 0.98] with its own step0, against 0.18 [0.08, 0.56] with its step72000. Seed 3 step143000 has 0.54 [0.36, 0.88] with its own step0.
+
+**Affected A4.6 (ii) checkpoints.** Among the six A4.6 checkpoints, only step143000 of 410M seed 3 and of 410M seed 4 come after a restart. Their step0, 1000, 8000, 36000 and 72000 checkpoints come before it. No other size or seed was checked for a restart. The discussion's claim that no other run shows one was not verified.
+
+### A6.2 Reporting rule for A4.6 (ii)
+
+- **Two versions.** Every PolyPythia summary is reported twice:
+  1. with all checkpoints, as in `summary_polypythia.json`;
+  2. with the post-restart checkpoints excluded: 410M seed 3 step143000 and 410M seed 4 step143000.
+- **How version 2 is computed.** It comes from the existing per-matrix records, with no new download and no change to any statistic or threshold. A checkpoint of another size or seed is added to the exclusion only if `integrity_polypythia.py` verifies a restart in it, and only through a later amendment.
+- **Post-restart checkpoints.** They are discussed separately, as descriptive observations only. They are not counted for or against replication of the gate failure across seeds. For example, 34 of 144 matrices pass gate (a) at 410M seed 4 step143000. This is a property of a checkpoint about 20,000 steps after a restart, not of a seed.
+
+### A6.3 OLMo `main` and step1454000 do not separate annealing from pre-training
+
+A4.6 (iii) included both `main` and `step1454000-tokens3048B`, because `main` is not byte-identical to the last step branch and could separate the final annealing stage from pre-training.
+- **The files differ.** The two have different commits (`d7cbab7…`, committed 2024-08-05; `5154fab…`, committed 2024-06-21), and both safetensors shards have different LFS hashes at equal sizes.
+- **The statistics do not.** Across all 112 matrices, bulk KS is identical, bulk IPR and excess kurtosis agree to within 4 × 10⁻⁷ relative, and r and both gate flags are identical.
+- **What follows.** At the precision of the regime statistics, the two checkpoints are the same weights. The pair does not separate annealing from pre-training, and A4.6 (iii) makes no statement about annealing. `main` and step1454000 are reported as one result.
+- **Not checked.** The weights were not compared directly, and which training stage `main` corresponds to was not established.
