@@ -23,6 +23,8 @@ results/exploratory/*
 !results/exploratory/trap_real_data.json
 !results/exploratory/summary_*.json
 !results/exploratory/integrity_polypythia.json
+!results/exploratory/summary_polypythia_excl_restarts.json
+!results/exploratory/olmo_checkpoint_hashes.json
 
 # macOS
 .DS_Store

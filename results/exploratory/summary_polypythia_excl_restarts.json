@@ -1,0 +1,8945 @@
+{
+ "thresholds": "results/synthetic/regime_thresholds*.json",
+ "excluded": [
+  "410m/seed3/step143000",
+  "410m/seed4/step143000"
+ ],
+ "rule": "PREREGISTRATION.md A6.2",
+ "n_checkpoints": 160,
+ "summary": {
+  "70m": {
+   "Q": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 6,
+       "pass_b": 5,
+       "pass_ab": 5,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.005479180986694754,
+      "min": 0.0037189000569893826,
+      "max": 0.010458274194619754
+     },
+     "bulk_ipr": {
+      "median": 3.0955225658250725,
+      "min": 2.7382903939976604,
+      "max": 3.85120491736122
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": -0.001864214380417284,
+      "min": -0.025180587230000384,
+      "max": 0.018738484705285607
+     },
+     "pass_a": 54,
+     "pass_b": 53,
+     "pass_ab": 53,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.02334734573993824,
+      "min": 0.012952564595500204,
+      "max": 0.05232959608870014
+     },
+     "bulk_ipr": {
+      "median": 3.2758845117434285,
+      "min": 2.934290870089239,
+      "max": 4.3973659310369655
+     },
+     "r_tw99": {
+      "median": 18.0,
+      "min": 10.0,
+      "max": 42.0
+     },
+     "excess_kurtosis": {
+      "median": 0.10141784903302797,
+      "min": -0.0029287237355748452,
+      "max": 0.31014582410126934
+     },
+     "pass_a": 0,
+     "pass_b": 45,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.09216615148424734,
+      "min": 0.05883184449366807,
+      "max": 0.16658195555899136
+     },
+     "bulk_ipr": {
+      "median": 3.6613769103993024,
+      "min": 3.0581127113849083,
+      "max": 5.11394351875959
+     },
+     "r_tw99": {
+      "median": 71.0,
+      "min": 44.0,
+      "max": 114.0
+     },
+     "excess_kurtosis": {
+      "median": 0.6743758040586243,
+      "min": 0.3980919500497295,
+      "max": 1.4134546051125678
+     },
+     "pass_a": 0,
+     "pass_b": 28,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.12019160112498833,
+      "min": 0.07561283150694093,
+      "max": 0.2156503105369179
+     },
+     "bulk_ipr": {
+      "median": 4.045880108632857,
+      "min": 2.988669719545161,
+      "max": 6.83766840919303
+     },
+     "r_tw99": {
+      "median": 88.0,
+      "min": 53.0,
+      "max": 142.0
+     },
+     "excess_kurtosis": {
+      "median": 0.9128762266709358,
+      "min": 0.47418262626379537,
+      "max": 18.30868224146245
+     },
+     "pass_a": 0,
+     "pass_b": 14,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.1476551945503896,
+      "min": 0.08336284218018203,
+      "max": 0.2297828915185549
+     },
+     "bulk_ipr": {
+      "median": 4.308415551228329,
+      "min": 3.126108977435634,
+      "max": 7.187775063945132
+     },
+     "r_tw99": {
+      "median": 105.0,
+      "min": 56.0,
+      "max": 144.0
+     },
+     "excess_kurtosis": {
+      "median": 2.5973728265395097,
+      "min": 0.5361369282492192,
+      "max": 25.468078660810857
+     },
+     "pass_a": 0,
+     "pass_b": 6,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.15348070264558153,
+      "min": 0.07681525795581923,
+      "max": 0.23667083000617523
+     },
+     "bulk_ipr": {
+      "median": 4.142552863583552,
+      "min": 3.1339851083220043,
+      "max": 6.826592780862541
+     },
+     "r_tw99": {
+      "median": 107.0,
+      "min": 51.0,
+      "max": 146.0
+     },
+     "excess_kurtosis": {
+      "median": 2.3724169150305654,
+      "min": 0.5944170994327131,
+      "max": 24.666473456201775
+     },
+     "pass_a": 0,
+     "pass_b": 4,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    }
+   },
+   "K": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 6,
+       "pass_b": 5,
+       "pass_ab": 5,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 6,
+       "pass_b": 5,
+       "pass_ab": 5,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 6,
+       "pass_b": 5,
+       "pass_ab": 5,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.005663438602060256,
+      "min": 0.003825799725654999,
+      "max": 0.008263792322129593
+     },
+     "bulk_ipr": {
+      "median": 3.1158270503212293,
+      "min": 2.7912632901157797,
+      "max": 3.7856793378253473
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0011700283798563582,
+      "min": -0.02673512149129964,
+      "max": 0.02136002851316965
+     },
+     "pass_a": 54,
+     "pass_b": 51,
+     "pass_ab": 51,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 2,
+       "pass_b": 4,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 2,
+       "pass_b": 4,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 2,
+       "pass_b": 5,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 2,
+       "pass_b": 5,
+       "pass_ab": 2,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.016021750593777417,
+      "min": 0.010114501086528338,
+      "max": 0.046576372698906576
+     },
+     "bulk_ipr": {
+      "median": 3.2585323428621935,
+      "min": 2.8861700579591583,
+      "max": 4.483755144083236
+     },
+     "r_tw99": {
+      "median": 11.0,
+      "min": 7.0,
+      "max": 37.0
+     },
+     "excess_kurtosis": {
+      "median": 0.1080725478444109,
+      "min": -0.0008373912530759142,
+      "max": 0.270274971381709
+     },
+     "pass_a": 16,
+     "pass_b": 47,
+     "pass_ab": 16,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07043732475199768,
+      "min": 0.046512302406411854,
+      "max": 0.1663283086093918
+     },
+     "bulk_ipr": {
+      "median": 3.7016288512176647,
+      "min": 2.9649072144609665,
+      "max": 4.989110986078327
+     },
+     "r_tw99": {
+      "median": 54.5,
+      "min": 31.0,
+      "max": 111.0
+     },
+     "excess_kurtosis": {
+      "median": 0.792277341016072,
+      "min": 0.4268858350692013,
+      "max": 1.7663593476741708
+     },
+     "pass_a": 0,
+     "pass_b": 26,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.09267204717486918,
+      "min": 0.05196127108984344,
+      "max": 0.1921623529947104
+     },
+     "bulk_ipr": {
+      "median": 4.117272712309586,
+      "min": 2.881075084488861,
+      "max": 6.0855945138349234
+     },
+     "r_tw99": {
+      "median": 68.0,
+      "min": 37.0,
+      "max": 119.0
+     },
+     "excess_kurtosis": {
+      "median": 0.9933094676452543,
+      "min": 0.6916298769277653,
+      "max": 7.454326724989183
+     },
+     "pass_a": 0,
+     "pass_b": 12,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0994825267414993,
+      "min": 0.054187211271711944,
+      "max": 0.25285725945587284
+     },
+     "bulk_ipr": {
+      "median": 4.383629588993016,
+      "min": 3.362658332439322,
+      "max": 7.907566411092768
+     },
+     "r_tw99": {
+      "median": 74.5,
+      "min": 35.0,
+      "max": 146.0
+     },
+     "excess_kurtosis": {
+      "median": 1.692789746146767,
+      "min": 0.6884164446490666,
+      "max": 10.391547931532697
+     },
+     "pass_a": 0,
+     "pass_b": 5,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.10499561545146413,
+      "min": 0.04861683615504206,
+      "max": 0.2673429948344548
+     },
+     "bulk_ipr": {
+      "median": 4.57398707630248,
+      "min": 3.3293696287739545,
+      "max": 8.063281151703766
+     },
+     "r_tw99": {
+      "median": 72.5,
+      "min": 26.0,
+      "max": 156.0
+     },
+     "excess_kurtosis": {
+      "median": 1.8031876990339968,
+      "min": 0.674345623519192,
+      "max": 16.59244993433585
+     },
+     "pass_a": 0,
+     "pass_b": 4,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    }
+   },
+   "V": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 6,
+       "pass_b": 5,
+       "pass_ab": 5,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0055108313703191025,
+      "min": 0.004122301732157108,
+      "max": 0.008898864267528728
+     },
+     "bulk_ipr": {
+      "median": 3.1892830847539706,
+      "min": 2.678613192398188,
+      "max": 3.9387241046314974
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0011935202073607432,
+      "min": -0.02519370617576122,
+      "max": 0.02690186637226155
+     },
+     "pass_a": 54,
+     "pass_b": 53,
+     "pass_ab": 53,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 5,
+       "pass_b": 5,
+       "pass_ab": 4,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 5,
+       "pass_b": 5,
+       "pass_ab": 4,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 4,
+       "pass_b": 5,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 4,
+       "pass_b": 6,
+       "pass_ab": 4,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 5,
+       "pass_b": 4,
+       "pass_ab": 4,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 4,
+       "pass_b": 5,
+       "pass_ab": 4,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 4,
+       "pass_b": 6,
+       "pass_ab": 4,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 5,
+       "pass_b": 4,
+       "pass_ab": 4,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 5,
+       "pass_b": 4,
+       "pass_ab": 4,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.009426545744353754,
+      "min": 0.005247482610573062,
+      "max": 0.020686087559288913
+     },
+     "bulk_ipr": {
+      "median": 3.3460319897575728,
+      "min": 2.758153010767061,
+      "max": 4.372550497503907
+     },
+     "r_tw99": {
+      "median": 3.0,
+      "min": 0.0,
+      "max": 12.0
+     },
+     "excess_kurtosis": {
+      "median": 0.012608728493468835,
+      "min": -0.01783366118191676,
+      "max": 0.11299256756417142
+     },
+     "pass_a": 41,
+     "pass_b": 44,
+     "pass_ab": 35,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06266349323754092,
+      "min": 0.020404872791756068,
+      "max": 0.10631066813447143
+     },
+     "bulk_ipr": {
+      "median": 3.580179683029071,
+      "min": 3.0119244909640654,
+      "max": 7.259608901027714
+     },
+     "r_tw99": {
+      "median": 51.0,
+      "min": 10.0,
+      "max": 78.0
+     },
+     "excess_kurtosis": {
+      "median": 0.43471223692805117,
+      "min": 0.2731617578890333,
+      "max": 0.9872625898249656
+     },
+     "pass_a": 0,
+     "pass_b": 34,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07427179297049072,
+      "min": 0.0376959388705084,
+      "max": 0.14257572586329748
+     },
+     "bulk_ipr": {
+      "median": 3.648906704800742,
+      "min": 2.9725622569745838,
+      "max": 10.386297140062547
+     },
+     "r_tw99": {
+      "median": 54.0,
+      "min": 24.0,
+      "max": 99.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5427521453070931,
+      "min": 0.2284106258835905,
+      "max": 2.4234194837530554
+     },
+     "pass_a": 0,
+     "pass_b": 28,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07395868459365418,
+      "min": 0.03333298740021401,
+      "max": 0.1614783236577848
+     },
+     "bulk_ipr": {
+      "median": 3.758453396461281,
+      "min": 3.1146410590839637,
+      "max": 5.832156552463876
+     },
+     "r_tw99": {
+      "median": 53.0,
+      "min": 20.0,
+      "max": 107.0
+     },
+     "excess_kurtosis": {
+      "median": 0.7789788305116574,
+      "min": 0.22454823337894148,
+      "max": 2.4752313473467957
+     },
+     "pass_a": 0,
+     "pass_b": 23,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06831509694067534,
+      "min": 0.026203348540106752,
+      "max": 0.24404679311102875
+     },
+     "bulk_ipr": {
+      "median": 3.7307046685538667,
+      "min": 2.980167538912862,
+      "max": 8.537049874748519
+     },
+     "r_tw99": {
+      "median": 49.5,
+      "min": 13.0,
+      "max": 139.0
+     },
+     "excess_kurtosis": {
+      "median": 0.821199235266326,
+      "min": 0.18860248441047656,
+      "max": 2.2604811580376563
+     },
+     "pass_a": 0,
+     "pass_b": 24,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    }
+   },
+   "attention.dense": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 6,
+       "pass_b": 5,
+       "pass_ab": 5,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.00566723267899405,
+      "min": 0.0038637191299977225,
+      "max": 0.010367349057745834
+     },
+     "bulk_ipr": {
+      "median": 3.100582748207,
+      "min": 2.7121497858703774,
+      "max": 3.9171175375309026
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": -0.00011158159251500877,
+      "min": -0.024360102334628042,
+      "max": 0.021948332466618314
+     },
+     "pass_a": 54,
+     "pass_b": 53,
+     "pass_ab": 53,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.027156657230117287,
+      "min": 0.01930624250295232,
+      "max": 0.07374678607838991
+     },
+     "bulk_ipr": {
+      "median": 3.428343359798834,
+      "min": 2.9019082823189346,
+      "max": 7.922252839651642
+     },
+     "r_tw99": {
+      "median": 23.0,
+      "min": 16.0,
+      "max": 59.0
+     },
+     "excess_kurtosis": {
+      "median": 0.06639497835431851,
+      "min": -0.013690708553554476,
+      "max": 1.5560346804138412
+     },
+     "pass_a": 0,
+     "pass_b": 35,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07032225651364132,
+      "min": 0.025222761283359763,
+      "max": 0.14710397086600263
+     },
+     "bulk_ipr": {
+      "median": 3.6426150751852733,
+      "min": 2.8868833519834043,
+      "max": 20.97773508261167
+     },
+     "r_tw99": {
+      "median": 49.5,
+      "min": 1.0,
+      "max": 107.0
+     },
+     "excess_kurtosis": {
+      "median": 0.4312501897233223,
+      "min": 0.13241479562597736,
+      "max": 1.2365934046861717
+     },
+     "pass_a": 0,
+     "pass_b": 27,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08516294125457602,
+      "min": 0.019382688017439198,
+      "max": 0.19150229074079844
+     },
+     "bulk_ipr": {
+      "median": 3.6554592989616745,
+      "min": 2.824735933044138,
+      "max": 47.693204002502156
+     },
+     "r_tw99": {
+      "median": 49.0,
+      "min": 0.0,
+      "max": 129.0
+     },
+     "excess_kurtosis": {
+      "median": 0.8263345723512914,
+      "min": 0.18152603477610763,
+      "max": 3.6988164362930416
+     },
+     "pass_a": 0,
+     "pass_b": 28,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.11431892426895529,
+      "min": 0.03855025498493392,
+      "max": 0.2077946879603247
+     },
+     "bulk_ipr": {
+      "median": 3.6536908147086358,
+      "min": 2.7803869401881234,
+      "max": 13.184387059597668
+     },
+     "r_tw99": {
+      "median": 69.0,
+      "min": 14.0,
+      "max": 132.0
+     },
+     "excess_kurtosis": {
+      "median": 1.386629634285467,
+      "min": 0.27070902851331313,
+      "max": 4.628866175466696
+     },
+     "pass_a": 0,
+     "pass_b": 27,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.12022549522861305,
+      "min": 0.04750380792684711,
+      "max": 0.25218265974579035
+     },
+     "bulk_ipr": {
+      "median": 3.715223236702466,
+      "min": 3.018851138954047,
+      "max": 7.156730678583491
+     },
+     "r_tw99": {
+      "median": 82.5,
+      "min": 10.0,
+      "max": 140.0
+     },
+     "excess_kurtosis": {
+      "median": 1.0929034763266956,
+      "min": 0.10851928921049048,
+      "max": 5.4602177509482654
+     },
+     "pass_a": 0,
+     "pass_b": 23,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    }
+   },
+   "mlp.dense_h_to_4h": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0052391181412402635,
+      "min": 0.003867826273772468,
+      "max": 0.009740745256336947
+     },
+     "bulk_ipr": {
+      "median": 3.070377435772865,
+      "min": 2.7994700002552833,
+      "max": 3.5459223042626746
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "excess_kurtosis": {
+      "median": -0.0015910365792801695,
+      "min": -0.018555871752166997,
+      "max": 0.008343582104038294
+     },
+     "pass_a": 54,
+     "pass_b": 54,
+     "pass_ab": 54,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.014991940842828955,
+      "min": 0.005947588373719559,
+      "max": 0.029606039018158392
+     },
+     "bulk_ipr": {
+      "median": 3.0934955498404335,
+      "min": 2.8247239805560302,
+      "max": 3.5965010385017693
+     },
+     "r_tw99": {
+      "median": 6.5,
+      "min": 1.0,
+      "max": 18.0
+     },
+     "excess_kurtosis": {
+      "median": 0.008507210587154201,
+      "min": -0.01928570704337229,
+      "max": 0.029152932757046557
+     },
+     "pass_a": 23,
+     "pass_b": 54,
+     "pass_ab": 23,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.11065779025709238,
+      "min": 0.07776992871821214,
+      "max": 0.16194099775126758
+     },
+     "bulk_ipr": {
+      "median": 3.347575847240666,
+      "min": 2.7888035250600547,
+      "max": 6.242966205076023
+     },
+     "r_tw99": {
+      "median": 63.5,
+      "min": 1.0,
+      "max": 75.0
+     },
+     "excess_kurtosis": {
+      "median": 0.1293381135144256,
+      "min": -0.026556060629099765,
+      "max": 4.992413385755169
+     },
+     "pass_a": 0,
+     "pass_b": 39,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.12739870288004965,
+      "min": 0.08954210093559672,
+      "max": 0.16772879740037627
+     },
+     "bulk_ipr": {
+      "median": 3.480539356768606,
+      "min": 3.0292314870032073,
+      "max": 6.694971000555454
+     },
+     "r_tw99": {
+      "median": 61.0,
+      "min": 2.0,
+      "max": 80.0
+     },
+     "excess_kurtosis": {
+      "median": 0.3671221878935993,
+      "min": -0.013797466545260928,
+      "max": 92.98692258254121
+     },
+     "pass_a": 0,
+     "pass_b": 39,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.12394041753434787,
+      "min": 0.08802744453415845,
+      "max": 0.1775180455411008
+     },
+     "bulk_ipr": {
+      "median": 3.61727838369274,
+      "min": 3.120329407831623,
+      "max": 148.153794479326
+     },
+     "r_tw99": {
+      "median": 60.5,
+      "min": 3.0,
+      "max": 81.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5757084087405178,
+      "min": 0.014732449856999619,
+      "max": 93.2608859436234
+     },
+     "pass_a": 0,
+     "pass_b": 30,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.11635888740660873,
+      "min": 0.07322728476535512,
+      "max": 0.19035146535772773
+     },
+     "bulk_ipr": {
+      "median": 3.740340664314737,
+      "min": 3.1712802360536534,
+      "max": 7.403444634745922
+     },
+     "r_tw99": {
+      "median": 58.0,
+      "min": 3.0,
+      "max": 85.0
+     },
+     "excess_kurtosis": {
+      "median": 0.6895643595661227,
+      "min": 0.04520566430386763,
+      "max": 327.5787937040879
+     },
+     "pass_a": 0,
+     "pass_b": 21,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    }
+   },
+   "mlp.dense_4h_to_h": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 6,
+       "pass_b": 6,
+       "pass_ab": 6,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.005337281096849257,
+      "min": 0.0036760962584072576,
+      "max": 0.00745655676618695
+     },
+     "bulk_ipr": {
+      "median": 3.0736770528783963,
+      "min": 2.847939298557219,
+      "max": 3.423104748569985
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "excess_kurtosis": {
+      "median": -2.404505919972877e-05,
+      "min": -0.010080662326056533,
+      "max": 0.012179366375349776
+     },
+     "pass_a": 54,
+     "pass_b": 54,
+     "pass_ab": 54,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 2,
+       "pass_b": 6,
+       "pass_ab": 2,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 3,
+       "pass_b": 6,
+       "pass_ab": 3,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 2,
+       "pass_b": 5,
+       "pass_ab": 2,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.01791302427252983,
+      "min": 0.0076064249712830545,
+      "max": 0.036052671851937335
+     },
+     "bulk_ipr": {
+      "median": 3.1252881202284994,
+      "min": 2.9138875157575974,
+      "max": 3.733203335019045
+     },
+     "r_tw99": {
+      "median": 14.5,
+      "min": 3.0,
+      "max": 30.0
+     },
+     "excess_kurtosis": {
+      "median": 0.007909075256524956,
+      "min": -0.008709484563509395,
+      "max": 0.050983033233869435
+     },
+     "pass_a": 22,
+     "pass_b": 53,
+     "pass_ab": 22,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08580796921970585,
+      "min": 0.05475281773565316,
+      "max": 0.131433558206287
+     },
+     "bulk_ipr": {
+      "median": 3.330923267908849,
+      "min": 2.9417568278715853,
+      "max": 46.12230915697365
+     },
+     "r_tw99": {
+      "median": 47.0,
+      "min": 3.0,
+      "max": 76.0
+     },
+     "excess_kurtosis": {
+      "median": 0.3566548959374509,
+      "min": 0.1959832439707152,
+      "max": 9.844106711010733
+     },
+     "pass_a": 0,
+     "pass_b": 42,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.10528041009944106,
+      "min": 0.05960243997253828,
+      "max": 0.14746801455147807
+     },
+     "bulk_ipr": {
+      "median": 3.561513590534002,
+      "min": 3.0494975875772905,
+      "max": 89.16074019370461
+     },
+     "r_tw99": {
+      "median": 48.5,
+      "min": 3.0,
+      "max": 77.0
+     },
+     "excess_kurtosis": {
+      "median": 1.4496694184361876,
+      "min": 0.42896808801079445,
+      "max": 15.890624167283804
+     },
+     "pass_a": 0,
+     "pass_b": 33,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.11528632425972349,
+      "min": 0.06225693867647886,
+      "max": 0.15496135397614197
+     },
+     "bulk_ipr": {
+      "median": 3.7373632002084407,
+      "min": 3.0035424498410928,
+      "max": 98.10493843940591
+     },
+     "r_tw99": {
+      "median": 50.0,
+      "min": 4.0,
+      "max": 78.0
+     },
+     "excess_kurtosis": {
+      "median": 2.369591839065326,
+      "min": 0.4708958834033661,
+      "max": 31.198602604117283
+     },
+     "pass_a": 0,
+     "pass_b": 26,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 6
+      }
+     },
+     "bulk_ks": {
+      "median": 0.12685652817249768,
+      "min": 0.06521317155405136,
+      "max": 0.17634297221873277
+     },
+     "bulk_ipr": {
+      "median": 3.714397736298559,
+      "min": 2.9469247933852936,
+      "max": 115.62514845862026
+     },
+     "r_tw99": {
+      "median": 59.0,
+      "min": 4.0,
+      "max": 88.0
+     },
+     "excess_kurtosis": {
+      "median": 2.9384507033847562,
+      "min": 0.42669408704797096,
+      "max": 85.03646713708645
+     },
+     "pass_a": 0,
+     "pass_b": 26,
+     "pass_ab": 0,
+     "n_layers": 54,
+     "n_seeds": 9
+    }
+   }
+  },
+  "160m": {
+   "Q": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.003665837347035683,
+      "min": 0.0027161775192228177,
+      "max": 0.006577886347273965
+     },
+     "bulk_ipr": {
+      "median": 3.074565043571159,
+      "min": 2.772845874951142,
+      "max": 3.432343141572935
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0006547640243699249,
+      "min": -0.013880031877405496,
+      "max": 0.021781175485385162
+     },
+     "pass_a": 108,
+     "pass_b": 108,
+     "pass_ab": 108,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 1,
+       "pass_b": 8,
+       "pass_ab": 1,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 1,
+       "pass_b": 9,
+       "pass_ab": 1,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.013967387817189647,
+      "min": 0.008316420093721355,
+      "max": 0.03254340154934399
+     },
+     "bulk_ipr": {
+      "median": 3.2711613781087845,
+      "min": 2.884854293376049,
+      "max": 6.500711481975429
+     },
+     "r_tw99": {
+      "median": 16.0,
+      "min": 9.0,
+      "max": 37.0
+     },
+     "excess_kurtosis": {
+      "median": 0.034391341012949495,
+      "min": -0.005648207908469427,
+      "max": 0.16767236907443195
+     },
+     "pass_a": 2,
+     "pass_b": 81,
+     "pass_ab": 2,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07606119594664734,
+      "min": 0.05795131949455601,
+      "max": 0.1109114501986791
+     },
+     "bulk_ipr": {
+      "median": 3.4737478479626582,
+      "min": 3.012897658271504,
+      "max": 5.2768921575985654
+     },
+     "r_tw99": {
+      "median": 94.5,
+      "min": 74.0,
+      "max": 133.0
+     },
+     "excess_kurtosis": {
+      "median": 0.3848921042764586,
+      "min": 0.20564596047981754,
+      "max": 1.0160770906001586
+     },
+     "pass_a": 0,
+     "pass_b": 58,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.10024804373371454,
+      "min": 0.06419775589594467,
+      "max": 0.13901081677816846
+     },
+     "bulk_ipr": {
+      "median": 3.788777237576036,
+      "min": 3.1009642838954963,
+      "max": 5.422174067965369
+     },
+     "r_tw99": {
+      "median": 116.5,
+      "min": 76.0,
+      "max": 154.0
+     },
+     "excess_kurtosis": {
+      "median": 0.6046108709139368,
+      "min": 0.2913741010900508,
+      "max": 24.89042947243703
+     },
+     "pass_a": 0,
+     "pass_b": 25,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.11466458085106812,
+      "min": 0.06619513936174393,
+      "max": 0.19280990821443317
+     },
+     "bulk_ipr": {
+      "median": 4.023905553220778,
+      "min": 3.149813076498421,
+      "max": 6.350687951811738
+     },
+     "r_tw99": {
+      "median": 130.5,
+      "min": 77.0,
+      "max": 199.0
+     },
+     "excess_kurtosis": {
+      "median": 1.28145503027688,
+      "min": 0.3782076503979259,
+      "max": 34.45578761741025
+     },
+     "pass_a": 0,
+     "pass_b": 17,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.130596377882387,
+      "min": 0.06870988842516007,
+      "max": 0.20507924049911447
+     },
+     "bulk_ipr": {
+      "median": 4.012894616674345,
+      "min": 3.3894148460612605,
+      "max": 7.081636293195663
+     },
+     "r_tw99": {
+      "median": 142.0,
+      "min": 78.0,
+      "max": 200.0
+     },
+     "excess_kurtosis": {
+      "median": 2.9642060102224996,
+      "min": 0.440878217822525,
+      "max": 29.70943220499283
+     },
+     "pass_a": 0,
+     "pass_b": 8,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    }
+   },
+   "K": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 12,
+       "pass_b": 10,
+       "pass_ab": 10,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.003906802969291828,
+      "min": 0.0027991860513394418,
+      "max": 0.007893575361543004
+     },
+     "bulk_ipr": {
+      "median": 3.1017111576878023,
+      "min": 2.8006496945511494,
+      "max": 3.5194902519889184
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0008445382190955808,
+      "min": -0.017299108780017836,
+      "max": 0.013533497115350013
+     },
+     "pass_a": 108,
+     "pass_b": 106,
+     "pass_ab": 106,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 3,
+       "pass_b": 8,
+       "pass_ab": 3,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 3,
+       "pass_b": 10,
+       "pass_ab": 3,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 4,
+       "pass_b": 10,
+       "pass_ab": 4,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 3,
+       "pass_b": 12,
+       "pass_ab": 3,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 5,
+       "pass_b": 10,
+       "pass_ab": 5,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 3,
+       "pass_b": 10,
+       "pass_ab": 2,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 3,
+       "pass_b": 11,
+       "pass_ab": 3,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 4,
+       "pass_b": 11,
+       "pass_ab": 4,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 2,
+       "pass_b": 8,
+       "pass_ab": 2,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.011200541173003287,
+      "min": 0.004592748879070907,
+      "max": 0.027624209522620125
+     },
+     "bulk_ipr": {
+      "median": 3.2291942341909596,
+      "min": 2.7901213872504993,
+      "max": 5.170514076862312
+     },
+     "r_tw99": {
+      "median": 12.0,
+      "min": 4.0,
+      "max": 34.0
+     },
+     "excess_kurtosis": {
+      "median": 0.03146363785419193,
+      "min": -0.0010955959005483074,
+      "max": 0.10012646866991748
+     },
+     "pass_a": 30,
+     "pass_b": 90,
+     "pass_ab": 29,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0617840236266492,
+      "min": 0.045434695957291105,
+      "max": 0.11181985181808451
+     },
+     "bulk_ipr": {
+      "median": 3.612866897414839,
+      "min": 3.0262104960728244,
+      "max": 4.615752769783766
+     },
+     "r_tw99": {
+      "median": 79.5,
+      "min": 58.0,
+      "max": 132.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5619997307871469,
+      "min": 0.3087455321821979,
+      "max": 1.1111154007940893
+     },
+     "pass_a": 0,
+     "pass_b": 40,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0818882510759037,
+      "min": 0.04437390418157844,
+      "max": 0.14783033175423704
+     },
+     "bulk_ipr": {
+      "median": 3.9936674439212467,
+      "min": 3.1558732971811847,
+      "max": 5.754178745921125
+     },
+     "r_tw99": {
+      "median": 95.5,
+      "min": 48.0,
+      "max": 158.0
+     },
+     "excess_kurtosis": {
+      "median": 0.6701386399175582,
+      "min": 0.37572571687348155,
+      "max": 4.333709180729156
+     },
+     "pass_a": 0,
+     "pass_b": 15,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.10432200808857076,
+      "min": 0.04569081885264242,
+      "max": 0.16682743879377415
+     },
+     "bulk_ipr": {
+      "median": 4.166190088086855,
+      "min": 3.244556281293326,
+      "max": 6.82947086533173
+     },
+     "r_tw99": {
+      "median": 117.0,
+      "min": 48.0,
+      "max": 182.0
+     },
+     "excess_kurtosis": {
+      "median": 0.8405952980133273,
+      "min": 0.3996345905156038,
+      "max": 7.22887448811831
+     },
+     "pass_a": 0,
+     "pass_b": 6,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.12250134900600712,
+      "min": 0.043654304493824236,
+      "max": 0.21244091638202456
+     },
+     "bulk_ipr": {
+      "median": 4.29423697761341,
+      "min": 3.308797224351667,
+      "max": 7.4074905155366855
+     },
+     "r_tw99": {
+      "median": 133.0,
+      "min": 49.0,
+      "max": 216.0
+     },
+     "excess_kurtosis": {
+      "median": 1.3649145986351447,
+      "min": 0.4175772572600107,
+      "max": 12.501229508650345
+     },
+     "pass_a": 0,
+     "pass_b": 5,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    }
+   },
+   "V": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 12,
+       "pass_b": 10,
+       "pass_ab": 10,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 12,
+       "pass_b": 11,
+       "pass_ab": 11,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 12,
+       "pass_b": 11,
+       "pass_ab": 11,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.003836859442714169,
+      "min": 0.0025381036808971302,
+      "max": 0.007757543448140947
+     },
+     "bulk_ipr": {
+      "median": 3.0780219087646294,
+      "min": 2.7750319974952853,
+      "max": 3.5533044145310706
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0008988624820149838,
+      "min": -0.016502016884439197,
+      "max": 0.019432401387410536
+     },
+     "pass_a": 108,
+     "pass_b": 104,
+     "pass_ab": 104,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 11,
+       "pass_b": 12,
+       "pass_ab": 11,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 11,
+       "pass_b": 11,
+       "pass_ab": 11,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 10,
+       "pass_b": 12,
+       "pass_ab": 10,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 10,
+       "pass_b": 10,
+       "pass_ab": 10,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 10,
+       "pass_ab": 10,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 10,
+       "pass_b": 12,
+       "pass_ab": 10,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 11,
+       "pass_b": 9,
+       "pass_ab": 8,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 11,
+       "pass_b": 11,
+       "pass_ab": 10,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 10,
+       "pass_b": 9,
+       "pass_ab": 8,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.005296139978496386,
+      "min": 0.0030554589887962225,
+      "max": 0.01217672981120721
+     },
+     "bulk_ipr": {
+      "median": 3.1763270615958246,
+      "min": 2.7941365538835923,
+      "max": 5.037924140858285
+     },
+     "r_tw99": {
+      "median": 1.0,
+      "min": 0.0,
+      "max": 11.0
+     },
+     "excess_kurtosis": {
+      "median": 0.005567177657264999,
+      "min": -0.018217652203524892,
+      "max": 0.06227772984521884
+     },
+     "pass_a": 96,
+     "pass_b": 96,
+     "pass_ab": 88,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.053807933482927256,
+      "min": 0.02026515334071005,
+      "max": 0.0890979650779734
+     },
+     "bulk_ipr": {
+      "median": 3.4883128473649347,
+      "min": 2.9680448628904483,
+      "max": 5.403705431411137
+     },
+     "r_tw99": {
+      "median": 72.0,
+      "min": 22.0,
+      "max": 114.0
+     },
+     "excess_kurtosis": {
+      "median": 0.3887159211442073,
+      "min": 0.18460107343225074,
+      "max": 0.7799552606495781
+     },
+     "pass_a": 0,
+     "pass_b": 56,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.05953751470327695,
+      "min": 0.016888573453505362,
+      "max": 0.10637873212661969
+     },
+     "bulk_ipr": {
+      "median": 3.440768958616535,
+      "min": 2.965592555510723,
+      "max": 5.49939400634402
+     },
+     "r_tw99": {
+      "median": 75.0,
+      "min": 11.0,
+      "max": 127.0
+     },
+     "excess_kurtosis": {
+      "median": 0.34919730138971117,
+      "min": 0.18155011566070112,
+      "max": 1.0311996380025201
+     },
+     "pass_a": 0,
+     "pass_b": 62,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06492222295698791,
+      "min": 0.02693484045151054,
+      "max": 0.14063948127328246
+     },
+     "bulk_ipr": {
+      "median": 3.5819216463518773,
+      "min": 2.9506419372630774,
+      "max": 5.765159119029603
+     },
+     "r_tw99": {
+      "median": 80.0,
+      "min": 15.0,
+      "max": 154.0
+     },
+     "excess_kurtosis": {
+      "median": 0.4463259488231597,
+      "min": 0.17468692835624822,
+      "max": 1.8298698209648512
+     },
+     "pass_a": 0,
+     "pass_b": 42,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07223142698799451,
+      "min": 0.026343410655810112,
+      "max": 0.16597314484207248
+     },
+     "bulk_ipr": {
+      "median": 3.724695689315158,
+      "min": 3.016636787965666,
+      "max": 5.647553854818373
+     },
+     "r_tw99": {
+      "median": 84.0,
+      "min": 22.0,
+      "max": 166.0
+     },
+     "excess_kurtosis": {
+      "median": 0.6392191835334544,
+      "min": 0.1555132622061275,
+      "max": 2.992658019832641
+     },
+     "pass_a": 0,
+     "pass_b": 39,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    }
+   },
+   "attention.dense": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 12,
+       "pass_b": 11,
+       "pass_ab": 11,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 12,
+       "pass_b": 9,
+       "pass_ab": 9,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.003899058264886582,
+      "min": 0.0025475497670213176,
+      "max": 0.006427144227303394
+     },
+     "bulk_ipr": {
+      "median": 3.115140423026176,
+      "min": 2.819833917484634,
+      "max": 3.5936587860619356
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0017722090621166142,
+      "min": -0.014302434021282284,
+      "max": 0.01785765762481395
+     },
+     "pass_a": 108,
+     "pass_b": 104,
+     "pass_ab": 104,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.03680625550357847,
+      "min": 0.019016677662077708,
+      "max": 0.07486008495982788
+     },
+     "bulk_ipr": {
+      "median": 3.305875380033367,
+      "min": 2.794765873335809,
+      "max": 5.930173444444504
+     },
+     "r_tw99": {
+      "median": 47.0,
+      "min": 23.0,
+      "max": 91.0
+     },
+     "excess_kurtosis": {
+      "median": 0.10447272239240157,
+      "min": 0.00523829094656536,
+      "max": 2.875510528278263
+     },
+     "pass_a": 0,
+     "pass_b": 74,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06693246520209067,
+      "min": 0.02174400827214512,
+      "max": 0.10905485906541218
+     },
+     "bulk_ipr": {
+      "median": 3.6402502665333,
+      "min": 2.9643939411662403,
+      "max": 6.428860249359182
+     },
+     "r_tw99": {
+      "median": 84.5,
+      "min": 10.0,
+      "max": 130.0
+     },
+     "excess_kurtosis": {
+      "median": 0.2530463588503937,
+      "min": 0.07038333432032129,
+      "max": 0.7066829450151908
+     },
+     "pass_a": 0,
+     "pass_b": 43,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.073119682047498,
+      "min": 0.01724185623794572,
+      "max": 0.12832748906918484
+     },
+     "bulk_ipr": {
+      "median": 3.390881150795841,
+      "min": 2.9689168146418496,
+      "max": 93.78230355699091
+     },
+     "r_tw99": {
+      "median": 82.5,
+      "min": 5.0,
+      "max": 142.0
+     },
+     "excess_kurtosis": {
+      "median": 0.31965053016098266,
+      "min": 0.10321024732169048,
+      "max": 1.745189867247058
+     },
+     "pass_a": 0,
+     "pass_b": 57,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08273185217521647,
+      "min": 0.01560618203716202,
+      "max": 0.13542524524870636
+     },
+     "bulk_ipr": {
+      "median": 3.5919231781376784,
+      "min": 3.0332725744910354,
+      "max": 23.730611432190898
+     },
+     "r_tw99": {
+      "median": 89.0,
+      "min": 6.0,
+      "max": 144.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5795404012548273,
+      "min": 0.1297826642599227,
+      "max": 2.3726528145123833
+     },
+     "pass_a": 0,
+     "pass_b": 50,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.09954391947817709,
+      "min": 0.016812774046924134,
+      "max": 0.1852530779044283
+     },
+     "bulk_ipr": {
+      "median": 3.618403025797294,
+      "min": 2.874194096679526,
+      "max": 8.686961490098508
+     },
+     "r_tw99": {
+      "median": 104.0,
+      "min": 5.0,
+      "max": 188.0
+     },
+     "excess_kurtosis": {
+      "median": 0.8070645790149424,
+      "min": 0.16643635735561046,
+      "max": 7.250762161426515
+     },
+     "pass_a": 0,
+     "pass_b": 47,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    }
+   },
+   "mlp.dense_h_to_4h": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 12,
+       "pass_b": 11,
+       "pass_ab": 11,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0037362379329387574,
+      "min": 0.0025521685715625964,
+      "max": 0.006280454669418067
+     },
+     "bulk_ipr": {
+      "median": 3.055062457855578,
+      "min": 2.8806501332137033,
+      "max": 3.5222634165673172
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "excess_kurtosis": {
+      "median": 0.00037151765256515645,
+      "min": -0.008964132634925459,
+      "max": 0.007809473855332261
+     },
+     "pass_a": 108,
+     "pass_b": 107,
+     "pass_ab": 107,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 7,
+       "pass_b": 12,
+       "pass_ab": 7,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 6,
+       "pass_b": 11,
+       "pass_ab": 6,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 7,
+       "pass_b": 12,
+       "pass_ab": 7,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 7,
+       "pass_b": 12,
+       "pass_ab": 7,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 7,
+       "pass_b": 12,
+       "pass_ab": 7,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 7,
+       "pass_b": 12,
+       "pass_ab": 7,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 7,
+       "pass_b": 12,
+       "pass_ab": 7,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 8,
+       "pass_b": 12,
+       "pass_ab": 8,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 7,
+       "pass_b": 12,
+       "pass_ab": 7,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.009289601657177016,
+      "min": 0.003103256677672535,
+      "max": 0.016097197275127928
+     },
+     "bulk_ipr": {
+      "median": 3.077682400121262,
+      "min": 2.888502877246383,
+      "max": 3.5795679253880537
+     },
+     "r_tw99": {
+      "median": 10.0,
+      "min": 1.0,
+      "max": 18.0
+     },
+     "excess_kurtosis": {
+      "median": 0.004380840593527946,
+      "min": -0.007890794273134105,
+      "max": 0.014180514222234653
+     },
+     "pass_a": 63,
+     "pass_b": 107,
+     "pass_ab": 63,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08860869338704007,
+      "min": 0.06952850537052407,
+      "max": 0.19420457068350905
+     },
+     "bulk_ipr": {
+      "median": 3.217222359320866,
+      "min": 2.9346879933021364,
+      "max": 5.405245485311993
+     },
+     "r_tw99": {
+      "median": 96.0,
+      "min": 1.0,
+      "max": 108.0
+     },
+     "excess_kurtosis": {
+      "median": 0.08781449520214246,
+      "min": 0.004106477061183167,
+      "max": 2.559696974797369
+     },
+     "pass_a": 0,
+     "pass_b": 88,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.09433337636755812,
+      "min": 0.06552642079775615,
+      "max": 0.2115379012113252
+     },
+     "bulk_ipr": {
+      "median": 3.3331039866533607,
+      "min": 3.023345193744501,
+      "max": 127.40910327191008
+     },
+     "r_tw99": {
+      "median": 93.0,
+      "min": 2.0,
+      "max": 104.0
+     },
+     "excess_kurtosis": {
+      "median": 0.17084079088589976,
+      "min": -0.003436702584263429,
+      "max": 13.557049950644185
+     },
+     "pass_a": 0,
+     "pass_b": 74,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.10349068423484764,
+      "min": 0.06343135155505043,
+      "max": 0.19343081956392372
+     },
+     "bulk_ipr": {
+      "median": 3.4226291332026824,
+      "min": 3.0184585583988106,
+      "max": 68.27998366961464
+     },
+     "r_tw99": {
+      "median": 90.0,
+      "min": 2.0,
+      "max": 104.0
+     },
+     "excess_kurtosis": {
+      "median": 0.31872376189600216,
+      "min": 0.01622787545937232,
+      "max": 19.604427431946206
+     },
+     "pass_a": 0,
+     "pass_b": 55,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.10911650597112263,
+      "min": 0.05618421735386053,
+      "max": 0.1599877547791715
+     },
+     "bulk_ipr": {
+      "median": 3.5922371664431134,
+      "min": 3.108792293884475,
+      "max": 16.796688283222935
+     },
+     "r_tw99": {
+      "median": 92.5,
+      "min": 2.0,
+      "max": 113.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5139416353620516,
+      "min": 0.03212946176533871,
+      "max": 31.16873215874424
+     },
+     "pass_a": 0,
+     "pass_b": 37,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    }
+   },
+   "mlp.dense_4h_to_h": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 12,
+       "pass_b": 11,
+       "pass_ab": 11,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 12,
+       "pass_b": 12,
+       "pass_ab": 12,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0037726729973664302,
+      "min": 0.002487042123765826,
+      "max": 0.006039609816317126
+     },
+     "bulk_ipr": {
+      "median": 3.064921762783065,
+      "min": 2.822756252556668,
+      "max": 3.4393100505473493
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": -0.00010706471778143545,
+      "min": -0.00855279641322415,
+      "max": 0.009834184641566157
+     },
+     "pass_a": 108,
+     "pass_b": 107,
+     "pass_ab": 107,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.04169946062633295,
+      "min": 0.016358411909435988,
+      "max": 0.05985054885229507
+     },
+     "bulk_ipr": {
+      "median": 3.1233045474736443,
+      "min": 2.9193072688782857,
+      "max": 3.3994878835626157
+     },
+     "r_tw99": {
+      "median": 57.0,
+      "min": 20.0,
+      "max": 77.0
+     },
+     "excess_kurtosis": {
+      "median": 0.024411682126139533,
+      "min": -0.0030778140868625847,
+      "max": 0.06199454561577156
+     },
+     "pass_a": 0,
+     "pass_b": 108,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06319654691487181,
+      "min": 0.035764606655198095,
+      "max": 0.10218125261391209
+     },
+     "bulk_ipr": {
+      "median": 3.18957126514535,
+      "min": 2.8865123002985436,
+      "max": 46.27791751842484
+     },
+     "r_tw99": {
+      "median": 63.5,
+      "min": 3.0,
+      "max": 104.0
+     },
+     "excess_kurtosis": {
+      "median": 0.15252626576488315,
+      "min": 0.06028584564966355,
+      "max": 3.415330217280551
+     },
+     "pass_a": 0,
+     "pass_b": 83,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07365110986579608,
+      "min": 0.04200185371849155,
+      "max": 0.17331926052819402
+     },
+     "bulk_ipr": {
+      "median": 3.504110543486194,
+      "min": 2.9883226173733988,
+      "max": 166.56894027935977
+     },
+     "r_tw99": {
+      "median": 64.5,
+      "min": 3.0,
+      "max": 106.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5353196769075317,
+      "min": 0.22009279613831012,
+      "max": 7.1201395234566505
+     },
+     "pass_a": 0,
+     "pass_b": 44,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07991909807961256,
+      "min": 0.04332893571587722,
+      "max": 0.17442771518476163
+     },
+     "bulk_ipr": {
+      "median": 3.6195601476935924,
+      "min": 3.022857138103812,
+      "max": 125.79732545579722
+     },
+     "r_tw99": {
+      "median": 65.0,
+      "min": 3.0,
+      "max": 108.0
+     },
+     "excess_kurtosis": {
+      "median": 0.9242022990149312,
+      "min": 0.27258570291484485,
+      "max": 9.649163063936673
+     },
+     "pass_a": 0,
+     "pass_b": 28,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 12
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 12
+      }
+     },
+     "bulk_ks": {
+      "median": 0.09474114134605109,
+      "min": 0.05296339897623448,
+      "max": 0.16599726912302148
+     },
+     "bulk_ipr": {
+      "median": 3.5509785551003814,
+      "min": 2.9640500540137977,
+      "max": 55.50200575518946
+     },
+     "r_tw99": {
+      "median": 73.0,
+      "min": 3.0,
+      "max": 115.0
+     },
+     "excess_kurtosis": {
+      "median": 1.985707001111503,
+      "min": 0.26241559864748965,
+      "max": 11.447275374318497
+     },
+     "pass_a": 0,
+     "pass_b": 36,
+     "pass_ab": 0,
+     "n_layers": 108,
+     "n_seeds": 9
+    }
+   }
+  },
+  "410m": {
+   "Q": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0030016691833206766,
+      "min": 0.0018976824468661668,
+      "max": 0.005793282919859699
+     },
+     "bulk_ipr": {
+      "median": 3.055157340845506,
+      "min": 2.7686366159207925,
+      "max": 3.4876414010025503
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0003736112486933951,
+      "min": -0.01267569325995499,
+      "max": 0.012028937231772119
+     },
+     "pass_a": 216,
+     "pass_b": 215,
+     "pass_ab": 215,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 8,
+       "pass_b": 21,
+       "pass_ab": 8,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 9,
+       "pass_b": 18,
+       "pass_ab": 6,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 7,
+       "pass_b": 21,
+       "pass_ab": 7,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 5,
+       "pass_b": 21,
+       "pass_ab": 5,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 9,
+       "pass_b": 20,
+       "pass_ab": 9,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 7,
+       "pass_b": 22,
+       "pass_ab": 7,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 8,
+       "pass_b": 19,
+       "pass_ab": 8,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 10,
+       "pass_b": 18,
+       "pass_ab": 10,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 7,
+       "pass_b": 20,
+       "pass_ab": 6,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.007945021564954469,
+      "min": 0.004075910790273307,
+      "max": 0.018725726032274626
+     },
+     "bulk_ipr": {
+      "median": 3.1776422029341904,
+      "min": 2.8458255227587754,
+      "max": 4.888472439960951
+     },
+     "r_tw99": {
+      "median": 11.0,
+      "min": 6.0,
+      "max": 27.0
+     },
+     "excess_kurtosis": {
+      "median": 0.008312883470768861,
+      "min": -0.012374664159726656,
+      "max": 0.06615962450256907
+     },
+     "pass_a": 70,
+     "pass_b": 180,
+     "pass_ab": 66,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 18,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 18,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.055239790069982586,
+      "min": 0.0425983003543598,
+      "max": 0.07531531520772927
+     },
+     "bulk_ipr": {
+      "median": 3.402977655149129,
+      "min": 2.968571260051432,
+      "max": 4.464402890682518
+     },
+     "r_tw99": {
+      "median": 100.0,
+      "min": 78.0,
+      "max": 133.0
+     },
+     "excess_kurtosis": {
+      "median": 0.22344205324332123,
+      "min": 0.12212483606048208,
+      "max": 0.6290594808084555
+     },
+     "pass_a": 0,
+     "pass_b": 126,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07656036853241535,
+      "min": 0.050364175627121255,
+      "max": 0.10637325181373036
+     },
+     "bulk_ipr": {
+      "median": 3.645437061021846,
+      "min": 3.003052010149058,
+      "max": 4.81521973732768
+     },
+     "r_tw99": {
+      "median": 124.0,
+      "min": 81.0,
+      "max": 170.0
+     },
+     "excess_kurtosis": {
+      "median": 0.3641195284951082,
+      "min": 0.19321708878227373,
+      "max": 7.583540875363523
+     },
+     "pass_a": 0,
+     "pass_b": 50,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0854199636617202,
+      "min": 0.05423422945193335,
+      "max": 0.13783073062145412
+     },
+     "bulk_ipr": {
+      "median": 3.8195448131924916,
+      "min": 3.1089704102956404,
+      "max": 8.138364183203581
+     },
+     "r_tw99": {
+      "median": 137.0,
+      "min": 84.0,
+      "max": 202.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5955550388298467,
+      "min": 0.21372978288546918,
+      "max": 28.33784016051793
+     },
+     "pass_a": 0,
+     "pass_b": 45,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.09609435322273882,
+      "min": 0.05666548943318589,
+      "max": 0.1603105905674882
+     },
+     "bulk_ipr": {
+      "median": 3.889581583988048,
+      "min": 3.086451857684565,
+      "max": 5.843485556904531
+     },
+     "r_tw99": {
+      "median": 150.0,
+      "min": 89.0,
+      "max": 226.0
+     },
+     "excess_kurtosis": {
+      "median": 1.5682803756672805,
+      "min": 0.24767884593955003,
+      "max": 49.205536788776406
+     },
+     "pass_a": 0,
+     "pass_b": 25,
+     "pass_ab": 0,
+     "n_layers": 168,
+     "n_seeds": 7
+    }
+   },
+   "K": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.002935602681944177,
+      "min": 0.0019285032608326036,
+      "max": 0.0054825430144122
+     },
+     "bulk_ipr": {
+      "median": 3.0709417524819558,
+      "min": 2.778878242873038,
+      "max": 3.4995132349650766
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0001708922871368479,
+      "min": -0.01418454185451834,
+      "max": 0.01883462302844041
+     },
+     "pass_a": 216,
+     "pass_b": 214,
+     "pass_ab": 214,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 11,
+       "pass_b": 23,
+       "pass_ab": 11,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 12,
+       "pass_b": 22,
+       "pass_ab": 11,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 12,
+       "pass_b": 21,
+       "pass_ab": 11,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 11,
+       "pass_b": 21,
+       "pass_ab": 10,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 12,
+       "pass_b": 21,
+       "pass_ab": 11,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 9,
+       "pass_b": 24,
+       "pass_ab": 9,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 8,
+       "pass_b": 19,
+       "pass_ab": 8,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 10,
+       "pass_b": 21,
+       "pass_ab": 10,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 12,
+       "pass_b": 23,
+       "pass_ab": 12,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.007605566071535674,
+      "min": 0.0028922896262045805,
+      "max": 0.016137155126818792
+     },
+     "bulk_ipr": {
+      "median": 3.1300884057523923,
+      "min": 2.8325324810325334,
+      "max": 4.865550553920885
+     },
+     "r_tw99": {
+      "median": 10.0,
+      "min": 2.0,
+      "max": 24.0
+     },
+     "excess_kurtosis": {
+      "median": 0.006509836201689545,
+      "min": -0.012841682083221784,
+      "max": 0.04005791154627403
+     },
+     "pass_a": 97,
+     "pass_b": 195,
+     "pass_ab": 93,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 17,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.046059406599761765,
+      "min": 0.03771502526314796,
+      "max": 0.07170896211788252
+     },
+     "bulk_ipr": {
+      "median": 3.4770150566089137,
+      "min": 3.0459389551266205,
+      "max": 4.69713716180068
+     },
+     "r_tw99": {
+      "median": 83.5,
+      "min": 69.0,
+      "max": 124.0
+     },
+     "excess_kurtosis": {
+      "median": 0.323670499292255,
+      "min": 0.17982944587746497,
+      "max": 0.6152402562157993
+     },
+     "pass_a": 0,
+     "pass_b": 101,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06612384281443279,
+      "min": 0.040802260919839684,
+      "max": 0.10661926098362529
+     },
+     "bulk_ipr": {
+      "median": 3.77525091348121,
+      "min": 2.96668675901409,
+      "max": 4.948932594182874
+     },
+     "r_tw99": {
+      "median": 109.0,
+      "min": 72.0,
+      "max": 164.0
+     },
+     "excess_kurtosis": {
+      "median": 0.45190064253355366,
+      "min": 0.2673585503070539,
+      "max": 1.3210688870116876
+     },
+     "pass_a": 0,
+     "pass_b": 46,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 0,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0733156916040493,
+      "min": 0.04521414935123519,
+      "max": 0.11376387755732764
+     },
+     "bulk_ipr": {
+      "median": 3.8521786471896595,
+      "min": 3.098941466199211,
+      "max": 5.482391840288878
+     },
+     "r_tw99": {
+      "median": 116.0,
+      "min": 71.0,
+      "max": 177.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5486988323340045,
+      "min": 0.27124751231037214,
+      "max": 4.0309050500304
+     },
+     "pass_a": 0,
+     "pass_b": 35,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 1,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 4,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 3,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 2,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08120664535114333,
+      "min": 0.04451023526817921,
+      "max": 0.13679121023712826
+     },
+     "bulk_ipr": {
+      "median": 4.032942790410374,
+      "min": 3.005009742205087,
+      "max": 7.0216094006319825
+     },
+     "r_tw99": {
+      "median": 125.5,
+      "min": 70.0,
+      "max": 208.0
+     },
+     "excess_kurtosis": {
+      "median": 0.6677898390652748,
+      "min": 0.34232858662408905,
+      "max": 7.902833367978891
+     },
+     "pass_a": 0,
+     "pass_b": 19,
+     "pass_ab": 0,
+     "n_layers": 168,
+     "n_seeds": 7
+    }
+   },
+   "V": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0029558167819592196,
+      "min": 0.0020073117050547484,
+      "max": 0.005601356858670914
+     },
+     "bulk_ipr": {
+      "median": 3.058387559309513,
+      "min": 2.7522564438020565,
+      "max": 3.9706864455681314
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": -0.0003246649092483178,
+      "min": -0.010950321812197128,
+      "max": 0.01479483172302487
+     },
+     "pass_a": 216,
+     "pass_b": 214,
+     "pass_ab": 214,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 22,
+       "pass_ab": 22,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 23,
+       "pass_b": 24,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 22,
+       "pass_ab": 22,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 23,
+       "pass_b": 23,
+       "pass_ab": 22,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 23,
+       "pass_b": 22,
+       "pass_ab": 21,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 22,
+       "pass_ab": 22,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.003724050031395587,
+      "min": 0.002265007776336203,
+      "max": 0.007725826504103028
+     },
+     "bulk_ipr": {
+      "median": 3.0959244279811147,
+      "min": 2.772722620770208,
+      "max": 4.520473840623591
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 10.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0013310247104392214,
+      "min": -0.00987670404382035,
+      "max": 0.019732776431269805
+     },
+     "pass_a": 213,
+     "pass_b": 205,
+     "pass_ab": 202,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.03270982901255037,
+      "min": 0.017724743000397336,
+      "max": 0.06433136439035914
+     },
+     "bulk_ipr": {
+      "median": 3.4968538106602107,
+      "min": 2.8889162054102364,
+      "max": 5.877566090649335
+     },
+     "r_tw99": {
+      "median": 59.0,
+      "min": 33.0,
+      "max": 111.0
+     },
+     "excess_kurtosis": {
+      "median": 0.2649640780508731,
+      "min": 0.06977888672994359,
+      "max": 0.7098380255800301
+     },
+     "pass_a": 0,
+     "pass_b": 90,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 16,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.05090341774781268,
+      "min": 0.01586380823970346,
+      "max": 0.08098070097779869
+     },
+     "bulk_ipr": {
+      "median": 3.394162145236683,
+      "min": 2.9537800808808155,
+      "max": 4.904220713788075
+     },
+     "r_tw99": {
+      "median": 90.0,
+      "min": 13.0,
+      "max": 140.0
+     },
+     "excess_kurtosis": {
+      "median": 0.270518875971304,
+      "min": 0.1178206923208478,
+      "max": 0.7712884038647232
+     },
+     "pass_a": 0,
+     "pass_b": 129,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 16,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.049903767357902695,
+      "min": 0.02064480818301409,
+      "max": 0.08385681918608506
+     },
+     "bulk_ipr": {
+      "median": 3.4159654423092034,
+      "min": 2.8762599076941786,
+      "max": 4.833171684859713
+     },
+     "r_tw99": {
+      "median": 87.0,
+      "min": 23.0,
+      "max": 142.0
+     },
+     "excess_kurtosis": {
+      "median": 0.2597152938576983,
+      "min": 0.09696018304627962,
+      "max": 1.1078518211919643
+     },
+     "pass_a": 0,
+     "pass_b": 121,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.054765852478630084,
+      "min": 0.028668659418297326,
+      "max": 0.09699580912477695
+     },
+     "bulk_ipr": {
+      "median": 3.479024267825115,
+      "min": 2.889860362938108,
+      "max": 5.19100349599733
+     },
+     "r_tw99": {
+      "median": 92.0,
+      "min": 39.0,
+      "max": 156.0
+     },
+     "excess_kurtosis": {
+      "median": 0.30251842215046976,
+      "min": 0.09665495902823062,
+      "max": 1.4252310883041188
+     },
+     "pass_a": 0,
+     "pass_b": 78,
+     "pass_ab": 0,
+     "n_layers": 168,
+     "n_seeds": 7
+    }
+   },
+   "attention.dense": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 22,
+       "pass_ab": 22,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0028929351886034516,
+      "min": 0.0019558721708509696,
+      "max": 0.00495857418843948
+     },
+     "bulk_ipr": {
+      "median": 3.077694230684408,
+      "min": 2.8220236845510116,
+      "max": 3.6129251116950813
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0003969233049014864,
+      "min": -0.015507938419727196,
+      "max": 0.013910278876979376
+     },
+     "pass_a": 216,
+     "pass_b": 213,
+     "pass_ab": 213,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 24,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.04868601552877805,
+      "min": 0.01946478891617487,
+      "max": 0.06484621395026668
+     },
+     "bulk_ipr": {
+      "median": 3.1413422575153156,
+      "min": 2.8009385300540606,
+      "max": 4.059057407270658
+     },
+     "r_tw99": {
+      "median": 85.0,
+      "min": 31.0,
+      "max": 108.0
+     },
+     "excess_kurtosis": {
+      "median": 0.056823579587272466,
+      "min": 0.011241744464799197,
+      "max": 5.1487736194473595
+     },
+     "pass_a": 0,
+     "pass_b": 198,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.059941609722375805,
+      "min": 0.029452704914851857,
+      "max": 0.10749543647568188
+     },
+     "bulk_ipr": {
+      "median": 3.5267341308204365,
+      "min": 2.8933500924314486,
+      "max": 6.9730382931329595
+     },
+     "r_tw99": {
+      "median": 106.5,
+      "min": 51.0,
+      "max": 179.0
+     },
+     "excess_kurtosis": {
+      "median": 0.21299544548304317,
+      "min": 0.06039247538997605,
+      "max": 1.0804530712027685
+     },
+     "pass_a": 0,
+     "pass_b": 84,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.055944894071697004,
+      "min": 0.007285172524265082,
+      "max": 0.1025728095521743
+     },
+     "bulk_ipr": {
+      "median": 3.395420145540223,
+      "min": 2.9443554865179555,
+      "max": 8.357814994791747
+     },
+     "r_tw99": {
+      "median": 95.5,
+      "min": 5.0,
+      "max": 166.0
+     },
+     "excess_kurtosis": {
+      "median": 0.17288741572540922,
+      "min": 0.08037737560912062,
+      "max": 2.0782987993143234
+     },
+     "pass_a": 0,
+     "pass_b": 121,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 1,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.059286783787500796,
+      "min": 0.006220469395991746,
+      "max": 0.11481527739056402
+     },
+     "bulk_ipr": {
+      "median": 3.4332161261913026,
+      "min": 2.898449715494477,
+      "max": 7.581712943261996
+     },
+     "r_tw99": {
+      "median": 96.0,
+      "min": 8.0,
+      "max": 176.0
+     },
+     "excess_kurtosis": {
+      "median": 0.2221507310489712,
+      "min": 0.0850277032350295,
+      "max": 2.3698609431091944
+     },
+     "pass_a": 1,
+     "pass_b": 112,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 11,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07020789233672306,
+      "min": 0.010713148302030628,
+      "max": 0.1334738204210834
+     },
+     "bulk_ipr": {
+      "median": 3.405825145694622,
+      "min": 2.9413944473290634,
+      "max": 8.01327650219354
+     },
+     "r_tw99": {
+      "median": 111.0,
+      "min": 18.0,
+      "max": 188.0
+     },
+     "excess_kurtosis": {
+      "median": 0.37470029168659647,
+      "min": 0.09559212977461984,
+      "max": 8.762926724561728
+     },
+     "pass_a": 0,
+     "pass_b": 91,
+     "pass_ab": 0,
+     "n_layers": 168,
+     "n_seeds": 7
+    }
+   },
+   "mlp.dense_h_to_4h": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0028736580364273068,
+      "min": 0.001925036692426385,
+      "max": 0.004593295783757889
+     },
+     "bulk_ipr": {
+      "median": 3.0461367625292564,
+      "min": 2.845696475815681,
+      "max": 3.698536036125565
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": 4.108642732680856e-05,
+      "min": -0.00712322903460505,
+      "max": 0.006293407231559023
+     },
+     "pass_a": 216,
+     "pass_b": 213,
+     "pass_ab": 213,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.004814689438333963,
+      "min": 0.0023703963060034416,
+      "max": 0.007773268091848973
+     },
+     "bulk_ipr": {
+      "median": 3.0671943644151103,
+      "min": 2.832524989555092,
+      "max": 3.5309973702257906
+     },
+     "r_tw99": {
+      "median": 4.0,
+      "min": 1.0,
+      "max": 11.0
+     },
+     "excess_kurtosis": {
+      "median": 0.0012113175083343641,
+      "min": -0.005621416767372711,
+      "max": 0.008630192141447779
+     },
+     "pass_a": 216,
+     "pass_b": 214,
+     "pass_ab": 214,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 24,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.07045600835458837,
+      "min": 0.05411046120796126,
+      "max": 0.1477300895143968
+     },
+     "bulk_ipr": {
+      "median": 3.131736132070601,
+      "min": 2.700556527278694,
+      "max": 3.7396658740487583
+     },
+     "r_tw99": {
+      "median": 115.0,
+      "min": 1.0,
+      "max": 155.0
+     },
+     "excess_kurtosis": {
+      "median": 0.05034149981554825,
+      "min": 0.006194724256711304,
+      "max": 0.700230195312582
+     },
+     "pass_a": 0,
+     "pass_b": 199,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 19,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08152279892050929,
+      "min": 0.05011849758602677,
+      "max": 0.21758568551286073
+     },
+     "bulk_ipr": {
+      "median": 3.185938609375938,
+      "min": 2.9291532543753336,
+      "max": 13.080701150509505
+     },
+     "r_tw99": {
+      "median": 120.5,
+      "min": 1.0,
+      "max": 155.0
+     },
+     "excess_kurtosis": {
+      "median": 0.08525634143535643,
+      "min": 0.016393919773549204,
+      "max": 8.5156115919369
+     },
+     "pass_a": 0,
+     "pass_b": 190,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 17,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 18,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 18,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 19,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08533538093988823,
+      "min": 0.0388064522834044,
+      "max": 0.2349569917832799
+     },
+     "bulk_ipr": {
+      "median": 3.236691586654595,
+      "min": 2.9777869268107273,
+      "max": 38.54464012796181
+     },
+     "r_tw99": {
+      "median": 115.5,
+      "min": 2.0,
+      "max": 140.0
+     },
+     "excess_kurtosis": {
+      "median": 0.12308558403236813,
+      "min": 0.01252763472495877,
+      "max": 18.246904284382296
+     },
+     "pass_a": 0,
+     "pass_b": 174,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 16,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 16,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 18,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 16,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.08740868070221494,
+      "min": 0.03645016580261795,
+      "max": 0.22581091364684036
+     },
+     "bulk_ipr": {
+      "median": 3.2917173101667005,
+      "min": 2.9612041466176757,
+      "max": 56.18132383829824
+     },
+     "r_tw99": {
+      "median": 115.0,
+      "min": 2.0,
+      "max": 135.0
+     },
+     "excess_kurtosis": {
+      "median": 0.1950863973875272,
+      "min": 0.01504840599762236,
+      "max": 18.92565150107083
+     },
+     "pass_a": 0,
+     "pass_b": 110,
+     "pass_ab": 0,
+     "n_layers": 168,
+     "n_seeds": 7
+    }
+   },
+   "mlp.dense_4h_to_h": {
+    "step0": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 24,
+       "pass_b": 23,
+       "pass_ab": 23,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 24,
+       "pass_b": 22,
+       "pass_ab": 22,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 24,
+       "pass_b": 24,
+       "pass_ab": 24,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.0028585217801544716,
+      "min": 0.0020362415072656403,
+      "max": 0.004402450838879357
+     },
+     "bulk_ipr": {
+      "median": 3.0552155945895985,
+      "min": 2.8511344770591664,
+      "max": 3.4853850971688676
+     },
+     "r_tw99": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "excess_kurtosis": {
+      "median": -0.0001663884918621239,
+      "min": -0.005319461025519612,
+      "max": 0.007105065446527892
+     },
+     "pass_a": 216,
+     "pass_b": 213,
+     "pass_ab": 213,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step1000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 24,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 24,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 24,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.05499447946425834,
+      "min": 0.023991277280271284,
+      "max": 0.06513257315465093
+     },
+     "bulk_ipr": {
+      "median": 3.124236768006803,
+      "min": 2.9105496810859326,
+      "max": 3.5812019133525252
+     },
+     "r_tw99": {
+      "median": 98.0,
+      "min": 45.0,
+      "max": 115.0
+     },
+     "excess_kurtosis": {
+      "median": 0.03590860380377903,
+      "min": 0.000487315329698923,
+      "max": 0.08391451853776255
+     },
+     "pass_a": 0,
+     "pass_b": 210,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step8000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 24,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 20,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 21,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 23,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 22,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.056524445533087636,
+      "min": 0.03133910768824724,
+      "max": 0.13241321628718483
+     },
+     "bulk_ipr": {
+      "median": 3.1211313426133724,
+      "min": 2.870784389956481,
+      "max": 3.6933192195004243
+     },
+     "r_tw99": {
+      "median": 86.0,
+      "min": 33.0,
+      "max": 132.0
+     },
+     "excess_kurtosis": {
+      "median": 0.04417895444472841,
+      "min": 0.014345638291800356,
+      "max": 3.228509808400786
+     },
+     "pass_a": 0,
+     "pass_b": 198,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step36000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 16,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 13,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 16,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 14,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 15,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.054555030545892266,
+      "min": 0.0266104115892265,
+      "max": 0.15135298208883607
+     },
+     "bulk_ipr": {
+      "median": 3.3581579484722903,
+      "min": 2.9003278216403223,
+      "max": 221.78065979704172
+     },
+     "r_tw99": {
+      "median": 72.0,
+      "min": 3.0,
+      "max": 139.0
+     },
+     "excess_kurtosis": {
+      "median": 0.20935827351472702,
+      "min": 0.07526387492738129,
+      "max": 10.490359464328638
+     },
+     "pass_a": 0,
+     "pass_b": 123,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step72000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed3": {
+       "pass_a": 0,
+       "pass_b": 5,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed4": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06042270449687111,
+      "min": 0.02827004443241065,
+      "max": 0.181487497547278
+     },
+     "bulk_ipr": {
+      "median": 3.5516409495154035,
+      "min": 2.981015601832092,
+      "max": 147.68341842174678
+     },
+     "r_tw99": {
+      "median": 75.0,
+      "min": 3.0,
+      "max": 147.0
+     },
+     "excess_kurtosis": {
+      "median": 0.34622011542896525,
+      "min": 0.10984561484675126,
+      "max": 13.065689735097198
+     },
+     "pass_a": 0,
+     "pass_b": 71,
+     "pass_ab": 0,
+     "n_layers": 216,
+     "n_seeds": 9
+    },
+    "step143000": {
+     "per_seed": {
+      "seed1": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed2": {
+       "pass_a": 0,
+       "pass_b": 6,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed5": {
+       "pass_a": 0,
+       "pass_b": 9,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed6": {
+       "pass_a": 0,
+       "pass_b": 8,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed7": {
+       "pass_a": 0,
+       "pass_b": 7,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed8": {
+       "pass_a": 0,
+       "pass_b": 12,
+       "pass_ab": 0,
+       "n_layers": 24
+      },
+      "seed9": {
+       "pass_a": 0,
+       "pass_b": 10,
+       "pass_ab": 0,
+       "n_layers": 24
+      }
+     },
+     "bulk_ks": {
+      "median": 0.06557953875471473,
+      "min": 0.030371577834674413,
+      "max": 0.1898106379376735
+     },
+     "bulk_ipr": {
+      "median": 3.526955897867736,
+      "min": 2.9420550721872782,
+      "max": 187.38791422793275
+     },
+     "r_tw99": {
+      "median": 77.0,
+      "min": 3.0,
+      "max": 149.0
+     },
+     "excess_kurtosis": {
+      "median": 0.5289962031227025,
+      "min": 0.14416648072373484,
+      "max": 9.067883042293786
+     },
+     "pass_a": 0,
+     "pass_b": 58,
+     "pass_ab": 0,
+     "n_layers": 168,
+     "n_seeds": 7
+    }
+   }
+  }
+ }
+}
