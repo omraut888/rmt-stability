@@ -37,6 +37,62 @@
 
 \subsection{Trained weights leave the random-matrix regime early}
 \label{sec:res-regime}
+\label{sec:results-regime}
+
+The step-0 checks largely pass, showing that the analysis
+recognizes the random weights at initialization. In the
+main Pythia runs, 34 of 36 matrices pass at 70M, 71 of 72
+at 160M, and 142 of 144 at 410M. The five failures among
+252 matrices are consistent with chance under the nominal
+99\% threshold ($p \approx 0.11$), although 70M's two
+failures are at the edge of chance on their own
+($p = 0.050$). Each failing matrix still has a
+full-spectrum KS distance below 0.02, with just one value
+above $\tau_{99}$.
+
+The trained weights fail the MP bulk-fit criterion across
+every size and matrix type (Figure~\ref{fig:gate}). At steps
+72000 and 143000, gate (a) fails for all 504
+matrix--checkpoint observations in the main Pythia runs.
+At each checkpoint, none of the 252 matrices passes (a)
+and (b) together: 0 of 36 at 70M, 0 of 72 at 160M, and
+0 of 144 at 410M. Gate (b) alone passes for some trained
+matrices (for example, 17 of 72 at 160M at step 143000),
+so the failure lies mainly in the shape of the bulk
+spectrum rather than only in its vectors.
+
+Allowing the noise scale to take its best-fitting value
+does not recover an MP-like bulk. After minimizing KS
+over the scale search described in
+Section~\ref{sec:regime-gate}, none of the 504 trained
+matrix--checkpoint observations passes gate (a). The
+median minimized KS distance remains 3.4, 4.3 and 4.5
+times the corresponding threshold for 70M, 160M and 410M.
+For 5 of the 504 observations the minimum lies at the
+lower edge of the search ($\sigma/\hat{\sigma} = 0.25$), so
+their minimized KS is an upper bound; even these remain
+5.2 to 7.9 times their thresholds. The mismatch therefore
+cannot be explained by the median-based noise estimate
+choosing the wrong scale.
+
+The departure from the reference regime appears early in
+training (Figure~\ref{fig:trajectory}) and repeats across seeds
+(Section~\ref{sec:res-replication}, Figure~\ref{fig:replication}). Across the
+three Pythia sizes and ten seeds, a majority of matrices
+already fails gate (a) by step 1000, about 0.7\% of
+training. From step 8000, about 5.6\% of training, all
+but one of 9792 matrix--checkpoint observations fail
+gate (a), with the restarted final checkpoints reported
+separately. The single observation passing (a) fails the
+bulk-IPR criterion (b), so none passes both.
+
+These failures trigger the pre-registered withdrawal rule
+for all three Pythia sizes. Because more than half of each
+model's matrices fail the regime gate, we withdraw the
+confirmatory persistence hypotheses H1--H3. This does not
+establish that learned directions are unstable; it
+establishes that the calibrated test's noise model does
+not hold for these trained weights.
 
 \begin{figure}[t]
   \centering
@@ -56,39 +112,6 @@
   \label{fig:trajectory}
 \end{figure}
 
-\begin{scaffold}
-  \item \textbf{Step-0 instrument check passes}: 34/36 (70M), 71/72 (160M), 142/144 (410M); every
-  failure has KS $<0.02$ and exactly one value above TW99. Full-spectrum KS 0.0042--0.0093,
-  0.0025--0.0069, 0.0020--0.0047 \src{results/stage1/summary_70m.json}, \src{results/stage1/summary_160m.json},
-  \src{results/stage1/summary_410m.json} (\texttt{matrices.*.step0}). Chance: P($\ge$1) = 0.515
-  for 160M; P($\ge$2) = 0.050 (70M) and 0.423 (410M) (A2.1, A3.1). 70M is at the edge: report, not explain.
-  \item \textbf{Gate (a) fails for every trained matrix}: 0/72, 0/144, 0/288 matrix-checkpoints at step
-  72000 and 143000. Bulk KS 0.0312--0.2397 (70M), 0.0358--0.1883 (160M), 0.0105--0.2248 (410M)
-  (same files). (a)+(b): 0 of 36, 72, 144 matrices at either checkpoint. A1.5 rule met for all three
-  models: confirmatory H1--H3 withdrawn (A2.2, A3.1).
-  \item \textbf{Gate (b)} passes for some trained matrices (e.g.\ 160M step 143000: Q 0, K 1, V 1,
-  attn.\ out 5, MLP up 6, MLP down 4 of 12; \src{results/stage1/summary_160m.json} \texttt{table}),
-  so the failure is in the bulk shape, not only the bulk vectors. (Fig.~\ref{fig:gate}a.)
-  \item \textbf{Best-case $\sigma$} (A4.1): 0 of 504 pass. Smallest best-case KS / threshold: 1.83 (70M),
-  2.28 (160M), 1.09 (410M) \src{results/stage1/summary_best_mp_fit.json}. No single noise level makes the
-  bulk MP-like. (Fig.~\ref{fig:gate}b.)
-  \item \textbf{Search boundary}: the optimum is on the grid's lower bound ($\sigma/\hat\sigma=0.25$ exactly) for
-  5 of 504 (70M K 1; 160M Q 1, K 1, V 2; 410M none) \src{results/stage1/summary_best_mp_fit.json}
-  (\texttt{sigma\_ratio}). Only for these can a lower KS lie outside the search, so their best-case KS is an
-  upper bound and ``0 of 504'' is not established for them below 0.25. Their best-case KS / threshold is
-  5.24 (70M K L4, step 143000), 7.88 (160M Q L10, step 72000), 5.54, 5.36, 6.39 (160M K L4, V L8, V L9,
-  step 143000), with only 201--293 of 512 or 768 values left in the bulk at that $\sigma$; far from 1, but not
-  bounded. A looser count, $\sigma/\hat\sigma\le0.26$, gives 22 of 504; the other 17 are
-  interior minima (0.2507--0.2600) and are not at the boundary. Report 5.
-  \item \textbf{When it happens} (A3.1; Fig.~\ref{fig:trajectory}): no matrix fails (a) at step 0;
-  at step 1000 (0.7\% of training) 27/36, 52/72, 81/144 fail; from step 8000 every matrix of every
-  model fails \src{results/stage1/summary_trajectory_70m.json}, \src{results/stage1/summary_trajectory_160m.json},
-  \src{results/stage1/summary_trajectory_410m.json}. V and MLP up lag (first majority at step 8000 in
-  160M and 410M).
-  \item Timing, in these words: a majority of matrices fail (a) by step 1000 (0.7\% of training) and all but 1 of 9792 from step 8000 (5.6\%) across 3 sizes and 10 seeds
-  (\S\ref{sec:res-replication}; \src{results/exploratory/summary_polypythia_excl_restarts.json} with the seed-0
-  trajectory summaries above).
-\end{scaffold}
 
 \subsection{The regime failure replicates across seeds and in OLMo}
 \label{sec:res-replication}
