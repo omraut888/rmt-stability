@@ -238,22 +238,77 @@ median-based estimate.
 
 \subsection{The calibrated persistence test}
 \label{sec:persistence-test}
-\begin{scaffold}
-  \item \TODO{Algorithm 1 box}: two checkpoints $\to$ SVD and $\hat\sigma$ (Eq.~\eqref{eq:sigma-estimate}) $\to$ $r$
-  (Eq.~\eqref{eq:tw-rank}) $\to$ $\hat x$ by inverting the BBP map of \S\ref{sec:background} $\to$ $\hat\rho$ from
-  union-subspace residuals $\to$ windowed overlaps $\to$ parametric null (plant $\hat x$ in noise with $\hat\rho$,
-  $\ge100$ trials) $\to$ sensitivity runs ($\hat\rho\pm0.01$, $r\pm2$; A1.4 item 3).
-  \item \textbf{$\hat\rho$ uses the union} of both copies' top-$r$ subspaces (\S8 entry 6). Own-subspace
-  removal is biased low by $-0.0007$ to $-0.0020$, up to $-0.0047$ under rotation and $-0.0129$
-  with $r$ over-selected; union: $-0.0005$ to $-0.0011$ under rotation
-  \src{results/synthetic/rho_bias_experiments.json} (labels E6a--E6f, E7a--E7c).
-  \item \textbf{Window}: headline $w=2$ only if Gaussian coverage at $w=2$ is $\ge 82/90$; it is
-  82/90 exactly, Wilson [0.834, 0.954], 3 below / 5 above \src{results/synthetic/synthetic_validation_rho_w2.json}
-  (A1.4 item 4).
-  \item Null parity: the null's top-direction statistic uses the same window as the observed side.
-  \item State plainly: on real trained weights this test was never run as a confirmatory test,
-  because the gate (\S\ref{sec:regime-gate}) failed first.
-\end{scaffold}
+
+We compare singular directions between checkpoints against
+what correlated noise alone would produce. A naive
+independent-noise floor can make directions look persistent
+simply because the checkpoints share noise from the same
+training run. Our test instead uses a parametric null that
+accounts for the estimated noise correlation and signal
+strengths.
+
+The procedure starts with the SVD and noise estimate for
+each checkpoint, then uses $\tau_{99}$ to obtain the
+outlier count $r$. We estimate the signal strengths
+$\hat{x}$ by inverting the BBP outlier map, which relates
+a population spike to its observed singular
+value~\citep{baik2005phase,benaych2012singular}. We then
+estimate the residual noise correlation $\hat{\rho}$,
+calculate windowed overlaps between directions, and
+compare them with simulated overlaps from the calibrated
+null, which plants the estimated signal strengths along
+the same directions in both copies so that nothing changes
+except the noise. Algorithm~\ref{alg:persistence} lists
+the steps.
+
+We estimate $\hat{\rho}$ using union-subspace residuals
+because removing each checkpoint's own top directions
+biased the estimate downward. In synthetic checks,
+own-subspace removal produced biases of about
+$-0.001$ to $-0.002$, reaching $-0.0047$ when signal
+directions rotated between copies and $-0.0129$ when
+$r$ was over-selected. Removing the union of both copies'
+top singular subspaces reduced the bias under rotation
+to between $-0.0005$ and $-0.0011$. Using the same
+projection for both copies avoids comparing residuals
+formed by separately fitted subspaces.
+
+We use windowed overlap to allow nearby singular directions
+to exchange order between checkpoints. Rather than compare
+only directions with the same index, we sum squared
+inner products over neighbouring indices within $w=2$,
+truncated at the ends of the spectrum. The null uses
+exactly the same window as the observed statistic, so the
+comparison includes the same allowance for swaps on both
+sides. The choice $w=2$ passed its pre-registered Gaussian
+coverage check at exactly 82 of 90 comparisons, with a
+Wilson interval of $[0.834,0.954]$~\citep{wilson1927probable}.
+
+An observed overlap below the null band indicates more
+change than shared noise explains. Because about 2.5\% of
+comparisons fall on each side of a 95\% band by chance,
+individual out-of-band results are not interpreted;
+instead, the fraction below (or above) the band in each
+model is tested against 2.5\% with a one-sided binomial
+test.
+
+On real trained weights, this test was never run as a
+confirmatory test because the regime gate in
+Section~\ref{sec:regime-gate} failed first.
+
+\begin{algorithm}[t]
+  \caption{Calibrated persistence test}
+  \label{alg:persistence}
+  \begin{algorithmic}[1]
+    \State Compute the SVD of each checkpoint matrix and estimate its noise scale $\hat\sigma$ (Eq.~\eqref{eq:sigma-estimate}).
+    \State Count the normalized squared singular values above $\tau_{99}$ to obtain $r$ for each checkpoint (Eq.~\eqref{eq:tw-rank}).
+    \State Estimate the signal strength $\hat x$ of each outlier by inverting the BBP outlier map.
+    \State Remove the union of both checkpoints' top-$r$ left and right singular subspaces from both matrices, with $r$ the larger of the two counts, and estimate $\hat\rho$ from the residuals.
+    \State Compute the observed windowed overlaps with $w=2$.
+    \State Simulate 100 null trials: plant the estimated signal strengths along shared random directions in both copies, add noise correlated at $\hat\rho$, and compute the same windowed overlap in each trial to obtain the null bands.
+    \State Repeat the comparison with $\hat\rho \pm 0.01$ and with $r \pm 2$.
+  \end{algorithmic}
+\end{algorithm}
 
 \subsection{H5: does the model depend on its bulk orientation?}
 \label{sec:h5}
