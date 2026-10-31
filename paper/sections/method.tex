@@ -122,9 +122,7 @@ Gaussian-noise vectors; larger values indicate
 concentration on fewer coordinates. We use a bulk pair
 because localization in a top singular vector alone
 does not establish that the bulk fails the noi
-\TODO{the pasted prose ends here, mid-word (``\ldots fails the noi''); paste the rest of this paragraph.
-If it cites the outlier-feature and massive-activation papers, drop that citation from
-\S\ref{sec:regime-gate} gate (b).}
+\TODO{the pasted prose ends here, mid-word (``\ldots fails the noi''); paste the rest of this paragraph.}
 
 \begin{scaffold}
   \item $\tau_{99}$ as computed (\texttt{rmt.spiked.tw\_edge\_threshold}): $(\mu_{mn} + s_{mn}\,t_{0.99})/n$ with
@@ -135,34 +133,87 @@ If it cites the outlier-feature and massive-activation papers, drop that citatio
 
 \subsection{The regime gate}
 \label{sec:regime-gate}
-\begin{scaffold}
-  \item \textbf{Why a gate} (from the old \S2): every spiked-model quantity of \S\ref{sec:background} and every null of
-  \S\ref{sec:persistence-test} assumes iid noise with a finite fourth moment and an MP bulk; outside that the null is out
-  of its calibrated domain (\S\ref{sec:val-domain}). The gate is applied to every trained matrix before any persistence
-  statistic (A1.5).
-  \item \textbf{Step-0 instrument check} (\S6): init must fit MP with full-spectrum KS $<0.02$ and
-  0 values above $\tau_{99}$.
-  \item \textbf{Gate (a), bulk fit}: the bulk KS of \S\ref{sec:spectral-statistics} $\le$ the shape threshold.
-  \textbf{(b), delocalised bulk vector}: $\operatorname{IPR}_{\mathrm{bulk}}$ (Eq.~\eqref{eq:bulk-ipr}) $\le$ the
-  shape threshold, one-sided. It targets a bulk vector because top singular vectors can be legitimately localised
-  in trained transformers, given outlier features and massive activations \citep{dettmers2022llmint8,sun2024massive}.
-  \textbf{(c), matched-noise calibration}: Gaussian-null coverage $\ge82/90$ on noise resampled iid
-  from the type's residual entries (A1.5).
-  \item \textbf{Thresholds}: 99th percentile under Gaussian noise plus the 6 spikes, 1000 matrices per
-  shape, derived before any real-model gate. Table~\ref{tab:thresholds} (all values from the JSONs named
-  in its rows).
-  \item \textbf{Rule}: a matrix failing any criterion is excluded; if more than half of a model's
-  matrices fail, its confirmatory claims are withdrawn and the failure is a primary finding (A1.5).
-  \item \textbf{Best-case robustness for (a)} (A3.2): minimise KS over $\sigma/\hat\sigma\in[0.25,2]$
-  (401 log-spaced values plus 1, refined with 201); lenient by construction. This answers the upward bias of
-  $\hat\sigma$ noted after Eq.~\eqref{eq:sigma-estimate}.
-\end{scaffold}
+
+We check whether a matrix fits the noise-plus-signal model
+before using the calibrated persistence test
+(Section~\ref{sec:persistence-test}). The null assumes an
+MP-like noise bulk with a small number of signal components.
+If that assumption fails, its overlap bands may no longer be
+calibrated, so we first require the matrix to pass a regime
+gate.
+
+We start at initialization to check the instrument itself.
+Each step-0 matrix must have a full-spectrum KS distance
+below 0.02 and no normalized squared singular values above
+$\tau_{99}$. This checks whether our analysis recognizes
+the expected noise spectrum before we apply it to trained
+weights.
+
+The regime gate has three criteria. Criterion (a) requires
+the KS distance between the bulk (values at or below
+$\tau_{99}$) and MP to be at or below the threshold for
+that matrix shape. Criterion (b) requires the bulk IPR
+defined in Equation~\eqref{eq:bulk-ipr} to be at or below
+its shape-specific threshold. We use a bulk vector because
+localization in the top singular vectors could reflect
+learned structure rather than a failure of the noise bulk.
+Reports of outlier features and massive activations
+motivate allowing for that
+possibility~\citep{dettmers2022llmint8,sun2024massive};
+they do not directly establish localization of the weight
+singular vectors.
+
+Criterion (c) checks whether the Gaussian null remains
+calibrated under the residual-entry distribution. We pool
+the residual entries left after removing each matrix's
+top-$r$ singular directions across layers of each matrix
+type at step 143000, then resample them independently to
+construct noise matrices of the corresponding shape. We
+plant spikes and use the same 90-comparison design: six
+spikes, five noise correlations and three seeds, with 100
+null trials and overlap window $w=2$. In at least 82 of
+the 90 comparisons, the observed overlap must fall within
+the null's 95\% band. We evaluate this criterion only for
+matrix types with at least one matrix passing both (a)
+and (b).
+
+We derive the KS and IPR thresholds separately for each
+oriented matrix shape, before evaluating the gate on any
+trained matrix of that shape. We generate 1000 matrices
+containing Gaussian noise plus six planted spikes with
+strengths $x=3.0, 2.0, 1.5, 1.2, 1.0$ and $0.85$, then
+take the 99th percentile of each statistic as its
+threshold. Table~\ref{tab:thresholds} reports the thresholds
+and their 95\% confidence intervals computed from order
+statistics. The 160M thresholds were derived before any
+trained weights were read; the 70M and 410M thresholds
+after 160M's trained weights had been examined, and the
+OLMo thresholds after the Pythia results; in each case
+before the gate was evaluated on that model.
+
+We exclude a matrix from confirmatory persistence analysis
+if it fails any gate criterion. If more than half of a
+model's matrices fail, we withdraw that model's confirmatory
+persistence claims and treat the gate failure as a primary
+finding. This rule was fixed in advance so that a failed
+assumption could not be set aside after seeing the results.
+
+We also give the MP fit a best-case check by allowing the
+noise scale to vary. For criterion (a), we minimize the
+bulk KS distance over $\sigma/\hat{\sigma}\in[0.25,2]$,
+using 401 logarithmically spaced values plus the value 1,
+then refining the search around the minimum with 201
+additional values. This deliberately favors the noise
+model: it checks whether a matrix could pass with a scale
+chosen to improve the fit, rather than only with the
+median-based estimate.
 
 \begin{table}[t]
   \centering
   \small
-  \caption{\TODO{caption leads with the point.} Regime-gate thresholds per oriented shape: 99th
-  percentile (bootstrap 95\% CI) over 1000 Gaussian-plus-6-spike matrices.}
+  \caption{Regime-gate thresholds are calibrated separately for each oriented matrix shape. Each
+  threshold is the 99th percentile over 1000 Gaussian-plus-six-spike matrices; brackets give 95\%
+  confidence intervals computed from order statistics.}
   \label{tab:thresholds}
   \begin{tabular}{llll}
     \toprule
