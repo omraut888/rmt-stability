@@ -321,27 +321,85 @@ Section~\ref{sec:regime-gate} failed first.
 
 \subsection{H5: does the model depend on its bulk orientation?}
 \label{sec:h5}
-\begin{scaffold}
-  \item \textbf{Why H5} (A4.2): H5 uses no spiked-model null, no $\hat\rho$, no cross-checkpoint
-  statistic, so it is still testable after the gate failure. It keeps every singular value and
-  destroys only bulk directions, unlike singular-value removal \citep{staats2024small}.
-  \item \textbf{Interventions} (A4.3), on $W=USV^\top$, bulk $=$ indices $r{+}1..m$, $r$ from Eq.~\eqref{eq:tw-rank}:
-  (i) bulk randomization (Haar bases in the complements; singular values and top-$r$ pairs kept);
-  (ii) subspace-matched noise $E=P_{U^\perp}GP_{V^\perp}$, $\|E\|_F=\|W'-W\|_F$ (primary baseline);
-  (iii) isotropic noise, same norm (secondary). 3 draws, seeds logged.
-  \item \textbf{Why subspace-matched, not isotropic}: activation geometry. Bulk randomization changes
-  outputs by up to $d_\text{in}/(d_\text{in}-r)$ more than isotropic noise without any function in the
-  bulk orientation. Isotropic energy share on the top-$r$ subspaces is $r(m+n-r)/(mn)$: 0.33 for 160M Q
-  at median $r=140$, 0.15 for 160M MLP up at median $r=93.5$ (A4.2;
-  \src{results/stage1/summary_trajectory_160m.json}).
-  \item \textbf{$r$ is operational}, not a signal/noise split (as stated after Eq.~\eqref{eq:tw-rank}). Median $r$ at
-  step 143000 is 45--146 across types and models (min 2, max 206) \src{results/stage1/summary_trajectory_70m.json},
-  \src{results/stage1/summary_trajectory_160m.json}, \src{results/stage1/summary_trajectory_410m.json}.
-  \item \textbf{Outcome} (A4.4): wikitext-103 test, 200 windows $\times$ 512 tokens; $D(w)=\Delta_\text{bulk}(w)-\Delta_\text{subspace}(w)$;
-  paired bootstrap over windows, 10{,}000 resamples, one-sided.
-  \item \textbf{Criterion and kill} (A4.5): BH at $q=0.01$ across units; a model meets H5 if
-  $\ge$ half its units are significant (18/36, 36/72, 72/144); H5 fails if fewer than 2 of 3 sizes meet it.
-  Step-0 sanity: a majority of units must show no significant $D>0$.
-  \item \textbf{A/A diagnostic} (A5.3) and \textbf{draw-level reanalysis} (A5.4): declared after
-  the H5 outcome, before running; neither can change it.
-\end{scaffold}
+
+H5 tests whether the model depends on the orientation of
+its bulk singular vectors. It needs no spiked-model null,
+noise-correlation estimate or cross-checkpoint comparison,
+so it remains testable after the regime gate fails. The
+intervention keeps every singular value and changes only
+the bulk directions, unlike removing singular values
+altogether~\citep{staats2024small}.
+
+We compare bulk randomization with two noise interventions,
+changing one matrix in one layer at a time (a unit). For
+$W=USV^\top$, we define the bulk as indices $r+1,\ldots,m$,
+where $r$ is the count above $\tau_{99}$. Bulk randomization
+replaces the bulk left and right singular vectors with
+Haar-random orthonormal bases in the complements of the
+top-$r$ subspaces, keeping all singular values and the
+top-$r$ singular pairs. The primary baseline adds
+subspace-matched noise,
+\begin{equation}
+    E=P_{U^\perp}GP_{V^\perp},
+    \qquad
+    \|E\|_F=\|W'-W\|_F,
+    \label{eq:h5-subspace-noise}
+\end{equation}
+where $G$ has independent Gaussian entries, the projectors
+remove the top-$r$ left and right subspaces, and $W'$ is
+the bulk-randomized matrix from the same draw. The secondary
+baseline adds isotropic noise with the same Frobenius norm.
+We use three random draws per condition and record their
+seeds. Here, $r$ defines the intervention boundary; it is
+not an established signal--noise split.
+
+We use subspace-matched noise as the primary baseline
+because equal Frobenius norms do not guarantee equal
+effects on activations. If activations concentrate outside
+the top-$r$ input directions, bulk randomization can perturb
+the output more than isotropic noise of the same norm, by a
+factor of up to $d_{\mathrm{in}}/(d_{\mathrm{in}}-r)$, even
+without functional information in the bulk orientation.
+Restricting the primary noise baseline to the same subspace
+controls for this geometric advantage.
+
+We measure each intervention's effect on 200 non-overlapping
+windows of 512 tokens from the WikiText-103 test
+set~\citep{merity2016pointer}. For each window $w$ and
+intervention $X$, $\Delta_X(w)$ is the change in the window's
+mean token negative log-likelihood relative to the unmodified
+model, averaged over the three draws; the corresponding
+relative perplexity increase is $\exp(\overline{\Delta}_X)-1$.
+The test statistic is
+\begin{equation}
+    D(w)=\Delta_{\mathrm{bulk}}(w)
+         -\Delta_{\mathrm{subspace}}(w).
+    \label{eq:h5-difference}
+\end{equation}
+Positive values mean that bulk randomization causes more
+damage than subspace-matched noise. The confirmatory test
+uses the full bulk (100\% dose) at step 143000, with a
+one-sided paired bootstrap over windows (10000 resamples);
+doses of 10\%, 25\% and 50\% are reported as a secondary
+dose-response.
+
+We apply the Benjamini--Hochberg procedure at $q=0.01$
+across units within each model~\citep{benjamini1995controlling}.
+A model meets H5 if at least half its units show a
+significant positive difference: 18 of 36 for 70M, 36 of 72
+for 160M, and 72 of 144 for 410M. As registered, H5 requires
+at least two of the three sizes to meet this criterion; a
+later amendment, made after the outcome and described in
+Section~\ref{sec:results-h5}, restricted the decision to 70M
+and 160M. Before a model's trained result is interpreted,
+its step-0 sanity check must pass: a majority of units must
+show no significant positive difference at initialization.
+
+We add an A/A diagnostic and a draw-level reanalysis to
+check the statistical procedure. The A/A diagnostic
+compares two random draws of the same intervention, while
+the reanalysis treats the three draws as replicates rather
+than relying only on variation across windows. Both were
+declared after the H5 outcome was known but before they
+were run, so neither could change the pre-registered
+outcome.
