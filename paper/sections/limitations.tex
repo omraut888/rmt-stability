@@ -9,6 +9,9 @@
   failing, which the best-case analysis partly addresses (A4.1).
   \item \textbf{Best-case grid edge}: 5 of 504 optima at $\sigma/\hat\sigma=0.25$
   \src{results/stage1/summary_best_mp_fit.json}.
+  \item Null calibration used true signal strengths and rank; the full estimated pipeline (BBP-inverted $\hat x$,
+  $\tau_{99}$-based $r$) was not jointly calibrated. Moot for confirmatory claims, since the gate failed first, but it
+  bounds any use of the persistence test elsewhere.
   \item \textbf{H5 scope}: 160M only is decisive; 70M step 0 failed its sanity check and its trained
   result is withheld; 410M not run (A5.5). One eval set (wikitext-103 test, 200 $\times$ 512 tokens);
   perplexity is a narrow notion of importance (\S6).

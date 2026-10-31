@@ -256,20 +256,22 @@ value~\citep{baik2005phase,benaych2012singular}. We then
 estimate the residual noise correlation $\hat{\rho}$,
 calculate windowed overlaps between directions, and
 compare them with simulated overlaps from the calibrated
-null, which plants the estimated signal strengths along
-the same directions in both copies so that nothing changes
-except the noise. Algorithm~\ref{alg:persistence} lists
+null, which plants each copy's estimated signal strengths along
+shared random directions in both copies, so that the
+directions themselves do not change between copies. Algorithm~\ref{alg:persistence} lists
 the steps.
 
 We estimate $\hat{\rho}$ using union-subspace residuals
 because removing each checkpoint's own top directions
 biased the estimate downward. In synthetic checks,
-own-subspace removal produced biases of about
-$-0.001$ to $-0.002$, reaching $-0.0047$ when signal
+own-subspace removal produced biases of
+$-0.0007$ to $-0.0020$, reaching $-0.0047$ when signal
 directions rotated between copies and $-0.0129$ when
 $r$ was over-selected. Removing the union of both copies'
 top singular subspaces reduced the bias under rotation
-to between $-0.0005$ and $-0.0011$. Using the same
+to between $-0.0005$ and $-0.0011$. With $r$ over-selected,
+the union estimate is still biased by up to $-0.0032$,
+which motivates the $\hat{\rho} \pm 0.01$ sensitivity runs. Using the same
 projection for both copies avoids comparing residuals
 formed by separately fitted subspaces.
 
@@ -283,14 +285,21 @@ comparison includes the same allowance for swaps on both
 sides. The choice $w=2$ passed its pre-registered Gaussian
 coverage check at exactly 82 of 90 comparisons, with a
 Wilson interval of $[0.834,0.954]$~\citep{wilson1927probable}.
+This and all other coverage checks supplied the null with
+the true signal strengths and rank; the BBP inversion was
+validated separately (for example, $\hat{x} = 2.986$ for
+$x = 3$), but the null was not calibrated jointly with
+estimated $\hat{x}$ and a $\tau_{99}$-based $r$.
 
 An observed overlap below the null band indicates more
 change than shared noise explains. Because about 2.5\% of
 comparisons fall on each side of a 95\% band by chance,
 individual out-of-band results are not interpreted;
-instead, the fraction below (or above) the band in each
-model is tested against 2.5\% with a one-sided binomial
-test.
+instead, the fraction below the band in each model is tested
+against 2.5\% with a one-sided binomial test
+($\alpha = 0.01$); a significant excess above the band
+would instead trigger a recheck of the null, not an
+interpretation.
 
 On real trained weights, this test was never run as a
 confirmatory test because the regime gate in
