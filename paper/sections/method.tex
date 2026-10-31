@@ -121,8 +121,7 @@ Each dimension-scaled IPR is around 3 for delocalized
 Gaussian-noise vectors; larger values indicate
 concentration on fewer coordinates. We use a bulk pair
 because localization in a top singular vector alone
-does not establish that the bulk fails the noi
-\TODO{the pasted prose ends here, mid-word (``\ldots fails the noi''); paste the rest of this paragraph.}
+does not establish that the bulk fails the noise model.
 
 \begin{scaffold}
   \item $\tau_{99}$ as computed (\texttt{rmt.spiked.tw\_edge\_threshold}): $(\mu_{mn} + s_{mn}\,t_{0.99})/n$ with
@@ -164,18 +163,22 @@ they do not directly establish localization of the weight
 singular vectors.
 
 Criterion (c) checks whether the Gaussian null remains
-calibrated under the residual-entry distribution. We pool
-the residual entries left after removing each matrix's
-top-$r$ singular directions across layers of each matrix
-type at step 143000, then resample them independently to
-construct noise matrices of the corresponding shape. We
-plant spikes and use the same 90-comparison design: six
-spikes, five noise correlations and three seeds, with 100
-null trials and overlap window $w=2$. In at least 82 of
-the 90 comparisons, the observed overlap must fall within
-the null's 95\% band. We evaluate this criterion only for
-matrix types with at least one matrix passing both (a)
-and (b).
+calibrated under the residual-entry distribution. For each
+layer, we remove from the step-72000 and step-143000 matrices
+the union of their top-$r$ singular subspaces, with $r$ the
+larger of the two TW99 counts, then pool the step-143000
+residual entries across layers of each matrix type and
+standardize them to mean 0 and unit variance. We resample
+these entries independently to construct noise matrices of
+the corresponding shape, plant spikes, and use the same
+90-comparison design: six spikes, five noise correlations
+and three seeds, with 100 null trials and overlap window
+$w=2$. In at least 82 of the 90 comparisons, the observed
+overlap must fall within the null's 95\% band. For 160M we
+evaluated this criterion for every matrix type. For 70M and
+410M we skipped it for matrix types in which no matrix passed
+both (a) and (b) at both step 72000 and step 143000, since
+criterion (c) could not then change the outcome.
 
 We derive the KS and IPR thresholds separately for each
 oriented matrix shape, before evaluating the gate on any
@@ -202,8 +205,7 @@ We also give the MP fit a best-case check by allowing the
 noise scale to vary. For criterion (a), we minimize the
 bulk KS distance over $\sigma/\hat{\sigma}\in[0.25,2]$,
 using 401 logarithmically spaced values plus the value 1,
-then refining the search around the minimum with 201
-additional values. This deliberately favors the noise
+then refining the search with 201 evenly spaced values between the two grid points neighbouring the coarse minimum. This deliberately favors the noise
 model: it checks whether a matrix could pass with a scale
 chosen to improve the fit, rather than only with the
 median-based estimate.
