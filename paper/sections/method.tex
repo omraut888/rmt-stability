@@ -1,35 +1,151 @@
 \section{Method}
 \label{sec:method}
 
-\subsection{The calibrated persistence test}
-\label{sec:method-instrument}
+\subsection{Models and matrices}
+\label{sec:models}
+
+We use Pythia at three sizes to compare weight matrices across
+training and across seeds. The 70M, 160M and 410M models are
+analyzed at steps 0, 1000, 8000, 36000, 72000 and
+143000~\citep{biderman2023pythia}. For each size, we include
+the main run as seed 0 and PolyPythia seeds 1--9, giving
+30 training runs in total~\citep{vanderwal2025polypythias}.
+The final checkpoints of PolyPythia 410M seeds 3 and 4 follow
+mid-training restarts from those runs' initial weights and
+are reported separately (Appendix~\ref{app:integrity}).
+
+We also use OLMo-1B-0724 to check the results in a second
+model family~\citep{groeneveld2024olmo}.\footnote{The specific
+release is documented at
+\url{https://huggingface.co/allenai/OLMo-1B-0724-hf}.}
+We take checkpoints at steps 0, 727000, 1454000 and
+\texttt{main}. The last two agree to within a relative
+difference of $4 \times 10^{-7}$ on every statistic we
+compute, so their comparison does not separate annealing
+from pre-training.
+
+We extract the weight matrices from every transformer block:
+the query, key and value projections, the attention output
+projection, and the MLP projections. Pythia has two MLP
+projections, while OLMo has a gated MLP with three: gate,
+up and down. This gives six matrices per block for Pythia
+and seven for OLMo, or 112 matrices across OLMo's 16 layers.
+For Pythia, we split the fused attention weight using its
+per-head layout to recover query, key and value. We
+transpose matrices where needed so that each has
+$m \leq n$, and define the aspect ratio as $\beta = m/n$.
+This puts every matrix in the orientation assumed by the
+random-matrix formulas below.
+
+\subsection{Spectral statistics}
+\label{sec:spectral-statistics}
+
+We use a signal-plus-noise model as the starting point for
+the spectral analysis:
+\begin{equation}
+    Y = X + \sigma Z,
+    \label{eq:noise-model}
+\end{equation}
+where $Y$ is the observed matrix, $X$ is the signal component
+and $Z$ has independent standard Gaussian entries. Here,
+$\sigma$ is the per-entry noise standard deviation. We
+estimate it from the median singular value:
+\begin{equation}
+    \hat{\sigma}
+    = \frac{s_{\mathrm{med}}}{\sqrt{n\mu_{\beta}}},
+    \label{eq:sigma-estimate}
+\end{equation}
+where $\mu_{\beta}$ is the median of the
+Marchenko--Pastur (MP) distribution~\citep{gavish2014optimal}.
+Because adding a rank-$r$ signal shifts each singular value's
+position in the sorted order by at most $r$, the median is
+robust to a small number of outliers; it can be biased upward
+when signal occupies much of the spectrum, which motivates the
+best-case analysis in Section~\ref{sec:regime-gate}.
+
+We compare the normalized squared singular values
+$\lambda_i = s_i^2/(n\hat{\sigma}^2)$ with the MP
+distribution for the matrix's aspect
+ratio~\citep{marchenko1967distribution}. Under
+Equation~\eqref{eq:noise-model} with $X=0$ and normalization
+by the true $\sigma$, their empirical distribution
+converges to MP as $m,n \to \infty$ with $m/n \to \beta$,
+with edges
+\begin{equation}
+    \lambda_{\pm} = (1 \pm \sqrt{\beta})^2.
+    \label{eq:mp-edges}
+\end{equation}
+In the analysis, we substitute $\hat{\sigma}$ for the
+unknown $\sigma$.
+
+We use a 99\% Tracy--Widom threshold, denoted $\tau_{99}$,
+to allow for finite-size fluctuations above the upper MP
+edge~\citep{johnstone2001distribution}. This uses the
+asymptotic Gaussian calibration; outside that setting,
+we treat it as a heuristic finite-size margin rather
+than a guaranteed 99\% cutoff. We define
+\begin{equation}
+    r = \#\{i : \lambda_i > \tau_{99}\}.
+    \label{eq:tw-rank}
+\end{equation}
+This is an operational cutoff under the reference model,
+rather than an established split between learned signal
+and noise.
+
+We measure the bulk's fit to MP using a grid approximation
+to the Kolmogorov--Smirnov (KS) distance. The bulk contains
+the normalized squared singular values at or below
+$\tau_{99}$. We compare their empirical cumulative
+distribution with the MP cumulative distribution at
+400 evenly spaced points over the MP support and take
+the largest absolute difference. Bulk values between
+$\lambda_+$ and $\tau_{99}$ lie beyond the grid and
+therefore count against the fit. Smaller values indicate
+a closer fit. This checks the shape of the remaining
+spectrum instead of relying only on the number of outliers.
+
+We check bulk-vector localization using the singular
+pair with the largest normalized squared singular value
+at or below $\tau_{99}$. For its unit singular vectors
+$u$ and $v$, we calculate
+\begin{equation}
+    \operatorname{IPR}_{\mathrm{bulk}}
+    =
+    \max\left(
+        m\sum_{i=1}^{m}u_i^4,
+        n\sum_{j=1}^{n}v_j^4
+    \right).
+    \label{eq:bulk-ipr}
+\end{equation}
+Each dimension-scaled IPR is around 3 for delocalized
+Gaussian-noise vectors; larger values indicate
+concentration on fewer coordinates. We use a bulk pair
+because localization in a top singular vector alone
+does not establish that the bulk fails the noi
+\TODO{the pasted prose ends here, mid-word (``\ldots fails the noi''); paste the rest of this paragraph.
+If it cites the outlier-feature and massive-activation papers, drop that citation from
+\S\ref{sec:regime-gate} gate (b).}
+
 \begin{scaffold}
-  \item \TODO{Algorithm 1 box}: two checkpoints $\to$ SVD and $\hat\sigma$ $\to$ TW99 rank $r$
-  $\to$ $\hat\rho$ from union-subspace residuals $\to$ windowed overlaps $\to$ parametric null
-  (plant $\hat x$ in noise with $\hat\rho$, $\ge100$ trials) $\to$ sensitivity runs
-  ($\hat\rho\pm0.01$, $r\pm2$; A1.4 item 3).
-  \item \textbf{$\hat\rho$ uses the union} of both copies' top-$r$ subspaces (\S8 entry 6). Own-subspace
-  removal is biased low by $-0.0007$ to $-0.0020$, up to $-0.0047$ under rotation and $-0.0129$
-  with $r$ over-selected; union: $-0.0005$ to $-0.0011$ under rotation
-  \src{results/synthetic/rho_bias_experiments.json} (labels E6a--E6f, E7a--E7c).
-  \item \textbf{Window}: headline $w=2$ only if Gaussian coverage at $w=2$ is $\ge 82/90$; it is
-  82/90 exactly, Wilson [0.834, 0.954], 3 below / 5 above \src{results/synthetic/synthetic_validation_rho_w2.json}
-  (A1.4 item 4).
-  \item Null parity: the null's top-direction statistic uses the same window as the observed side.
-  \item State plainly: on real trained weights this test was never run as a confirmatory test,
-  because the gate (\S\ref{sec:method-gate}) failed first.
+  \item $\tau_{99}$ as computed (\texttt{rmt.spiked.tw\_edge\_threshold}): $(\mu_{mn} + s_{mn}\,t_{0.99})/n$ with
+  $\mu_{mn}=(\sqrt{n-1}+\sqrt m)^2$, $s_{mn}=(\sqrt{n-1}+\sqrt m)(1/\sqrt{n-1}+1/\sqrt m)^{1/3}$ and the real
+  ($\beta=1$) Tracy--Widom quantile $t_{0.99}=2.0234$ \citep{johnstone2001distribution}; give it in a footnote or the
+  appendix if a reader should be able to recompute it.
 \end{scaffold}
 
 \subsection{The regime gate}
-\label{sec:method-gate}
+\label{sec:regime-gate}
 \begin{scaffold}
+  \item \textbf{Why a gate} (from the old \S2): every spiked-model quantity of \S\ref{sec:background} and every null of
+  \S\ref{sec:persistence-test} assumes iid noise with a finite fourth moment and an MP bulk; outside that the null is out
+  of its calibrated domain (\S\ref{sec:val-domain}). The gate is applied to every trained matrix before any persistence
+  statistic (A1.5).
   \item \textbf{Step-0 instrument check} (\S6): init must fit MP with full-spectrum KS $<0.02$ and
-  0 values above TW99.
-  \item \textbf{Gate (a), bulk fit}: KS of the sub-TW99 bulk to MP($\beta$) $\le$ the shape threshold.
-  \textbf{(b), delocalised bulk vector}: $\max(m\sum u^4, n\sum v^4)$ of the largest bulk
-  singular pair $\le$ threshold (about 3 when delocalised; one-sided). It targets a bulk vector because top
-  singular vectors can be legitimately localised in trained transformers, given outlier features and massive
-  activations \citep{dettmers2022llmint8,sun2024massive}.
+  0 values above $\tau_{99}$.
+  \item \textbf{Gate (a), bulk fit}: the bulk KS of \S\ref{sec:spectral-statistics} $\le$ the shape threshold.
+  \textbf{(b), delocalised bulk vector}: $\operatorname{IPR}_{\mathrm{bulk}}$ (Eq.~\eqref{eq:bulk-ipr}) $\le$ the
+  shape threshold, one-sided. It targets a bulk vector because top singular vectors can be legitimately localised
+  in trained transformers, given outlier features and massive activations \citep{dettmers2022llmint8,sun2024massive}.
   \textbf{(c), matched-noise calibration}: Gaussian-null coverage $\ge82/90$ on noise resampled iid
   from the type's residual entries (A1.5).
   \item \textbf{Thresholds}: 99th percentile under Gaussian noise plus the 6 spikes, 1000 matrices per
@@ -38,7 +154,8 @@
   \item \textbf{Rule}: a matrix failing any criterion is excluded; if more than half of a model's
   matrices fail, its confirmatory claims are withdrawn and the failure is a primary finding (A1.5).
   \item \textbf{Best-case robustness for (a)} (A3.2): minimise KS over $\sigma/\hat\sigma\in[0.25,2]$
-  (401 log-spaced values plus 1, refined with 201); lenient by construction.
+  (401 log-spaced values plus 1, refined with 201); lenient by construction. This answers the upward bias of
+  $\hat\sigma$ noted after Eq.~\eqref{eq:sigma-estimate}.
 \end{scaffold}
 
 \begin{table}[t]
@@ -66,13 +183,32 @@
   \src{results/synthetic/regime_thresholds_70m_410m.json}, \src{results/synthetic/regime_thresholds_olmo_1b.json}.}
 \end{table}
 
+\subsection{The calibrated persistence test}
+\label{sec:persistence-test}
+\begin{scaffold}
+  \item \TODO{Algorithm 1 box}: two checkpoints $\to$ SVD and $\hat\sigma$ (Eq.~\eqref{eq:sigma-estimate}) $\to$ $r$
+  (Eq.~\eqref{eq:tw-rank}) $\to$ $\hat x$ by inverting the BBP map of \S\ref{sec:background} $\to$ $\hat\rho$ from
+  union-subspace residuals $\to$ windowed overlaps $\to$ parametric null (plant $\hat x$ in noise with $\hat\rho$,
+  $\ge100$ trials) $\to$ sensitivity runs ($\hat\rho\pm0.01$, $r\pm2$; A1.4 item 3).
+  \item \textbf{$\hat\rho$ uses the union} of both copies' top-$r$ subspaces (\S8 entry 6). Own-subspace
+  removal is biased low by $-0.0007$ to $-0.0020$, up to $-0.0047$ under rotation and $-0.0129$
+  with $r$ over-selected; union: $-0.0005$ to $-0.0011$ under rotation
+  \src{results/synthetic/rho_bias_experiments.json} (labels E6a--E6f, E7a--E7c).
+  \item \textbf{Window}: headline $w=2$ only if Gaussian coverage at $w=2$ is $\ge 82/90$; it is
+  82/90 exactly, Wilson [0.834, 0.954], 3 below / 5 above \src{results/synthetic/synthetic_validation_rho_w2.json}
+  (A1.4 item 4).
+  \item Null parity: the null's top-direction statistic uses the same window as the observed side.
+  \item State plainly: on real trained weights this test was never run as a confirmatory test,
+  because the gate (\S\ref{sec:regime-gate}) failed first.
+\end{scaffold}
+
 \subsection{H5: does the model depend on its bulk orientation?}
-\label{sec:method-h5}
+\label{sec:h5}
 \begin{scaffold}
   \item \textbf{Why H5} (A4.2): H5 uses no spiked-model null, no $\hat\rho$, no cross-checkpoint
   statistic, so it is still testable after the gate failure. It keeps every singular value and
   destroys only bulk directions, unlike singular-value removal \citep{staats2024small}.
-  \item \textbf{Interventions} (A4.3), on $W=USV^\top$, bulk $=$ indices $r{+}1..m$, $r$ = TW99 count:
+  \item \textbf{Interventions} (A4.3), on $W=USV^\top$, bulk $=$ indices $r{+}1..m$, $r$ from Eq.~\eqref{eq:tw-rank}:
   (i) bulk randomization (Haar bases in the complements; singular values and top-$r$ pairs kept);
   (ii) subspace-matched noise $E=P_{U^\perp}GP_{V^\perp}$, $\|E\|_F=\|W'-W\|_F$ (primary baseline);
   (iii) isotropic noise, same norm (secondary). 3 draws, seeds logged.
@@ -81,8 +217,8 @@
   bulk orientation. Isotropic energy share on the top-$r$ subspaces is $r(m+n-r)/(mn)$: 0.33 for 160M Q
   at median $r=140$, 0.15 for 160M MLP up at median $r=93.5$ (A4.2;
   \src{results/stage1/summary_trajectory_160m.json}).
-  \item \textbf{$r$ is operational}, not a signal/noise split. Median $r$ at step 143000 is 45--146
-  across types and models (min 2, max 206) \src{results/stage1/summary_trajectory_70m.json},
+  \item \textbf{$r$ is operational}, not a signal/noise split (as stated after Eq.~\eqref{eq:tw-rank}). Median $r$ at
+  step 143000 is 45--146 across types and models (min 2, max 206) \src{results/stage1/summary_trajectory_70m.json},
   \src{results/stage1/summary_trajectory_160m.json}, \src{results/stage1/summary_trajectory_410m.json}.
   \item \textbf{Outcome} (A4.4): wikitext-103 test, 200 windows $\times$ 512 tokens; $D(w)=\Delta_\text{bulk}(w)-\Delta_\text{subspace}(w)$;
   paired bootstrap over windows, 10{,}000 resamples, one-sided.
