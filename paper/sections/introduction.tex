@@ -13,11 +13,8 @@
 \end{figure}
 
 \begin{scaffold}
-  \item \textbf{Point of the paper, in one sentence (draft the claim, not the prose):} checks of
-  whether a transformer's singular directions are stable, or carry learned structure, need a
-  null that is calibrated for the noise they actually contain. For trained weights of the models
-  tested, no such null exists within the spiked random-matrix model, because the weights leave
-  that model's domain early in training.
+  \item \textbf{Point of the paper, in one sentence (draft the claim, not the prose):} the spiked-model
+  nulls we tested are outside their calibrated domain for trained weights.
   \item \textbf{Motivation.} Out-of-sample factor validation in quantitative finance
   \citep{laloux1999noise,plerou1999universal,bun2016rotational,potters2020first} is the
   \emph{motivation only}; no equivalence is claimed (PREREGISTRATION A1.4 item 6).
@@ -52,7 +49,7 @@
     \item \emph{A/A diagnostic} (\S\ref{sec:res-aa}): the window bootstrap rejects 35--41\% of
     same-intervention A/A comparisons at $p\le0.01$ \src{results/h5/aa_diagnostic.json}.
     \item \emph{Transparency} (\S\ref{sec:res-transparency}, App.~\ref{app:amendments},
-    \ref{app:integrity}): six dated amendments; PolyPythia 410M seeds 3 and 4 restart from their own
+    \ref{app:integrity}): seven dated amendments; PolyPythia 410M seeds 3 and 4 restart from their own
     step-0 weights \src{results/exploratory/integrity_polypythia.json}.
   \end{enumerate}
   \item \textbf{Scope sentence}: Pythia 70M/160M/410M \citep{biderman2023pythia}, PolyPythia seeds

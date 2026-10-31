@@ -3,9 +3,17 @@
 
 \begin{scaffold}
   \item Order follows the story. Failed hypotheses stay here, not in the appendix (writing rule).
-  \item \TODO{Table 2: pre-registered hypotheses with verdicts.} H1, H2, H3: no confirmatory claim
-  (gate failed, A2.2, A3.1). H4: dropped (A1.6). H5: fails (A5.2).
+  \item Verdict table (Table~\ref{tab:verdicts}): H1, H2, H3: no confirmatory claim
+  (gate failed, A2.2, A3.1). H4: dropped (A1.6). H5: fails (A5.2; \src{results/h5/analysis_160m.json}, \texttt{verdict}).
 \end{scaffold}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\TODO{caption leads with the point.} Pre-registered hypotheses, criteria and verdicts.}
+  \label{tab:verdicts}
+  \placeholderfig{Verdict table, not built yet: each hypothesis with its criterion, result and verdict.}{0.6in}
+\end{table}
 
 \subsection{The trap on real checkpoints}
 \label{sec:res-trap}
@@ -206,7 +214,7 @@
 \subsection{Amendments and checkpoint integrity}
 \label{sec:res-transparency}
 \begin{scaffold}
-  \item Six amendments, dated Oct 26--30, 2026, each recording what had been read before it was written
+  \item Seven amendments, dated Oct 26--30, 2026, each recording what had been read before it was written
   (App.~\ref{app:amendments}).
   \item PolyPythia 410M seeds 3 and 4 restart from their own step-0 weights (seed 3 between step 75000 and
   76000, seed 4 between 122000 and 123000): cosine(after, own step 0) median 0.975 and 0.996
