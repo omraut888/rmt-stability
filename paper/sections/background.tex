@@ -2,17 +2,28 @@
 \label{sec:background}
 
 \begin{scaffold}
-  \item \textbf{Noise model} (PREREGISTRATION \S2): $Y = X + (\sigma/\sqrt{n})Z$, $Y$ is $m\times n$,
-  $m\le n$, $\beta=m/n$; conventions of \citet{benaych2012singular} and \citet{gavish2017optimal}.
-  Follow each equation with one plain-language sentence (writing rule).
-  \item \textbf{Marchenko--Pastur} bulk \citep{marchenko1967distribution}: edge $(1+\sqrt\beta)^2$
-  for squared normalised singular values.
-  \item \textbf{BBP transition} \citep{baik2005phase,benaych2012singular}: outliers above the
-  threshold $\beta^{1/4}$ (0.707 at $\beta=1/4$, \src{results/synthetic/synthetic_validation.json},
-  key \texttt{T2.bbp\_threshold}); the inverted map gives $\hat x$ and the predicted overlap $c^2(\hat x)$.
-  \item \textbf{Two checkpoints of one run share noise.} Define $\rho$ as the entrywise correlation
-  of the two noise matrices. Under iid noise, the windowed overlap of a bulk direction has
-  floor $(2w+1)/m$; correlated noise raises it with no signal present. This is the trap
+  \item Theory only, short (about half a page). Statistics, estimators and thresholds are in
+  \S\ref{sec:spectral-statistics}; do not restate them here.
+  \item \textbf{Convention}: the noise model of Eq.~\eqref{eq:noise-model}, $Y = X + \sigma Z$ with per-entry noise
+  standard deviation $\sigma$, $Y$ of size $m\times n$, $m\le n$, $\beta=m/n$, and
+  $\lambda_i = s_i^2/(n\sigma^2)$ \citep{benaych2012singular}. Do not display the equation again; refer to it.
+  \item \textbf{Sentence to include} (convention note): ``\texttt{PREREGISTRATION.md} writes the noise as
+  $(\sigma/\sqrt{n})Z$; its $\sigma$ is $\sqrt{n}$ times the per-entry $\sigma$ used here, and every normalized
+  statistic ($\lambda_i$, $x$, the BBP threshold, the overlaps, bulk KS and bulk IPR) is unchanged.''
+  \item \textbf{Marchenko--Pastur} \citep{marchenko1967distribution}: with $X=0$, the $\lambda_i$ follow MP($\beta$)
+  with the edges of Eq.~\eqref{eq:mp-edges}. One sentence; the edges are displayed in \S\ref{sec:spectral-statistics}.
+  \item \textbf{Spiked model and BBP} \citep{baik2005phase,benaych2012singular}: $X=\sum_k \theta_k a_k b_k^\top$ with
+  signal strength in noise units $x_k = \theta_k/(\sigma\sqrt{n})$. A spike separates from the bulk only if
+  $x_k > \beta^{1/4}$ (0.707 at $\beta=1/4$, \src{results/synthetic/synthetic_validation.json},
+  key \texttt{T2.bbp\_threshold}). It then sits at $\lambda = (x^2+1)(x^2+\beta)/x^2$, which is $\lambda_+$ at the
+  threshold, and its singular vectors overlap the true ones by
+  $c_u^2 = (x^4-\beta)/(x^4+\beta x^2)$ (left, in $\mathbb{R}^m$) and $c_v^2 = (x^4-\beta)/(x^4+x^2)$ (right).
+  Inverting the first map gives $\hat x$ from an observed outlier (\S\ref{sec:persistence-test}).
+  \item \textbf{Same formulas as the code}: \texttt{rmt.spiked} works with $Y/(\sigma\sqrt{n})$, so its $x$ and its
+  outlier position $y$ satisfy $y^2=\lambda$; the expressions above are \texttt{bbp\_threshold},
+  \texttt{signal\_from\_observed}, \texttt{overlap\_left} and \texttt{overlap\_right}.
+  \item \textbf{Two checkpoints of one run share noise.} Write $Y_a = X_a + \sigma Z_a$, $Y_b = X_b + \sigma Z_b$, with
+  $\rho$ the entrywise correlation of $Z_a$ and $Z_b$. Under independent noise ($\rho = 0$) the windowed overlap of a
+  bulk direction has floor $(2w+1)/m$; correlated noise raises it with no signal present. This is the trap
   (\S\ref{sec:val-trap}).
-  \item Keep it short (about half a page); details go to \S\ref{sec:method} and the appendix.
 \end{scaffold}
