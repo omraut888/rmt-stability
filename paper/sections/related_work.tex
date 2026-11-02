@@ -1,35 +1,107 @@
-\section{Related work}
+\section{Related Work}
 \label{sec:related}
+\label{sec:related-work}
 
-\begin{scaffold}
-  \item Positioning table (Table~\ref{tab:positioning}): rows = prior spectral diagnostics; columns = what is
-  measured, at how many checkpoints, against which null, whether the null's domain is checked. Rows from
-  PREREGISTRATION \S1 only, until more are verified.
-  \item \textbf{Spectral shape and pruning}: heavy-tail $\alpha$ predicts layerwise prunability
-  \citep{lu2024alphapruning}; aspect-ratio bias in heavy-tail metrics \citep{hu2025farms}.
-  \item \textbf{RMT of trained weights}: init matches RMT, trained weights deviate by layer type
-  \citep{thamm2022random,staats2024small}; removing small singular values raises perplexity
-  \citep{staats2024small}. Our gate failure agrees with ``trained weights deviate''; H5 asks the
-  orientation question they leave open.
-  \item \textbf{Stability of singular vectors / spectra over training}: \citet{yunis2024spectral};
-  leading singular vectors stable under fine-tuning \citep{yu2026pretraining}; normalised spectrum
-  stabilises early in pre-training \citep{zhang2026stability}. None calibrates against correlated noise.
-  \item \textbf{Spiked-model theory in deep learning}: BGN-type spiked theory for LoRA updates
-  \citep{xie2026intruder}. Our result bounds where such theory applies to trained base weights.
-  \item \textbf{Finance}: noise dressing and out-of-sample factor validation
-  \citep{laloux1999noise,plerou1999universal}; rotationally invariant estimators \citep{bun2016rotational};
-  textbook \citep{potters2020first}. Motivation only (A1.4 item 6).
-  \item \textbf{Outlier features and massive activations} \citep{dettmers2022llmint8,sun2024massive}: the
-  reason gate (b) targets bulk vectors, not top vectors (A1.5 (b)). Both document outlier \emph{activations};
-  localised top singular vectors of the weights is our inference, so phrase it as motivation.
-  \item \TODO{unverified, not cited}: literature on bootstrap anticonservatism with fixed random draws or
-  seeds (the A/A lesson). Find and verify before citing.
-\end{scaffold}
+\citet{martin2021implicit} describe heavy-tailed weight
+spectra as evidence of implicit self-regularization.
+\citet{thamm2022random} find that most bulk singular vectors
+of trained networks follow random-matrix (Porter--Thomas)
+statistics while departures concentrate elsewhere, while
+\citet{staats2024small} identify layer-type-specific
+departures in transformers and suggest that attention
+output remains comparatively close to random.
+Our addition is a pre-registered, calibrated gate
+that measures these departures across two model
+families and 30 Pythia runs, showing early bulk-fit
+failure and, in the main Pythia runs, failure even
+for attention output under the best-fitting noise
+scale (Table~\ref{tab:positioning}).
+
+\citet{lu2024alphapruning} use heavy-tail spectral
+metrics to allocate layerwise sparsity in AlphaPruning,
+and \citet{hu2025farms} introduce FARMS to reduce
+aspect-ratio bias in those metrics.
+These methods use spectral shape to guide model
+diagnosis and pruning; we instead test whether an
+MP-like noise-plus-signal reference supports a
+calibrated persistence comparison.
+Our gate failure does not by itself invalidate
+heavy-tail diagnostics, which need not assume
+an MP bulk.
+
+\citet{yunis2024spectral} track singular-value and
+singular-vector dynamics during optimization,
+\citet{yu2026pretraining} report leading-vector
+stability under fine-tuning, and
+\citet{zhang2026stability} find that the normalized
+singular-value distribution stabilizes early.
+Our focus is whether directional persistence exceeds
+what shared checkpoint noise would produce.
+Noise alone raises overlap to 5--22 times the iid
+floor in our synthetic checks; real-checkpoint
+ratios reach about 117, although without a calibrated
+null those ratios cannot be split into noise and
+structure.
+
+\citet{staats2024small} show that removing small
+singular values can increase perplexity.
+H5 asks whether bulk orientation matters when every
+singular value is retained, using equal-norm,
+subspace-matched noise as the primary baseline.
+Our single-matrix tests do not meet the confirmatory
+criterion for excess damage from bulk randomization;
+attention output remains an exploratory exception,
+rather than evidence that bulk orientation is
+generally unimportant.
+
+\citet{benaych2012singular} characterize singular
+outliers and vector alignment under low-rank
+perturbations, and \citet{xie2026intruder} apply
+spiked-deformation theory to the emergence of new
+directions under LoRA updates.
+Our results identify limits of the Gaussian,
+MP-based persistence null for trained base weights.
+They do not rule out deformation models that
+explicitly accommodate a non-MP background spectrum.
+
+As motivation, financial applications of RMT separate
+noise from apparent correlation structure
+\citep{laloux1999noise,plerou1999universal}, develop
+rotationally invariant estimators
+\citep{bun2016rotational}, and provide a broader
+framework for noise-aware inference
+\citep{potters2020first}.
+
+Reports of outlier activation features and massive
+activations motivate testing localization in a bulk
+singular vector rather than rejecting a matrix
+because its top vectors are localized, although
+those activation studies do not directly establish
+weight-vector localization
+\citep{dettmers2022llmint8,sun2024massive}.
 
 \begin{table}[t]
   \centering
-  \small
-  \caption{\TODO{caption leads with the point.} Prior spectral diagnostics and what each tests.}
+  \scriptsize
+  \caption{Prior spectral diagnostics measure the shape or stability of weight spectra without checking
+  that their reference holds for the weights they analyse. ``Reference'' is what an observation is
+  compared against; ``domain checked'' is whether the reference's validity for trained weights is
+  tested before it is used.}
   \label{tab:positioning}
-  \placeholderfig{Positioning table, not built yet (rows from PREREGISTRATION \S1).}{0.6in}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+    \toprule
+    Work & What is measured & Checkpoints & Reference or null & Domain checked \\
+    \midrule
+    \citet{martin2021implicit} & Shape of the weight ESD & Final pretrained models; small models during training & MP and heavy-tailed RMT classes & No \\
+    \citet{thamm2022random} & Singular-value and singular-vector statistics & Trained networks & RMT universality (Porter--Thomas) & Agreement is the finding \\
+    \citet{staats2024small} & Departures from MP; removal of small singular values & Pretrained and fine-tuned; one trajectory (appendix) & MP edges with estimated $\sigma$; random-vector bands & Visual MP match at initialization \\
+    AlphaPruning \citep{lu2024alphapruning} & Heavy-tail ESD shape per layer & Pretrained & HT-SR power-law fit & No \\
+    FARMS \citep{hu2025farms} & Heavy-tail ESD shape of fixed-aspect submatrices & Pretrained & HT-SR power-law fit & Aspect-ratio bias only \\
+    \citet{yunis2024spectral} & Singular values and vectors during optimization & Training trajectories & No spectral null (random-label, random-mask controls) & --- \\
+    \citet{yu2026pretraining} & Cosine of leading singular vectors & 2 (pretrained, fine-tuned) & No null (random-label control) & --- \\
+    \citet{zhang2026stability} & Trace-normalized singular spectrum & Pre-training trajectory & None & --- \\
+    \midrule
+    This work & Bulk fit, bulk-vector IPR, directional persistence, bulk-orientation function & 6 per run, 30 Pythia runs; 4 OLMo revisions & Spiked MP model; $\rho$-calibrated null; matched noise & Yes: step-0 check, gates (a)--(c) \\
+    \bottomrule
+  \end{tabular}
 \end{table}
