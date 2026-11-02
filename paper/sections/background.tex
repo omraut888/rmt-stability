@@ -1,29 +1,66 @@
-\section{Background: the spiked model and what it predicts}
+\section{Background}
 \label{sec:background}
 
-\begin{scaffold}
-  \item Theory only, short (about half a page). Statistics, estimators and thresholds are in
-  \S\ref{sec:spectral-statistics}; do not restate them here.
-  \item \textbf{Convention}: the noise model of Eq.~\eqref{eq:noise-model}, $Y = X + \sigma Z$ with per-entry noise
-  standard deviation $\sigma$, $Y$ of size $m\times n$, $m\le n$, $\beta=m/n$, and
-  $\lambda_i = s_i^2/(n\sigma^2)$ \citep{benaych2012singular}. Do not display the equation again; refer to it.
-  \item \textbf{Sentence to include} (convention note): ``\texttt{PREREGISTRATION.md} writes the noise as
-  $(\sigma/\sqrt{n})Z$; its $\sigma$ is $\sqrt{n}$ times the per-entry $\sigma$ used here, and every normalized
-  statistic ($\lambda_i$, $x$, the BBP threshold, the overlaps, bulk KS and bulk IPR) is unchanged.''
-  \item \textbf{Marchenko--Pastur} \citep{marchenko1967distribution}: with $X=0$, the $\lambda_i$ follow MP($\beta$)
-  with the edges of Eq.~\eqref{eq:mp-edges}. One sentence; the edges are displayed in \S\ref{sec:spectral-statistics}.
-  \item \textbf{Spiked model and BBP} \citep{baik2005phase,benaych2012singular}: $X=\sum_k \theta_k a_k b_k^\top$ with
-  signal strength in noise units $x_k = \theta_k/(\sigma\sqrt{n})$. A spike separates from the bulk only if
-  $x_k > \beta^{1/4}$ (0.707 at $\beta=1/4$, \src{results/synthetic/synthetic_validation.json},
-  key \texttt{T2.bbp\_threshold}). It then sits at $\lambda = (x^2+1)(x^2+\beta)/x^2$, which is $\lambda_+$ at the
-  threshold, and its singular vectors overlap the true ones by
-  $c_u^2 = (x^4-\beta)/(x^4+\beta x^2)$ (left, in $\mathbb{R}^m$) and $c_v^2 = (x^4-\beta)/(x^4+x^2)$ (right).
-  Inverting the first map gives $\hat x$ from an observed outlier (\S\ref{sec:persistence-test}).
-  \item \textbf{Same formulas as the code}: \texttt{rmt.spiked} works with $Y/(\sigma\sqrt{n})$, so its $x$ and its
-  outlier position $y$ satisfy $y^2=\lambda$; the expressions above are \texttt{bbp\_threshold},
-  \texttt{signal\_from\_observed}, \texttt{overlap\_left} and \texttt{overlap\_right}.
-  \item \textbf{Two checkpoints of one run share noise.} Write $Y_a = X_a + \sigma Z_a$, $Y_b = X_b + \sigma Z_b$, with
-  $\rho$ the entrywise correlation of $Z_a$ and $Z_b$. Under independent noise ($\rho = 0$) the windowed overlap of a
-  bulk direction has floor $(2w+1)/m$; correlated noise raises it with no signal present. This is the trap
-  (\S\ref{sec:val-trap}).
-\end{scaffold}
+The spiked model treats a weight matrix as noise plus a small
+number of low-rank signals, as in
+Equation~\eqref{eq:noise-model}. Signal strength $x$ is
+measured in noise units: a singular value $\theta$ of the
+signal matrix divided by $\sigma\sqrt{n}$. This separates the
+strength of a direction from the scale and dimensions of the
+matrix.
+
+For pure noise, the normalized squared singular values follow
+the Marchenko--Pastur (MP) distribution in the large-matrix
+limit~\citep{marchenko1967distribution}, with the upper edge
+$\lambda_+$ of Equation~\eqref{eq:mp-edges}. This marks where
+the noise spectrum ends; finite-size fluctuations around the
+edge are handled by the threshold $\tau_{99}$
+(Section~\ref{sec:spectral-statistics}).
+
+A signal separates from the bulk only when its strength
+exceeds the BBP threshold
+$x > \beta^{1/4}$~\citep{baik2005phase,benaych2012singular};
+for $\beta = 1/4$, the threshold is about 0.707. Above it, the
+signal's normalized squared singular value converges to
+\begin{equation}
+    \lambda(x) = \frac{(x^2+1)(x^2+\beta)}{x^2},
+    \label{eq:bbp-map}
+\end{equation}
+which lies above both $x^2$ and the edge $\lambda_+$: noise
+inflates the observed outlier. Its observed left singular
+vector aligns only partly with the true signal direction, with
+squared overlap
+\begin{equation}
+    c^2(x) = \frac{x^4-\beta}{x^4+\beta x^2},
+    \label{eq:bbp-overlap}
+\end{equation}
+which is zero at the threshold and approaches one only for
+strong signals. For example, $x = 3$ gives $\lambda \approx
+10.28$ and $c^2 \approx 0.970$. Inverting
+Equation~\eqref{eq:bbp-map} recovers an estimate $\hat{x}$ from
+an observed outlier.
+
+Checkpoints from the same training run share noise, which
+complicates comparisons between their singular directions.
+With independent noise, the windowed overlap between noise
+directions (Section~\ref{sec:persistence-test}) sits near the
+floor $(2w+1)/m$. Shared noise can raise this overlap even when
+no signal is present. This is the correlated-noise trap:
+exceeding the independent-noise floor does not by itself
+establish persistence of learned structure.
+
+Comparisons of this kind therefore need a valid noise
+reference. Every quantity above assumes iid noise with a
+finite fourth moment and an MP-like bulk, and
+Section~\ref{sec:validation-domain} shows that the Gaussian
+parametric null stays calibrated only under such noise. If
+trained weights violate that reference, the null's overlap
+bands cannot be assumed valid. The regime gate
+(Section~\ref{sec:regime-gate}) checks those assumptions before
+any persistence result is interpreted.
+
+The pre-registration writes the noise as $(\sigma/\sqrt{n})Z$,
+whereas this paper uses $\sigma Z$, so the pre-registration's
+$\sigma$ is $\sqrt{n}$ times the per-entry noise scale used
+here. This changes the parameterization, not any normalized
+statistic.
