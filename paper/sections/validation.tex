@@ -81,8 +81,9 @@ Claims that small singular directions are stable must
 therefore clear a $\rho$-calibrated null, rather than merely
 exceed the independent-noise floor.
 
-\subsection{Calibration domain of the Gaussian and resampled nulls}
+\subsection{The calibration domain}
 \label{sec:val-domain}
+\label{sec:validation-domain}
 
 \begin{figure}[t]
   \centering
@@ -94,23 +95,50 @@ exceed the independent-noise floor.
   \label{fig:coverage}
 \end{figure}
 
-\begin{scaffold}
-  \item Design: 6 spikes $\times$ 5 $\rho$ $\times$ 3 seeds $=90$ comparisons, 100 null trials, $w=0$.
-  \item \textbf{Gaussian null, $r=6$} \src{results/synthetic/validate_heavy_tail.json}: Gaussian 84/90
-  [0.862, 0.969]; $t_5$ 80/90 [0.807, 0.939] (9 of 10 misses below the band); $t_3$ 8/90 [0.046, 0.166];
-  power-law bulk 2/90 [0.006, 0.077]; square Gaussian 83/90; square $t_3$ 26/90.
-  \item \textbf{Rank inflation}: pure-noise singular values above TW99, per matrix: 0 (Gaussian),
-  0.07 ($t_5$), 11.27 ($t_3$), 39.00 (power-law), 7.40 (square $t_3$) (same file,
-  \texttt{n\_noise\_above\_tw99\_mean}).
-  \item \textbf{Resampled null, $r=6$} \src{results/synthetic/validate_resampled_null_fixed_r.json}:
-  84, 80, 31, 39, 83, 34 of 90. \textbf{With parallel analysis} \citep{horn1965rationale}
-  \src{results/synthetic/validate_resampled_null.json}: 86, 79, 49, 19, 83, 64 of 90; PA keeps $r\approx1$
-  under $t_3$ (1.33; 1.13 square), so those rows do not test the null at the true rank.
-  \item \textbf{Conclusion} (A1.2): under $t_3$ or a structured bulk the top directions are noise
-  outliers, and a null built from the matrix's own noise also fails. This is a scope condition,
-  handled by the regime gate, not a defect of the null.
-  \item \textbf{Gate (c) on real residual noise}, 160M step 143000 \src{results/stage1/summary_160m.json}
-  (\texttt{regime\_c}): Q 82, K 87, V 86, attn.\ output 83 pass; MLP up 80, MLP down 79 fail (of 90).
-  (c) was skipped for 70M and 410M because no matrix passed (a)+(b) (A2.3 (i)).
-  \item Fallback trigger ($\le81/90$) was committed only after Stage 1b was seen (A1.3): say so.
-\end{scaffold}
+We test the Gaussian null under different noise
+distributions to establish where its calibration holds
+(Figure~\ref{fig:coverage}). Each condition uses the 90-comparison
+design with overlap window $w = 0$. Coverage is 84/90 for
+Gaussian noise. Under Student-$t$ noise with five degrees of
+freedom it is 80/90, marginal: its Wilson interval
+$[0.807, 0.939]$ excludes 95\%, and nine of its ten misses fall
+below the band. Coverage falls to 8/90 under Student-$t$ noise
+with three degrees of freedom and to 2/90 for a power-law
+bulk. For square matrices it is 83/90 under Gaussian noise
+and 26/90 under Student-$t_3$ noise.
+
+The heavier-tailed conditions also produce apparent spikes
+without any planted signal. Pure Student-$t_3$ noise produces
+an average of 11.3 values above $\tau_{99}$ (7.4 for square
+matrices), and the power-law bulk produces 39, compared with
+none for Gaussian noise. In these cases the top directions
+can be noise outliers rather than estimates of planted signal
+directions.
+
+A null built from the matrix's own noise does not restore
+calibration. With noise taken from the matrix's own residuals
+and the rank fixed at its true value, coverage is only 31/90
+under Student-$t_3$ noise and 39/90 for the power-law bulk.
+The failure therefore goes beyond the choice of noise
+distribution or rank: in these regimes the relation between
+planted spikes and observed top directions that the null
+assumes no longer holds.
+
+The matched-noise check on Pythia-160M residuals, run with
+window $w = 2$ as in the regime gate, gives a narrower result.
+Four matrix types pass criterion (c), with coverage between
+82/90 and 87/90, and both MLP types narrowly fail, at 80/90
+and 79/90. Because the entry distribution alone mostly
+preserves calibration, the failures of criteria (a) and (b)
+point to the structure of the trained matrices rather than to
+their entry distribution.
+
+These checks define a scope condition for the spiked-model
+null. Under heavy-tailed and power-law noise, noise outliers
+dominate the top directions, taking the comparison outside
+the model's calibration domain. The regime gate handles this
+by excluding unsupported comparisons; it is not a defect of
+the null within its validated domain. The fallback trigger of
+coverage at or below 81/90 was committed only after the
+Stage~1b results had been seen, so it was not fixed in advance
+of those results.
