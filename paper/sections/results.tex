@@ -280,7 +280,7 @@ clearly matters far beyond matched noise; because they were
 not singled out in advance and the MLP-up median points the
 other way, we report them descriptively.
 
-\subsection{Window-level bootstraps are anticonservative}
+\subsection{The A/A diagnostic}
 \label{sec:res-aa}
 
 \begin{figure}[t]
@@ -292,19 +292,41 @@ other way, we report them descriptively.
   \label{fig:aa}
 \end{figure}
 
-\begin{scaffold}
-  \item Declared after the H5 outcome, before running (A5.3); it cannot rescue H5 (A5.2).
-  \item Pooled unadjusted fraction with $p\le0.01$, against nominal 0.01 and rule 0.05
-  \src{results/h5/aa_diagnostic.json}: 70M step 0 0.409; 70M step 143000 0.352; 160M step 0 0.414;
-  160M step 143000 0.351. BH-significant fraction: 0.398, 0.338, 0.403, 0.332. Median $p$ 0.500 in all four.
-  All four are anticonservative by the A5.3 rule.
-  \item Explains the 70M step-0 failure without a pipeline bug (A5.3 hypothesis); state it as consistent with,
-  not proof of.
-  \item Limits (A5.3): a single-draw difference has twice the per-draw variance; $D$ compares 3-draw means
-  (2/3 of it). The A/A rate overstates the primary test's excess; it shows direction and rough size only.
-  \item General lesson: in intervention studies with random draws, resampling evaluation windows treats the
-  draws as fixed; the unit of replication is the draw.
-\end{scaffold}
+We test the bootstrap by comparing two random draws of the
+same intervention. For each unit and checkpoint, we compare
+every ordered pair of the three draws, for each of the three
+interventions, using the same one-sided paired bootstrap as
+the primary test. Because both draws in a pair come from the
+same procedure, a calibrated test should rarely identify a
+difference. Instead, across all four model--checkpoint
+combinations, 35--41\% of comparisons are significant at
+$p \leq 0.01$, against about 1\% expected
+(Figure~\ref{fig:aa}). After Benjamini--Hochberg correction,
+33--40\% remain significant. Because each pair is tested in
+both directions and at most one direction can be significant,
+these rates correspond to roughly 70--83\% of draw pairs
+differing significantly at $p \leq 0.01$ in one direction or
+the other.
+
+The result points to variation that the per-window bootstrap
+does not capture. It treats the intervention draws as fixed
+and resamples evaluation windows, ignoring how much the result
+changes across random draws. This provides a statistical
+explanation for 70M's failed step-0 sanity check without
+requiring a code bug. The diagnostic is consistent with that
+explanation, but does not prove it.
+
+The A/A rates do not directly estimate the false-positive rate
+of the primary H5 test. Each A/A comparison uses single draws,
+which carry more variation than the three-draw means used in
+the primary analysis. The diagnostic therefore overstates the
+primary test's excess significance; it establishes the
+direction and rough size of the calibration problem, rather
+than an exact correction.
+
+The general lesson is that random intervention draws must be
+treated as units of replication. Resampling evaluation windows
+alone cannot account for uncertainty across those draws.
 
 \subsection{Amendments and checkpoint integrity}
 \label{sec:res-transparency}
