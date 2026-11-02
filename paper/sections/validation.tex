@@ -1,26 +1,46 @@
 \section{Validation on synthetic data}
 \label{sec:validation}
 
-\subsection{The instrument recovers what theory predicts}
+\subsection{The instrument agrees with theory}
 \label{sec:val-instrument}
-\begin{scaffold}
-  \item All synthetic matrices $768\times3072$ (the shape of 160M \texttt{mlp.dense\_h\_to\_4h}).
-  \item Pure noise: $\hat\sigma$ relative error 0.10\%, KS to MP 0.0045, largest eigenvalue 2.2456 vs
-  edge 2.2500 and TW99 2.2702 \src{results/synthetic/synthetic_validation.json} (key \texttt{T1}).
-  \item Spikes $x=3.0/2.0/1.5/1.2/1.0/0.85$: recovered $\hat x=2.986/1.996/1.491/1.186/0.983/0.828$;
-  empirical $c^2$ 0.970/0.926/0.855/0.743/0.579/0.370 vs predicted 0.970/0.926/0.856/0.749/0.600/0.387;
-  shortfall grows near the BBP threshold 0.707 (key \texttt{T2}).
-  \item Independent copies ($\rho=0$): cross-copy overlap 0.941/0.859/0.731 vs $c_a^2c_b^2$
-  0.941/0.858/0.732 for $x=3.0/2.0/1.5$ (keys \texttt{T3T4\_rho*}).
-  \item $\hat\rho$ recovery: within 0.0012 of $\rho$ over 15 runs (3 seeds $\times$ 5 $\rho$)
-  \src{results/synthetic/synthetic_validation_rho.json}.
-  \item Null coverage (Gaussian, $w=0$): 84/90 (0.933), Wilson [0.862, 0.969], 4 below / 2 above;
-  per $\rho$ 0.89--1.00 (same file). 100 null trials suffice: no inside/outside decision changes
-  between 100 and 500 trials (18/18), largest band-limit change 0.098 of the band width
-  \src{results/synthetic/validate_band_stability.json}.
-  \item \TODO{decide}: an instrument-validation figure (theory vs simulation, from
-  \texttt{synthetic\_validation.json}) is in the figure plan as optional; not built.
-\end{scaffold}
+\label{sec:synthetic-theory}
+
+The instrument recovers the expected spectrum on pure
+Gaussian noise. All matrices in these checks are
+$768 \times 3072$, matching the oriented shape of
+Pythia-160M's MLP up-projection. The noise estimate
+$\hat{\sigma}$ is within 0.10\% of the true value, and the KS
+distance to MP is 0.0045. The largest normalized squared
+singular value is 2.2456, below both the MP upper edge of 2.25
+and the finite-size threshold $\tau_{99} = 2.2702$.
+
+The planted-spike checks recover signal strengths and
+singular-vector overlaps consistent with the theory of
+Section~\ref{sec:background}. For spikes of strength
+$x = 3$, 2 and 1.5, inverting the BBP map gives
+$\hat{x} = 2.986$, 1.996 and 1.491, and the measured overlaps
+of 0.970, 0.926 and 0.855 match the predicted 0.970, 0.926
+and 0.856. The agreement weakens as the spike approaches the
+BBP threshold $\beta^{1/4} \approx 0.707$: at $x = 1.0$ the
+measured overlap is 0.579 against a predicted 0.600, and at
+$x = 0.85$ it is 0.370 against 0.387. For two copies with
+independent noise, the cross-copy overlap matches the
+prediction $c_a^2 c_b^2$ well above threshold (0.941, 0.859
+and 0.731 against 0.941, 0.858 and 0.732 at $x = 3$, 2 and
+1.5), where each $c^2$ is a copy's squared overlap with the
+planted direction.
+
+The correlation estimate and null bands also pass their
+synthetic checks. Across 15 runs (three seeds and five noise
+correlations), $\hat{\rho}$ is within 0.0012 of the true
+correlation. With window $w = 0$, the nominal 95\% null band
+covers 84 of 90 comparisons (Wilson interval
+$[0.862, 0.969]$), with 4 misses below the band and 2 above.
+Increasing the number of null trials from 100 to 500 shifts
+each band limit by at most about 0.10 of the band width on
+average over seeds (at most 0.20 in any single run), and
+changes none of the 18 inside-or-outside decisions checked,
+supporting the use of 100 trials.
 
 \subsection{The correlated-noise trap}
 \label{sec:val-trap}
