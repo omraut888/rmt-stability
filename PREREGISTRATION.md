@@ -624,3 +624,19 @@ Gate (a) passes for one trained Pythia matrix from step8000 on (A6.2 version 2):
 - the A4.5 rule alone, as `verdict_a4_5`.
 
 Recorded values: 70M step-0 check 20 of 36, failed, step143000 withheld; 160M step-0 check 30 of 72, passed; 160M step143000 24 of 72, not met. `verdict`: fails. `verdict_a4_5`: pending, because 70M is withheld.
+
+## Amendment 8 — November 2, 2026
+
+Everything above this line, including Amendments 1 to 7, is unchanged. This amendment records that a registered secondary H5 analysis was not run. It is written after the H5 outcome (Amendment 5). It changes no analysis, statistic, threshold or outcome, and it does not bear on H1 to H3 or on the H5 decision.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 7.
+- The contents of `results/h5/` (which unit and type files exist for each model and checkpoint), `scripts/run_overnight.sh` and the H5 run logs in `results/overnight/`.
+
+### A8.1 The H5 dose-response was run only for 70M at step143000
+
+A4.5 registered a secondary dose-response, reported without significance claims: the all-layers per-type scope (one matrix type in all layers at once), with bulk randomization, subspace-matched noise and isotropic noise at matched norms, at doses 10%, 25%, 50% and 100%, at step143000 and step0.
+- **Run.** 70M at step143000 only: all 216 files (6 types × 4 doses × 3 interventions × 3 draws) in `results/h5/70m/step143000/type/`. Under A4.5 this result is withheld, because the 70M step-0 check failed (A5.1). It is not reported or interpreted.
+- **Not run.** 160M at step0 and at step143000, and 70M at step0.
+- **Why.** The overnight runner (`scripts/run_overnight.sh`, H5 steps added in commit `df39259`, run 2026-10-27) passed `--secondary` to `run_h5.py` only for the 70M step143000 run. The 160M runs, and the 70M step-0 run, computed the primary per-unit analysis only. The dose-response for them was deferred to a later run. After the H5 outcome (Amendment 5), it was not run.
+- **Recorded as:** no dose-response result is reported for any model or checkpoint. The H5 decision (A5.2) rests on the primary 100%-dose unit tests alone and is unaffected.
