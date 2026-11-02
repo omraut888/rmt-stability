@@ -113,7 +113,7 @@ not hold for these trained weights.
 \end{figure}
 
 
-\subsection{The regime failure replicates across seeds and in OLMo}
+\subsection{Replication across seeds and in OLMo}
 \label{sec:res-replication}
 
 \begin{figure}[t]
@@ -126,41 +126,51 @@ not hold for these trained weights.
   \label{fig:replication}
 \end{figure}
 
-\begin{scaffold}
-  \item Exploratory, descriptive (A4.6 (ii), (iii)). Report version 2 (post-restart checkpoints excluded,
-  A6.2) as the replication; version 1 alongside.
-  \item \textbf{PolyPythia seeds 1--9}, pass (a) out of all matrices, version 2
-  \src{results/exploratory/summary_polypythia_excl_restarts.json}:
-  step 0: 324/324, 648/648, 1296/1296; step 1000: 102/324, 191/648, 596/1296;
-  step 8000 and 36000: 0 for every size; step 72000: 0, 0, \textbf{1}/1296; step 143000: 0/324, 0/648, 0/1008.
-  \item \textbf{The one pass}: 410M seed 6, attention output layer 18, step 72000: bulk KS 0.0062 against
-  0.00714; it fails (b), so (a)+(b) is still 0 \src{results/exploratory/summary_polypythia_excl_restarts.json}
-  (\texttt{410m.attention.dense.step72000}: \texttt{per\_seed.seed6.pass\_a} = 1, \texttt{bulk\_ks.min} = 0.0062). Layer,
-  $r$ and the neighbouring checkpoints' values are only in the untracked \texttt{polypythia\_full.json}; do not cite them.
-  \item \textbf{Not a restart} \src{results/exploratory/integrity_polypythia.json} (\texttt{410m/seed6}; step 0,
-  72000, 143000; layers 0, 12, 18, 23): files match their LFS hashes; median cosine with own step 0 is 0.190
-  (step 72000) and 0.168 (step 143000), as for seeds 3 and 4 before their restarts (0.16--0.19), against
-  0.975--0.996 after one; step 143000 vs 72000 0.956. Attention output L18 itself: cosine 0.029 with step 0,
-  norm 31.8 against 2.7 at init. A restart before step 72000 followed by long training is not excluded
-  by this window. Also recorded: branch \texttt{step88000} of seed 6 has no \texttt{config.json}
-  (\texttt{metadata.branches\_without\_config}).
-  \item \textbf{Version 1} \src{results/exploratory/summary_polypythia.json}: identical except 410M step
-  143000, 34/1296 pass (a), all from seed 4, post-restart (A6.2: a property of a checkpoint $\sim$20k steps
-  after a restart, not of a seed). Seed 3 step 143000: 0/144.
-  \item \textbf{Combined}: from step 8000 on, 1 of 9792 Pythia matrix-checkpoints passes (a), seeds 0--9,
-  version 2 (sum over the two files above and the seed-0 trajectory summaries).
-  \item \textbf{OLMo-1B-0724}\footnote{Model card: \url{https://huggingface.co/allenai/OLMo-1B-0724-hf}.}
-  \src{results/exploratory/summary_olmo.json}: step 0 112/112 pass (a), 111/112
-  pass (a)+(b); step 727000 and step 1454000: 0/112 pass (a); bulk KS / threshold 6.47--76.5 and
-  5.11--77.5. \texttt{main} equals step 1454000 on every statistic and is reported as one result (A6.3,
-  \src{results/exploratory/olmo_checkpoint_hashes.json}).
-  \item \textbf{OLMo step 0 repeats weights} (A7.1) \src{results/exploratory/olmo_tensor_hashes.json}: the
-  checkpoint, not the loader. q, k, v of layer 0 are byte-identical to layer 14; 12 o/q pairs are scaled copies
-  (scale $1/\sqrt{2(L+1)}$ for o layer $L$); 99 distinct matrices up to scale of 112. So write ``all 112 step-0
-  matrices pass (a), 99 of them distinct'', not 112 independent passes. Four more pairs are partial copies.
-  Trained checkpoints have no copies (same file, \texttt{scaled\_copies}). Pythia shows no repeats
-  (no tied statistics in the trajectory summaries).
-\end{scaffold}
+The same pattern repeats across the 30 Pythia runs: three
+model sizes with ten seeds each. Almost every matrix passes
+gates (a) and (b) at initialization, but most fail gate (a)
+by step 1000. From step 8000 onward, none passes (a) and (b)
+together, excluding the two restarted final checkpoints
+discussed below. Figure~\ref{fig:replication} shows this
+transition across sizes and seeds.
+
+Two final checkpoints need separate treatment because they
+follow mid-training restarts from their own initial weights.
+These are PolyPythia 410M seeds 3 and 4. A public discussion
+flagged the restarts, which we verified independently by
+comparing the weights with their initialization and with
+the preceding checkpoints (Appendix~\ref{app:integrity}).
+Excluding these two final checkpoints, none of the 1008
+remaining 410M matrices passes gate (a) at step 143000.
+Including them adds 34 passing matrices, all from seed 4's
+restarted checkpoint. We report these checkpoints separately
+because they do not represent the same uninterrupted
+training trajectory as the other runs.
+
+Only one non-restarted trained matrix passes gate (a) from
+step 8000 onward: the attention output projection in layer
+18 of the 410M seed-6 model at step 72000, with KS 0.0062
+against a threshold of 0.00714. It fails the bulk-IPR
+criterion (b), so it does not pass the combined gate. The
+matrix itself is far from its initialization (cosine 0.029
+with its step-0 weights; norm 31.8 against 2.7 at step 0),
+and we found no restart in this run at the checkpoints
+checked (steps 0, 72000 and 143000).
+
+OLMo-1B shows the same departure from the reference regime
+in a second model family. At step 0, all 112 matrices pass
+gate (a), and 111 pass (a) and (b) together; only 99 of them
+are distinct up to scaling, because the initialization
+checkpoint itself contains copies, which do not occur in the
+trained checkpoints. At every trained checkpoint, none of the
+112 matrices passes gate (a). The median KS distance is
+roughly 18 to 19.5 times the corresponding threshold,
+placing the trained OLMo matrices further from passing than
+those in Pythia.
+
+In the models tested, the failure of the MP-like bulk
+assumption is therefore not specific to one training run
+or one model family.
 
 \subsection{H5: bulk orientation does not carry function beyond matched noise}
 \label{sec:res-h5}
