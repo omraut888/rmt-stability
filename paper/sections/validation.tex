@@ -42,8 +42,9 @@ average over seeds (at most 0.20 in any single run), and
 changes none of the 18 inside-or-outside decisions checked,
 supporting the use of 100 trials.
 
-\subsection{The correlated-noise trap}
+\subsection{Correlated noise creates apparent persistence}
 \label{sec:val-trap}
+\label{sec:synthetic-trap}
 
 \begin{figure}[t]
   \centering
@@ -56,19 +57,29 @@ supporting the use of 100 trials.
   \label{fig:trap}
 \end{figure}
 
-\begin{scaffold}
-  \item \textbf{Finding}: with no signal in the bottom directions, overlap rises far above the iid floor
-  $(2w+1)/m = 0.0065$ as $\rho$ grows. Mean over 3 seeds:
-  $\rho=0.8$: 0.0332 (5.1$\times$ floor), null mean 0.0345, null 97.5\% 0.0414;
-  $\rho=0.95$: 0.1452 (22$\times$), null 0.1387, 97.5\% 0.1641
-  \src{results/synthetic/synthetic_validation_rho.json}. (Fig.~\ref{fig:trap}a.)
-  \item \textbf{The $\rho$-null absorbs it}: observed bottom overlap exceeds the null's 97.5\% value in
-  0 of 15 runs (same file).
-  \item \textbf{Rule stated in the paper}: any claim that small singular directions are ``stable'' must
-  clear the $\rho$-null, not the iid floor (\S2; \S8 entry 4).
-  \item History for transparency (\S8 entry 8): the original 0.038 vs 0.040 trap number came from
-  an unreproducible run and was replaced. \TODO{decide whether this belongs in the appendix.}
-\end{scaffold}
+We compare two noisy copies whose bottom singular directions
+contain no signal, with their noise correlated at $\rho$. Each
+copy is a $768 \times 3072$ matrix with six planted spikes
+($x = 3$, 2, 1.5, 1.2, 1.0 and 0.85) in its top directions;
+we measure the windowed overlap ($w = 2$) of the bottom 40
+directions against the independent-noise floor
+$(2w+1)/m \approx 0.0065$. This isolates whether shared noise
+alone can make those directions appear stable across copies.
+
+Bottom-direction overlap rises well above the floor as $\rho$
+increases (Figure~\ref{fig:trap}a). Averaged over three seeds,
+the overlap is 0.0332 at $\rho = 0.8$ and 0.1452 at
+$\rho = 0.95$, about 5.1 and 22 times the floor, despite the
+absence of signal in those directions.
+
+The correlation-calibrated null accounts for this increase.
+With 100 null trials, its mean overlaps are 0.0345 and 0.1387
+at $\rho = 0.8$ and $\rho = 0.95$. Across all 15 runs, the
+observed overlap never exceeds the null's 97.5th percentile.
+
+Claims that small singular directions are stable must
+therefore clear a $\rho$-calibrated null, rather than merely
+exceed the independent-noise floor.
 
 \subsection{Calibration domain of the Gaussian and resampled nulls}
 \label{sec:val-domain}
