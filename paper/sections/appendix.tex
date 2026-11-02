@@ -27,6 +27,43 @@
   \end{tabular}
 \end{table}
 
+\section{Synthetic validation: all null coverages}
+\label{app:coverage}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Both nulls cover the planted spikes under Gaussian noise and, marginally, $t_5$ noise, and
+  neither does under $t_3$ noise or a power-law bulk. Coverage of the null's 95\% band over the
+  90-comparison design (6 spikes $\times$ 5 values of $\rho$ $\times$ 3 seeds, 100 null trials,
+  top-direction window $w=0$), with Wilson 95\% intervals. Matrices are $768\times3072$, or
+  $768\times768$ where marked square. Sources: \texttt{results/synthetic/validate\_heavy\_tail.json}
+  (Gaussian null), \texttt{validate\_resampled\_null\_fixed\_r.json} (resampled null, rank fixed at
+  the true $r=6$) and \texttt{validate\_resampled\_null.json} (resampled null, rank by parallel
+  analysis).}
+  \label{tab:coverage-all}
+  \begin{tabular}{lrcrcrc}
+    \toprule
+    & \multicolumn{2}{c}{Gaussian null} & \multicolumn{2}{c}{Resampled, $r=6$}
+    & \multicolumn{2}{c}{Resampled, PA rank} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+    Noise & Cov. & Wilson 95\% & Cov. & Wilson 95\% & Cov. & Wilson 95\% \\
+    \midrule
+    Gaussian & 84/90 & [0.862, 0.969] & 84/90 & [0.862, 0.969] & 86/90 & [0.891, 0.983] \\
+    Student-$t_5$ & 80/90 & [0.807, 0.939] & 80/90 & [0.807, 0.939] & 79/90 & [0.794, 0.930] \\
+    Student-$t_3$ & 8/90 & [0.046, 0.166] & 31/90 & [0.254, 0.447] & 49/90 & [0.442, 0.643] \\
+    Power-law bulk & 2/90 & [0.006, 0.077] & 39/90 & [0.336, 0.536] & 19/90 & [0.140, 0.306] \\
+    Gaussian, square & 83/90 & [0.848, 0.962] & 83/90 & [0.848, 0.962] & 83/90 & [0.848, 0.962] \\
+    Student-$t_3$, square & 26/90 & [0.205, 0.390] & 34/90 & [0.285, 0.481] & 64/90 & [0.610, 0.795] \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \parbox{\linewidth}{\footnotesize Under $t_3$ noise, parallel analysis chose a mean rank of
+  $r \approx 1.3$ (1.13 for square matrices) instead of the true 6, so those rows of the last
+  column do not test the null at the true rank.}
+\end{table}
+
 \section{A/A diagnostic: details}
 \label{app:aa}
 \begin{scaffold}
