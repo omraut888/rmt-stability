@@ -15,25 +15,43 @@
   \placeholderfig{Verdict table, not built yet: each hypothesis with its criterion, result and verdict.}{0.6in}
 \end{table}
 
-\subsection{The trap on real checkpoints}
+\subsection{The correlated-noise trap on real checkpoints}
 \label{sec:res-trap}
-\begin{scaffold}
-  \item Descriptive only (A4.6 (i)); no $\rho$-null is run because the null is uncalibrated in this regime.
-  \item All 252 matrices (36 + 72 + 144), step 72000 vs 143000: bottom-40 overlap / iid floor
-  1.94 (70M V L4) to 116.8 (410M MLP down L0); none at or below 1. $\hat\rho$ 0.644--0.982
-  \src{results/exploratory/trap_real_data.json}. (Fig.~\ref{fig:trap}b; per type in
-  App.~\ref{app:pertype}, Fig.~\ref{fig:trap-type}.)
-  \item Medians, ratio ($\hat\rho$), same file, \texttt{models.<size>.summary}:
-  70M: Q 5.1 (0.78), K 6.8 (0.82), V 3.8 (0.85), attn.\ out 4.0 (0.85), MLP up 22.2 (0.88), MLP down 15.9 (0.87);
-  160M: 5.7 (0.87), 6.5 (0.89), 5.8 (0.89), 5.0 (0.89), 45.0 (0.92), 32.1 (0.91);
-  410M: 7.4 (0.92), 8.4 (0.92), 8.0 (0.94), 8.0 (0.94), 94.6 (0.95), 78.0 (0.95).
-  \item The point: a naive iid-floor comparison would call every bottom direction ``stable'';
-  $\hat\rho$ is 0.64--0.98, the range where the synthetic trap gives 5.1$\times$ ($\rho=0.8$) to
-  22$\times$ ($\rho=0.95$) from noise alone.
-  \item \TODO{interpretation check}: MLP ratios (up to 117$\times$) exceed the synthetic noise-only
-  curve at the same $\rho$ (22$\times$ at 0.95). The synthetic curve is for one shape and Gaussian
-  noise, and no null is run, so this is not evidence of structure (A4.6 (i)); say only that.
-\end{scaffold}
+\label{sec:res-real-trap}
+
+We report the real-checkpoint overlaps descriptively,
+because no calibrated null is available for these
+out-of-regime weights. We compare steps 72000 and 143000
+using the bottom 40 singular directions of each Pythia
+matrix, measuring their windowed overlap ($w=2$) against
+the independent-noise floor $(2w+1)/m$. All 252 matrices
+lie above that floor, with observed-to-floor ratios
+ranging from 1.94 to about 117 (Figure~\ref{fig:trap}b).
+
+The estimated noise correlation is high and increases with
+model size. Across matrices, $\hat{\rho}$ ranges from 0.64
+to 0.98. The overlap ratio and $\hat{\rho}$ are positively
+correlated, with Spearman correlations of 0.44, 0.70 and
+0.74 for 70M, 160M and 410M. Median ratios by matrix type
+are about 4 to 8 for attention projections and 16 to 95 for
+MLP projections (Figure~\ref{fig:trap-type}).
+
+Shared noise can produce large ratios without any persistent
+signal. In our synthetic noise-only case
+($768 \times 3072$, Gaussian noise), correlations of
+$\rho = 0.8$ and $\rho = 0.95$, both within the observed
+range, produce overlaps about 5 and 22 times the floor. A
+naive test based only on exceeding the floor would therefore
+label the bottom directions ``stable'' in every matrix, even
+though shared noise alone can produce the same qualitative
+result.
+
+The MLP ratios exceed the synthetic noise-only curve, but
+this does not establish additional structure. That curve,
+computed at one shape under Gaussian noise, is not a
+calibrated null for these trained weights, and no such null
+was run. We therefore cannot separate the observed overlap
+into contributions from shared noise and learned structure.
 
 \subsection{Trained weights leave the random-matrix regime early}
 \label{sec:res-regime}
