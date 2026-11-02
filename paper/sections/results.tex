@@ -330,12 +330,30 @@ alone cannot account for uncertainty across those draws.
 
 \subsection{Amendments and checkpoint integrity}
 \label{sec:res-transparency}
-\begin{scaffold}
-  \item Seven amendments, dated Oct 26--30, 2026, each recording what had been read before it was written
-  (App.~\ref{app:amendments}).
-  \item PolyPythia 410M seeds 3 and 4 restart from their own step-0 weights (seed 3 between step 75000 and
-  76000, seed 4 between 122000 and 123000): cosine(after, own step 0) median 0.975 and 0.996
-  \src{results/exploratory/integrity_polypythia.json}; found from a third-party Hugging Face discussion,
-  checked independently (A6.1). Details in App.~\ref{app:integrity}.
-  \item OLMo \texttt{main} and step 1454000: different files, identical statistics (A6.3).
-\end{scaffold}
+\label{sec:res-integrity}
+
+We record changes to the analysis and its reporting in seven
+dated amendments (October 26 to 30). Each records what had
+been read before it was written, with git timestamps providing
+the chronology. Appendix~\ref{app:amendments} summarizes the
+amendment history and Appendix~\ref{app:integrity} gives the
+checkpoint checks.
+
+Two PolyPythia runs restart from their own initial weights:
+410M seed 3 between steps 75000 and 76000, and seed 4 between
+steps 122000 and 123000. Immediately after each restart, the
+median cosine similarity to the run's initialization is 0.975
+and 0.996 respectively, whereas the checkpoint just before
+each restart has drifted far from it (median cosine about 0.19
+and 0.16). A third party raised the issue publicly, and we
+verified it independently. We report these final checkpoints
+separately from uninterrupted runs.
+
+The OLMo checks identify both a redundant checkpoint and
+repeated initialization matrices. The \texttt{main} and
+step-1454000 checkpoints are different files whose statistics
+agree to within a relative difference of $4 \times 10^{-7}$.
+At step 0, only 99 of 112 matrices are distinct up to scaling;
+no such copies occur in the trained checkpoints. We verified
+that the copies are present in the initialization checkpoint
+itself and are not introduced by our loader.
