@@ -26,6 +26,7 @@ results/exploratory/*
 !results/exploratory/summary_*.json
 !results/exploratory/integrity_polypythia.json
 !results/exploratory/summary_polypythia_excl_restarts.json
+!results/exploratory/gate_a_passes.json
 !results/exploratory/olmo_checkpoint_hashes.json
 !results/exploratory/olmo_tensor_hashes.json
 

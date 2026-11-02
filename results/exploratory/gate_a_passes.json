@@ -1,0 +1,29 @@
+{
+ "description": "trained matrix-checkpoints (step >= 8000) passing gate (a), seeds 0-9",
+ "sources": [
+  "results/stage1/trajectory_<size>.json (seed 0)",
+  "results/exploratory/polypythia_full.json (seeds 1-9)"
+ ],
+ "excluded": [
+  "410m/seed3/step143000",
+  "410m/seed4/step143000"
+ ],
+ "rule": "PREREGISTRATION.md A6.2",
+ "thresholds": "results/synthetic/regime_thresholds*.json",
+ "n_checkpoints": 118,
+ "n_passes": 1,
+ "passes": [
+  {
+   "size": "410m",
+   "seed": 6,
+   "step": 72000,
+   "type": "attention.dense",
+   "layer": 18,
+   "bulk_ks": 0.006220469395991746,
+   "ks_threshold": 0.00714404272722717,
+   "bulk_ipr": 4.730054058417983,
+   "ipr_threshold": 3.448444184848731,
+   "pass_b": false
+  }
+ ]
+}
