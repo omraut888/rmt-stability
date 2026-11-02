@@ -46,7 +46,7 @@ label the bottom directions ``stable'' in every matrix, even
 though shared noise alone can produce the same qualitative
 result.
 
-The MLP ratios exceed the synthetic noise-only curve, but
+The median MLP ratios exceed the synthetic noise-only curve, but
 this does not establish additional structure. That curve,
 computed at one shape under Gaussian noise, is not a
 calibrated null for these trained weights, and no such null
@@ -192,7 +192,7 @@ In the models tested, the failure of the MP-like bulk
 assumption is therefore not specific to one training run
 or one model family.
 
-\subsection{H5: bulk orientation does not carry function beyond matched noise}
+\subsection{H5: bulk orientation does not meet the functional criterion}
 \label{sec:res-h5}
 \label{sec:results-h5}
 
@@ -207,37 +207,78 @@ or one model family.
   \label{fig:h5}
 \end{figure}
 
-\begin{scaffold}
-  \item \textbf{Confirmatory outcome} (A5.1, A5.2) \src{results/h5/analysis_70m.json},
-  \src{results/h5/analysis_160m.json}: 160M step-0 sanity passed, 30/72 significant;
-  160M H5 \textbf{not met}, 24/72 significant at BH $q=0.01$, needs 36; 70M step-0 sanity
-  \textbf{failed}, 20/36, so 70M step 143000 is withheld. 410M demoted to descriptive replication,
-  not run (A5.5). \textbf{H5 fails} whatever a 70M debug finds.
-  \item Counts in \texttt{results.sanity.n\_significant} and \texttt{results.step143000.n\_significant}; the
-  cross-size verdict (A5 rule) is \texttt{verdict.verdict} = ``fails'', with both models' step-0 counts in
-  \texttt{verdict.inputs}. The A4.5 rule alone (\texttt{verdict\_a4\_5}) reads ``pending'', because 70M is
-  withheld; say that A5.2 is what settles it. The 160M unit statistics match \texttt{draw\_level.json}
-  on every unit's mean $D$.
-  \item \textbf{Draw-level description} (A5.4) \src{results/h5/draw_level.json}, 160M step 143000:
-  $t_u$ median $-1.21$ (range $-38.0$ to 123.1); all three $d_{u,j}>0$ in 20/72 units (0.278);
-  15/72 (0.208) above the step-0 95th percentile of $t_u$ (3.39). Step-0 reference: 160M median
-  $t_u$ 0.10, all-positive 15/72; 70M 0.45, 7/36.
-  \item \textbf{Per type}, units with all three draws $D>0$ (of 12) and median $t_u$: Q 4, $-0.64$;
-  K 1, $-0.86$; V 1, $-3.51$; \textbf{attn.\ output 9, 4.31}; MLP up 1, $-18.25$; MLP down 4, $-1.01$
-  (same file, \texttt{units}).
-  \item \textbf{Effect sizes}, median per draw of the relative perplexity increase, bulk vs subspace
-  (\texttt{per\_type.*.rel\_increase\_median\_per\_draw}): attn.\ output 0.093/0.098/0.089 vs
-  0.070/0.073/0.069; MLP up 0.63/0.67/0.64 vs 1.20/1.18/1.13; V 0.43/0.53/0.45 vs 0.57/0.49/0.61.
-  Median $\bar d_u$ (nats): attn.\ output $+0.028$, MLP up $-0.263$, V $-0.078$.
-  \item \textbf{Attention output is exploratory}: it was not singled out in advance, the per-unit
-  test is anticonservative (\S\ref{sec:res-aa}), and A5.4 makes no significance claims. Frame as a
-  hypothesis for a pre-registered follow-up.
-  \item \textbf{Layer-0 MLP outliers} (\texttt{units.*.rel\_increase\_draws}): bulk randomization of
-  MLP up L0 gives a relative increase of up to 445 (perplexity $\times$446), MLP down L0 up to 320; the same
-  units under subspace noise reach 8.5 (MLP up L0). So the two MLP types have strongly bulk-sensitive layer-0
-  units while their type medians favour noise as more harmful. \TODO{mention in the caption; consider a
-  per-layer appendix panel}.
-\end{scaffold}
+H5 does not meet the pre-registered decision rule. At 160M,
+the step-0 sanity check passes: 30 of 72 units show a
+significant positive difference, leaving a majority without
+one. At step 143000, bulk randomization causes significantly
+more damage than subspace-matched noise in 24 of 72 units,
+below the 36 required. At 70M, the step-0 check fails, with
+20 of 36 units showing a significant positive difference, so
+we withhold its trained result. Under the decision rule as
+applied (Section~\ref{sec:h5}), which requires both 70M and
+160M to meet the criterion, 160M's result alone means that H5
+fails. Because the per-unit test is anticonservative
+(Section~\ref{sec:res-aa}), these counts overstate the number of
+real effects, which makes the negative outcome more secure,
+not less.
+
+The descriptive effect sizes show broadly similar damage from
+bulk randomization and matched noise, with differences across
+matrix types (Table~\ref{tab:h5-effects},
+Figure~\ref{fig:h5}). The largest type-level difference is for
+MLP up, where bulk randomization raises perplexity by 63.9\%,
+compared with 114.5\% for subspace-matched noise. Across types,
+these effects do not show a consistent excess cost from
+changing bulk orientation.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Bulk randomization and matched noise produce
+    broadly similar damage, with variation across matrix
+    types. Values are median relative perplexity increases
+    over layers for Pythia-160M at step 143000, averaged over
+    three draws in log-perplexity (a geometric mean).}
+    \label{tab:h5-effects}
+    \begin{tabular}{lrrr}
+        \toprule
+        Matrix type & Bulk randomized
+        & Subspace noise & Isotropic noise \\
+        \midrule
+        Q                & 3.2\%  & 4.0\%   & 4.5\%   \\
+        K                & 16.8\% & 15.3\%  & 16.0\%  \\
+        V                & 47.6\% & 56.4\%  & 57.8\%  \\
+        Attention output & 9.4\%  & 7.1\%   & 8.2\%   \\
+        MLP up           & 63.9\% & 114.5\% & 141.3\% \\
+        MLP down         & 68.6\% & 66.2\%  & 70.4\%  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The draw-level reanalysis also does not show a general excess
+cost from bulk randomization. Treating the three random draws
+as replicates gives a median $t$ statistic of $-1.21$, in the
+direction of less damage from bulk randomization than from
+subspace-matched noise, rather than the positive difference
+predicted by H5. This reanalysis was declared after the
+outcome and does not change the confirmatory decision.
+
+Attention output is an exploratory exception to the overall
+pattern. Nine of its twelve units have positive differences in
+all three draws; across all twelve units, the median increase
+is 9.4\% under bulk randomization versus 7.1\% under
+subspace-matched noise (Table~\ref{tab:h5-effects}).
+This is not a confirmatory result, but it identifies a
+candidate for a dedicated, pre-registered follow-up.
+
+The type medians also hide extreme sensitivity in the first
+MLP layer. Bulk randomization of a layer-0 MLP matrix raises
+perplexity to as much as 446 times its unmodified value,
+whereas subspace-matched noise of the same size raises it at
+most about 9.5 times. In these few units, bulk orientation
+clearly matters far beyond matched noise; because they were
+not singled out in advance and the MLP-up median points the
+other way, we report them descriptively.
 
 \subsection{Window-level bootstraps are anticonservative}
 \label{sec:res-aa}
