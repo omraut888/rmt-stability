@@ -2,14 +2,23 @@
 \label{sec:intro}
 \label{sec:introduction}
 
-\begin{figure}[hb]
+\begin{figure}[t]
   \centering
-  \placeholderfig{Figure 1 (teaser), not built yet. Planned: the whole story in one
-  row: (i) the trap, where correlated noise makes information-free directions look
-  stable; (ii) the regime gate, where step-0 weights fit MP and trained weights do
-  not; (iii) H5, bulk randomization vs matched noise. Every panel will be drawn from
-  committed JSONs only.}{1.6in}
-  \caption{\TODO{lead with the finding.} Teaser placeholder.}
+  \includegraphics[width=\linewidth]{teaser.pdf}
+  \caption{Shared noise fools naive stability tests, trained weights leave
+  the regime that a calibrated test needs, and bulk orientation
+  does not meet the pre-registered criterion for mattering beyond
+  matched noise at the single-matrix level. (a) Synthetic: the
+  overlap of signal-free bottom directions, relative to the
+  independent-noise floor, rises with the noise correlation
+  $\rho$, and the $\rho$-calibrated null tracks it
+  (Section~\ref{sec:synthetic-trap}). (b) Median bulk KS divided
+  by its regime-gate threshold for Pythia-70M, 160M and 410M;
+  values above 1 fail, and all three cross the gate early in
+  training (Section~\ref{sec:results-regime}). (c) Pythia-160M:
+  median perplexity increase by matrix type under bulk
+  randomization and under subspace-matched noise of equal norm
+  (Section~\ref{sec:res-h5}).}
   \label{fig:teaser}
 \end{figure}
 
