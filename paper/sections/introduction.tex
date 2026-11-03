@@ -1,5 +1,6 @@
 \section{Introduction}
 \label{sec:intro}
+\label{sec:introduction}
 
 \begin{figure}[hb]
   \centering
@@ -12,47 +13,104 @@
   \label{fig:teaser}
 \end{figure}
 
-\begin{scaffold}
-  \item \textbf{Point of the paper, in one sentence (draft the claim, not the prose):} the spiked-model
-  nulls we tested are outside their calibrated domain for trained weights.
-  \item \textbf{Motivation.} Out-of-sample factor validation in quantitative finance
-  \citep{laloux1999noise,plerou1999universal,bun2016rotational,potters2020first} is the
-  \emph{motivation only}; no equivalence is claimed (PREREGISTRATION A1.4 item 6).
-  \item \textbf{Gap} (PREREGISTRATION \S1): spectral-shape diagnostics at one checkpoint
-  \citep{lu2024alphapruning,thamm2022random,staats2024small,hu2025farms}, and reports that singular
-  vectors are ``stable'' \citep{yunis2024spectral,yu2026pretraining,zhang2026stability}, without a null
-  for how stable noise would look between correlated checkpoints.
-  \item \textbf{What changed from the pre-registered plan (say it up front).} H1--H3 (persistence
-  predicts importance) were pre-registered but have no confirmatory claims: the regime gate
-  failed for every trained matrix (A2.2, A3.1). H5 was pre-registered afterwards (A4) and fails
-  (A5.2). The paper reports this sequence, not a cleaned-up version of it.
-  \item \textbf{Contributions}, in story order; each points to its section:
-  \begin{enumerate}
-    \item \emph{The correlated-noise trap} (\S\ref{sec:val-trap}, \S\ref{sec:res-trap}).
-    Synthetic: bottom-40 overlap is 5.1$\times$ the iid floor at $\rho=0.8$ and 22$\times$ at
-    $\rho=0.95$, and the $\rho$-null absorbs it in 15 of 15 runs \src{results/synthetic/synthetic_validation_rho.json}.
-    Real: all 252 Pythia matrices sit 1.9--117$\times$ above the floor, with $\hat\rho$ 0.64--0.98
-    \src{results/exploratory/trap_real_data.json}.
-    \item \emph{Calibration domain of the Gaussian and resampled nulls} (\S\ref{sec:val-domain}):
-    coverage 84/90 under Gaussian noise, 80/90 under $t_5$, 8/90 under $t_3$, 2/90 under a power-law
-    bulk \src{results/synthetic/validate_heavy_tail.json}; a resampled null does not rescue $t_3$ or
-    power-law (31/90, 39/90 at fixed $r$) \src{results/synthetic/validate_resampled_null_fixed_r.json}.
-    \item \emph{The regime finding} (\S\ref{sec:res-regime}, \S\ref{sec:res-replication}):
-    0 of 504 trained matrix-checkpoints pass gate (a) even under the best-case $\sigma$
-    \src{results/stage1/summary_best_mp_fit.json}; a majority of matrices fail (a) by step 1000 (0.7\% of training) and all but 1 of 9792 from step 8000 (5.6\%), across 3 Pythia sizes and 10 seeds
-    \src{results/exploratory/summary_polypythia_excl_restarts.json}; OLMo-1B: 0 of 112 at each trained
-    checkpoint \src{results/exploratory/summary_olmo.json}.
-    \item \emph{H5, pre-registered and negative} (\S\ref{sec:res-h5}): 24 of 72 units at 160M, against
-    36 needed; 70M's step-0 check failed (20/36), so H5 fails under A5.2 \src{results/h5/analysis_160m.json},
-    \src{results/h5/analysis_70m.json} (\texttt{verdict}). Attention output is the exploratory exception: 9 of 12 units have
-    $D>0$ in all three draws \src{results/h5/draw_level.json}.
-    \item \emph{A/A diagnostic} (\S\ref{sec:res-aa}): the window bootstrap rejects 35--41\% of
-    same-intervention A/A comparisons at $p\le0.01$ \src{results/h5/aa_diagnostic.json}.
-    \item \emph{Transparency} (\S\ref{sec:res-transparency}, App.~\ref{app:amendments},
-    \ref{app:integrity}): seven dated amendments; PolyPythia 410M seeds 3 and 4 restart from their own
-    step-0 weights \src{results/exploratory/integrity_polypythia.json}.
-  \end{enumerate}
-  \item \textbf{Scope sentence}: Pythia 70M/160M/410M \citep{biderman2023pythia}, PolyPythia seeds
-  1--9 \citep{vanderwal2025polypythias}, OLMo-1B-0724 \citep{groeneveld2024olmo}; perplexity on
-  wikitext-103 \citep{merity2016pointer}. No claim beyond these.
-\end{scaffold}
+Random-matrix theory provides a reference for interpreting
+neural-network weights: an MP-like spectral bulk is treated as
+noise, while departures from it are read as possible learned
+structure
+\citep{martin2021implicit,thamm2022random,staats2024small}.
+That interpretation depends on the reference model fitting the
+weights being studied. We report a study in which
+pre-registered checks rejected that assumption, requiring us to
+withdraw the original persistence hypotheses. The paper follows
+those decisions, including the results that went against the
+initial plan (Figure~\ref{fig:teaser}).
+
+We set out to ask whether learned singular directions persist
+across training beyond what noise alone would produce. The
+motivation comes partly from financial applications of RMT,
+where separating apparent structure from noise matters for
+interpreting correlations
+\citep{laloux1999noise,plerou1999universal}. Here, the question
+is whether a direction observed at one checkpoint remains
+aligned at another after accounting for the noise shared by
+both.
+
+The first obstacle is that shared noise itself looks
+persistent. In synthetic matrices, correlated noise raises
+bottom-direction overlap far above the independent-noise floor,
+despite those directions containing no signal. We build a
+correlation-calibrated null that accounts for this effect, then
+test its calibration under different noise distributions. It
+works in the Gaussian reference setting but fails under
+strongly heavy-tailed and structured alternatives.
+
+The trained weights then fail the regime checks needed to
+justify that null. Across Pythia sizes and seeds, the bulk
+departs from the MP reference early in training, and OLMo's
+trained checkpoints fail the same checks. In the main Pythia
+runs, even choosing the noise scale to minimize the discrepancy
+does not restore the fit. Under the pre-registered rule, these
+failures withdraw the confirmatory persistence hypotheses
+H1--H3; they do not establish that learned directions are
+unstable.
+
+We therefore ask a separate functional question that does not
+require the spiked-model null: does the model depend on the
+bulk's orientation when every singular value is preserved? H5
+compares bulk randomization with equal-norm, subspace-matched
+noise. It does not meet its pre-registered criterion. A
+subsequent diagnostic also exposes excess significance from
+resampling evaluation windows without accounting for variation
+across intervention draws.
+
+The paper makes six contributions:
+\begin{enumerate}
+    \item We demonstrate the correlated-noise trap: in
+    synthetic data, noise alone raises bottom-direction overlap
+    to 5--22 times the independent-noise floor, and real
+    checkpoints show descriptive ratios up to about 117
+    (Sections~\ref{sec:synthetic-trap}
+    and~\ref{sec:res-real-trap}).
+
+    \item We establish the calibration domain of the Gaussian
+    persistence null and show that residual resampling does not
+    rescue it under the tested heavy-tailed alternatives
+    (Section~\ref{sec:validation-domain}).
+
+    \item We document early, widespread failure of the MP-like
+    bulk reference. At steps 72000 and 143000, no trained matrix
+    passes in the main Pythia runs, even under the best-fitting
+    noise scale (0 of 504 matrix--checkpoints); across ten seeds,
+    all but 1 of 9792 Pythia matrix--checkpoints fail from step
+    8000, and OLMo fails at every trained checkpoint. This
+    includes attention-output matrices, which prior work finds
+    develop fewer outliers than query matrices, possibly because
+    they train in a lazy regime~\citep{staats2024small}
+    (Sections~\ref{sec:results-regime}
+    and~\ref{sec:res-replication}).
+
+    \item We test bulk orientation while preserving singular
+    values and report the negative confirmatory outcome: bulk
+    randomization exceeds matched noise in 24 of 72 units,
+    against 36 required (Section~\ref{sec:res-h5}).
+
+    \item We identify a calibration problem in the window-level
+    bootstrap: an A/A diagnostic finds 35--41\% of
+    same-intervention comparisons significant at
+    $p \leq 0.01$, against about 1\% expected
+    (Section~\ref{sec:res-aa}).
+
+    \item We document the amendment chronology and verify
+    checkpoint restarts and repeated initialization matrices
+    in public model suites (Section~\ref{sec:res-integrity}).
+\end{enumerate}
+
+Our empirical scope is Pythia-70M, 160M and 410M across ten
+seeds each~\citep{biderman2023pythia,vanderwal2025polypythias},
+OLMo-1B-0724~\citep{groeneveld2024olmo}, and the synthetic
+conditions reported here. Functional tests perturb single
+matrices and measure perplexity on 200 WikiText-103
+windows~\citep{merity2016pointer} of 512 tokens. We make no
+claim that these findings establish the behavior of larger
+models, other architectures, other tasks or joint
+interventions.
