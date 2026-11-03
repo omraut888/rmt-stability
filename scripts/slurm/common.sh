@@ -1,0 +1,31 @@
+# Sourced by every scripts/slurm/*.sbatch. Needs RMT_ROOT in the environment
+# (source $RMT_ROOT/env.sh before sbatch; sbatch exports it to the job).
+if [ -z "${RMT_ROOT:-}" ]; then
+    echo "RMT_ROOT is not set: source \$RMT_ROOT/env.sh before sbatch" >&2
+    exit 1
+fi
+# shellcheck disable=SC1091
+source "$RMT_ROOT/env.sh"
+set -euo pipefail
+
+REPO="${RMT_REPO:-$RMT_ROOT/repo}"
+PY="${RMT_PYTHON:-$RMT_ROOT/env/bin/python}"
+cd "$REPO"
+
+# refuse to run on a dirty tree, so every result maps to one commit
+if [ -n "$(git status --porcelain)" ]; then
+    echo "refusing to run: $REPO has uncommitted changes or untracked files" >&2
+    git status --short >&2
+    exit 1
+fi
+RMT_COMMIT="$(git rev-parse HEAD)"
+export RMT_COMMIT
+
+# fixed BLAS threads (a resumed threshold run must match them to be bit-identical)
+NT="${SLURM_CPUS_PER_TASK:-1}"
+export OMP_NUM_THREADS="$NT" OPENBLAS_NUM_THREADS="$NT" MKL_NUM_THREADS="$NT"
+
+echo "commit $RMT_COMMIT"
+echo "host $(hostname) job ${SLURM_JOB_ID:-none} array task ${SLURM_ARRAY_TASK_ID:-none} threads $NT"
+echo "python $PY ($("$PY" --version 2>&1))"
+echo "start $(date '+%Y-%m-%dT%H:%M:%S%z')"
