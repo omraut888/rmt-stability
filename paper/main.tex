@@ -57,22 +57,35 @@
 \maketitle
 
 \begin{abstract}
-\begin{scaffold}
-  \item \TODO{abstract, written last.} One sentence per story element, in this order:
-  (1) the correlated-noise trap; (2) the calibration domain of the nulls; (3) the regime
-  finding; (4) H5 pre-registered and negative, attention output exploratory;
-  (5) A/A diagnostic; (6) amendments and checkpoint integrity.
-  \item Headline numbers allowed in the abstract (each is sourced in its section):
-  0 of 504 trained Pythia matrix-checkpoints (seed 0, step 72000 and 143000) pass gate (a)
-  even at the best-case $\sigma$; from step 8000 on, 1 of 9792 Pythia matrix-checkpoints
-  passes (a) across 3 sizes and 10 seeds (post-restart checkpoints excluded), and OLMo-1B
-  passes 0 of 112 at each trained checkpoint; $D>0$ significant in 24 of 72 units (36 required); H5 not met; A/A
-  unadjusted rate 0.35--0.41 against a nominal 0.01. H5 counts: \src{results/h5/analysis_160m.json}.
-  \item Timing, in these words: a majority of matrices fail (a) by step 1000 (0.7\% of training) and all but 1 of 9792 from step 8000 (5.6\%), across 3 Pythia sizes and 10 seeds.
-  Step 1000 failures: seed 0 27/36, 52/72, 81/144 \src{results/stage1/summary_trajectory_70m.json},
-  \src{results/stage1/summary_trajectory_160m.json}, \src{results/stage1/summary_trajectory_410m.json};
-  seeds 1--9 222/324, 457/648, 700/1296 \src{results/exploratory/summary_polypythia_excl_restarts.json}.
-\end{scaffold}
+Random-matrix methods interpret weight spectra against a noise
+reference, but that reference must hold before departures can
+support claims about learning. We show that correlated
+checkpoint noise creates apparent persistence: in synthetic
+tests, signal-free directions overlap at 5--22 times the
+independent-noise floor. A correlation-calibrated null accounts
+for this effect under Gaussian noise, but loses calibration
+under strongly heavy-tailed and structured alternatives.
+
+Trained transformer weights leave the reference regime across
+30 Pythia runs and in OLMo-1B. In Pythia, a majority of
+matrices fail the bulk-fit gate by 0.7\% of training, and all
+but 1 of 9792 matrix--checkpoints fail from 5.6\%. In the main
+Pythia runs, all 504 late-training matrix--checkpoints fail
+even after optimizing the noise scale, with median
+discrepancies of 3.4--4.5 times the threshold, and OLMo fails
+in all 112 matrices at every trained checkpoint. These results
+trigger withdrawal of the pre-registered persistence
+hypotheses.
+
+A separate functional test preserves every singular value while
+randomizing bulk orientation. It fails its confirmatory
+criterion: only 24 of 72 Pythia-160M units show significant
+excess damage over matched noise, against 36 required. An A/A
+diagnostic finds 35--41\% of same-intervention comparisons
+significant at a nominal 1\% level, exposing uncertainty that
+window-level bootstrapping misses. We document dated amendments
+and independently verified checkpoint anomalies, separating
+confirmatory outcomes from exploratory findings.
 \end{abstract}
 
 \input{sections/introduction}
