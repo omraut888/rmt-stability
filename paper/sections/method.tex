@@ -165,7 +165,7 @@ Criterion (c) checks whether the Gaussian null remains
 calibrated under the residual-entry distribution. For each
 layer, we remove from the step-72000 and step-143000 matrices
 the union of their top-$r$ singular subspaces, with $r$ the
-larger of the two TW99 counts, then pool the step-143000
+larger of the two $\tau_{99}$ counts, then pool the step-143000
 residual entries across layers of each matrix type and
 standardize them to mean 0 and unit variance. We resample
 these entries independently to construct noise matrices of
@@ -201,10 +201,10 @@ finding. This rule was fixed in advance so that a failed
 assumption could not be set aside after seeing the results.
 
 We also give the MP fit a best-case check by allowing the
-noise scale to vary. For criterion (a), we minimize the
+noise scale to vary. For gate (a), we minimize the
 bulk KS distance over $\sigma/\hat{\sigma}\in[0.25,2]$,
 using 401 logarithmically spaced values plus the value 1,
-then refining the search with 201 evenly spaced values between the two grid points neighbouring the coarse minimum. This deliberately favors the noise
+then refining the search with 201 evenly spaced values between the two grid points neighboring the coarse minimum. This deliberately favors the noise
 model: it checks whether a matrix could pass with a scale
 chosen to improve the fit, rather than only with the
 median-based estimate.
@@ -277,7 +277,7 @@ formed by separately fitted subspaces.
 We use windowed overlap to allow nearby singular directions
 to exchange order between checkpoints. Rather than compare
 only directions with the same index, we sum squared
-inner products over neighbouring indices within $w=2$,
+inner products over neighboring indices within $w=2$,
 truncated at the ends of the spectrum. The null uses
 exactly the same window as the observed statistic, so the
 comparison includes the same allowance for swaps on both

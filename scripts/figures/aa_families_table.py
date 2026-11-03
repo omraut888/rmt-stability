@@ -11,7 +11,7 @@ SCOPES = ["70m/step0", "70m/step143000", "160m/step0", "160m/step143000"]
 SCOPE_LABEL = {"70m/step0": "70M, step 0", "70m/step143000": "70M, step 143000",
                "160m/step0": "160M, step 0", "160m/step143000": "160M, step 143000"}
 INTERVENTIONS = ["bulk", "subspace", "isotropic"]
-INT_LABEL = {"bulk": "bulk rand.", "subspace": "subspace noise", "isotropic": "isotropic noise"}
+INT_LABEL = {"bulk": "bulk randomization", "subspace": "subspace-matched noise", "isotropic": "isotropic noise"}
 
 
 def main():

@@ -21,7 +21,7 @@ No pre-registered hypothesis is confirmed (Table~\ref{tab:verdicts}).
       & Withdrawn (no confirmatory claim) & Regime gate failed for every trained matrix & A2.2, A3.1 \\
     H3: bottom-spectrum directions show stability beyond the $\rho$-null (two-sided)
       & Withdrawn (no confirmatory claim) & Regime gate failed for every trained matrix & A2.2, A3.1 \\
-    H4 (exploratory): optimal shrinkage beats hard rank truncation at matched rank, on perplexity
+    H4 (exploratory): optimal shrinkage \citep{gavish2017optimal,nadakuditi2014optshrink} beats hard rank truncation at matched rank, on perplexity
       & Dropped & Dropped before any trained weights were read & A1.6 \\
     H5: randomizing the bulk raises loss more than subspace-matched noise, per unit
       & Not met; fails & 24 of 72 units at 160M, against 36; 70M step-0 check failed & A5.1, A5.2 \\
@@ -116,7 +116,7 @@ training. From step 8000, about 5.6\% of training, all
 but one of 9792 matrix--checkpoint observations fail
 gate (a), with the restarted final checkpoints reported
 separately. The single observation passing (a) fails the
-bulk-IPR criterion (b), so none passes both.
+bulk-IPR gate (b), so none passes both.
 
 These failures trigger the pre-registered withdrawal rule
 for all three Pythia sizes. Because more than half of each
@@ -192,7 +192,7 @@ Only one non-restarted trained matrix passes gate (a) from
 step 8000 onward: the attention output projection in layer
 18 of the 410M seed-6 model at step 72000, with KS 0.0062
 against a threshold of 0.00714. It fails the bulk-IPR
-criterion (b), so it does not pass the combined gate. The
+gate (b), so it does not pass the combined gate. The
 matrix itself is far from its initialization (cosine 0.029
 with its step-0 weights; norm 31.8 against 2.7 at step 0),
 and we found no restart in this run at the checkpoints
@@ -268,8 +268,8 @@ changing bulk orientation.
     \label{tab:h5-effects}
     \begin{tabular}{lrrr}
         \toprule
-        Matrix type & Bulk randomized
-        & Subspace noise & Isotropic noise \\
+        Matrix type & Bulk randomization
+        & Subspace-matched noise & Isotropic noise \\
         \midrule
         Q                & 3.2\%  & 4.0\%   & 4.5\%   \\
         K                & 16.8\% & 15.3\%  & 16.0\%  \\
