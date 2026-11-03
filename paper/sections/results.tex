@@ -133,10 +133,13 @@ not hold for these trained weights.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{gate_stats.pdf}
-  \caption{\TODO{caption, lead with the finding:} every step-0 matrix fits the bulk model and no
-  trained matrix does, even at the best-case noise level. (a) Gate (a) vs gate (b), each over its
-  threshold, step 0 and step 143000, Pythia 70M/160M/410M. (b) Best-case vs median-$\hat\sigma$ KS
-  over threshold, 504 trained matrix-checkpoints. Script \texttt{scripts/figures/gate\_stats.py}.}
+  \caption{Step-0 matrices fit the bulk reference (251 of 252 pass both
+  gates); no trained matrix does, even at the best-fitting noise scale.
+  (a) Bulk KS (gate a) against bulk-vector IPR (gate b), each divided
+  by its shape's threshold, at step 0 and step 143000 for Pythia-70M,
+  160M and 410M; values below 1 pass. (b) Best-case KS over threshold
+  against KS at the median-based $\hat{\sigma}$ for the 504 trained
+  matrix--checkpoints; none falls below 1.}
   \label{fig:gate}
 \end{figure}
 
@@ -224,7 +227,7 @@ or one model family.
   \caption{Bulk randomization is no more damaging than subspace-matched noise
   for most matrix types; attention output is the exception.
   Pythia-160M at step 143000, full bulk: relative perplexity
-  increase per unit (mean and range over three draws) under bulk
+  increase per unit (arithmetic mean and range over three draws) under bulk
   randomization, subspace-matched noise and isotropic noise, by
   matrix type. Descriptive; no significance is shown. The largest
   values under bulk randomization are the layer-0 MLP units.}
