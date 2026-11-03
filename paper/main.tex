@@ -42,9 +42,7 @@
 % figure placeholder for figures not built yet
 \newcommand{\placeholderfig}[2]{\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\small\color{black!60}#1}}}
 
-\title{\TODO{title}\\
-  {\normalsize\color{black!60}working: Signal or Sample Noise? Testing Transformer Weight
-  Spectra Against Calibrated Random-Matrix Nulls}}
+\title{Fooled by Shared Noise: Pre-registered Random-Matrix Tests of Transformer Weights}
 
 \author{%
   Om Raut\\
@@ -65,7 +63,6 @@ tests, signal-free directions overlap at 5--22 times the
 independent-noise floor. A correlation-calibrated null accounts
 for this effect under Gaussian noise, but loses calibration
 under strongly heavy-tailed and structured alternatives.
-
 Trained transformer weights leave the reference regime across
 30 Pythia runs and in OLMo-1B. In Pythia, a majority of
 matrices fail the bulk-fit gate by 0.7\% of training, and all
@@ -76,7 +73,6 @@ discrepancies of 3.4--4.5 times the threshold, and OLMo fails
 in all 112 matrices at every trained checkpoint. These results
 trigger withdrawal of the pre-registered persistence
 hypotheses.
-
 A separate functional test preserves every singular value while
 randomizing bulk orientation. It fails its confirmatory
 criterion: only 24 of 72 Pythia-160M units show significant
