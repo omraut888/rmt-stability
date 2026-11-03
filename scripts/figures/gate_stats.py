@@ -54,7 +54,8 @@ def main():
                for r, c in STEPS.items()]
     handles += [plt.Line2D([], [], ls="none", marker=S.MODEL_STYLE[m]["marker"], mfc="none",
                            mec=S.INK, label=S.MODEL_LABEL[m]) for m in S.MODELS]
-    a.legend(handles=handles, loc="upper left", handletextpad=0.2, labelspacing=0.3)
+    a.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=3, handletextpad=0.2,
+             labelspacing=0.3, columnspacing=0.8, borderaxespad=0.2)
     S.panel_label(a, "(a)", x=-0.22, y=1.04)
 
     bf = S.load("stage1/summary_best_mp_fit.json")["models"]

@@ -56,7 +56,8 @@ estimate it from the median singular value:
     \label{eq:sigma-estimate}
 \end{equation}
 where $\mu_{\beta}$ is the median of the
-Marchenko--Pastur (MP) distribution~\citep{gavish2014optimal}.
+Marchenko--Pastur (MP) law for the normalized squared singular
+values at aspect ratio $\beta$~\citep{gavish2014optimal}.
 Because adding a rank-$r$ signal shifts each singular value's
 position in the sorted order by at most $r$, the median is
 robust to a small number of outliers; it can be biased upward
@@ -78,7 +79,11 @@ with edges
 In the analysis, we substitute $\hat{\sigma}$ for the
 unknown $\sigma$.
 
-We use a 99\% Tracy--Widom threshold, denoted $\tau_{99}$,
+We use a 99\% Tracy--Widom threshold, denoted $\tau_{99}$,\footnote{Following
+\citet{johnstone2001distribution}, $\tau_{99} = \bigl(\mu_{m,n} + s_{m,n}\, q_{0.99}\bigr)/n$
+with $\mu_{m,n} = (\sqrt{n-1}+\sqrt{m})^2$,
+$s_{m,n} = (\sqrt{n-1}+\sqrt{m})\bigl(1/\sqrt{n-1}+1/\sqrt{m}\bigr)^{1/3}$, and
+$q_{0.99} = 2.0234$, the 99\% quantile of the real Tracy--Widom distribution.}
 to allow for finite-size fluctuations above the upper MP
 edge~\citep{johnstone2001distribution}. This uses the
 asymptotic Gaussian calibration; outside that setting,
@@ -123,12 +128,6 @@ concentration on fewer coordinates. We use a bulk pair
 because localization in a top singular vector alone
 does not establish that the bulk fails the noise model.
 
-\begin{scaffold}
-  \item $\tau_{99}$ as computed (\texttt{rmt.spiked.tw\_edge\_threshold}): $(\mu_{mn} + s_{mn}\,t_{0.99})/n$ with
-  $\mu_{mn}=(\sqrt{n-1}+\sqrt m)^2$, $s_{mn}=(\sqrt{n-1}+\sqrt m)(1/\sqrt{n-1}+1/\sqrt m)^{1/3}$ and the real
-  ($\beta=1$) Tracy--Widom quantile $t_{0.99}=2.0234$ \citep{johnstone2001distribution}; give it in a footnote or the
-  appendix if a reader should be able to recompute it.
-\end{scaffold}
 
 \subsection{The regime gate}
 \label{sec:regime-gate}
@@ -391,10 +390,13 @@ across units within each model~\citep{benjamini1995controlling}.
 A model meets H5 if at least half its units show a
 significant positive difference: 18 of 36 for 70M, 36 of 72
 for 160M, and 72 of 144 for 410M. As registered, H5 requires
-at least two of the three sizes to meet this criterion; a
-later amendment, made after the outcome and described in
-Section~\ref{sec:results-h5}, restricted the decision to 70M
-and 160M. Before a model's trained result is interpreted,
+at least two of the three sizes to meet this criterion, and if
+410M had not been evaluated by November 22, 2026, H5 would be
+decided on 70M and 160M alone, with both required to meet it.
+After the outcome, a later amendment
+(Section~\ref{sec:results-h5}) demoted 410M to a descriptive
+replication, which made the decision on 70M and 160M
+unconditional. Before a model's trained result is interpreted,
 its step-0 sanity check must pass: a majority of units must
 show no significant positive difference at initialization.
 
