@@ -379,9 +379,12 @@ The test statistic is
 Positive values mean that bulk randomization causes more
 damage than subspace-matched noise. The confirmatory test
 uses the full bulk (100\% dose) at step 143000, with a
-one-sided paired bootstrap over windows (10000 resamples);
-doses of 10\%, 25\% and 50\% are reported as a secondary
-dose-response.
+one-sided paired bootstrap over windows (10000 resamples).
+A secondary per-type dose-response (all layers of one matrix
+type at once, at doses of 10\%, 25\%, 50\% and 100\%) was
+registered but is not reported: it was run only for 70M at
+step 143000, whose trained results are withheld, and not for
+160M (Appendix~\ref{app:amendments}).
 
 We apply the Benjamini--Hochberg procedure at $q=0.01$
 across units within each model~\citep{benjamini1995controlling}.
