@@ -3,11 +3,17 @@
 Nothing is downloaded (scripts/download_checkpoints.py does that). Models are
 named by size ("70m", "160m", "410m"); the repo is EleutherAI/pythia-<size>.
 
+BinCheckpoint reads a streamed folder of fp16 pytorch_model*.bin files instead
+(Pythia-1B to 12B, A9.1): one file, or shards listed in pytorch_model.bin.index.json,
+with only one shard loaded (memory-mapped) at a time.
+
 Matrices per layer, oriented m <= n: Q, K, V split per head from
 query_key_value as in transformers' GPTNeoXAttention (heads x 3 * head_size,
 then thirds), attention.dense, mlp.dense_h_to_4h, mlp.dense_4h_to_h.
 """
 import json
+import re
+from pathlib import Path
 
 import numpy as np
 from huggingface_hub import try_to_load_from_cache
@@ -56,3 +62,54 @@ def load_layer(f, i, n_heads):
     for t in TYPES[3:]:
         mats[t] = f.get_tensor(pre + t + ".weight").astype(np.float64)
     return {t: orient(W)[0] for t, W in mats.items()}
+
+
+BIN_INDEX = "pytorch_model.bin.index.json"
+BIN_SINGLE = "pytorch_model.bin"
+_BIN_SHARD = re.compile(r"pytorch_model(-\d{5}-of-\d{5})?\.bin")
+
+
+def bin_files(name):
+    """Streaming predicate: config.json, the .bin index and every pytorch_model*.bin shard."""
+    return name in ("config.json", BIN_INDEX) or bool(_BIN_SHARD.fullmatch(name))
+
+
+class BinCheckpoint:
+    """get_tensor over a folder of pytorch_model*.bin files, one shard in memory at a time.
+
+    With pytorch_model.bin.index.json the tensor's shard comes from its weight_map;
+    without it the folder must hold a single pytorch_model.bin. Shards are loaded
+    memory-mapped with weights_only=True, and the previous shard is dropped when the
+    next one is needed, so peak memory is one shard. Tensors come back as float32
+    numpy arrays (fp16 converts exactly), as polypythia_regime.TorchState returns them;
+    load_layer converts to float64.
+    """
+
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        index = self.folder / BIN_INDEX
+        if index.exists():
+            self.weight_map = json.loads(index.read_text())["weight_map"]
+        elif (self.folder / BIN_SINGLE).exists():
+            self.weight_map = None
+        else:
+            raise FileNotFoundError(f"{self.folder}: neither {BIN_INDEX} nor {BIN_SINGLE}")
+        self._shard, self._sd = None, None
+        self.loads = []  # shard file names in the order they were loaded
+
+    def shard_of(self, name):
+        if self.weight_map is None:
+            return BIN_SINGLE
+        if name not in self.weight_map:
+            raise KeyError(f"{name} is not in {self.folder / BIN_INDEX}")
+        return self.weight_map[name]
+
+    def get_tensor(self, name):
+        import torch
+        shard = self.shard_of(name)
+        if shard != self._shard:
+            self._sd = None  # drop the previous shard before mapping the next
+            self._sd = torch.load(self.folder / shard, map_location="cpu", weights_only=True, mmap=True)
+            self._shard = shard
+            self.loads.append(shard)
+        return self._sd[name].float().numpy()
