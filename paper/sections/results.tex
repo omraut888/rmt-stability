@@ -3,16 +3,34 @@
 
 \begin{scaffold}
   \item Order follows the story. Failed hypotheses stay here, not in the appendix (writing rule).
-  \item Verdict table (Table~\ref{tab:verdicts}): H1, H2, H3: no confirmatory claim
-  (gate failed, A2.2, A3.1). H4: dropped (A1.6). H5: fails (A5.2; \src{results/h5/analysis_160m.json}, \texttt{verdict}).
 \end{scaffold}
+
+No pre-registered hypothesis is confirmed (Table~\ref{tab:verdicts}).
 
 \begin{table}[t]
   \centering
-  \small
-  \caption{\TODO{caption leads with the point.} Pre-registered hypotheses, criteria and verdicts.}
+  \scriptsize
+  \caption{No pre-registered hypothesis is confirmed: the persistence hypotheses were withdrawn when
+  the regime gate failed, and H5 did not meet its criterion.}
   \label{tab:verdicts}
-  \placeholderfig{Verdict table, not built yet: each hypothesis with its criterion, result and verdict.}{0.6in}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
+    \toprule
+    Hypothesis & Status & Reason & Amendment \\
+    \midrule
+    H1: among outlier directions, the stability residual predicts the perplexity cost of ablating
+    that rank-1 component beyond what $\log\sigma_i$ alone predicts
+      & Withdrawn (no confirmatory claim) & Regime gate failed for every trained matrix & A2.2, A3.1 \\
+    H2: a layer-aggregated stability score predicts per-layer pruning sensitivity better than
+    AlphaPruning's $\alpha$ and MP-KS distance
+      & Withdrawn (no confirmatory claim) & Regime gate failed for every trained matrix & A2.2, A3.1 \\
+    H3: bottom-spectrum directions show stability beyond the $\rho$-null (two-sided)
+      & Withdrawn (no confirmatory claim) & Regime gate failed for every trained matrix & A2.2, A3.1 \\
+    H4 (exploratory): optimal shrinkage beats hard rank truncation at matched rank, on perplexity
+      & Dropped & Dropped before any trained weights were read & A1.6 \\
+    H5: randomizing the bulk raises loss more than subspace-matched noise, per unit
+      & Not met; fails & 24 of 72 units at 160M, against 36; 70M step-0 check failed & A5.1, A5.2 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 \subsection{The correlated-noise trap on real checkpoints}
@@ -125,8 +143,10 @@ not hold for these trained weights.
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
-  \caption{\TODO{caption, lead with the finding:} a majority of matrices leave MP by step 1000 (0.7\% of training) and all by step 8000 (5.6\%).
-  Median (IQR) bulk KS over threshold vs step, per model. Script \texttt{scripts/figures/regime\_trajectory.py}.}
+  \caption{Most matrices leave the MP bulk by step 1000 (0.7\% of training)
+  and all by step 8000 (5.6\%). Median and interquartile range of
+  bulk KS over threshold across matrices, by training step, for the
+  main Pythia runs; the dashed line marks the regime gate.}
   \label{fig:trajectory}
 \end{figure}
 
@@ -137,10 +157,12 @@ not hold for these trained weights.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{replication.pdf}
-  \caption{\TODO{caption, lead with the finding:} the failure is not a property of one training run
-  or one model family. (a--c) Fraction passing gate (a) vs step, Pythia seeds 0--9, post-restart
-  checkpoints marked and excluded. (d) OLMo-1B bulk KS over threshold, 112 matrices per checkpoint.
-  Script \texttt{scripts/figures/replication.py}.}
+  \caption{The failure replicates across seeds and in a second model family.
+  (a--c) Fraction of matrices passing gate (a) by training step for
+  Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
+  are marked and excluded. (d) OLMo-1B bulk KS over threshold for
+  its 112 matrices at each checkpoint: all pass at step 0 and none
+  at the trained checkpoints.}
   \label{fig:replication}
 \end{figure}
 
@@ -199,11 +221,13 @@ or one model family.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{h5_effects.pdf}
-  \caption{\TODO{caption, lead with the finding:} bulk randomization is no more damaging than
-  subspace-matched noise in most types; attention output is the exception. Pythia-160M step 143000,
-  100\% dose: relative perplexity increase per unit, mean and range of 3 draws, for bulk
-  randomization, subspace-matched and isotropic noise. Descriptive (A5.4); no significance shown.
-  Script \texttt{scripts/figures/h5\_effects.py}.}
+  \caption{Bulk randomization is no more damaging than subspace-matched noise
+  for most matrix types; attention output is the exception.
+  Pythia-160M at step 143000, full bulk: relative perplexity
+  increase per unit (mean and range over three draws) under bulk
+  randomization, subspace-matched noise and isotropic noise, by
+  matrix type. Descriptive; no significance is shown. The largest
+  values under bulk randomization are the layer-0 MLP units.}
   \label{fig:h5}
 \end{figure}
 
@@ -289,9 +313,12 @@ other way, we report them descriptively.
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.5\linewidth]{aa_rates.pdf}
-  \caption{\TODO{caption, lead with the finding:} comparing two draws of the same intervention, the
-  window bootstrap rejects about 35--41\% of null units at $p\le0.01$. Per model and checkpoint, per
-  family and pooled. Script \texttt{scripts/figures/aa\_rates.py}.}
+  \caption{The window-level bootstrap is strongly anticonservative: comparing
+  two draws of the same intervention gives 35--41\% significant
+  comparisons at $p \leq 0.01$, against about 1\% expected. Fraction
+  significant per model and checkpoint, by family (intervention and
+  draw pair) and pooled; the dashed line marks the 0.05 rule of
+  Amendment~5.}
   \label{fig:aa}
 \end{figure}
 
