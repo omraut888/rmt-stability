@@ -640,3 +640,155 @@ A4.5 registered a secondary dose-response, reported without significance claims:
 - **Not run.** 160M at step0 and at step143000, and 70M at step0.
 - **Why.** The overnight runner (`scripts/run_overnight.sh`, H5 steps added in commit `df39259`, run 2026-10-27) passed `--secondary` to `run_h5.py` only for the 70M step143000 run. The 160M runs, and the 70M step-0 run, computed the primary per-unit analysis only. The dose-response for them was deferred to a later run. After the H5 outcome (Amendment 5), it was not run.
 - **Recorded as:** no dose-response result is reported for any model or checkpoint. The H5 decision (A5.2) rests on the primary 100%-dose unit tests alone and is unaffected.
+
+## Amendment 9 — November 3, 2026
+
+Everything above this line, including Amendments 1 to 8, is unchanged. This amendment pre-registers an extension to larger Pythia models and early OLMo checkpoints, before any of their weights is read. It adds two confirmatory hypotheses (H6, H7), an instrument check, a format check, and exploratory analyses. Nothing in it may be changed after any regime statistic is computed on a Pythia-1B, 1.4B, 2.8B, 6.9B or 12B matrix, or on an OLMo-1B checkpoint other than the four A4.6 (iii) revisions. The format check (A9.4) is the only exception, and it runs on a checkpoint that no hypothesis uses.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 8.
+- Hugging Face metadata only, recorded in `results/extension/hf_meta.json` (retrieved November 3, 2026; committed with this amendment):
+  - the branch lists of `EleutherAI/pythia-{1b,1.4b,2.8b,6.9b,12b}` and `allenai/OLMo-1B-0724-hf`;
+  - the commit SHA, weight-file names and file sizes at every branch used below;
+  - `config.json` of each Pythia model at step143000;
+  - the safetensors headers (tensor names, dtypes and shapes) of Pythia-1B, 1.4B and 2.8B, read by HTTP range requests that fetch no tensor data.
+- The safetensors headers of the locally cached Pythia-70M, 160M and 410M files used in Stage 1 (all F32).
+
+No weights of Pythia-1B, 1.4B, 2.8B, 6.9B or 12B have been read. No OLMo-1B weights have been read beyond the four A4.6 (iii) revisions. No regime statistic, gate result or threshold has been computed for any new model or shape.
+
+### A9.1 Models, checkpoints and files
+
+| Model | Layers | Hidden | MLP | Oriented shapes | Matrices N | fp16 checkpoint |
+|---|---|---|---|---|---|---|
+| Pythia-1B | 16 | 2048 | 8192 | 2048 × 2048, 2048 × 8192 | 96 | 2.09 GB |
+| Pythia-1.4B | 24 | 2048 | 8192 | 2048 × 2048, 2048 × 8192 | 144 | 2.93 GB |
+| Pythia-2.8B | 32 | 2560 | 10240 | 2560 × 2560, 2560 × 10240 | 192 | 5.55–5.68 GB |
+| Pythia-6.9B | 32 | 4096 | 16384 | 4096 × 4096, 4096 × 16384 | 192 | 13.85 GB (2 shards) |
+| Pythia-12B | 36 | 5120 | 20480 | 5120 × 5120, 5120 × 20480 | 216 | 23.84 GB (3 shards) |
+
+- **Checkpoints.** The six of §4 (step0, 1000, 8000, 36000, 72000, 143000), plus step128, step256 and step512 for the early-onset analysis (A9.7 (ii)). All nine are published as branches of all five repositories. Every download is pinned to the commit SHA recorded in `hf_meta.json`.
+- **Matrices.** A matrix is one (type, layer): Q, K and V split per head from query_key_value (`pythia.load_layer`), attention.dense, mlp.dense_h_to_4h and mlp.dense_4h_to_h. Each is oriented m ≤ n and converted to float64.
+- **Files.** The fp16 `pytorch_model*.bin` files, the only format published at every branch of all five repositories:
+  - 6.9B and 12B publish no safetensors;
+  - 1B and 1.4B also publish F32 safetensors;
+  - 2.8B publishes F16 safetensors, as one file or two shards depending on the branch.
+
+  Stage 1 read F32 safetensors for 70M to 410M; A4.6 (ii) read fp16 `.bin` files. A9.4 checks that the format does not change a gate decision.
+
+### A9.2 Thresholds
+
+- **2048 × 2048 and 2048 × 8192** (Pythia-1B and 1.4B) use the existing thresholds in `results/synthetic/regime_thresholds_olmo_1b.json`. These were derived before any OLMo gate was evaluated (A4.6 (iii)) and before any Pythia-1B or 1.4B weight was read.
+- **The six new shapes** use the A1.5 procedure, run as `derive_regime_thresholds.py --shapes 2560x2560 2560x10240 4096x4096 4096x16384 5120x5120 5120x20480`:
+  - 1000 simulated matrices per shape, Gaussian noise plus the same 6 spikes;
+  - the 99th percentile, with its order-statistic 95% CI;
+  - one generator per shape, seeded 0 plus the shape's position in that list.
+
+  Output: `results/synthetic/regime_thresholds_pythia_large.json`. A shape may run as its own job, with its own seed, and may be split into resumable runs that save and restore the generator state exactly. Either way it draws the same random stream as one uninterrupted run.
+- **Order.** A shape's thresholds are committed and pushed before any gate runs on a matrix of that shape. The gate code refuses to run if a shape's threshold is missing (A2.3 (i)).
+- **Fallback.** The budget is 48 hours of wall time per shape.
+  - If a shape's 1000 simulations cannot finish within it, that shape uses 500 simulations instead, from the same seed, and reports the 99th percentile with its order-statistic 95% CI.
+  - The fallback is recorded for each affected shape.
+  - For a shape that used the fallback, a trained matrix whose statistic lies inside that CI counts as **undecided**. For gate (a) under H6 the statistic is the best-case KS; under H7 it is bulk KS at median σ̂.
+  - Undecided matrices count as not failing for H6 and H7. This is the conservative choice.
+
+### A9.3 Step-0 instrument check
+
+On every matrix of each new Pythia model at step0, as in A2.1:
+- the full-spectrum KS distance to MP;
+- the number of singular values above TW99.
+
+**Rule.** A model passes if both hold:
+- every matrix has KS < 0.02;
+- the number of matrices with at least one value above TW99 is at most the binomial 99th percentile at 1% per matrix: 4 of 96 (1B), 5 of 144 (1.4B), 6 of 192 (2.8B and 6.9B), 6 of 216 (12B).
+
+**Consequence.** A model that fails its step-0 check does not count toward H6 or H7: it counts as not meeting them. Its gates are reported descriptively. The check is not part of either kill criterion otherwise.
+
+**Also reported.** Each step-0 matrix's full-spectrum KS, and that KS divided by its shape's (a) threshold. The 0.02 bound is lenient at large shapes, where the (a) thresholds are well below it (0.00366 at 2048 × 2048).
+
+### A9.4 Format check, before any H6 or H7 data is read
+
+**Checkpoint.** Pythia-1B step36000. It is a trained checkpoint, and neither H6 (step72000, step143000) nor H7 (step1000) uses it.
+
+**Procedure.** Every matrix is computed twice: from `model.safetensors` (F32) and from `pytorch_model.bin` (fp16), each converted to float64. Computed both ways:
+- bulk KS at median σ̂;
+- the best-case KS of A3.2;
+- bulk IPR;
+- the TW99 outlier count r;
+- the (a), best-case (a) and (b) pass flags.
+
+**Reported.** The largest absolute difference in bulk KS, best-case KS and bulk IPR, and the largest difference in r.
+
+**Rule.** If any gate decision differs between the two files, the extension stops and the difference is reported before anything else is read. Otherwise the fp16 `.bin` files are used throughout (A9.1).
+
+### A9.5 Hypothesis H6 (confirmatory): strong regime failure
+
+**Prediction.** For each of Pythia-1B, 1.4B, 2.8B, 6.9B and 12B, at least 95% of trained matrices fail gate (a) under the A3.2 best-case σ at both step72000 and step143000.
+
+**Count.** A matrix fails if its best-case KS (A3.2: grid, refinement and pass rule unchanged) exceeds its shape's (a) threshold at both checkpoints. Undecided matrices (A9.2) count as not failing. A matrix whose best-case optimum lies on the boundary of the σ/σ̂ search range counts as undecided, and so as not failing, because its true minimum may lie outside the range. The criterion requires at least:
+
+| Model | 1B | 1.4B | 2.8B | 6.9B | 12B |
+|---|---|---|---|---|---|
+| Failing matrices | 92 of 96 | 137 of 144 | 183 of 192 | 183 of 192 | 206 of 216 |
+
+**Kill criterion.** H6 fails if the criterion holds in fewer than 4 of the 5 models. A model that failed its step-0 check (A9.3) counts as not meeting it.
+
+### A9.6 Hypothesis H7 (confirmatory): early onset
+
+**Prediction.** For each of the five models, more than half of the matrices fail gate (a), at the median-based σ̂, at step1000.
+
+**Count.** A matrix fails if its bulk KS (`bulk_ks`, A1.5) exceeds its shape's (a) threshold at step1000. Undecided matrices (A9.2) count as not failing. The criterion requires at least:
+
+| Model | 1B | 1.4B | 2.8B | 6.9B | 12B |
+|---|---|---|---|---|---|
+| Failing matrices | 49 of 96 | 73 of 144 | 97 of 192 | 97 of 192 | 109 of 216 |
+
+**Kill criterion.** H7 fails if the criterion holds in fewer than 4 of the 5 models. A model that failed its step-0 check (A9.3) counts as not meeting it.
+
+**Why these two hypotheses.** Both were chosen because they can fail.
+- *H6.* The best-case fit is lenient: it minimises KS over σ, which lowers KS under pure noise too (A3.2). The closest trained matrix so far was 1.09 times its threshold (410M, A4.1), and one PolyPythia matrix passed gate (a) at a trained checkpoint (410M seed 6, A7.2). A 95% bar can therefore be missed.
+- *H7.* Onset timing in larger models is unknown. At step1000 the share of matrices failing (a) fell with size: 27 of 36 for 70M, 52 of 72 for 160M and 81 of 144 for 410M (A3.1).
+
+Gates (b) and (c) are not part of H6 or H7. Bulk IPR and its pass flag are reported for every matrix.
+
+### A9.7 Exploratory analyses, declared before running
+
+These are descriptive. They reinstate no confirmatory claim for H1 to H3 or H5. They do not bear on H6 or H7, except through the restart rule in (v).
+
+**(i) Trajectory, larger Pythia models.** For every matrix of the five models, at the six checkpoints of §4: bulk KS, bulk IPR, the TW99 outlier count r and the entry excess kurtosis, as A2.3 (ii). Reported:
+- pass counts per type and checkpoint;
+- per type, the first checkpoint at which more than half the layers fail (a), as A3.1.
+
+**(ii) Early Pythia onset.** The statistics of (i) at step128, step256 and step512, for all five models. The cluster cost estimate allows all five: 145 GB of downloads and about 28 CPU-hours at the rates used to plan this extension. Reported: pass counts per type, and the first checkpoint, from step0 through step143000, at which more than half the matrices of each type fail (a).
+
+**(iii) Best-case MP fit, all trained checkpoints.** The A3.2 statistic at every checkpoint after step0, with the optimal σ/σ̂, the bulk size and r at the optimum. The H6 counts at step72000 and step143000 are confirmatory (A9.5); the other checkpoints are exploratory. The interpretation fixed in A3.2 applies.
+
+**(iv) Early-OLMo regime check.** `allenai/OLMo-1B-0724-hf` at all 31 published step branches after step0 up to step30000 (the first 2% of its 1,454,000 steps): every 1000 steps from step1000 to step30000, plus step4500.
+- The statistics are those of A4.6 (iii), with the existing 2048-shape thresholds, plus the best-case KS of A3.2.
+- Reported: pass counts per type and checkpoint, and the first checkpoint at which more than half the matrices fail (a), per type and over all 112.
+- The step-0 copies of A7.1 affect the step0 reference only.
+
+**(v) Integrity.**
+- *Copies.* At step0 of each new Pythia model, every tensor is hashed (SHA-256 of its raw bytes) to detect exact copies. Scaled copies are flagged by correlation on a fixed sketch of 200,000 entry positions, as in A7.1.
+- *Restarts.* For every matrix at step1000, step72000 and step143000, the cosine with its own step0 is recorded, on the same sketch. This detects restarts as in A6.1. Cosines from a sketch are estimates, accurate to about 0.002.
+- A copy found here is reported and changes no count. If a restart is detected at a checkpoint used by H6 (step72000 or step143000) or H7 (step1000), defined as a median sketch cosine with the matrix's own step0 above 0.9 across the model's non-output matrices (all types except attention.dense and mlp.dense_4h_to_h, as in A6.1), that model counts as not meeting the affected hypothesis, and the checkpoint is reported separately. This rule is fixed before any data is read.
+
+**(vi) Scaling.** By model size (70M to 12B) and type, at step72000 and step143000, two quantities:
+- bulk KS divided by its shape's (a) threshold;
+- absolute bulk KS.
+
+The thresholds shrink with dimension (from 0.01412 at 512 × 2048 to 0.00404 at 2048 × 8192), so the ratio partly grows mechanically. Both quantities are therefore reported, and neither is read alone as a trend in the weights.
+
+### A9.8 Records, storage and procedure
+
+- **Records.** The full per-matrix records keep every statistic above and every matrix's singular values. The committed summaries hold the counts and per-matrix statistics, as in earlier amendments.
+- **Storage.** Each checkpoint is downloaded at its pinned commit, analysed and deleted (`scripts/streaming.py`). The total download is about 435 GB for Pythia (290 GB for the six §4 checkpoints, 145 GB for step128 to step512) and 159 GB for OLMo, plus about 6 GB for the format check.
+- **Order of work.**
+  1. This amendment and `hf_meta.json` are committed and pushed.
+  2. The thresholds for the new shapes are derived, then committed and pushed (A9.2).
+  3. The format check runs (A9.4).
+  4. The step-0 checks run (A9.3).
+  5. Everything else.
+
+  Each step is run and reported, whatever its outcome.
+
+**If H6, H7 or the exploratory results bear on claims in the paper, the paper is updated before posting, and the outcomes are reported whatever they are.**

@@ -1,0 +1,1020 @@
+{
+ "local_stage1_safetensors_dtypes": {
+  "pythia-160m@step0": {
+   "F32": 148
+  },
+  "pythia-160m@step143000": {
+   "F32": 148
+  },
+  "pythia-410m@step0": {
+   "F32": 292
+  },
+  "pythia-410m@step143000": {
+   "F32": 292
+  },
+  "pythia-70m@step0": {
+   "F32": 76
+  },
+  "pythia-70m@step143000": {
+   "F32": 76
+  }
+ },
+ "method": "Hugging Face Hub API metadata (branch lists, commits, file names and sizes), config.json at step143000, and safetensors headers via HTTP range requests (tensor names, dtypes, shapes; no tensor data). No weights read.",
+ "olmo": {
+  "allenai/OLMo-1B-0724-hf": {
+   "early_branches": {
+    "step0-tokens0B": {
+     "commit": "f4198b342c80f0ec85b2d7caedec977124a8ffb8",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step1000-tokens2B": {
+     "commit": "9eca23927eb41ba4cf4eccfd340401c4d636770a",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step10000-tokens20B": {
+     "commit": "6ce3271a05002509e45690d934dd4fb14220fc1f",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step11000-tokens23B": {
+     "commit": "089d386bffd99a2fbd320b7c174c3890ab2ae2e1",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step12000-tokens25B": {
+     "commit": "3368c1a56c8ba78aeea2f0d1013a66238c5400a6",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step13000-tokens27B": {
+     "commit": "fdd50dcd6ec65e0d986022e5f19f01717090ef5e",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step14000-tokens29B": {
+     "commit": "e60a63f3f24bba4259d14f044b59548c0094a90c",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step15000-tokens31B": {
+     "commit": "a08b614515890bd563136c1c77afeb6635a71c6a",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step16000-tokens33B": {
+     "commit": "cb65fb32b7877540f5383d43cb1a1c6c6f672cf8",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step17000-tokens35B": {
+     "commit": "d2d0e4062bc22c852b5b81f82c596f804460943f",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step18000-tokens37B": {
+     "commit": "98ad0cecd5316ff1007bd1c783d77deb1c0ebc80",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step19000-tokens39B": {
+     "commit": "5dd9898ae56353fbcf0ec838bd48372dc79c2c32",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step2000-tokens4B": {
+     "commit": "14eaf76696c780c221b521956c4f7394511a2ac6",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step20000-tokens41B": {
+     "commit": "8895b5deb693049e1ec3e804c5a68d03fb633d09",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step21000-tokens44B": {
+     "commit": "658d643d6f67b6922fa9e31c8adda2d3c95592fe",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step22000-tokens46B": {
+     "commit": "10181bdda66b0402820691eb72ffe6b9f2065bea",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step23000-tokens48B": {
+     "commit": "3ef499bbda8db691254530db3335e9bc7257decd",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step24000-tokens50B": {
+     "commit": "cd522d4bafb30240efe20718338a96479c2e6550",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step25000-tokens52B": {
+     "commit": "76e3c0ab1a16c3e30e9fd50eb6304f742bcd9b1e",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step26000-tokens54B": {
+     "commit": "26e712e37712d7379ccee4475f1687910358f667",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step27000-tokens56B": {
+     "commit": "5f67018bcabd6d15f44f7bbbef937c5ccecdce2c",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step28000-tokens58B": {
+     "commit": "e4889845fcaaeb61f908e090dc063223fc3873ce",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step29000-tokens60B": {
+     "commit": "2811749a2885de5fc62864624079696985662d52",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step3000-tokens6B": {
+     "commit": "12b323a7537b5972280d4c67172f5981ce6da5dc",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step30000-tokens62B": {
+     "commit": "e34914abe549ee72d9c86d2a62379049252b6452",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step4000-tokens8B": {
+     "commit": "9bb9d017c0bf1ccd6a081f32a860dc3e8d904cfd",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step4500-tokens9B": {
+     "commit": "13dae3586e8384b54bae4fde7cbc62941df457d5",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step5000-tokens10B": {
+     "commit": "1a7394cee5b879cb892fa20d53d12e62e4cc20da",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step6000-tokens12B": {
+     "commit": "fced2dd0c4db863c5cd77da5cee5c81aee45a152",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step7000-tokens14B": {
+     "commit": "e055198229c0d1e1b940c3e91113e415551dac28",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step8000-tokens16B": {
+     "commit": "56b68d628ab88b76c6fa9aa0875f4c24e510795f",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    },
+    "step9000-tokens18B": {
+     "commit": "50db1d39027ca819c5448906c077b304475d3cd3",
+     "files": {
+      "config.json": 609,
+      "model-00001-of-00002.safetensors": 4707070632,
+      "model-00002-of-00002.safetensors": 412090496,
+      "model.safetensors.index.json": 9252
+     }
+    }
+   },
+   "last_step": 1454000,
+   "n_step_branches": 1446
+  }
+ },
+ "pythia": {
+  "EleutherAI/pythia-1.4b": {
+   "branches": {
+    "step0": {
+     "commit": "ae04bdc1923b877cf65aee9da264d30555f011ab",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step1000": {
+     "commit": "4ccfb66b5ff79d332c69d5182d88d8de8b3441d3",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step128": {
+     "commit": "9a5e4ba9ae5d81dbaa5c44edeb64f4cb9d2feb8e",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step143000": {
+     "commit": "9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step256": {
+     "commit": "2ab90f690dd8ef9c52c061c0f43b584ac56b4430",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step36000": {
+     "commit": "c05e6e8a31f8c9323ed8e6318b7139338ee4e972",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step512": {
+     "commit": "c42605265af8e9c36dd9a93bd4be04b73111d886",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step72000": {
+     "commit": "8b3a32e8bf988a21e749d5f046bacdad2df1a4f4",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    },
+    "step8000": {
+     "commit": "772eca29f926856669a401fc662cc199f04352ce",
+     "files": {
+      "config.json": 570,
+      "model-00001-of-00002.safetensors": 4987196512,
+      "model-00002-of-00002.safetensors": 671429088,
+      "model.safetensors.index.json": 25565,
+      "pytorch_model.bin": 2930076797
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F32": 253
+      },
+      "model-00002-of-00002.safetensors": {
+       "F32": 39
+      }
+     }
+    }
+   },
+   "config": {
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 24,
+    "torch_dtype": "float16",
+    "vocab_size": 50304
+   },
+   "missing": [],
+   "n_branches": 155
+  },
+  "EleutherAI/pythia-12b": {
+   "branches": {
+    "step0": {
+     "commit": "c2d5a429df2823e7bdb74b6daf6944afc1c0866b",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    },
+    "step1000": {
+     "commit": "5707ac430a0b3b7a6e97f63a3729035f16553b4f",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    },
+    "step128": {
+     "commit": "9689b6e39d82a21a6453704a1021c21850ee0198",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    },
+    "step143000": {
+     "commit": "9c5f35826eb1a9558fb4414c033f58e30322a092",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    },
+    "step256": {
+     "commit": "207001f5af6cafa398442f13b4919c12ee09229f",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    },
+    "step36000": {
+     "commit": "98d9e60cb615d2772d8e9f2acd3b3c6fac873780",
+     "files": {
+      "config.json": 600,
+      "pytorch_model-00001-of-00003.bin": 10025457110,
+      "pytorch_model-00002-of-00003.bin": 9921688176,
+      "pytorch_model-00003-of-00003.bin": 3896183087,
+      "pytorch_model.bin.index.json": 47258
+     }
+    },
+    "step512": {
+     "commit": "fc0eea68bd05c2e812097fc02e972c9b9cef431f",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    },
+    "step72000": {
+     "commit": "0ea57a025e9042de38822fc5ad05544b6b112269",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    },
+    "step8000": {
+     "commit": "414835b3f8c14dc5143c3bb6cc5798ab0781623b",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00003.bin": 9811493183,
+      "pytorch_model-00002-of-00003.bin": 9925895489,
+      "pytorch_model-00003-of-00003.bin": 4105939923,
+      "pytorch_model.bin.index.json": 47256
+     }
+    }
+   },
+   "config": {
+    "hidden_size": 5120,
+    "intermediate_size": 20480,
+    "num_attention_heads": 40,
+    "num_hidden_layers": 36,
+    "torch_dtype": "float16",
+    "vocab_size": 50688
+   },
+   "missing": [],
+   "n_branches": 155
+  },
+  "EleutherAI/pythia-1b": {
+   "branches": {
+    "step0": {
+     "commit": "3f3a5e066c3737f066e123b80b81141b82473280",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step1000": {
+     "commit": "f725b7d1f691917d835b064b18941c669b1670d4",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step128": {
+     "commit": "92c2a45907dd438dfd5c5a61c25e202d377d51dd",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step143000": {
+     "commit": "c0fea4b917615c60370c0aeb76877f18fef30ab3",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step256": {
+     "commit": "249270db5ae35b5a731beb20726c72a8051a5b5a",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step36000": {
+     "commit": "f53e921d2afc99aed6c15e8b10b0699ac1d2811f",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step512": {
+     "commit": "2c42fa0ca8a2c4523976b21d2bf75856c7004d0d",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step72000": {
+     "commit": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    },
+    "step8000": {
+     "commit": "31d29dfecf5548b01dd95242d836dc9d1c290f9b",
+     "files": {
+      "config.json": 569,
+      "model.safetensors": 4047149576,
+      "pytorch_model.bin": 2090751965
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F32": 196
+      }
+     }
+    }
+   },
+   "config": {
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "num_attention_heads": 8,
+    "num_hidden_layers": 16,
+    "torch_dtype": "float16",
+    "vocab_size": 50304
+   },
+   "missing": [],
+   "n_branches": 155
+  },
+  "EleutherAI/pythia-2.8b": {
+   "branches": {
+    "step0": {
+     "commit": "bd55df2208f3b31d01673d546f786be9cc3c4ba5",
+     "files": {
+      "config.json": 679,
+      "model-00001-of-00002.safetensors": 4978208880,
+      "model-00002-of-00002.safetensors": 572254832,
+      "model.safetensors": 5684693096,
+      "model.safetensors.index.json": 33961,
+      "pytorch_model.bin": 5684793945
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F16": 365
+      },
+      "model-00002-of-00002.safetensors": {
+       "F16": 23
+      },
+      "model.safetensors": {
+       "F16": 452,
+       "U8": 32
+      }
+     }
+    },
+    "step1000": {
+     "commit": "cc81f94ea2acd24862163f15126427b85b98caac",
+     "files": {
+      "config.json": 679,
+      "model-00001-of-00002.safetensors": 4978208880,
+      "model-00002-of-00002.safetensors": 572254832,
+      "model.safetensors": 5684693096,
+      "model.safetensors.index.json": 33961,
+      "pytorch_model.bin": 5684793945
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F16": 365
+      },
+      "model-00002-of-00002.safetensors": {
+       "F16": 23
+      },
+      "model.safetensors": {
+       "F16": 452,
+       "U8": 32
+      }
+     }
+    },
+    "step128": {
+     "commit": "1d89b0b51dc658bde5181477ce60368d69bb8c5e",
+     "files": {
+      "config.json": 679,
+      "model-00001-of-00002.safetensors": 4978208880,
+      "model-00002-of-00002.safetensors": 572254832,
+      "model.safetensors": 5684693096,
+      "model.safetensors.index.json": 33961,
+      "pytorch_model.bin": 5684793945
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F16": 365
+      },
+      "model-00002-of-00002.safetensors": {
+       "F16": 23
+      },
+      "model.safetensors": {
+       "F16": 452,
+       "U8": 32
+      }
+     }
+    },
+    "step143000": {
+     "commit": "dbe7ae300a54abcdc475a33907b3dff81d25709f",
+     "files": {
+      "config.json": 571,
+      "model.safetensors": 5550463728,
+      "pytorch_model.bin": 5550545787
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F16": 388
+      }
+     }
+    },
+    "step256": {
+     "commit": "7769e9290933d1a0e850fafdf6b19438127a49c5",
+     "files": {
+      "config.json": 679,
+      "model-00001-of-00002.safetensors": 4978208880,
+      "model-00002-of-00002.safetensors": 572254832,
+      "model.safetensors": 5684693096,
+      "model.safetensors.index.json": 33961,
+      "pytorch_model.bin": 5684793945
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F16": 365
+      },
+      "model-00002-of-00002.safetensors": {
+       "F16": 23
+      },
+      "model.safetensors": {
+       "F16": 452,
+       "U8": 32
+      }
+     }
+    },
+    "step36000": {
+     "commit": "6dffeb0803fac758ce343931e69c5a10562a8320",
+     "files": {
+      "config.json": 571,
+      "model.safetensors": 5684693096,
+      "pytorch_model.bin": 5684793945
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F16": 452,
+       "U8": 32
+      }
+     }
+    },
+    "step512": {
+     "commit": "56983e481a9a1d36005ac29e53ed4bafddf9200f",
+     "files": {
+      "config.json": 679,
+      "model-00001-of-00002.safetensors": 4978208880,
+      "model-00002-of-00002.safetensors": 572254832,
+      "model.safetensors": 5684693096,
+      "model.safetensors.index.json": 33961,
+      "pytorch_model.bin": 5684793945
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F16": 365
+      },
+      "model-00002-of-00002.safetensors": {
+       "F16": 23
+      },
+      "model.safetensors": {
+       "F16": 452,
+       "U8": 32
+      }
+     }
+    },
+    "step72000": {
+     "commit": "2592ce1494fbad04eb766556f4e9d5be0fbe6601",
+     "files": {
+      "config.json": 571,
+      "model.safetensors": 5550463728,
+      "pytorch_model.bin": 5550545787
+     },
+     "safetensors_dtypes": {
+      "model.safetensors": {
+       "F16": 388
+      }
+     }
+    },
+    "step8000": {
+     "commit": "58ebdb26dabaec03e422e9dac74730ed45e7ae3e",
+     "files": {
+      "config.json": 679,
+      "model-00001-of-00002.safetensors": 4978208880,
+      "model-00002-of-00002.safetensors": 572254832,
+      "model.safetensors": 5684693096,
+      "model.safetensors.index.json": 33961,
+      "pytorch_model.bin": 5684793945
+     },
+     "safetensors_dtypes": {
+      "model-00001-of-00002.safetensors": {
+       "F16": 365
+      },
+      "model-00002-of-00002.safetensors": {
+       "F16": 23
+      },
+      "model.safetensors": {
+       "F16": 452,
+       "U8": 32
+      }
+     }
+    }
+   },
+   "config": {
+    "hidden_size": 2560,
+    "intermediate_size": 10240,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 32,
+    "torch_dtype": "float16",
+    "vocab_size": 50304
+   },
+   "missing": [],
+   "n_branches": 155
+  },
+  "EleutherAI/pythia-6.9b": {
+   "branches": {
+    "step0": {
+     "commit": "fec06ebc54bc85e7fb035085e5cf7778cd2c2b3a",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step1000": {
+     "commit": "b60298d785b2af9d959b217964fda8ed6a0554a1",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step128": {
+     "commit": "1df65fc416608afd013f3a2581eeb974587ae29c",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step143000": {
+     "commit": "21bfa02e806e253fe453702c29c81d9f83617255",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step256": {
+     "commit": "b20fb714961a8243ada70c81ace0d574a392c8cf",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step36000": {
+     "commit": "c286e37cdce3ba3dd89d0414720c4817eb11c002",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step512": {
+     "commit": "f416976e0448b96f5c2e197a1595ed0c9b74a3da",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step72000": {
+     "commit": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    },
+    "step8000": {
+     "commit": "30b0f018d22eee417933d31922961b3ee35f2b2a",
+     "files": {
+      "config.json": 571,
+      "pytorch_model-00001-of-00002.bin": 9911682774,
+      "pytorch_model-00002-of-00002.bin": 3937306520,
+      "pytorch_model.bin.index.json": 42028
+     }
+    }
+   },
+   "config": {
+    "hidden_size": 4096,
+    "intermediate_size": 16384,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 32,
+    "torch_dtype": "float16",
+    "vocab_size": 50432
+   },
+   "missing": [],
+   "n_branches": 155
+  }
+ },
+ "retrieved": "2026-11-03"
+}
