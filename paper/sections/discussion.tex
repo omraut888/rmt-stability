@@ -1,24 +1,86 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\begin{scaffold}
-  \item \textbf{What the regime finding means}: spiked-model nulls (BBP overlaps, MP bulk, TW edges) are
-  outside their calibrated domain for trained weights of every model tested, from early in training
-  (\S\ref{sec:res-regime}, \S\ref{sec:res-replication}). Claims built on them about trained weights need a
-  domain check first; the gate is a cheap one.
-  \item \textbf{What it does not mean}: it does not say the weights are ``all signal''; TW99 $r$ is
-  operational, and noise outliers inflate it under heavy tails (A1.1, A4.2).
-  \item \textbf{Trap}: real checkpoints have $\hat\rho$ 0.64--0.98 (\S\ref{sec:res-trap}). Any ``stable
-  small directions'' claim judged against an iid floor is uninterpretable at these $\rho$. This bears on
-  reconciling \citet{staats2024small} (H3), which this study could not test confirmatorily.
-  \item \textbf{H5}: no evidence that bulk orientation matters beyond matched noise at 160M, as tested.
-  Attention output (9/12 units all draws positive) is a hypothesis for a pre-registered follow-up, not
-  a finding.
-  \item \textbf{Method lesson}: resample the unit of randomness (draws), not only evaluation windows
-  (\S\ref{sec:res-aa}).
-  \item \TODO{practitioner protocol box} (from the old plan, rewritten for the current story): run the
-  step-0 check; run gates (a), (b); only then a $\rho$-null; for interventions, $\ge$3 draws and a
-  draw-level test.
-  \item Pre-registration value: two decisions (H1--H3 withdrawn; H5 fails) were fixed by rules
-  committed before the data.
-\end{scaffold}
+The regime finding limits how an MP-based noise reference can
+be used to interpret trained transformer weights. Across every
+model tested, trained weights leave the calibrated regime, and
+in Pythia they do so early in training
+(Section~\ref{sec:results-regime}). MP bulk fits, BBP overlap
+predictions and Tracy--Widom thresholds therefore cannot be
+assumed to support calibrated inference on these weights.
+Claims built on that reference need a domain check first. The
+bulk-fit and localization gates provide a relatively
+inexpensive screen before running the simulation-based null.
+
+Failure of the noise model does not mean that the weights are
+all signal. A non-MP spectrum can arise from structured noise
+or heavy tails, and our synthetic checks show that noise alone
+can produce many values above $\tau_{99}$. The count $r$
+remains an operational boundary for the analysis, not an
+estimate of how many directions contain learned information.
+Rejecting one noise reference does not identify what replaces
+it.
+
+Shared checkpoint noise also changes what apparent directional
+stability can establish. With estimated correlations of
+0.64--0.98 (Section~\ref{sec:res-real-trap}), exceeding the iid
+overlap floor cannot distinguish learned persistence from
+retained noise. This matters when relating small-direction
+stability to the functional findings of
+\citet{staats2024small}: damage from removing small singular
+values is evidence about that intervention, but apparent
+stability against an iid floor would not independently
+establish that those directions carry persistent learned
+structure. Our trap result does not overturn their removal
+experiments.
+
+H5 does not establish a special functional role for bulk
+orientation at the single-matrix level in Pythia-160M. Keeping
+every singular value while randomizing bulk directions
+generally causes damage comparable to subspace-matched noise,
+and the pre-registered criterion is not met
+(Section~\ref{sec:res-h5}). This is not an equivalence test or
+proof that orientation is irrelevant. Attention output's
+consistent directional difference and the extreme sensitivity
+of layer-0 MLP matrices are leads for a pre-registered
+follow-up, the latter showing large excess damage over matched
+noise in two layer-0 units that were not singled out in
+advance.
+
+The A/A diagnostic (Section~\ref{sec:res-aa}) shows why
+intervention draws must be treated as units of replication.
+Resampling many evaluation windows can give narrow uncertainty
+bands while missing substantial variation between random
+interventions. Future tests should include multiple
+independent draws and estimate uncertainty across them, rather
+than treating additional windows as a substitute for
+intervention replication.
+
+\begin{tcolorbox}[title={Practitioner protocol}, colback=white, colframe=black!60,
+  fonttitle=\bfseries, left=4pt, right=4pt, top=3pt, bottom=3pt]
+For practical use, we recommend the following sequence:
+\begin{enumerate}
+    \item Run the step-0 instrument check before interpreting
+    trained weights.
+    \item Check bulk fit and bulk-vector localization with
+    gates (a) and (b).
+    \item If those pass, check matched-noise calibration under
+    criterion (c) before interpreting a $\rho$-calibrated
+    persistence null.
+    \item For random interventions, use at least three
+    independent draws, match perturbation norm and subspace,
+    and use a draw-level test.
+\end{enumerate}
+Three draws are a starting point, not a guarantee of adequate
+precision or power.
+\end{tcolorbox}
+
+Pre-registration made the failed assumptions and the negative
+functional result binding parts of the paper. The gate failure
+required withdrawal of H1--H3 under a rule fixed before
+Stage~1. For H5, the 160M shortfall became decisive when an
+amendment written after the outcome restricted the decision to
+70M and 160M. Later amendments were also informed by earlier
+stages of the analysis. Recording that chronology makes clear
+which decisions were fixed in advance and which findings remain
+exploratory.
