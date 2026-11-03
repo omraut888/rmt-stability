@@ -2,9 +2,17 @@
 
 Files go to their own folder under STREAM_ROOT (default ~/.cache/rmt-stream,
 override with RMT_STREAM_DIR), not into the Hugging Face cache, so deleting the
-folder frees the space. Before each download the free space on that disk must
-exceed the download by MARGIN_GB; otherwise DiskSpaceError and nothing is fetched.
-A folder left by an interrupted run is deleted and fetched again.
+folder frees the space. A folder left by an interrupted run is deleted and
+fetched again. Before each download, one of two checks must pass, otherwise
+DiskSpaceError and nothing is fetched:
+
+  - budget (RMT_STREAM_BUDGET_GB set, for shared storage where the file system's
+    free space says nothing about one's quota): the bytes already under
+    STREAM_ROOT, from any job, plus the download must not exceed the budget;
+  - free space (otherwise): the free space on that disk must exceed the download
+    by MARGIN_GB.
+Jobs that share a STREAM_ROOT and check at the same moment can each see room for
+one more download; give concurrent jobs separate budgets or folders.
 """
 import os
 import shutil
@@ -32,13 +40,33 @@ def plan(repo, rev, wanted):
     return info.sha, files
 
 
+def budget_bytes():
+    """RMT_STREAM_BUDGET_GB in bytes, or None if unset (read at each check)."""
+    v = os.environ.get("RMT_STREAM_BUDGET_GB")
+    return None if v in (None, "") else float(v) * 1e9
+
+
+def used_bytes(root=None):
+    """Bytes of every file under the stream folder, whoever downloaded it."""
+    root = Path(root or STREAM_ROOT)
+    return sum(p.stat().st_size for p in root.rglob("*") if p.is_file() and not p.is_symlink())
+
+
 def free_bytes():
     STREAM_ROOT.mkdir(parents=True, exist_ok=True)
     return shutil.disk_usage(STREAM_ROOT).free
 
 
 def ensure_space(nbytes):
+    """Raise DiskSpaceError unless nbytes fit; returns the free bytes on the disk (for the record)."""
     free = free_bytes()
+    budget = budget_bytes()
+    if budget is not None:
+        used = used_bytes()
+        if used + nbytes > budget:
+            raise DiskSpaceError(f"{used / 1e9:.2f} GB already under {STREAM_ROOT}; {nbytes / 1e9:.2f} GB more "
+                                 f"would exceed RMT_STREAM_BUDGET_GB = {budget / 1e9:g}; nothing downloaded")
+        return free
     if free - nbytes < MARGIN_GB * 1e9:
         raise DiskSpaceError(f"{free / 1e9:.1f} GB free at {STREAM_ROOT}; need {nbytes / 1e9:.2f} GB plus a "
                              f"{MARGIN_GB} GB margin; nothing downloaded")
@@ -60,6 +88,8 @@ def streamed(repo, rev, wanted):
             hf_hub_download(repo, f, revision=sha, local_dir=folder)
         info = dict(repo=repo, revision=rev, sha=sha, files=[f for f, _ in files], bytes=total,
                     free_before_gb=round(free / 1e9, 1), download_s=round(time.time() - t0, 1))
+        if budget_bytes() is not None:
+            info["budget_gb"] = budget_bytes() / 1e9
         yield folder, info
     finally:
         shutil.rmtree(folder, ignore_errors=True)

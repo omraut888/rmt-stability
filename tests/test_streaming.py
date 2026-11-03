@@ -68,3 +68,35 @@ def test_olmo_refuses_without_its_thresholds(tmp_path, monkeypatch):
     monkeypatch.setattr(olmo_regime, "streamed", lambda *a: pytest.fail("downloaded before thresholds"))
     with pytest.raises(FileNotFoundError, match="2048x2048"):
         olmo_regime.main()
+
+
+def test_budget_counts_what_is_already_in_the_stream_folder(fake_hub, monkeypatch, tmp_path):
+    monkeypatch.setattr(streaming.shutil, "disk_usage", lambda p: Usage(0, 0, 10 ** 15))  # plenty "free"
+    monkeypatch.setenv("RMT_STREAM_BUDGET_GB", "3")
+    other = streaming.STREAM_ROOT / "org--other" / "step1"
+    other.mkdir(parents=True)
+    with open(other / "big.bin", "wb") as f:
+        f.truncate(int(1.5e9))  # another job's 1.5 GB download; 1.5 + 2 > 3
+    with pytest.raises(streaming.DiskSpaceError, match="RMT_STREAM_BUDGET_GB"):
+        with streamed():
+            pass
+    assert fake_hub == []
+    (other / "big.bin").unlink()
+    with streamed() as (folder, info):
+        assert info["budget_gb"] == 3
+    assert not folder.exists()
+
+
+def test_budget_ignores_free_space(fake_hub, monkeypatch):
+    monkeypatch.setattr(streaming.shutil, "disk_usage", lambda p: Usage(0, 0, 1))  # "full" shared disk
+    monkeypatch.setenv("RMT_STREAM_BUDGET_GB", "5")
+    with streamed() as (folder, _):
+        assert (folder / "w.bin").exists()
+
+
+def test_no_budget_keeps_the_free_space_rule(fake_hub, monkeypatch):
+    monkeypatch.delenv("RMT_STREAM_BUDGET_GB", raising=False)
+    monkeypatch.setattr(streaming.shutil, "disk_usage", lambda p: Usage(0, 0, 11 * 10 ** 9))
+    with pytest.raises(streaming.DiskSpaceError, match="margin"):
+        with streamed():
+            pass
