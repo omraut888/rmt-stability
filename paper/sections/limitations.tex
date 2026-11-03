@@ -1,27 +1,75 @@
 \section{Limitations}
 \label{sec:limitations}
 
-\begin{scaffold}
-  \item \textbf{Models}: Pythia 70M/160M/410M, PolyPythia seeds 1--9, one OLMo model (1B). No claim
-  for larger models or other families (\S6 threat, partly addressed by A4.6 (iii)).
-  \item \textbf{Thresholds}: calibrated on Gaussian noise plus 6 fixed spikes; a trained matrix's real
-  spike count is far larger (median $r$ 45--146). The gate is conservative in the direction of
-  failing, which the best-case analysis partly addresses (A4.1).
-  \item \textbf{Best-case grid edge}: 5 of 504 optima at $\sigma/\hat\sigma=0.25$
-  \src{results/stage1/summary_best_mp_fit.json}.
-  \item Null calibration used true signal strengths and rank; the full estimated pipeline (BBP-inverted $\hat x$,
-  $\tau_{99}$-based $r$) was not jointly calibrated. Moot for confirmatory claims, since the gate failed first, but it
-  bounds any use of the persistence test elsewhere.
-  \item \textbf{H5 scope}: 160M only is decisive; 70M step 0 failed its sanity check and its trained
-  result is withheld; 410M not run (A5.5). One eval set (wikitext-103 test, 200 $\times$ 512 tokens);
-  perplexity is a narrow notion of importance (\S6).
-  \item \textbf{A/A}: bounds direction and rough size, not calibration (A5.3 limits).
-  \item \textbf{Integrity checks are partial}: restarts checked only for 410M seeds 3 and 4 (layers 0, 12,
-  23; A6.1) and 410M seed 6 (step 0, 72000, 143000; layers 0, 12, 18, 23), whose step 72000 has the one
-  trained gate-(a) pass; no restart in seed 6's window. Other sizes and seeds were not checked. OLMo weights for \texttt{main} vs step 1454000 not compared directly (A6.3).
-  OLMo step-0 weights repeat in the checkpoint (99 distinct of 112 up to scale, A7.1); how the initialisation
-  produced the copies was not checked against the training code.
-  \item \textbf{Decisions made after seeing data} are labelled: the A1.3 fallback trigger was committed
-  after Stage 1b; A2--A6 analyses are exploratory unless stated.
-  \item \textbf{Step-0 gate at 70M}: 2 failures, P($\ge$2) = 0.050 under the nominal rate, unexplained (A3.1).
-\end{scaffold}
+Our model coverage is limited to two families, with Pythia
+sizes from 70M to 410M and OLMo at approximately 1B
+parameters. Replication across seeds supports consistency
+within this set, but does not establish the same result for
+larger models, other architectures or different training
+procedures.
+
+The regime gate tests a specific reference model, not every
+possible description of noise. Its thresholds come from
+Gaussian noise plus six planted spikes, using 1000 simulations
+per shape. Trained matrices have far more outliers than six
+(median $r$ of 45 to 146 at step 143000), which tilts the gate
+toward failure; the best-case scale search addresses only part
+of this. Failure rejects compatibility with that calibrated
+reference; it does not identify the source of the departure or
+establish a heavy-tailed alternative.
+
+The best-case scale search is bounded and numerical. Five
+fitted scales lie at the search boundary, although their KS
+distances remain 5.2--7.9 times the gate threshold. We
+therefore cannot claim a global minimum over all positive
+noise scales. The KS statistic is also evaluated on a finite
+grid rather than as an exact continuous supremum.
+
+H5 has a narrow functional scope. Its interpretable
+confirmatory result comes from Pythia-160M; the 70M trained
+result is withheld because its step-0 check failed. We perturb
+one matrix at a time and measure perplexity on 200 WikiText-103
+windows. The registered secondary dose-response, which perturbs
+each matrix type in all layers at once at 10--100\% dose, was
+run only for the withheld 70M trained checkpoint, so no joint
+or lower-dose result is interpreted. Joint perturbations, other
+tasks and smaller intervention strengths could reveal effects
+that this design misses. Failure to meet H5 is not evidence of
+equivalence between the interventions.
+
+Every coverage check supplied the null with the true signal
+strengths, and all except the parallel-analysis runs used the
+true rank. These isolate properties of the null but do not
+fully validate the end-to-end procedure when all parameters
+must be estimated. No calibrated null was run on the
+out-of-regime trained weights, so their overlap ratios remain
+descriptive.
+
+The A/A diagnostic establishes a calibration problem without
+measuring the primary H5 test's false-positive rate directly.
+Its single-draw comparisons contain more variation than the
+three-draw means in the primary test, so their significance
+rates overstate the excess expected there. The draw-level
+reanalysis has only three replicates and was declared after the
+H5 outcome.
+
+The checkpoint integrity checks are partial. We verified the
+two identified restarts and the copies in OLMo's initialization
+checkpoint, but did not audit every checkpoint in either suite.
+Finding no restart for 410M seed 6 at the points checked does
+not exclude an event between them. OLMo's \texttt{main} and
+step-1454000 weights were compared through their statistics,
+not directly, and how OLMo's initialization produced repeated
+matrices was not checked against its training code.
+
+Not every analysis decision preceded all data. Only the 160M
+thresholds were derived before any trained weights were read;
+thresholds for the other models preceded their own gate
+evaluations. The fallback trigger was committed after Stage~1b;
+the A/A diagnostic and draw-level reanalysis were declared
+after the H5 outcome; and the decisive restriction of H5 to 70M
+and 160M, like the record that its dose-response was not run,
+was written after the outcome. These decisions are recorded in
+the amendment history and should not be read as prospective
+confirmation. At 70M, two step-0 failures among 36 matrices
+($p = 0.050$) remain unexplained.
