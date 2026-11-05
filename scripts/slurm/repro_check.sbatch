@@ -4,11 +4,13 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=4G
 #SBATCH --time=02:00:00
+#SBATCH --chdir=/projects/aiskunks/raut.om/rmt-stability
 #SBATCH --output=logs/%x-%j.out
 # Re-derive the 512 x 512 regime thresholds on Explorer (1000 simulations, seed 0,
 # as in results/synthetic/regime_thresholds_70m_410m.json, where 512x512 is the
 # first shape) and report the largest difference from the committed values.
 # Writes only under $RMT_ROOT/repro/; reads no weights.
+export RMT_ROOT="${RMT_ROOT:-/projects/aiskunks/raut.om/rmt-stability}"
 source "${RMT_REPO:-$RMT_ROOT/repo}/scripts/slurm/common.sh"
 
 OUT="$RMT_ROOT/repro/$SLURM_JOB_ID"

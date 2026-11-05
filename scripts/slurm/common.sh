@@ -1,7 +1,11 @@
-# Sourced by every scripts/slurm/*.sbatch. Needs RMT_ROOT in the environment
-# (source $RMT_ROOT/env.sh before sbatch; sbatch exports it to the job).
+# Sourced by every scripts/slurm/*.sbatch, after the job has set RMT_ROOT (each
+# defaults it to /projects/aiskunks/raut.om/rmt-stability when empty).
 if [ -z "${RMT_ROOT:-}" ]; then
     echo "RMT_ROOT is not set: source \$RMT_ROOT/env.sh before sbatch" >&2
+    exit 1
+fi
+if [ ! -f "$RMT_ROOT/env.sh" ]; then
+    echo "no $RMT_ROOT/env.sh (RMT_ROOT=$RMT_ROOT): check RMT_ROOT" >&2
     exit 1
 fi
 # shellcheck disable=SC1091
@@ -10,6 +14,10 @@ set -euo pipefail
 
 REPO="${RMT_REPO:-$RMT_ROOT/repo}"
 PY="${RMT_PYTHON:-$RMT_ROOT/env/bin/python}"
+if [ ! -x "$PY" ]; then
+    echo "no Python at $PY: check RMT_ROOT or RMT_PYTHON" >&2
+    exit 1
+fi
 cd "$REPO"
 
 # refuse to run on a dirty tree, so every result maps to one commit

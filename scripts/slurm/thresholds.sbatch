@@ -5,6 +5,7 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
 #SBATCH --time=2-00:00:00
+#SBATCH --chdir=/projects/aiskunks/raut.om/rmt-stability
 #SBATCH --output=logs/%x-%A_%a.out
 # Amendment 9.2: regime thresholds for the six new shapes, one shape per array task,
 # resumable. Task i runs shape i of the A9.2 list with seed 0 + i, as one full run
@@ -13,6 +14,7 @@
 # long as the CPU count (hence the BLAS threads) is unchanged. REPS=500 on a resubmit
 # applies the A9.2 fallback: the first 500 simulations of the same stream.
 # Reads no weights.
+export RMT_ROOT="${RMT_ROOT:-/projects/aiskunks/raut.om/rmt-stability}"
 source "${RMT_REPO:-$RMT_ROOT/repo}/scripts/slurm/common.sh"
 
 SHAPES=(2560x2560 2560x10240 4096x4096 4096x16384 5120x5120 5120x20480)

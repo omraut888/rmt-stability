@@ -2,7 +2,7 @@
 
 None of these jobs reads model weights. Each one sources `$RMT_ROOT/env.sh`, refuses to run if the repo at `$RMT_ROOT/repo` has uncommitted changes or untracked files, prints the commit it ran at, and pins the BLAS threads to `--cpus-per-task`.
 
-Run everything from `$RMT_ROOT`, so that the `logs/` paths in the scripts resolve:
+Every job sets `RMT_ROOT=/projects/aiskunks/raut.om/rmt-stability` if it is empty, and runs with `--chdir` set to that folder, so its log goes to `$RMT_ROOT/logs/` wherever you submit from. That folder must exist, or Slurm writes no log at all. Set up once per login:
 
 ```bash
 source /projects/aiskunks/raut.om/rmt-stability/env.sh   # sets RMT_ROOT and the caches
@@ -41,18 +41,26 @@ NODE=<that node>
 sbatch --job-name=rmt-flock-challenger --exclude="$NODE" repo/scripts/slurm/flock_test.sbatch challenger "$TAG"
 ```
 
-Submit the challenger within 50 minutes of the holder starting. Both logs must end with `ALL PASS`:
+Submit the challenger within 40 minutes of the holder's shared lock being ready. Both logs must end with `ALL PASS`:
 
 - **`logs/rmt-flock-holder-<jobid>.out`:**
+  - `warm-up done in … s (run_h5 import took … s)`
+  - `one_node_holder holding the lock: started in … s, pid …`
   - `PASS second process refused: REFUSED …`
-  - `PASS stale lock of killed pid … taken over: ACQUIRED stale={"pid": …}`
-  - `killed holder pid … with kill -9`
+  - `PASS stale lock of killed pid … taken over after … s: ACQUIRED stale={"pid": …}`
+  - `shared_holder holding the lock: started in … s, pid …`
+  - `killed shared holder pid … with kill -9`
   - `ALL PASS`
 - **`logs/rmt-flock-challenger-<jobid>.out`:**
+  - `warm-up done in … s`, then `holder ready after … s`
   - `holder on <node A>, challenger on <node B>`
-  - `PASS challenger refused while the holder lives: REFUSED …`
-  - `PASS challenger took over the stale lock of pid … on <node A>: ACQUIRED stale=…`
+  - `PASS challenger (lock held on <node A>) refused: REFUSED …`
+  - `PASS challenger took over the stale lock of pid … on <node A> after … s: ACQUIRED stale=…`
   - `ALL PASS`
+
+**Startup.** Each job first imports `run_h5` (and through it torch) once and prints the time; on a cold node with the environment on network storage that can take minutes, and it warms the file cache for the helpers that follow. A helper that has not taken its lock within `FLOCK_STARTUP_WAIT` seconds (default 300), or that exits early, is a `FAIL`. Every `FAIL` prints the helper's exit code and its stdout and stderr, which are also kept under `$RMT_ROOT/flock_test/<TAG>/helpers/`. A `try` helper that exits with anything other than 3 (refused) or 0 (acquired) is an error, never counted as a refusal.
+
+**Timeouts.** If the holder job ends before holding the shared lock, it writes `holder.failed` and the challenger stops at once with `FAIL holder reported a failure`. If the holder never becomes ready, the challenger stops after `FLOCK_HOLDER_WAIT` seconds (default 1200) with `FAIL holder never signalled ready`. The holder waits `FLOCK_CHALLENGER_WAIT` seconds (default 2400) for the challenger. Override any of them with `--export=ALL,FLOCK_STARTUP_WAIT=600`.
 
 If the challenger prints `WARNING same node`, resubmit both with a new tag and the right `--exclude`. A `FAIL` on the two-node checks means the file system does not propagate `flock` across nodes. In that case, do not run two H5 jobs on one output folder from different nodes.
 
