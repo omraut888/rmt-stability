@@ -23,10 +23,12 @@ decision differs. Rule (A9.4): if any decision differs, the extension stops
 (verdict STOP, exit code 2); otherwise the fp16 .bin files are used throughout
 (verdict PASS, exit code 0).
 
-Outputs in results/extension/: format_check.json (tracked: per-matrix statistics
-from both files, the differences, the verdict) and format_check_full.json
-(ignored: adds the singular values). The check runs once: an existing
-format_check.json makes the script refuse, so a result is never overwritten.
+Outputs in --out-dir (scripts/outputs.py: $RMT_ROOT/outputs on the cluster, so
+the repo checkout stays clean): format_check.json (committed to results/extension/:
+per-matrix statistics from both files, the differences, the verdict) and
+format_check_full.json (not committed: adds the singular values). The check runs
+once: an existing format_check.json, in the output folder or committed, makes the
+script refuse, so a result is never overwritten.
 """
 import argparse
 import json
@@ -41,14 +43,15 @@ import numpy as np
 from safetensors import safe_open
 from scipy.stats import kurtosis
 
+import outputs
 from derive_regime_thresholds import bulk_ipr, bulk_ks, load_thresholds, thread_settings
 from pythia import TYPES, BinCheckpoint, load_layer, shapes
 from robustness_best_mp_fit import GRID, best_mp_fit
 from stage1_gate_and_regime import spectrum
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "results" / "extension"
-HF_META = OUT_DIR / "hf_meta.json"
+HF_META = ROOT / "results" / "extension" / "hf_meta.json"
+OUT_NAMES = ["format_check.json", "format_check_full.json"]
 REPO, REV = "EleutherAI/pythia-1b", "step36000"
 FILES = ["config.json", "model.safetensors", "pytorch_model.bin"]
 FORMATS = {"safetensors": "F32", "bin": "fp16"}
@@ -148,11 +151,12 @@ def pinned_commit():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    outputs.add_out_dir(p)
     args = p.parse_args()
-    out_path, full_path = args.out_dir / "format_check.json", args.out_dir / "format_check_full.json"
-    if out_path.exists():
-        sys.exit(f"{out_path} exists: the format check has run; refusing to overwrite it")
+    out = outputs.out_dir(args.out_dir)
+    outputs.refuse_existing(out, OUT_NAMES)
+    out_path, full_path = (out / n for n in OUT_NAMES)
+    print(f"output folder {out}", flush=True)
     th_all = load_thresholds(["2048x2048", "2048x8192"])  # refuses before any download if missing
     sha, meta_files, meta_dtypes = pinned_commit()
     print(f"{REPO}@{REV}, pinned commit {sha}; threads {thread_settings()}; host {socket.gethostname()}",
@@ -184,7 +188,6 @@ def main():
                code_commit=os.environ.get("RMT_COMMIT"), host=socket.gethostname(), threads=thread_settings(),
                finished=datetime.now().isoformat(timespec="seconds"), runtime_s=round(time.time() - t0, 1),
                download_s=info["download_s"], **report, matrices=cells)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
     full_path.write_text(json.dumps(dict(rec, singular_values={k: {f: s.tolist() for f, s in v.items()}
                                                                  for k, v in svs.items()})))
     out_path.write_text(json.dumps(rec, indent=1))

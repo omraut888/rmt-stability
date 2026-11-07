@@ -115,6 +115,7 @@ def fake_main(monkeypatch, tmp_path, th):
     monkeypatch.setattr(streaming, "streamed", streamed)
     monkeypatch.setattr(fc, "pinned_commit", lambda: ("abc123", sizes, {}))
     monkeypatch.setattr(fc, "load_thresholds", lambda needed=None: th)
+    monkeypatch.setattr(fc.outputs, "COMMITTED_DIR", tmp_path / "committed")
     monkeypatch.setattr(sys, "argv", ["format_check.py", "--out-dir", str(tmp_path / "out")])
     with pytest.raises(SystemExit) as e:
         fc.main()

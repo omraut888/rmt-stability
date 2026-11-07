@@ -9,8 +9,8 @@
 # Amendment 9.4 format check, step 3 of A9.8's order: Pythia-1B step36000 at its
 # pinned commit (hf_meta.json), every matrix computed from model.safetensors (F32)
 # and pytorch_model.bin (fp16). Downloads about 6.1 GB into $RMT_STREAM_DIR and
-# deletes it afterwards. Writes results/extension/format_check.json (tracked) and
-# format_check_full.json (ignored) in the repo. Exit code 0 = PASS (the fp16 .bin
+# deletes it afterwards. Writes format_check.json and format_check_full.json to
+# $RMT_OUTPUT_DIR ($RMT_ROOT/outputs), outside the repo. Exit code 0 = PASS (the fp16 .bin
 # files are used throughout), 2 = STOP (a gate decision differs: report it before
 # anything else is read). Refuses to run if format_check.json already exists.
 # Reads no H6 or H7 checkpoint.
