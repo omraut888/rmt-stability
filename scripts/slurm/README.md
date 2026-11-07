@@ -1,6 +1,6 @@
 # Slurm jobs for the Amendment 9 extension (Explorer)
 
-None of these jobs reads model weights. Each one sources `$RMT_ROOT/env.sh`, refuses to run if the repo at `$RMT_ROOT/repo` has uncommitted changes or untracked files, prints the commit it ran at, and pins the BLAS threads to `--cpus-per-task`.
+Jobs 1–3 read no model weights; jobs 4 and 5 download the checkpoints they name, at the commits pinned in `results/extension/hf_meta.json`, and delete them afterwards. Each job sources `$RMT_ROOT/env.sh`, refuses to run if the repo at `$RMT_ROOT/repo` has uncommitted changes or untracked files, prints the commit it ran at, and pins the BLAS threads to `--cpus-per-task`.
 
 Every job sets `RMT_ROOT=/projects/aiskunks/raut.om/rmt-stability` if it is empty, and runs with `--chdir` set to that folder, so its log goes to `$RMT_ROOT/logs/` wherever you submit from. That folder must exist, or Slurm writes no log at all. Set up once per login:
 
@@ -10,6 +10,24 @@ cd "$RMT_ROOT"
 mkdir -p logs
 git -C repo pull --ff-only && git -C repo status --short   # must print nothing
 ```
+
+## Where results go, and copying them back to the Mac
+
+The cluster checkout `$RMT_ROOT/repo` only ever changes through `git pull`. Every extension script (`format_check.py`, `step0_extension.py` and those that follow) writes its results to `--out-dir`, which defaults to `$RMT_OUTPUT_DIR`. `common.sh` sets that to `$RMT_ROOT/outputs`. A job that leaves the checkout dirty anyway prints a `WARNING` at the end of its log. Scripts refuse to overwrite a result that exists in `outputs/` or is already committed in `results/extension/`.
+
+Results are committed from the Mac. Copy the files meant for git, plus the job logs, with one `rsync` each. Run these on the Mac, in the repo:
+
+```bash
+EXP=raut.om@login.explorer.northeastern.edu      # or your ssh alias for Explorer
+R=/projects/aiskunks/raut.om/rmt-stability
+# results: committed files only (the *_full.json records and .npz sketches stay on the cluster)
+rsync -av --ignore-existing --exclude='*_full.json' --include='<pattern>' --exclude='*' \
+    "$EXP:$R/outputs/" results/extension/
+# logs
+rsync -av --ignore-existing --include='<log pattern>' --exclude='*' "$EXP:$R/logs/" results/extension/cluster_logs/
+```
+
+Each step below gives its patterns. After copying, `git status` should list only the new files. Commit and push from the Mac, then `git -C repo pull --ff-only` on Explorer before the next job.
 
 ## 1. Reproduction check: 512 × 512 thresholds
 
@@ -146,13 +164,76 @@ VERDICT PASS: A9.4: no gate decision differs; the fp16 .bin files are used throu
 - **`VERDICT STOP`** (exit 2; Slurm shows the job as FAILED): a gate decision differs. Under A9.4 the extension stops, and the difference is reported before anything else is read. Do not start the step-0 checks; send the log.
 - Any other failure (download, size or dtype mismatch, traceback) writes no result. Fix the cause and resubmit.
 
-The script refuses to run if `results/extension/format_check.json` already exists, so a result is never overwritten. Commit the result and the log whatever the verdict:
+**Done:** job 11703865, `VERDICT PASS`, committed as `d01ea5e`. The script refuses to run again, because `results/extension/format_check.json` is committed. It writes to `$RMT_ROOT/outputs/`; copy-back patterns are `--include='format_check.json'` and `--include='rmt-format-<jobid>.out'`. `format_check_full.json` (the same plus every matrix's singular values) stays on the cluster, as the full records of earlier stages do.
+
+**One-time cleanup** (that run wrote into the checkout, before results moved to `outputs/`). Move its two files out, then pull. The pull brings in the committed copy, and `cmp` confirms it is the same file:
 
 ```bash
-cd "$RMT_ROOT/repo"
-cp ../logs/rmt-format-<jobid>.out results/extension/cluster_logs/
-git add results/extension/format_check.json results/extension/cluster_logs/rmt-format-<jobid>.out
-git commit -m "format check (A9.4): Pythia-1B step36000" && git push
+cd "$RMT_ROOT" && mkdir -p outputs
+mv repo/results/extension/format_check.json repo/results/extension/format_check_full.json outputs/
+git -C repo pull --ff-only
+cmp outputs/format_check.json repo/results/extension/format_check.json && echo "same file"
+git -C repo status --short                                   # must print nothing
 ```
 
-`format_check_full.json` (the same plus every matrix's singular values) stays untracked, as the full records of earlier stages do.
+## 5. Step-0 checks (A9.3) and step-0 integrity (A9.7 (v)): all five models
+
+Step 4 of A9.8's order. `scripts/step0_extension.py` refuses to start unless `results/extension/format_check.json` is committed with verdict PASS. It is a 5-task array, one model per task: 0 = 1B, 1 = 1.4B, 2 = 2.8B, 3 = 6.9B, 4 = 12B.
+
+```bash
+source /projects/aiskunks/raut.om/rmt-stability/env.sh
+cd "$RMT_ROOT" && mkdir -p logs outputs
+git -C repo pull --ff-only && git -C repo status --short    # must print nothing
+df -h "$RMT_STREAM_DIR"                                     # all five at once need about 48.5 GB
+sbatch repo/scripts/slurm/step0.sbatch
+squeue -u "$USER" -n rmt-step0
+```
+
+If the stream folder has less than about 50 GB free, run at most two models at a time with `sbatch --array=0-4%2 repo/scripts/slurm/step0.sbatch`. The download sizes are 2.09, 2.93, 5.68, 13.85 and 23.84 GB.
+
+Each task:
+- downloads the model's step0 `config.json` and `pytorch_model*.bin` at the pinned commit;
+- checks the file sizes against `hf_meta.json` and each `.bin` file's SHA-256 against the LFS sha256 the Hub lists;
+- hashes every tensor;
+- computes for every matrix the full-spectrum KS to MP, the TW99 count and KS / (a) threshold, plus a 200,000-position sketch;
+- deletes the download.
+
+Expected runtimes, from local SVD timings: 1B and 1.4B under 15 minutes, 2.8B about 20 minutes, 6.9B about 1 hour, 12B about 2 hours, plus downloads. The limit is 12 hours.
+
+One line per matrix (`step0 <type> layer <i> <shape> | KS … (ok) | >TW99 … | KS/(a) …`); the log ends with:
+
+```
+summary (A9.3 step-0 check and A9.7 (v) integrity, pythia-<size> step0)
+  max KS … (gate < 0.02); matrices not below it: 0 []
+  matrices with a value above TW99: k of N (limit L) […]
+  <type> KS/(a) median … [min, max]            (one line per type)
+  identical 2-D tensors: […]
+  identical matrices after loading: […]
+  identical 1-D/other tensors: … groups (biases, norms expected)
+  scaled copies (|corr| > 0.99): n […]
+  other pairs with |corr| > 0.02: …; max |corr| of the rest …
+VERDICT A9.3 PASS: A9.3: every matrix has KS < 0.02 and at most L of N matrices have a value above TW99
+```
+
+The limits L are 4 of 96 (1B), 5 of 144 (1.4B), 6 of 192 (2.8B and 6.9B) and 6 of 216 (12B). An A9.3 `FAIL` does not stop the extension. That model counts as not meeting H6 and H7, and its gates are reported descriptively. Copies found by the integrity scan are reported and change no count. All five results are committed whatever they show.
+
+A task that fails partway (download, size or SHA mismatch, traceback) writes nothing. Resubmit just that task, for example `sbatch --array=4 repo/scripts/slurm/step0.sbatch`.
+
+**Outputs** in `$RMT_ROOT/outputs/`, per model:
+- `step0_check_<size>.json`: the A9.3 record (committed);
+- `integrity_step0_<size>.json`: tensor hashes, copy groups, scaled copies (committed);
+- `step0_check_<size>_full.json`: adds the singular values (stays on the cluster);
+- `step0_sketch_<size>.npz`: the step-0 sketch of every matrix and of `embed_in`, kept for the later restart check (stays on the cluster; do not delete).
+
+**Copy back and commit**, on the Mac, when all five tasks have finished:
+
+```bash
+cd ~/projects/rmt-stability
+EXP=raut.om@login.explorer.northeastern.edu; R=/projects/aiskunks/raut.om/rmt-stability
+rsync -av --ignore-existing --exclude='*_full.json' --include='step0_check_*.json' \
+    --include='integrity_step0_*.json' --exclude='*' "$EXP:$R/outputs/" results/extension/
+rsync -av --ignore-existing --include='rmt-step0-<jobid>_*.out' --exclude='*' "$EXP:$R/logs/" results/extension/cluster_logs/
+git status --short        # 10 result files and 5 logs
+```
+
+Then send me the summaries to verify before committing.
