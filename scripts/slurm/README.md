@@ -113,3 +113,46 @@ git commit -m "thresholds: six new shapes (A9.2)" && git push
 ```
 
 Keep `--reps 1000` in the merge even if a shape used the fallback. That shape's entry then carries `"reps": 500`, and `settings.fallback_shapes` lists it. Under A9.2, a trained matrix whose statistic lies inside such a shape's CI counts as undecided.
+
+## 4. Format check (A9.4): Pythia-1B step36000, F32 safetensors vs fp16 `.bin`
+
+Step 3 of A9.8's order. Run it only after the thresholds are pushed (done: `56f7457`), and before any step-0 check, H6 or H7 checkpoint is read.
+
+```bash
+source /projects/aiskunks/raut.om/rmt-stability/env.sh
+cd "$RMT_ROOT" && mkdir -p logs
+git -C repo pull --ff-only && git -C repo status --short   # must print nothing
+df -h "$RMT_STREAM_DIR"                                    # needs about 6.1 GB free (or set RMT_STREAM_BUDGET_GB)
+sbatch repo/scripts/slurm/format_check.sbatch
+```
+
+The job downloads `config.json`, `model.safetensors` (4.05 GB, F32) and `pytorch_model.bin` (2.09 GB, fp16) at commit `f53e921…`. It checks the commit and the file sizes against `hf_meta.json`, and confirms the stored dtypes are float32 and float16. It then computes every A9.4 statistic for all 96 matrices from both files and deletes the download. Expect about 30–60 minutes of compute plus the download.
+
+Each matrix prints one line: safetensors value, then `.bin` value, for bulk KS, best-case KS, bulk IPR and r, then the (a), best-case (a) and (b) flags as P/F. A line where the two formats decide differently ends with `<-- DECISION DIFFERS`. The log ends with:
+
+```
+summary (A9.4 format check, Pythia-1B step36000: F32 safetensors vs fp16 .bin)
+  bulk_ks   largest |diff| … at …
+  best_ks   largest |diff| … at …
+  bulk_ipr  largest |diff| … at …
+  r_tw99    largest |diff| … at …
+  pass_a       passes: safetensors …, bin …; differing decisions 0 []
+  pass_a_best  passes: safetensors …, bin …; differing decisions 0 []
+  pass_b       passes: safetensors …, bin …; differing decisions 0 []
+VERDICT PASS: A9.4: no gate decision differs; the fp16 .bin files are used throughout (A9.1)
+```
+
+- **`VERDICT PASS`** (exit 0): the fp16 `.bin` files are used for everything that follows.
+- **`VERDICT STOP`** (exit 2; Slurm shows the job as FAILED): a gate decision differs. Under A9.4 the extension stops, and the difference is reported before anything else is read. Do not start the step-0 checks; send the log.
+- Any other failure (download, size or dtype mismatch, traceback) writes no result. Fix the cause and resubmit.
+
+The script refuses to run if `results/extension/format_check.json` already exists, so a result is never overwritten. Commit the result and the log whatever the verdict:
+
+```bash
+cd "$RMT_ROOT/repo"
+cp ../logs/rmt-format-<jobid>.out results/extension/cluster_logs/
+git add results/extension/format_check.json results/extension/cluster_logs/rmt-format-<jobid>.out
+git commit -m "format check (A9.4): Pythia-1B step36000" && git push
+```
+
+`format_check_full.json` (the same plus every matrix's singular values) stays untracked, as the full records of earlier stages do.

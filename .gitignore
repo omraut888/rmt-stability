@@ -24,6 +24,7 @@ results/h5/*
 results/extension/*
 !results/extension/hf_meta.json
 !results/extension/cluster_logs/
+!results/extension/format_check.json
 !results/exploratory/
 results/exploratory/*
 !results/exploratory/trap_real_data.json
