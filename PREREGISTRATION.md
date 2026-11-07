@@ -792,3 +792,16 @@ The thresholds shrink with dimension (from 0.01412 at 512 × 2048 to 0.00404 at 
   Each step is run and reported, whatever its outcome.
 
 **If H6, H7 or the exploratory results bear on claims in the paper, the paper is updated before posting, and the outcomes are reported whatever they are.**
+
+### A9.9 Clarification of A9.7 (v), November 7, 2026
+
+This clarifies A9.7 (v). It is written before any step1000, step72000 or step143000 weights of the five new Pythia models are read. It changes no hypothesis, threshold or decision rule.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 9.
+- Of the weights of the five new models, only the A9.4 format-check checkpoint, Pythia-1B step36000 (`results/extension/format_check.json`).
+
+**Restart rule: the matrix set.** The "non-output matrices" of the A9.7 (v) restart rule are, read literally, the types other than attention.dense and mlp.dense_4h_to_h: Q, K, V and mlp.dense_h_to_4h, in every layer. That is 64 matrices for 1B, 96 for 1.4B, 128 for 2.8B and 6.9B, and 144 for 12B. A restart at a checkpoint is the median of these matrices' sketch cosines with their own step0 exceeding 0.9.
+- **embed_in is excluded from the median.** A6.1 included it among its 13 matrices; here its cosine with its own step0 is reported descriptively only.
+
+**Sketch positions.** For an m × n matrix, the 200,000 positions are `np.random.default_rng(0).integers(0, m, 200000)` then `.integers(0, n, 200000)`, from one generator per shape. A7.1 instead drew the positions of all shapes from a single `default_rng(0)` generator, in the order shapes were first met, so its positions for a shape depended on that order. The positions are fixed by shape alone and depend on no weight. The step-0 sketches are saved by `scripts/step0_extension.py` and reused on these positions at every later checkpoint.

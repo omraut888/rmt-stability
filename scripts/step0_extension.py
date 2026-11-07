@@ -35,7 +35,9 @@ A9.7 (v) integrity at step0:
     of positions where a == c b to 1e-6 of max |a|).
   A copy is reported and changes no count. The step-0 sketches of every matrix and
   of embed_in are saved, so the A9.7 (v) restart check can later compute each
-  matrix's cosine with its own step0 on the same positions.
+  matrix's cosine with its own step0 on the same positions (A9.9: one generator
+  per shape; the median is over Q, K, V and mlp.dense_h_to_4h, see restart_rule.py;
+  embed_in's cosine is descriptive).
 
 Outputs in --out-dir (scripts/outputs.py; $RMT_ROOT/outputs on the cluster):
   step0_check_<model>.json        A9.3: per-matrix statistics, counts, verdict (committed)

@@ -18,7 +18,7 @@ The cluster checkout `$RMT_ROOT/repo` only ever changes through `git pull`. Ever
 Results are committed from the Mac. Copy the files meant for git, plus the job logs, with one `rsync` each. Run these on the Mac, in the repo:
 
 ```bash
-EXP=raut.om@login.explorer.northeastern.edu      # or your ssh alias for Explorer
+EXP=explorer                                     # ssh alias for Explorer
 R=/projects/aiskunks/raut.om/rmt-stability
 # results: committed files only (the *_full.json records and .npz sketches stay on the cluster)
 rsync -av --ignore-existing --exclude='*_full.json' --include='<pattern>' --exclude='*' \
@@ -229,7 +229,7 @@ A task that fails partway (download, size or SHA mismatch, traceback) writes not
 
 ```bash
 cd ~/projects/rmt-stability
-EXP=raut.om@login.explorer.northeastern.edu; R=/projects/aiskunks/raut.om/rmt-stability
+EXP=explorer; R=/projects/aiskunks/raut.om/rmt-stability
 rsync -av --ignore-existing --exclude='*_full.json' --include='step0_check_*.json' \
     --include='integrity_step0_*.json' --exclude='*' "$EXP:$R/outputs/" results/extension/
 rsync -av --ignore-existing --include='rmt-step0-<jobid>_*.out' --exclude='*' "$EXP:$R/logs/" results/extension/cluster_logs/
