@@ -1,0 +1,27 @@
+commit 6b136cb5c38bf6126240424e93a589b5bea747bd
+host c0594 job 11619168 array task none threads 4
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-04T12:36:37-0500
+shapes, shapes ['512x512'], reps 1000, seed 0, x [3.   2.   1.5  1.2  1.   0.85], quantile 0.99
+512x512: done in 240s
+
+summary (99th percentile under Gaussian noise + 6 spikes; 95% CI from order statistics)
+shape        KS q99               CI95   median    bulk IPR q99             CI95  median
+512x512     0.01277 [0.01258, 0.01301]  0.00804           3.669 [3.614, 3.864]   3.085
+
+total runtime 240.5s
+
+summary: Explorer vs committed 512x512 thresholds
+  ipr_max          committed 4.196084882  explorer 4.196084882  abs diff 4.8e-14  rel 1.14e-14
+  ipr_median       committed 3.084651082  explorer 3.084651082  abs diff 7.55e-15  rel 2.45e-15
+  ipr_q99          committed 3.668533104  explorer 3.668533104  abs diff 1.33e-15  rel 3.63e-16
+  ipr_q99_ci95[0]  committed 3.613918215  explorer 3.613918215  abs diff 1.6e-14  rel 4.42e-15
+  ipr_q99_ci95[1]  committed 3.863825456  explorer 3.863825456  abs diff 1.95e-13  rel 5.06e-14
+  ks_max           committed 0.01567827582  explorer 0.01567827582  abs diff 2.33e-15  rel 1.49e-13
+  ks_median        committed 0.008039073347  explorer 0.008039073347  abs diff 2.05e-15  rel 2.55e-13
+  ks_q99           committed 0.01277235661  explorer 0.01277235661  abs diff 1.14e-14  rel 8.94e-13
+  ks_q99_ci95[0]   committed 0.01258232018  explorer 0.01258232018  abs diff 1.41e-14  rel 1.12e-12
+  ks_q99_ci95[1]   committed 0.01300990957  explorer 0.01300990957  abs diff 0  rel 0
+largest absolute difference 1.95e-13 (ipr_q99_ci95[1], relative 5.06e-14)
+DIFFERENT (see above)
+end 2026-11-04T12:41:10-0500

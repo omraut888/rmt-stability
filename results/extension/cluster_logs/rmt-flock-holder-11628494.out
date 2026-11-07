@@ -1,0 +1,6 @@
+commit 6b136cb5c38bf6126240424e93a589b5bea747bd
+host c0596 job 11628494 array task none threads 1
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-04T19:20:29-0500
+== one-node test on c0596
+FAIL holder did not start

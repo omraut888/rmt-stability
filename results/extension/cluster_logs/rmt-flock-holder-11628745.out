@@ -1,0 +1,17 @@
+commit 2b8d675266eae9226ee4708e77e7fc708c49abf8
+host c0616 job 11628745 array task none threads 1
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-04T19:35:28-0500
+warm-up: importing run_h5 (and torch) on c0616 ...
+warm-up done in 81 s (run_h5 import took 78.8 s)
+== one-node test on c0616
+one_node_holder holding the lock: started in 24 s, pid 3856994 (run_h5 import took 23.6 s)
+PASS second process refused: REFUSED /projects/aiskunks/raut.om/rmt-stability/flock_test/20261104-193401/one_node is in use by another run_h5 ({"pid": 3856994, "host": "c0616", "started": "2026-11-04T19:37:13"}); refusing to start
+killed one-node holder pid 3856994 with kill -9
+PASS stale lock of killed pid 3856994 taken over after 20 s: ACQUIRED stale={"pid": 3856994, "host": "c0616", "started": "2026-11-04T19:37:13"}
+== two-node test: holding /projects/aiskunks/raut.om/rmt-stability/flock_test/20261104-193401/shared on c0616
+shared_holder holding the lock: started in 20 s, pid 3857279 (run_h5 import took 19.4 s)
+waiting up to 2400 s for the challenger's first attempt
+killed shared holder pid 3857279 with kill -9
+end 2026-11-04T19:40:48-0500
+ALL PASS

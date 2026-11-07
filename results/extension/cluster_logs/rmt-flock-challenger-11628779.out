@@ -1,0 +1,13 @@
+commit 2b8d675266eae9226ee4708e77e7fc708c49abf8
+host d0076 job 11628779 array task none threads 1
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-04T19:35:19-0500
+warm-up: importing run_h5 (and torch) on d0076 ...
+warm-up done in 34 s (run_h5 import took 33.0 s)
+waiting up to 1200 s for the holder (tag 20261104-193401)
+holder ready after 150 s
+holder on c0616, challenger on d0076
+PASS challenger (lock held on c0616) refused: REFUSED /projects/aiskunks/raut.om/rmt-stability/flock_test/20261104-193401/shared is in use by another run_h5 ({"pid": 3857279, "host": "c0616", "started": "2026-11-04T19:38:17"}); refusing to start
+PASS challenger took over the stale lock of pid 3857279 on c0616 after 10 s: ACQUIRED stale={"pid": 3857279, "host": "c0616", "started": "2026-11-04T19:38:17"}
+end 2026-11-04T19:40:14-0500
+ALL PASS

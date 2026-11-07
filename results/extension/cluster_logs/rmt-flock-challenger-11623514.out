@@ -1,0 +1,3 @@
+/var/spool/slurmd/job11623514/slurm_script: line 18: /repo/scripts/slurm/common.sh: No such file or directory
+mkdir: cannot create directory ‘/flock_test’: Permission denied
+slurmstepd: error: *** JOB 11623514 ON c0239 CANCELLED AT 2026-11-04T15:44:27 ***

@@ -1,0 +1,5 @@
+/var/spool/slurmd/job11623499/slurm_script: line 18: /repo/scripts/slurm/common.sh: No such file or directory
+mkdir: cannot create directory ‘/flock_test’: Permission denied
+== one-node test on c0646
+env: ‘’: No such file or directory
+FAIL holder did not start
