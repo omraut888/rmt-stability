@@ -1,0 +1,120 @@
+commit 33505edff07623bb5f366b9b80277cf0c72d8180
+host c3015 job 11703865 array task none threads 16
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-07T08:58:59-0500
+stream dir /projects/aiskunks/raut.om/rmt-stability/stream, budget unset GB
+EleutherAI/pythia-1b@step36000, pinned commit f53e921d2afc99aed6c15e8b10b0699ac1d2811f; threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'}; host c3015
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloaded 6.14 GB in 154s; 16 layers, shapes ['2048x2048', '2048x8192']
+columns: safetensors then bin; flags P/F = (a), best-case (a), (b)
+Q                  layer  0 2048x2048 | bulk KS 0.096197 0.096197 | best 0.030574 0.030574 | IPR 4.2268 4.2268 | r 304 304 | flags FFF FFF
+K                  layer  0 2048x2048 | bulk KS 0.094326 0.094326 | best 0.030748 0.030748 | IPR 4.1097 4.1097 | r 300 300 | flags FFF FFF
+V                  layer  0 2048x2048 | bulk KS 0.075851 0.075851 | best 0.032042 0.032042 | IPR 3.7586 3.7586 | r 250 250 | flags FFF FFF
+attention.dense    layer  0 2048x2048 | bulk KS 0.081510 0.081510 | best 0.027077 0.027077 | IPR 3.5142 3.5142 | r 279 279 | flags FFF FFF
+mlp.dense_h_to_4h  layer  0 2048x8192 | bulk KS 0.125057 0.125057 | best 0.091146 0.091146 | IPR 3.9168 3.9168 | r 5 5 | flags FFF FFF
+mlp.dense_4h_to_h  layer  0 2048x8192 | bulk KS 0.146085 0.146085 | best 0.104935 0.104935 | IPR 12.2753 12.2753 | r 8 8 | flags FFF FFF
+Q                  layer  1 2048x2048 | bulk KS 0.147599 0.147599 | best 0.029772 0.029772 | IPR 4.3535 4.3535 | r 426 426 | flags FFF FFF
+K                  layer  1 2048x2048 | bulk KS 0.154491 0.154491 | best 0.028833 0.028833 | IPR 4.5035 4.5035 | r 440 440 | flags FFF FFF
+V                  layer  1 2048x2048 | bulk KS 0.085983 0.085983 | best 0.025447 0.025447 | IPR 3.5574 3.5574 | r 292 292 | flags FFF FFF
+attention.dense    layer  1 2048x2048 | bulk KS 0.087943 0.087943 | best 0.029692 0.029692 | IPR 3.9871 3.9871 | r 292 292 | flags FFF FFF
+mlp.dense_h_to_4h  layer  1 2048x8192 | bulk KS 0.230543 0.230543 | best 0.053966 0.053966 | IPR 3.0435 3.0435 | r 423 423 | flags FFP FFP
+mlp.dense_4h_to_h  layer  1 2048x8192 | bulk KS 0.061577 0.061577 | best 0.023159 0.023159 | IPR 3.6491 3.6491 | r 188 188 | flags FFF FFF
+Q                  layer  2 2048x2048 | bulk KS 0.083770 0.083770 | best 0.032388 0.032388 | IPR 3.5485 3.5485 | r 270 270 | flags FFF FFF
+K                  layer  2 2048x2048 | bulk KS 0.086689 0.086689 | best 0.034287 0.034287 | IPR 3.8094 3.8094 | r 272 272 | flags FFF FFF
+V                  layer  2 2048x2048 | bulk KS 0.059334 0.059334 | best 0.021048 0.021048 | IPR 3.0261 3.0261 | r 211 211 | flags FFP FFP
+attention.dense    layer  2 2048x2048 | bulk KS 0.055366 0.055366 | best 0.022965 0.022965 | IPR 3.0594 3.0594 | r 199 199 | flags FFP FFP
+mlp.dense_h_to_4h  layer  2 2048x8192 | bulk KS 0.121867 0.121867 | best 0.037700 0.037700 | IPR 3.1719 3.1719 | r 305 305 | flags FFP FFP
+mlp.dense_4h_to_h  layer  2 2048x8192 | bulk KS 0.066553 0.066553 | best 0.016791 0.016791 | IPR 3.1240 3.1240 | r 224 224 | flags FFP FFP
+Q                  layer  3 2048x2048 | bulk KS 0.076152 0.076152 | best 0.028857 0.028857 | IPR 3.2427 3.2427 | r 258 258 | flags FFP FFP
+K                  layer  3 2048x2048 | bulk KS 0.071064 0.071064 | best 0.032795 0.032795 | IPR 3.6236 3.6236 | r 232 232 | flags FFF FFF
+V                  layer  3 2048x2048 | bulk KS 0.051204 0.051204 | best 0.021543 0.021543 | IPR 3.2788 3.2788 | r 186 186 | flags FFP FFP
+attention.dense    layer  3 2048x2048 | bulk KS 0.066210 0.066210 | best 0.024170 0.024170 | IPR 3.0763 3.0763 | r 231 231 | flags FFP FFP
+mlp.dense_h_to_4h  layer  3 2048x8192 | bulk KS 0.086537 0.086537 | best 0.022568 0.022568 | IPR 3.1061 3.1061 | r 270 270 | flags FFP FFP
+mlp.dense_4h_to_h  layer  3 2048x8192 | bulk KS 0.059888 0.059888 | best 0.017284 0.017284 | IPR 3.2099 3.2099 | r 201 201 | flags FFP FFP
+Q                  layer  4 2048x2048 | bulk KS 0.084680 0.084680 | best 0.029495 0.029495 | IPR 3.8619 3.8619 | r 286 286 | flags FFF FFF
+K                  layer  4 2048x2048 | bulk KS 0.091689 0.091689 | best 0.030810 0.030810 | IPR 5.1168 5.1168 | r 300 300 | flags FFF FFF
+V                  layer  4 2048x2048 | bulk KS 0.047775 0.047775 | best 0.021425 0.021425 | IPR 3.1617 3.1617 | r 176 176 | flags FFP FFP
+attention.dense    layer  4 2048x2048 | bulk KS 0.048860 0.048860 | best 0.020985 0.020985 | IPR 3.4492 3.4492 | r 180 180 | flags FFF FFF
+mlp.dense_h_to_4h  layer  4 2048x8192 | bulk KS 0.081483 0.081483 | best 0.020557 0.020557 | IPR 3.2349 3.2349 | r 260 260 | flags FFP FFP
+mlp.dense_4h_to_h  layer  4 2048x8192 | bulk KS 0.073065 0.073065 | best 0.019052 0.019052 | IPR 3.3949 3.3949 | r 237 237 | flags FFF FFF
+Q                  layer  5 2048x2048 | bulk KS 0.069410 0.069410 | best 0.029145 0.029145 | IPR 3.2131 3.2131 | r 237 237 | flags FFP FFP
+K                  layer  5 2048x2048 | bulk KS 0.061489 0.061489 | best 0.029014 0.029014 | IPR 3.7048 3.7048 | r 208 208 | flags FFF FFF
+V                  layer  5 2048x2048 | bulk KS 0.051166 0.051166 | best 0.021601 0.021601 | IPR 3.2590 3.2590 | r 187 187 | flags FFP FFP
+attention.dense    layer  5 2048x2048 | bulk KS 0.058768 0.058768 | best 0.024237 0.024237 | IPR 3.4712 3.4712 | r 211 211 | flags FFF FFF
+mlp.dense_h_to_4h  layer  5 2048x8192 | bulk KS 0.076444 0.076444 | best 0.018654 0.018654 | IPR 4.3147 4.3147 | r 250 250 | flags FFF FFF
+mlp.dense_4h_to_h  layer  5 2048x8192 | bulk KS 0.072549 0.072549 | best 0.017257 0.017257 | IPR 3.5208 3.5208 | r 242 242 | flags FFF FFF
+Q                  layer  6 2048x2048 | bulk KS 0.070226 0.070226 | best 0.026822 0.026822 | IPR 3.8318 3.8318 | r 239 239 | flags FFF FFF
+K                  layer  6 2048x2048 | bulk KS 0.061625 0.061625 | best 0.026766 0.026766 | IPR 3.4247 3.4247 | r 214 214 | flags FFF FFF
+V                  layer  6 2048x2048 | bulk KS 0.059663 0.059663 | best 0.023855 0.023855 | IPR 2.9865 2.9865 | r 214 214 | flags FFP FFP
+attention.dense    layer  6 2048x2048 | bulk KS 0.060827 0.060827 | best 0.027657 0.027657 | IPR 3.1936 3.1936 | r 211 211 | flags FFP FFP
+mlp.dense_h_to_4h  layer  6 2048x8192 | bulk KS 0.078918 0.078918 | best 0.018591 0.018591 | IPR 3.4069 3.4069 | r 263 263 | flags FFF FFF
+mlp.dense_4h_to_h  layer  6 2048x8192 | bulk KS 0.066912 0.066912 | best 0.017545 0.017545 | IPR 3.3515 3.3515 | r 229 229 | flags FFF FFF
+Q                  layer  7 2048x2048 | bulk KS 0.072572 0.072572 | best 0.027528 0.027528 | IPR 3.3864 3.3864 | r 250 250 | flags FFF FFF
+K                  layer  7 2048x2048 | bulk KS 0.068243 0.068243 | best 0.028166 0.028166 | IPR 3.4982 3.4982 | r 232 232 | flags FFF FFF
+V                  layer  7 2048x2048 | bulk KS 0.052090 0.052090 | best 0.025242 0.025242 | IPR 3.2118 3.2118 | r 188 188 | flags FFP FFP
+attention.dense    layer  7 2048x2048 | bulk KS 0.061233 0.061233 | best 0.030740 0.030740 | IPR 3.2975 3.2975 | r 201 201 | flags FFF FFF
+mlp.dense_h_to_4h  layer  7 2048x8192 | bulk KS 0.081856 0.081856 | best 0.018617 0.018617 | IPR 3.2594 3.2594 | r 268 268 | flags FFP FFP
+mlp.dense_4h_to_h  layer  7 2048x8192 | bulk KS 0.069350 0.069350 | best 0.018247 0.018247 | IPR 3.2552 3.2552 | r 232 232 | flags FFP FFP
+Q                  layer  8 2048x2048 | bulk KS 0.077396 0.077396 | best 0.025840 0.025840 | IPR 3.4268 3.4268 | r 266 266 | flags FFF FFF
+K                  layer  8 2048x2048 | bulk KS 0.070195 0.070195 | best 0.027693 0.027693 | IPR 3.5474 3.5474 | r 240 240 | flags FFF FFF
+V                  layer  8 2048x2048 | bulk KS 0.060645 0.060645 | best 0.022659 0.022659 | IPR 3.0663 3.0663 | r 217 217 | flags FFP FFP
+attention.dense    layer  8 2048x2048 | bulk KS 0.075538 0.075538 | best 0.024349 0.024349 | IPR 3.1972 3.1972 | r 265 265 | flags FFP FFP
+mlp.dense_h_to_4h  layer  8 2048x8192 | bulk KS 0.091135 0.091135 | best 0.021082 0.021082 | IPR 3.3624 3.3624 | r 287 287 | flags FFF FFF
+mlp.dense_4h_to_h  layer  8 2048x8192 | bulk KS 0.071847 0.071847 | best 0.019047 0.019047 | IPR 3.4459 3.4459 | r 237 237 | flags FFF FFF
+Q                  layer  9 2048x2048 | bulk KS 0.068242 0.068242 | best 0.026184 0.026184 | IPR 3.1740 3.1740 | r 241 241 | flags FFP FFP
+K                  layer  9 2048x2048 | bulk KS 0.056500 0.056500 | best 0.024850 0.024850 | IPR 3.3773 3.3773 | r 199 199 | flags FFF FFF
+V                  layer  9 2048x2048 | bulk KS 0.048820 0.048820 | best 0.023894 0.023894 | IPR 3.4192 3.4192 | r 175 175 | flags FFF FFF
+attention.dense    layer  9 2048x2048 | bulk KS 0.065360 0.065360 | best 0.027545 0.027545 | IPR 3.2479 3.2479 | r 226 226 | flags FFP FFP
+mlp.dense_h_to_4h  layer  9 2048x8192 | bulk KS 0.087799 0.087799 | best 0.019525 0.019525 | IPR 3.2474 3.2474 | r 284 284 | flags FFP FFP
+mlp.dense_4h_to_h  layer  9 2048x8192 | bulk KS 0.060087 0.060087 | best 0.018207 0.018207 | IPR 3.5061 3.5061 | r 196 196 | flags FFF FFF
+Q                  layer 10 2048x2048 | bulk KS 0.067469 0.067469 | best 0.026898 0.026898 | IPR 3.3318 3.3318 | r 232 232 | flags FFF FFF
+K                  layer 10 2048x2048 | bulk KS 0.061359 0.061359 | best 0.027231 0.027231 | IPR 3.3917 3.3917 | r 215 215 | flags FFF FFF
+V                  layer 10 2048x2048 | bulk KS 0.036628 0.036628 | best 0.018961 0.018961 | IPR 3.6610 3.6610 | r 138 138 | flags FFF FFF
+attention.dense    layer 10 2048x2048 | bulk KS 0.029312 0.029312 | best 0.023589 0.023589 | IPR 3.2146 3.2146 | r 92 92 | flags FFP FFP
+mlp.dense_h_to_4h  layer 10 2048x8192 | bulk KS 0.091001 0.091001 | best 0.021011 0.021011 | IPR 3.1374 3.1374 | r 286 286 | flags FFP FFP
+mlp.dense_4h_to_h  layer 10 2048x8192 | bulk KS 0.065045 0.065045 | best 0.019270 0.019270 | IPR 3.5744 3.5744 | r 214 214 | flags FFF FFF
+Q                  layer 11 2048x2048 | bulk KS 0.079183 0.079183 | best 0.028570 0.028570 | IPR 3.5413 3.5413 | r 267 267 | flags FFF FFF
+K                  layer 11 2048x2048 | bulk KS 0.069192 0.069192 | best 0.028281 0.028281 | IPR 3.6736 3.6736 | r 237 237 | flags FFF FFF
+V                  layer 11 2048x2048 | bulk KS 0.077375 0.077375 | best 0.022096 0.022096 | IPR 3.0917 3.0917 | r 270 270 | flags FFP FFP
+attention.dense    layer 11 2048x2048 | bulk KS 0.070877 0.070877 | best 0.027863 0.027863 | IPR 3.2039 3.2039 | r 244 244 | flags FFP FFP
+mlp.dense_h_to_4h  layer 11 2048x8192 | bulk KS 0.088722 0.088722 | best 0.021809 0.021809 | IPR 3.1059 3.1059 | r 276 276 | flags FFP FFP
+mlp.dense_4h_to_h  layer 11 2048x8192 | bulk KS 0.059233 0.059233 | best 0.019307 0.019307 | IPR 4.0562 4.0562 | r 193 193 | flags FFF FFF
+Q                  layer 12 2048x2048 | bulk KS 0.054213 0.054213 | best 0.028623 0.028623 | IPR 3.4404 3.4404 | r 181 181 | flags FFF FFF
+K                  layer 12 2048x2048 | bulk KS 0.050448 0.050448 | best 0.027387 0.027387 | IPR 3.2454 3.2454 | r 172 172 | flags FFP FFP
+V                  layer 12 2048x2048 | bulk KS 0.055729 0.055729 | best 0.018563 0.018563 | IPR 3.3176 3.3176 | r 204 204 | flags FFF FFF
+attention.dense    layer 12 2048x2048 | bulk KS 0.048406 0.048406 | best 0.026016 0.026016 | IPR 3.6877 3.6877 | r 169 169 | flags FFF FFF
+mlp.dense_h_to_4h  layer 12 2048x8192 | bulk KS 0.085973 0.085973 | best 0.020364 0.020364 | IPR 3.1142 3.1142 | r 276 276 | flags FFP FFP
+mlp.dense_4h_to_h  layer 12 2048x8192 | bulk KS 0.042557 0.042557 | best 0.020500 0.020500 | IPR 3.2390 3.2390 | r 119 119 | flags FFP FFP
+Q                  layer 13 2048x2048 | bulk KS 0.047957 0.047957 | best 0.031449 0.031449 | IPR 3.7290 3.7290 | r 146 146 | flags FFF FFF
+K                  layer 13 2048x2048 | bulk KS 0.050992 0.050992 | best 0.031382 0.031382 | IPR 3.3963 3.3963 | r 164 164 | flags FFF FFF
+V                  layer 13 2048x2048 | bulk KS 0.052328 0.052328 | best 0.023085 0.023085 | IPR 3.6650 3.6650 | r 187 187 | flags FFF FFF
+attention.dense    layer 13 2048x2048 | bulk KS 0.022797 0.022797 | best 0.022099 0.022099 | IPR 3.5789 3.5789 | r 61 61 | flags FFF FFF
+mlp.dense_h_to_4h  layer 13 2048x8192 | bulk KS 0.083867 0.083867 | best 0.021417 0.021417 | IPR 3.2191 3.2191 | r 267 267 | flags FFP FFP
+mlp.dense_4h_to_h  layer 13 2048x8192 | bulk KS 0.035258 0.035258 | best 0.019014 0.019014 | IPR 3.2281 3.2281 | r 96 96 | flags FFP FFP
+Q                  layer 14 2048x2048 | bulk KS 0.054222 0.054222 | best 0.023389 0.023389 | IPR 3.4645 3.4645 | r 193 193 | flags FFF FFF
+K                  layer 14 2048x2048 | bulk KS 0.042270 0.042270 | best 0.023647 0.023647 | IPR 3.2453 3.2453 | r 150 150 | flags FFP FFP
+V                  layer 14 2048x2048 | bulk KS 0.016106 0.016106 | best 0.015414 0.015414 | IPR 3.2097 3.2097 | r 39 39 | flags FFP FFP
+attention.dense    layer 14 2048x2048 | bulk KS 0.024968 0.024968 | best 0.022842 0.022842 | IPR 3.0981 3.0981 | r 73 73 | flags FFP FFP
+mlp.dense_h_to_4h  layer 14 2048x8192 | bulk KS 0.080742 0.080742 | best 0.020148 0.020148 | IPR 3.1411 3.1411 | r 258 258 | flags FFP FFP
+mlp.dense_4h_to_h  layer 14 2048x8192 | bulk KS 0.040520 0.040520 | best 0.021611 0.021611 | IPR 3.3454 3.3454 | r 105 105 | flags FFF FFF
+Q                  layer 15 2048x2048 | bulk KS 0.046662 0.046662 | best 0.024321 0.024321 | IPR 3.6272 3.6272 | r 160 160 | flags FFF FFF
+K                  layer 15 2048x2048 | bulk KS 0.041595 0.041595 | best 0.023711 0.023711 | IPR 3.3730 3.3730 | r 147 147 | flags FFF FFF
+V                  layer 15 2048x2048 | bulk KS 0.025078 0.025078 | best 0.017620 0.017620 | IPR 3.5496 3.5496 | r 89 89 | flags FFF FFF
+attention.dense    layer 15 2048x2048 | bulk KS 0.013110 0.013110 | best 0.012243 0.012243 | IPR 3.5064 3.5064 | r 28 28 | flags FFF FFF
+mlp.dense_h_to_4h  layer 15 2048x8192 | bulk KS 0.079446 0.079446 | best 0.021824 0.021824 | IPR 3.0568 3.0568 | r 251 251 | flags FFP FFP
+mlp.dense_4h_to_h  layer 15 2048x8192 | bulk KS 0.057825 0.057825 | best 0.025930 0.025930 | IPR 4.0009 4.0009 | r 154 154 | flags FFF FFF
+
+summary (A9.4 format check, Pythia-1B step36000: F32 safetensors vs fp16 .bin)
+stored dtypes {'safetensors': ['float32'], 'bin': ['torch.float16']}; 96 matrices
+  bulk_ks   largest |diff| 0 at Q/0 (safetensors 0.0961972, bin 0.0961972)
+  best_ks   largest |diff| 0 at Q/0 (safetensors 0.0305738, bin 0.0305738)
+  bulk_ipr  largest |diff| 0 at Q/0 (safetensors 4.22681, bin 4.22681)
+  r_tw99    largest |diff| 0 at Q/0 (safetensors 304, bin 304)
+  r_tw99 differs in 0 matrices
+  pass_a       passes: safetensors 0, bin 0; differing decisions 0 []
+  pass_a_best  passes: safetensors 0, bin 0; differing decisions 0 []
+  pass_b       passes: safetensors 39, bin 39; differing decisions 0 []
+  best-case sigma at the grid edge: {'safetensors': 0, 'bin': 0}, differing []
+VERDICT PASS: A9.4: no gate decision differs; the fp16 .bin files are used throughout (A9.1)
+wrote /projects/aiskunks/raut.om/rmt-stability/repo/results/extension/format_check.json and /projects/aiskunks/raut.om/rmt-stability/repo/results/extension/format_check_full.json; total 2893s
+end 2026-11-07T09:47:39-0500 exit 0
