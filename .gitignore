@@ -29,6 +29,7 @@ results/extension/*
 !results/extension/step0_check_*.json
 results/extension/step0_check_*_full.json
 !results/extension/integrity_step0_*.json
+!results/extension/provenance_*.json
 !results/exploratory/
 results/exploratory/*
 !results/exploratory/trap_real_data.json

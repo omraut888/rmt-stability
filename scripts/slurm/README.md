@@ -1,6 +1,6 @@
 # Slurm jobs for the Amendment 9 extension (Explorer)
 
-Jobs 1–3 read no model weights; jobs 4 and 5 download the checkpoints they name, at the commits pinned in `results/extension/hf_meta.json`, and delete them afterwards. Each job sources `$RMT_ROOT/env.sh`, refuses to run if the repo at `$RMT_ROOT/repo` has uncommitted changes or untracked files, prints the commit it ran at, and pins the BLAS threads to `--cpus-per-task`.
+Jobs 1–3 read no model weights; jobs 4 to 6 download the checkpoints they name, at the commits pinned in `results/extension/hf_meta.json` (job 6: in `results/extension/lfs_hash_audit.json`), and delete them afterwards. Each job sources `$RMT_ROOT/env.sh`, refuses to run if the repo at `$RMT_ROOT/repo` has uncommitted changes or untracked files, prints the commit it ran at, and pins the BLAS threads to `--cpus-per-task`.
 
 Every job sets `RMT_ROOT=/projects/aiskunks/raut.om/rmt-stability` if it is empty, and runs with `--chdir` set to that folder, so its log goes to `$RMT_ROOT/logs/` wherever you submit from. That folder must exist, or Slurm writes no log at all. Set up once per login:
 
@@ -237,3 +237,47 @@ git status --short        # 10 result files and 5 logs
 ```
 
 Then send me the summaries to verify before committing.
+
+## 6. Provenance test (A9.10.2): Pythia-12B step143000, cosine only
+
+All three `.bin` shards of 12B step143000 share their LFS hashes with other branches: shards 1 and 2 with step50000 and step58000, shard 3 with step58000. Under A9.10.2, step143000 is valid for H6 only if every shard is assigned to it. Run this before any H6 or H7 checkpoint is read.
+
+```bash
+source /projects/aiskunks/raut.om/rmt-stability/env.sh
+cd "$RMT_ROOT" && mkdir -p logs outputs
+git -C repo pull --ff-only && git -C repo status --short   # must print nothing
+df -h "$RMT_STREAM_DIR"                                    # one shard (≤ 10 GB) at a time plus the 10 GB margin: about 20 GB free
+sbatch repo/scripts/slurm/provenance.sbatch
+```
+
+The job:
+- downloads each step143000 shard once (23.8 GB in all), checks its SHA-256 against the audit, sketches the restart matrices it stores (Q, K, V and mlp.dense_h_to_4h, at the A9.9 positions), then deletes it;
+- reads the eligible neighbours step49000, step51000, step57000, step59000 and step142000 (about 119 GB in all), one shard at a time, with the same hash check;
+- computes only sketch cosines: no spectral, gate or regime statistic.
+
+Expect about 1–3 hours, almost all of it download. The limit is 12 hours.
+
+The log ends with, per shard:
+
+```
+pytorch_model-0000k-of-00003.bin (sha256 …, n matrices)
+  carrier  step50000 neighbour  step49000 (below): median cosine … [min, max]
+  ...
+  carrier step143000 d = …
+  -> genuine at <branch>; <reason>
+VERDICT VALID: every shared file is assigned to the target branch
+```
+
+- **`VERDICT VALID`** (exit 0): step143000 is used for 12B under H6.
+- **`VERDICT INVALID`** (exit 2; Slurm shows FAILED): a shard is assigned elsewhere, or condition (i) or (ii) fails. 12B counts as not meeting H6 (A9.10.2). Do not read further 12B checkpoints; send the log.
+- Any other failure (download, hash mismatch, traceback) writes no result. Fix the cause and resubmit.
+
+**Copy back**, on the Mac:
+
+```bash
+cd ~/projects/rmt-stability
+EXP=explorer; R=/projects/aiskunks/raut.om/rmt-stability
+rsync -av --ignore-existing --include='provenance_12b_step143000.json' --exclude='*' "$EXP:$R/outputs/" results/extension/
+rsync -av --ignore-existing --include='rmt-provenance-<jobid>.out' --exclude='*' "$EXP:$R/logs/" results/extension/cluster_logs/
+git status --short        # 1 result file and 1 log
+```
