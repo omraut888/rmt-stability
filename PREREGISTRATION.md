@@ -805,3 +805,99 @@ This clarifies A9.7 (v). It is written before any step1000, step72000 or step143
 - **embed_in is excluded from the median.** A6.1 included it among its 13 matrices; here its cosine with its own step0 is reported descriptively only.
 
 **Sketch positions.** For an m × n matrix, the 200,000 positions are `np.random.default_rng(0).integers(0, m, 200000)` then `.integers(0, n, 200000)`, from one generator per shape. A7.1 instead drew the positions of all shapes from a single `default_rng(0)` generator, in the order shapes were first met, so its positions for a shape depended on that order. The positions are fixed by shape alone and depend on no weight. The step-0 sketches are saved by `scripts/step0_extension.py` and reused on these positions at every later checkpoint.
+
+### A9.10 File integrity on the Hub, November 9, 2026
+
+This amendment is written after the A9.3 step-0 checks and before any step1000, step72000 or step143000 weights of the five new Pythia models are read. It adds an integrity rule for every remaining read. It changes no statistic, threshold, gate or hypothesis.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 9 and in A9.9.
+- Of the weights of the five new models, only:
+  - the A9.4 format-check checkpoint, Pythia-1B step36000 (`model.safetensors` and `pytorch_model.bin`);
+  - the A9.3 step-0 checkpoints of all five models, read from the A9.1 fp16 files: `pytorch_model.bin` for 1B, 1.4B and 2.8B, and the `.bin` shards for 6.9B and 12B.
+- The A9.3 outcomes, including Pythia-2.8B's: all 192 matrices have full-spectrum KS ≥ 0.02 (largest 0.237), and no copies were found.
+- Hugging Face discussion #7 on `EleutherAI/pythia-2.8b`, opened August 12 by a third party: "Stale model.safetensors on revision branches silently returns the same weights for many checkpoints". Its code was not run.
+- The Pythia GitHub README (`EleutherAI/pythia`, `main`).
+- Hugging Face metadata only, recorded in `results/extension/lfs_hash_audit.json`:
+  - the LFS SHA-256 of every `.bin` and `.safetensors` file at the head of every branch of the five repositories (155 branches each);
+  - `pytorch_model.bin.index.json` of Pythia-12B at step50000, step58000 and step143000.
+
+  No weight bytes were fetched for this.
+
+### A9.10.1 Hash audit
+
+**Source of the finding.** The problem was found from a public third-party report and checked independently, as in A6.1.
+- Discussion #7 describes the single `model.safetensors` of Pythia-2.8B.
+- That the single `pytorch_model.bin` is also stale is our own finding, from the audit below.
+- The report says no genuine file is published for about step26000 to step53000. That is wrong for the `.bin`, which is unique at step27000 to step52000.
+
+**Method.** The audit compared LFS hashes across all 155 branches of each repository. `main` is left out, because the README states that `step143000` "corresponds exactly to the model checkpoint on the `main` branch". For 2.8B this statement does not hold: `main` carries the stale files described below.
+
+**Findings.**
+- **2.8B, single files.**
+  - The `pytorch_model.bin` that A9.3 read at step0 (`36f0f93d1f5d…`) is the same file at 38 other branches: every published branch from step1 to step26000, plus step53000 and step103000. Among the A9.1 branches, step0, 128, 256, 512, 1000 and 8000 share it.
+  - The single `model.safetensors` (`ab496f1c3fd7…`) is the same file at 76 branches, from step0 to step140000. Among the A9.1 branches, step0 to step36000 share it.
+  - At step143000, both single files (`.safetensors` `462f2b960062…`, `.bin` `a294bfcf6ff2…`) are the same files as at step54000, step56000 to step59000 and step61000 to step64000.
+- **2.8B, sharded safetensors.** Published from step0 to step25000 only. Every shard hash is unique.
+- **1B.** step0 and step1 share both files (`.bin` `60882f824330…`, `.safetensors` `206bd095bd17…`). Every other A9.1 branch is unique in both formats.
+- **1.4B and 6.9B.** Every file at every A9.1 branch is unique.
+- **12B.**
+  - At step143000, `.bin` shards 1 and 2 are the same files as at step50000 and step58000. Shard 3 is the same file as at step58000.
+  - Every other A9.1 branch is unique.
+  - The step50000 index assigns layer 30's mlp.dense_h_to_4h to shard 2, but the step143000 index puts it in shard 3, so step50000's index does not match the shard-2 file it carries. This is recorded as an observation. It decides nothing; the provenance test below does.
+- **Format check.** Both Pythia-1B step36000 files read by A9.4 are unique. A9.4 stands.
+
+**Formats with hashes unique to their branch, at the A9.1 branches.**
+
+| Model | step0 | 128 | 256 | 512 | 1000 | 8000 | 36000 | 72000 | 143000 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1B | none | both | both | both | both | both | both | both | both |
+| 1.4B | both | both | both | both | both | both | both | both | both |
+| 2.8B | st shards | st shards | st shards | st shards | st shards | st shards | `.bin` | both single | none |
+| 6.9B | shards | shards | shards | shards | shards | shards | shards | shards | shards |
+| 12B | shards | shards | shards | shards | shards | shards | shards | shards | none |
+
+"Both" means the fp16 `.bin` and the F32 safetensors. "St shards" means the F16 sharded safetensors. For 6.9B and 12B, "shards" means the fp16 `.bin` shards, their only format.
+
+### A9.10.2 Integrity rule for every remaining read
+
+**Revision before data.** A first wording of this rule made every checkpoint with a shared file invalid. The hash audit showed that this wording would make H6 undecidable. It would make 12B step143000 invalid, so at most 3 of the 5 models could meet H6, and the outcome would follow from how files were uploaded rather than from the weights. The rule was therefore replaced by the provenance test below, before any H6 or H7 weights were read.
+
+**Unique files.** A checkpoint whose chosen file has a hash unique across all branches is valid.
+- The A9.1 fp16 `.bin` is used.
+- If the `.bin` is not unique but another published format at that branch is, that format is used instead, checked as A9.4 checked formats.
+
+**Provenance test for shared files.** This applies where the only available file at a needed checkpoint is shared with other branches.
+- For each branch that carries the file, the median cosine is computed between that file and each immediate neighbour checkpoint whose own files are unique.
+  - A neighbour is the branch ±1000 steps away, or the nearest published branch where that one does not exist.
+  - The cosine uses the A9.9 sketch positions, over the A9.9 restart matrix set (Q, K, V and mlp.dense_h_to_4h) contained in that file. Each matrix is compared with the same (type, layer) at the neighbour.
+- **Assignment.** For each branch carrying the file, its best-neighbour distance is d = 1 − (the largest median cosine over its eligible neighbours). The file is genuine at the branch with the smallest d, provided both of these hold:
+  - (i) that branch's largest median cosine exceeds 0.99;
+  - (ii) its d is at most one fifth of the d of every other branch carrying the file.
+
+  It is stale at every other branch.
+- **Why the relative condition.** A file at its true checkpoint should match a neighbour 1000 steps away far more closely than a checkpoint tens of thousands of steps away matches its neighbours, whatever the absolute cosines turn out to be. Both conditions are fixed before any file in the test is read.
+- Only cosine similarity is computed. No spectral, gate or regime statistic is computed on any file during this test.
+- **Recorded.** Every candidate branch's per-neighbour median cosines and its d are recorded, whatever the result.
+- **Invalid checkpoints.** If either condition fails, the checkpoint is invalid. A needed checkpoint is also invalid if any of its files is assigned to another branch. A model with an invalid H6 or H7 checkpoint counts as not meeting that hypothesis.
+
+**Enforcement.** The download code checks each file's LFS hash against `lfs_hash_audit.json`. It uses a shared file only at the branch the provenance test assigned it to.
+
+**Where the test applies now.** Among the H6 and H7 checkpoints of the models still counted, only 12B step143000 needs the test, for its three shards.
+- Shards 1 and 2: step50000 (neighbours step49000, step51000), step58000 (step57000, step59000) and step143000 (step142000).
+- Shard 3: step58000 and step143000.
+- Every one of these neighbours has unique files.
+
+**1B step0.** step0 and step1 share both files. 1B passed A9.3, which is consistent with an initialization. Pythia's learning-rate warmup may leave the weights unchanged after the first update. The file is accepted as step0's and is used as the A9.7 (v) restart reference.
+
+### A9.10.3 Pythia-2.8B
+
+- Under A9.3, 2.8B counts as not meeting H6 and H7. This is unchanged.
+- It is analysed from verified files only: files unique to their branch, or assigned to it by the provenance test.
+  - Step0 is analysed from the sharded safetensors, which are unique there.
+  - Its other checkpoints are analysed where a verified file exists.
+- These analyses are an exploratory replication only. They are reported separately and never count toward H6 or H7.
+
+### A9.10.4 Context for the 6.9B and 12B step-0 results
+
+The Pythia README (section "Erata") states: "the 6.9B and 12B models accidentially used a different initializaiton due to not having the initialization value specified in the config file." This is recorded as context for their A9.3 results. It changes no rule.

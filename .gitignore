@@ -23,6 +23,7 @@ results/h5/*
 !results/extension/
 results/extension/*
 !results/extension/hf_meta.json
+!results/extension/lfs_hash_audit.json
 !results/extension/cluster_logs/
 !results/extension/format_check.json
 !results/extension/step0_check_*.json
