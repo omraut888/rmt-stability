@@ -1,0 +1,224 @@
+commit ecb20ac1540f827120083fd62dca8a7f2c2b71c8
+host d0100 job 11705976 array task 3 threads 16
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-07T10:47:22-0500
+model pythia-6.9b; stream dir /projects/aiskunks/raut.om/rmt-stability/stream, budget unset GB
+EleutherAI/pythia-6.9b@step0, pinned commit fec06ebc54bc85e7fb035085e5cf7778cd2c2b3a; output folder /projects/aiskunks/raut.om/rmt-stability/outputs; threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'}; host d0100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloaded 13.85 GB in 220s; 32 layers, 32 heads, shapes ['4096x4096', '4096x16384']
+config.json: sha256 d7f2d0bbfa279e3324423a2882d8fd1e1276fce7806a152cf5f5648733fdccab LFS None
+pytorch_model-00001-of-00002.bin: sha256 2a83a5ba8153a899a4cae5ebe078c25e9051b9cfc01460c1f5226c8cb6a9080b = LFS
+pytorch_model-00002-of-00002.bin: sha256 b9b00c9f5a4ffdaa70b22a9c5fa86818dc2332fd21caa806b91a34dd939381f6 = LFS
+pytorch_model.bin.index.json: sha256 2f0817c137077abd439e3602330433793bc08ba3660cf9ac2458ad0113bfc52e LFS None
+hashed 484 tensors; dtypes ['float16', 'uint8']
+step0 Q                  layer  0   4096x4096 | KS 0.00067 (ok) | >TW99   0 | KS/(a) 0.35
+step0 K                  layer  0   4096x4096 | KS 0.00095 (ok) | >TW99   0 | KS/(a) 0.49
+step0 V                  layer  0   4096x4096 | KS 0.00072 (ok) | >TW99   0 | KS/(a) 0.37
+step0 attention.dense    layer  0   4096x4096 | KS 0.00081 (ok) | >TW99   0 | KS/(a) 0.42
+step0 mlp.dense_h_to_4h  layer  0  4096x16384 | KS 0.00071 (ok) | >TW99   0 | KS/(a) 0.35
+step0 mlp.dense_4h_to_h  layer  0  4096x16384 | KS 0.00075 (ok) | >TW99   0 | KS/(a) 0.37
+step0 Q                  layer  1   4096x4096 | KS 0.00073 (ok) | >TW99   0 | KS/(a) 0.38
+step0 K                  layer  1   4096x4096 | KS 0.00099 (ok) | >TW99   0 | KS/(a) 0.51
+step0 V                  layer  1   4096x4096 | KS 0.00094 (ok) | >TW99   0 | KS/(a) 0.49
+step0 attention.dense    layer  1   4096x4096 | KS 0.00096 (ok) | >TW99   0 | KS/(a) 0.50
+step0 mlp.dense_h_to_4h  layer  1  4096x16384 | KS 0.00073 (ok) | >TW99   0 | KS/(a) 0.36
+step0 mlp.dense_4h_to_h  layer  1  4096x16384 | KS 0.00063 (ok) | >TW99   0 | KS/(a) 0.31
+step0 Q                  layer  2   4096x4096 | KS 0.00056 (ok) | >TW99   0 | KS/(a) 0.29
+step0 K                  layer  2   4096x4096 | KS 0.00060 (ok) | >TW99   0 | KS/(a) 0.31
+step0 V                  layer  2   4096x4096 | KS 0.00060 (ok) | >TW99   0 | KS/(a) 0.31
+step0 attention.dense    layer  2   4096x4096 | KS 0.00075 (ok) | >TW99   0 | KS/(a) 0.39
+step0 mlp.dense_h_to_4h  layer  2  4096x16384 | KS 0.00090 (ok) | >TW99   0 | KS/(a) 0.45
+step0 mlp.dense_4h_to_h  layer  2  4096x16384 | KS 0.00083 (ok) | >TW99   0 | KS/(a) 0.41
+step0 Q                  layer  3   4096x4096 | KS 0.00101 (ok) | >TW99   0 | KS/(a) 0.52
+step0 K                  layer  3   4096x4096 | KS 0.00101 (ok) | >TW99   0 | KS/(a) 0.52
+step0 V                  layer  3   4096x4096 | KS 0.00078 (ok) | >TW99   0 | KS/(a) 0.40
+step0 attention.dense    layer  3   4096x4096 | KS 0.00084 (ok) | >TW99   0 | KS/(a) 0.43
+step0 mlp.dense_h_to_4h  layer  3  4096x16384 | KS 0.00081 (ok) | >TW99   0 | KS/(a) 0.40
+step0 mlp.dense_4h_to_h  layer  3  4096x16384 | KS 0.00092 (ok) | >TW99   0 | KS/(a) 0.45
+step0 Q                  layer  4   4096x4096 | KS 0.00079 (ok) | >TW99   0 | KS/(a) 0.41
+step0 K                  layer  4   4096x4096 | KS 0.00065 (ok) | >TW99   0 | KS/(a) 0.34
+step0 V                  layer  4   4096x4096 | KS 0.00062 (ok) | >TW99   0 | KS/(a) 0.32
+step0 attention.dense    layer  4   4096x4096 | KS 0.00082 (ok) | >TW99   0 | KS/(a) 0.42
+step0 mlp.dense_h_to_4h  layer  4  4096x16384 | KS 0.00096 (ok) | >TW99   0 | KS/(a) 0.47
+step0 mlp.dense_4h_to_h  layer  4  4096x16384 | KS 0.00098 (ok) | >TW99   0 | KS/(a) 0.48
+step0 Q                  layer  5   4096x4096 | KS 0.00075 (ok) | >TW99   0 | KS/(a) 0.39
+step0 K                  layer  5   4096x4096 | KS 0.00079 (ok) | >TW99   0 | KS/(a) 0.41
+step0 V                  layer  5   4096x4096 | KS 0.00073 (ok) | >TW99   0 | KS/(a) 0.38
+step0 attention.dense    layer  5   4096x4096 | KS 0.00113 (ok) | >TW99   0 | KS/(a) 0.58
+step0 mlp.dense_h_to_4h  layer  5  4096x16384 | KS 0.00086 (ok) | >TW99   0 | KS/(a) 0.43
+step0 mlp.dense_4h_to_h  layer  5  4096x16384 | KS 0.00063 (ok) | >TW99   0 | KS/(a) 0.31
+step0 Q                  layer  6   4096x4096 | KS 0.00075 (ok) | >TW99   0 | KS/(a) 0.39
+step0 K                  layer  6   4096x4096 | KS 0.00057 (ok) | >TW99   0 | KS/(a) 0.30
+step0 V                  layer  6   4096x4096 | KS 0.00078 (ok) | >TW99   0 | KS/(a) 0.40
+step0 attention.dense    layer  6   4096x4096 | KS 0.00072 (ok) | >TW99   0 | KS/(a) 0.37
+step0 mlp.dense_h_to_4h  layer  6  4096x16384 | KS 0.00090 (ok) | >TW99   0 | KS/(a) 0.44
+step0 mlp.dense_4h_to_h  layer  6  4096x16384 | KS 0.00088 (ok) | >TW99   0 | KS/(a) 0.43
+step0 Q                  layer  7   4096x4096 | KS 0.00087 (ok) | >TW99   0 | KS/(a) 0.45
+step0 K                  layer  7   4096x4096 | KS 0.00080 (ok) | >TW99   0 | KS/(a) 0.42
+step0 V                  layer  7   4096x4096 | KS 0.00086 (ok) | >TW99   0 | KS/(a) 0.44
+step0 attention.dense    layer  7   4096x4096 | KS 0.00122 (ok) | >TW99   0 | KS/(a) 0.63
+step0 mlp.dense_h_to_4h  layer  7  4096x16384 | KS 0.00095 (ok) | >TW99   1 | KS/(a) 0.47
+step0 mlp.dense_4h_to_h  layer  7  4096x16384 | KS 0.00077 (ok) | >TW99   0 | KS/(a) 0.38
+step0 Q                  layer  8   4096x4096 | KS 0.00110 (ok) | >TW99   0 | KS/(a) 0.57
+step0 K                  layer  8   4096x4096 | KS 0.00069 (ok) | >TW99   0 | KS/(a) 0.36
+step0 V                  layer  8   4096x4096 | KS 0.00069 (ok) | >TW99   0 | KS/(a) 0.36
+step0 attention.dense    layer  8   4096x4096 | KS 0.00083 (ok) | >TW99   0 | KS/(a) 0.43
+step0 mlp.dense_h_to_4h  layer  8  4096x16384 | KS 0.00071 (ok) | >TW99   0 | KS/(a) 0.35
+step0 mlp.dense_4h_to_h  layer  8  4096x16384 | KS 0.00084 (ok) | >TW99   0 | KS/(a) 0.42
+step0 Q                  layer  9   4096x4096 | KS 0.00102 (ok) | >TW99   0 | KS/(a) 0.53
+step0 K                  layer  9   4096x4096 | KS 0.00098 (ok) | >TW99   0 | KS/(a) 0.51
+step0 V                  layer  9   4096x4096 | KS 0.00060 (ok) | >TW99   0 | KS/(a) 0.31
+step0 attention.dense    layer  9   4096x4096 | KS 0.00103 (ok) | >TW99   0 | KS/(a) 0.53
+step0 mlp.dense_h_to_4h  layer  9  4096x16384 | KS 0.00082 (ok) | >TW99   0 | KS/(a) 0.40
+step0 mlp.dense_4h_to_h  layer  9  4096x16384 | KS 0.00065 (ok) | >TW99   0 | KS/(a) 0.32
+step0 Q                  layer 10   4096x4096 | KS 0.00068 (ok) | >TW99   0 | KS/(a) 0.35
+step0 K                  layer 10   4096x4096 | KS 0.00096 (ok) | >TW99   0 | KS/(a) 0.50
+step0 V                  layer 10   4096x4096 | KS 0.00060 (ok) | >TW99   0 | KS/(a) 0.31
+step0 attention.dense    layer 10   4096x4096 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.36
+step0 mlp.dense_h_to_4h  layer 10  4096x16384 | KS 0.00077 (ok) | >TW99   0 | KS/(a) 0.38
+step0 mlp.dense_4h_to_h  layer 10  4096x16384 | KS 0.00071 (ok) | >TW99   0 | KS/(a) 0.35
+step0 Q                  layer 11   4096x4096 | KS 0.00091 (ok) | >TW99   0 | KS/(a) 0.47
+step0 K                  layer 11   4096x4096 | KS 0.00078 (ok) | >TW99   0 | KS/(a) 0.40
+step0 V                  layer 11   4096x4096 | KS 0.00075 (ok) | >TW99   0 | KS/(a) 0.39
+step0 attention.dense    layer 11   4096x4096 | KS 0.00063 (ok) | >TW99   0 | KS/(a) 0.33
+step0 mlp.dense_h_to_4h  layer 11  4096x16384 | KS 0.00060 (ok) | >TW99   0 | KS/(a) 0.29
+step0 mlp.dense_4h_to_h  layer 11  4096x16384 | KS 0.00116 (ok) | >TW99   0 | KS/(a) 0.57
+step0 Q                  layer 12   4096x4096 | KS 0.00063 (ok) | >TW99   0 | KS/(a) 0.33
+step0 K                  layer 12   4096x4096 | KS 0.00113 (ok) | >TW99   0 | KS/(a) 0.59
+step0 V                  layer 12   4096x4096 | KS 0.00084 (ok) | >TW99   0 | KS/(a) 0.43
+step0 attention.dense    layer 12   4096x4096 | KS 0.00053 (ok) | >TW99   0 | KS/(a) 0.27
+step0 mlp.dense_h_to_4h  layer 12  4096x16384 | KS 0.00087 (ok) | >TW99   0 | KS/(a) 0.43
+step0 mlp.dense_4h_to_h  layer 12  4096x16384 | KS 0.00074 (ok) | >TW99   0 | KS/(a) 0.36
+step0 Q                  layer 13   4096x4096 | KS 0.00068 (ok) | >TW99   0 | KS/(a) 0.35
+step0 K                  layer 13   4096x4096 | KS 0.00091 (ok) | >TW99   0 | KS/(a) 0.47
+step0 V                  layer 13   4096x4096 | KS 0.00097 (ok) | >TW99   0 | KS/(a) 0.50
+step0 attention.dense    layer 13   4096x4096 | KS 0.00073 (ok) | >TW99   0 | KS/(a) 0.38
+step0 mlp.dense_h_to_4h  layer 13  4096x16384 | KS 0.00083 (ok) | >TW99   0 | KS/(a) 0.41
+step0 mlp.dense_4h_to_h  layer 13  4096x16384 | KS 0.00061 (ok) | >TW99   0 | KS/(a) 0.30
+step0 Q                  layer 14   4096x4096 | KS 0.00060 (ok) | >TW99   0 | KS/(a) 0.31
+step0 K                  layer 14   4096x4096 | KS 0.00077 (ok) | >TW99   0 | KS/(a) 0.40
+step0 V                  layer 14   4096x4096 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.36
+step0 attention.dense    layer 14   4096x4096 | KS 0.00073 (ok) | >TW99   0 | KS/(a) 0.38
+step0 mlp.dense_h_to_4h  layer 14  4096x16384 | KS 0.00072 (ok) | >TW99   0 | KS/(a) 0.35
+step0 mlp.dense_4h_to_h  layer 14  4096x16384 | KS 0.00063 (ok) | >TW99   0 | KS/(a) 0.31
+step0 Q                  layer 15   4096x4096 | KS 0.00089 (ok) | >TW99   0 | KS/(a) 0.46
+step0 K                  layer 15   4096x4096 | KS 0.00100 (ok) | >TW99   0 | KS/(a) 0.52
+step0 V                  layer 15   4096x4096 | KS 0.00079 (ok) | >TW99   0 | KS/(a) 0.41
+step0 attention.dense    layer 15   4096x4096 | KS 0.00067 (ok) | >TW99   0 | KS/(a) 0.35
+step0 mlp.dense_h_to_4h  layer 15  4096x16384 | KS 0.00075 (ok) | >TW99   0 | KS/(a) 0.37
+step0 mlp.dense_4h_to_h  layer 15  4096x16384 | KS 0.00108 (ok) | >TW99   0 | KS/(a) 0.53
+step0 Q                  layer 16   4096x4096 | KS 0.00072 (ok) | >TW99   0 | KS/(a) 0.37
+step0 K                  layer 16   4096x4096 | KS 0.00100 (ok) | >TW99   0 | KS/(a) 0.52
+step0 V                  layer 16   4096x4096 | KS 0.00069 (ok) | >TW99   0 | KS/(a) 0.36
+step0 attention.dense    layer 16   4096x4096 | KS 0.00087 (ok) | >TW99   0 | KS/(a) 0.45
+step0 mlp.dense_h_to_4h  layer 16  4096x16384 | KS 0.00071 (ok) | >TW99   0 | KS/(a) 0.35
+step0 mlp.dense_4h_to_h  layer 16  4096x16384 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.35
+step0 Q                  layer 17   4096x4096 | KS 0.00090 (ok) | >TW99   0 | KS/(a) 0.46
+step0 K                  layer 17   4096x4096 | KS 0.00076 (ok) | >TW99   0 | KS/(a) 0.39
+step0 V                  layer 17   4096x4096 | KS 0.00072 (ok) | >TW99   0 | KS/(a) 0.37
+step0 attention.dense    layer 17   4096x4096 | KS 0.00109 (ok) | >TW99   0 | KS/(a) 0.56
+step0 mlp.dense_h_to_4h  layer 17  4096x16384 | KS 0.00072 (ok) | >TW99   0 | KS/(a) 0.35
+step0 mlp.dense_4h_to_h  layer 17  4096x16384 | KS 0.00129 (ok) | >TW99   0 | KS/(a) 0.64
+step0 Q                  layer 18   4096x4096 | KS 0.00102 (ok) | >TW99   0 | KS/(a) 0.53
+step0 K                  layer 18   4096x4096 | KS 0.00076 (ok) | >TW99   0 | KS/(a) 0.39
+step0 V                  layer 18   4096x4096 | KS 0.00063 (ok) | >TW99   0 | KS/(a) 0.33
+step0 attention.dense    layer 18   4096x4096 | KS 0.00095 (ok) | >TW99   0 | KS/(a) 0.49
+step0 mlp.dense_h_to_4h  layer 18  4096x16384 | KS 0.00080 (ok) | >TW99   0 | KS/(a) 0.39
+step0 mlp.dense_4h_to_h  layer 18  4096x16384 | KS 0.00111 (ok) | >TW99   0 | KS/(a) 0.55
+step0 Q                  layer 19   4096x4096 | KS 0.00082 (ok) | >TW99   0 | KS/(a) 0.42
+step0 K                  layer 19   4096x4096 | KS 0.00067 (ok) | >TW99   0 | KS/(a) 0.35
+step0 V                  layer 19   4096x4096 | KS 0.00108 (ok) | >TW99   0 | KS/(a) 0.56
+step0 attention.dense    layer 19   4096x4096 | KS 0.00086 (ok) | >TW99   0 | KS/(a) 0.45
+step0 mlp.dense_h_to_4h  layer 19  4096x16384 | KS 0.00106 (ok) | >TW99   0 | KS/(a) 0.52
+step0 mlp.dense_4h_to_h  layer 19  4096x16384 | KS 0.00079 (ok) | >TW99   0 | KS/(a) 0.39
+step0 Q                  layer 20   4096x4096 | KS 0.00086 (ok) | >TW99   0 | KS/(a) 0.45
+step0 K                  layer 20   4096x4096 | KS 0.00093 (ok) | >TW99   0 | KS/(a) 0.48
+step0 V                  layer 20   4096x4096 | KS 0.00081 (ok) | >TW99   0 | KS/(a) 0.42
+step0 attention.dense    layer 20   4096x4096 | KS 0.00067 (ok) | >TW99   0 | KS/(a) 0.35
+step0 mlp.dense_h_to_4h  layer 20  4096x16384 | KS 0.00106 (ok) | >TW99   0 | KS/(a) 0.52
+step0 mlp.dense_4h_to_h  layer 20  4096x16384 | KS 0.00066 (ok) | >TW99   0 | KS/(a) 0.33
+step0 Q                  layer 21   4096x4096 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.36
+step0 K                  layer 21   4096x4096 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.36
+step0 V                  layer 21   4096x4096 | KS 0.00062 (ok) | >TW99   0 | KS/(a) 0.32
+step0 attention.dense    layer 21   4096x4096 | KS 0.00075 (ok) | >TW99   0 | KS/(a) 0.39
+step0 mlp.dense_h_to_4h  layer 21  4096x16384 | KS 0.00093 (ok) | >TW99   0 | KS/(a) 0.46
+step0 mlp.dense_4h_to_h  layer 21  4096x16384 | KS 0.00094 (ok) | >TW99   0 | KS/(a) 0.46
+step0 Q                  layer 22   4096x4096 | KS 0.00083 (ok) | >TW99   0 | KS/(a) 0.43
+step0 K                  layer 22   4096x4096 | KS 0.00078 (ok) | >TW99   0 | KS/(a) 0.41
+step0 V                  layer 22   4096x4096 | KS 0.00078 (ok) | >TW99   0 | KS/(a) 0.40
+step0 attention.dense    layer 22   4096x4096 | KS 0.00125 (ok) | >TW99   0 | KS/(a) 0.64
+step0 mlp.dense_h_to_4h  layer 22  4096x16384 | KS 0.00074 (ok) | >TW99   0 | KS/(a) 0.36
+step0 mlp.dense_4h_to_h  layer 22  4096x16384 | KS 0.00094 (ok) | >TW99   0 | KS/(a) 0.46
+step0 Q                  layer 23   4096x4096 | KS 0.00076 (ok) | >TW99   0 | KS/(a) 0.39
+step0 K                  layer 23   4096x4096 | KS 0.00055 (ok) | >TW99   0 | KS/(a) 0.29
+step0 V                  layer 23   4096x4096 | KS 0.00071 (ok) | >TW99   0 | KS/(a) 0.37
+step0 attention.dense    layer 23   4096x4096 | KS 0.00066 (ok) | >TW99   0 | KS/(a) 0.34
+step0 mlp.dense_h_to_4h  layer 23  4096x16384 | KS 0.00084 (ok) | >TW99   0 | KS/(a) 0.42
+step0 mlp.dense_4h_to_h  layer 23  4096x16384 | KS 0.00077 (ok) | >TW99   0 | KS/(a) 0.38
+step0 Q                  layer 24   4096x4096 | KS 0.00065 (ok) | >TW99   0 | KS/(a) 0.34
+step0 K                  layer 24   4096x4096 | KS 0.00101 (ok) | >TW99   0 | KS/(a) 0.52
+step0 V                  layer 24   4096x4096 | KS 0.00089 (ok) | >TW99   0 | KS/(a) 0.46
+step0 attention.dense    layer 24   4096x4096 | KS 0.00090 (ok) | >TW99   0 | KS/(a) 0.46
+step0 mlp.dense_h_to_4h  layer 24  4096x16384 | KS 0.00092 (ok) | >TW99   0 | KS/(a) 0.45
+step0 mlp.dense_4h_to_h  layer 24  4096x16384 | KS 0.00132 (ok) | >TW99   0 | KS/(a) 0.65
+step0 Q                  layer 25   4096x4096 | KS 0.00071 (ok) | >TW99   0 | KS/(a) 0.37
+step0 K                  layer 25   4096x4096 | KS 0.00103 (ok) | >TW99   0 | KS/(a) 0.53
+step0 V                  layer 25   4096x4096 | KS 0.00086 (ok) | >TW99   0 | KS/(a) 0.45
+step0 attention.dense    layer 25   4096x4096 | KS 0.00061 (ok) | >TW99   0 | KS/(a) 0.32
+step0 mlp.dense_h_to_4h  layer 25  4096x16384 | KS 0.00085 (ok) | >TW99   0 | KS/(a) 0.42
+step0 mlp.dense_4h_to_h  layer 25  4096x16384 | KS 0.00097 (ok) | >TW99   0 | KS/(a) 0.48
+step0 Q                  layer 26   4096x4096 | KS 0.00105 (ok) | >TW99   0 | KS/(a) 0.54
+step0 K                  layer 26   4096x4096 | KS 0.00128 (ok) | >TW99   0 | KS/(a) 0.66
+step0 V                  layer 26   4096x4096 | KS 0.00083 (ok) | >TW99   0 | KS/(a) 0.43
+step0 attention.dense    layer 26   4096x4096 | KS 0.00085 (ok) | >TW99   0 | KS/(a) 0.44
+step0 mlp.dense_h_to_4h  layer 26  4096x16384 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.34
+step0 mlp.dense_4h_to_h  layer 26  4096x16384 | KS 0.00093 (ok) | >TW99   0 | KS/(a) 0.46
+step0 Q                  layer 27   4096x4096 | KS 0.00077 (ok) | >TW99   0 | KS/(a) 0.40
+step0 K                  layer 27   4096x4096 | KS 0.00069 (ok) | >TW99   0 | KS/(a) 0.36
+step0 V                  layer 27   4096x4096 | KS 0.00082 (ok) | >TW99   0 | KS/(a) 0.42
+step0 attention.dense    layer 27   4096x4096 | KS 0.00080 (ok) | >TW99   0 | KS/(a) 0.42
+step0 mlp.dense_h_to_4h  layer 27  4096x16384 | KS 0.00114 (ok) | >TW99   0 | KS/(a) 0.56
+step0 mlp.dense_4h_to_h  layer 27  4096x16384 | KS 0.00082 (ok) | >TW99   0 | KS/(a) 0.40
+step0 Q                  layer 28   4096x4096 | KS 0.00061 (ok) | >TW99   0 | KS/(a) 0.31
+step0 K                  layer 28   4096x4096 | KS 0.00098 (ok) | >TW99   0 | KS/(a) 0.51
+step0 V                  layer 28   4096x4096 | KS 0.00084 (ok) | >TW99   0 | KS/(a) 0.44
+step0 attention.dense    layer 28   4096x4096 | KS 0.00098 (ok) | >TW99   0 | KS/(a) 0.51
+step0 mlp.dense_h_to_4h  layer 28  4096x16384 | KS 0.00120 (ok) | >TW99   0 | KS/(a) 0.59
+step0 mlp.dense_4h_to_h  layer 28  4096x16384 | KS 0.00081 (ok) | >TW99   0 | KS/(a) 0.40
+step0 Q                  layer 29   4096x4096 | KS 0.00081 (ok) | >TW99   0 | KS/(a) 0.42
+step0 K                  layer 29   4096x4096 | KS 0.00121 (ok) | >TW99   0 | KS/(a) 0.63
+step0 V                  layer 29   4096x4096 | KS 0.00093 (ok) | >TW99   0 | KS/(a) 0.48
+step0 attention.dense    layer 29   4096x4096 | KS 0.00065 (ok) | >TW99   0 | KS/(a) 0.34
+step0 mlp.dense_h_to_4h  layer 29  4096x16384 | KS 0.00091 (ok) | >TW99   0 | KS/(a) 0.45
+step0 mlp.dense_4h_to_h  layer 29  4096x16384 | KS 0.00073 (ok) | >TW99   0 | KS/(a) 0.36
+step0 Q                  layer 30   4096x4096 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.36
+step0 K                  layer 30   4096x4096 | KS 0.00084 (ok) | >TW99   0 | KS/(a) 0.44
+step0 V                  layer 30   4096x4096 | KS 0.00082 (ok) | >TW99   0 | KS/(a) 0.42
+step0 attention.dense    layer 30   4096x4096 | KS 0.00070 (ok) | >TW99   0 | KS/(a) 0.36
+step0 mlp.dense_h_to_4h  layer 30  4096x16384 | KS 0.00077 (ok) | >TW99   0 | KS/(a) 0.38
+step0 mlp.dense_4h_to_h  layer 30  4096x16384 | KS 0.00106 (ok) | >TW99   0 | KS/(a) 0.52
+step0 Q                  layer 31   4096x4096 | KS 0.00124 (ok) | >TW99   0 | KS/(a) 0.64
+step0 K                  layer 31   4096x4096 | KS 0.00065 (ok) | >TW99   0 | KS/(a) 0.34
+step0 V                  layer 31   4096x4096 | KS 0.00120 (ok) | >TW99   0 | KS/(a) 0.62
+step0 attention.dense    layer 31   4096x4096 | KS 0.00092 (ok) | >TW99   0 | KS/(a) 0.48
+step0 mlp.dense_h_to_4h  layer 31  4096x16384 | KS 0.00076 (ok) | >TW99   0 | KS/(a) 0.37
+step0 mlp.dense_4h_to_h  layer 31  4096x16384 | KS 0.00094 (ok) | >TW99   0 | KS/(a) 0.46
+
+summary (A9.3 step-0 check and A9.7 (v) integrity, pythia-6.9b step0)
+  max KS 0.00132 (gate < 0.02); matrices not below it: 0 []
+  matrices with a value above TW99: 1 of 192 (limit 6) ['mlp.dense_h_to_4h/7']
+  Q                  KS/(a) median 0.40 [0.29, 0.64]
+  K                  KS/(a) median 0.43 [0.29, 0.66]
+  V                  KS/(a) median 0.40 [0.31, 0.62]
+  attention.dense    KS/(a) median 0.42 [0.27, 0.64]
+  mlp.dense_h_to_4h  KS/(a) median 0.41 [0.29, 0.59]
+  mlp.dense_4h_to_h  KS/(a) median 0.41 [0.30, 0.65]
+  identical 2-D tensors: []
+  identical matrices after loading: []
+  identical 1-D/other tensors: 7 groups (biases, norms expected)
+  scaled copies (|corr| > 0.99): 0 []
+  other pairs with |corr| > 0.02: 0; max |corr| of the rest 0.0086
+VERDICT A9.3 PASS: A9.3: every matrix has KS < 0.02 and at most 6 of 192 matrices have a value above TW99
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/step0_check_6.9b.json, /projects/aiskunks/raut.om/rmt-stability/outputs/integrity_step0_6.9b.json, /projects/aiskunks/raut.om/rmt-stability/outputs/step0_check_6.9b_full.json, /projects/aiskunks/raut.om/rmt-stability/outputs/step0_sketch_6.9b.npz; total 2367s
+end 2026-11-07T11:26:57-0500 exit 0

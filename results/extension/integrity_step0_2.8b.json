@@ -1,0 +1,5356 @@
+{
+ "model": "pythia-2.8b",
+ "repo": "EleutherAI/pythia-2.8b",
+ "revision": "step0",
+ "commit": "bd55df2208f3b31d01673d546f786be9cc3c4ba5",
+ "files": {
+  "config.json": {
+   "bytes": 679,
+   "sha256": "bca96a0c3534ff9e22d2e4aefe74652009de3fc71d74998e4fd25b089da61322",
+   "lfs_sha256": null,
+   "matches_lfs": null
+  },
+  "pytorch_model.bin": {
+   "bytes": 5684793945,
+   "sha256": "36f0f93d1f5d44ca9c48a602c0788001a36ec10db9d1b84a40b81799d724c4f6",
+   "lfs_sha256": "36f0f93d1f5d44ca9c48a602c0788001a36ec10db9d1b84a40b81799d724c4f6",
+   "matches_lfs": true
+  }
+ },
+ "code_commit": "ecb20ac1540f827120083fd62dca8a7f2c2b71c8",
+ "host": "c0603",
+ "threads": {
+  "OMP_NUM_THREADS": "16",
+  "OPENBLAS_NUM_THREADS": "16",
+  "MKL_NUM_THREADS": "16"
+ },
+ "finished": "2026-11-07T10:57:25",
+ "runtime_s": 597.9,
+ "download_s": 26.8,
+ "shard_load_order": [
+  "pytorch_model.bin"
+ ],
+ "amendment": "A9.7 (v), step0",
+ "n_tensors": 484,
+ "dtypes": [
+  "float16",
+  "uint8"
+ ],
+ "identical_2d_tensors": [],
+ "identical_other_tensors": [
+  [
+   "gpt_neox.layers.0.attention.bias",
+   "gpt_neox.layers.1.attention.bias",
+   "gpt_neox.layers.10.attention.bias",
+   "gpt_neox.layers.11.attention.bias",
+   "gpt_neox.layers.12.attention.bias",
+   "gpt_neox.layers.13.attention.bias",
+   "gpt_neox.layers.14.attention.bias",
+   "gpt_neox.layers.15.attention.bias",
+   "gpt_neox.layers.16.attention.bias",
+   "gpt_neox.layers.17.attention.bias",
+   "gpt_neox.layers.18.attention.bias",
+   "gpt_neox.layers.19.attention.bias",
+   "gpt_neox.layers.2.attention.bias",
+   "gpt_neox.layers.20.attention.bias",
+   "gpt_neox.layers.21.attention.bias",
+   "gpt_neox.layers.22.attention.bias",
+   "gpt_neox.layers.23.attention.bias",
+   "gpt_neox.layers.24.attention.bias",
+   "gpt_neox.layers.25.attention.bias",
+   "gpt_neox.layers.26.attention.bias",
+   "gpt_neox.layers.27.attention.bias",
+   "gpt_neox.layers.28.attention.bias",
+   "gpt_neox.layers.29.attention.bias",
+   "gpt_neox.layers.3.attention.bias",
+   "gpt_neox.layers.30.attention.bias",
+   "gpt_neox.layers.31.attention.bias",
+   "gpt_neox.layers.4.attention.bias",
+   "gpt_neox.layers.5.attention.bias",
+   "gpt_neox.layers.6.attention.bias",
+   "gpt_neox.layers.7.attention.bias",
+   "gpt_neox.layers.8.attention.bias",
+   "gpt_neox.layers.9.attention.bias"
+  ],
+  [
+   "gpt_neox.layers.0.attention.masked_bias",
+   "gpt_neox.layers.1.attention.masked_bias",
+   "gpt_neox.layers.10.attention.masked_bias",
+   "gpt_neox.layers.11.attention.masked_bias",
+   "gpt_neox.layers.12.attention.masked_bias",
+   "gpt_neox.layers.13.attention.masked_bias",
+   "gpt_neox.layers.14.attention.masked_bias",
+   "gpt_neox.layers.15.attention.masked_bias",
+   "gpt_neox.layers.16.attention.masked_bias",
+   "gpt_neox.layers.17.attention.masked_bias",
+   "gpt_neox.layers.18.attention.masked_bias",
+   "gpt_neox.layers.19.attention.masked_bias",
+   "gpt_neox.layers.2.attention.masked_bias",
+   "gpt_neox.layers.20.attention.masked_bias",
+   "gpt_neox.layers.21.attention.masked_bias",
+   "gpt_neox.layers.22.attention.masked_bias",
+   "gpt_neox.layers.23.attention.masked_bias",
+   "gpt_neox.layers.24.attention.masked_bias",
+   "gpt_neox.layers.25.attention.masked_bias",
+   "gpt_neox.layers.26.attention.masked_bias",
+   "gpt_neox.layers.27.attention.masked_bias",
+   "gpt_neox.layers.28.attention.masked_bias",
+   "gpt_neox.layers.29.attention.masked_bias",
+   "gpt_neox.layers.3.attention.masked_bias",
+   "gpt_neox.layers.30.attention.masked_bias",
+   "gpt_neox.layers.31.attention.masked_bias",
+   "gpt_neox.layers.4.attention.masked_bias",
+   "gpt_neox.layers.5.attention.masked_bias",
+   "gpt_neox.layers.6.attention.masked_bias",
+   "gpt_neox.layers.7.attention.masked_bias",
+   "gpt_neox.layers.8.attention.masked_bias",
+   "gpt_neox.layers.9.attention.masked_bias"
+  ],
+  [
+   "gpt_neox.layers.0.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.1.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.10.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.11.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.12.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.13.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.14.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.15.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.16.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.17.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.18.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.19.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.2.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.20.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.21.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.22.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.23.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.24.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.25.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.26.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.27.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.28.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.29.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.3.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.30.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.31.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.4.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.5.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.6.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.7.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.8.attention.rotary_emb.inv_freq",
+   "gpt_neox.layers.9.attention.rotary_emb.inv_freq"
+  ],
+  [
+   "gpt_neox.layers.31.attention.dense.bias",
+   "gpt_neox.layers.31.mlp.dense_4h_to_h.bias"
+  ]
+ ],
+ "identical_matrices": [],
+ "sketch_positions": "np.random.default_rng(0).integers(0, m, 200000), then .integers(0, n, 200000); one generator per shape",
+ "sketch": 200000,
+ "copy_corr": 0.99,
+ "noise_corr": 0.02,
+ "scaled_copies": [],
+ "partial_or_correlated": [
+  {
+   "a": "V/2",
+   "b": "attention.dense/2^T",
+   "shape": "2560x2560",
+   "corr": -0.3849484360267473,
+   "scale": -0.41826018568430834,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "V/2^T",
+   "b": "attention.dense/2",
+   "shape": "2560x2560",
+   "corr": -0.3817046572228131,
+   "scale": -0.40934506754252153,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/31^T",
+   "b": "attention.dense/31",
+   "shape": "2560x2560",
+   "corr": -0.32084260365906636,
+   "scale": -0.35693318573779104,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/31",
+   "b": "attention.dense/31^T",
+   "shape": "2560x2560",
+   "corr": -0.31835740446799676,
+   "scale": -0.35238719217592457,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/4",
+   "b": "attention.dense/4^T",
+   "shape": "2560x2560",
+   "corr": -0.29002224602172505,
+   "scale": -0.3152411114734419,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "V/4^T",
+   "b": "attention.dense/4",
+   "shape": "2560x2560",
+   "corr": -0.28904658135121275,
+   "scale": -0.31994655050959053,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/3",
+   "b": "attention.dense/3^T",
+   "shape": "2560x2560",
+   "corr": -0.23813632177334562,
+   "scale": -0.24413645894323055,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/3^T",
+   "b": "attention.dense/3",
+   "shape": "2560x2560",
+   "corr": -0.23225248129240422,
+   "scale": -0.24139106584774161,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/1^T",
+   "b": "attention.dense/1",
+   "shape": "2560x2560",
+   "corr": -0.22821934716895867,
+   "scale": -0.22206244864420707,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/11",
+   "b": "mlp.dense_h_to_4h/11",
+   "shape": "2560x10240",
+   "corr": -0.2273990039659103,
+   "scale": -0.2767918807089834,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/1",
+   "b": "attention.dense/1^T",
+   "shape": "2560x2560",
+   "corr": -0.22490054034120374,
+   "scale": -0.2190308319589518,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/7^T",
+   "b": "attention.dense/7",
+   "shape": "2560x2560",
+   "corr": -0.22137579561718804,
+   "scale": -0.2574810805970459,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/7",
+   "b": "attention.dense/7^T",
+   "shape": "2560x2560",
+   "corr": -0.22066130489162086,
+   "scale": -0.25247371675943103,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/10",
+   "b": "mlp.dense_h_to_4h/10",
+   "shape": "2560x10240",
+   "corr": -0.21312889299003912,
+   "scale": -0.27244711263579185,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/14",
+   "b": "mlp.dense_h_to_4h/14",
+   "shape": "2560x10240",
+   "corr": -0.19737928443057134,
+   "scale": -0.2461247089679109,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "mlp.dense_4h_to_h/23",
+   "b": "mlp.dense_h_to_4h/23",
+   "shape": "2560x10240",
+   "corr": -0.17025172368232325,
+   "scale": -0.18322218661358375,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/13",
+   "b": "mlp.dense_h_to_4h/13",
+   "shape": "2560x10240",
+   "corr": -0.17000427132279236,
+   "scale": -0.24003984474774767,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/22",
+   "b": "mlp.dense_h_to_4h/22",
+   "shape": "2560x10240",
+   "corr": -0.16398075682394744,
+   "scale": -0.17729264489526458,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/26^T",
+   "b": "attention.dense/26",
+   "shape": "2560x2560",
+   "corr": -0.1635243886857525,
+   "scale": -0.15692451921487544,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/21",
+   "b": "mlp.dense_h_to_4h/21",
+   "shape": "2560x10240",
+   "corr": -0.16343581732603044,
+   "scale": -0.19013030277473222,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/24",
+   "b": "mlp.dense_h_to_4h/24",
+   "shape": "2560x10240",
+   "corr": -0.15997196862360596,
+   "scale": -0.17332114831803688,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/6",
+   "b": "attention.dense/6^T",
+   "shape": "2560x2560",
+   "corr": -0.15798638920042526,
+   "scale": -0.15683565450401193,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/26",
+   "b": "attention.dense/26^T",
+   "shape": "2560x2560",
+   "corr": -0.15794129684344166,
+   "scale": -0.15807106861421916,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/6^T",
+   "b": "attention.dense/6",
+   "shape": "2560x2560",
+   "corr": -0.15786312110697354,
+   "scale": -0.15124128919860627,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/16",
+   "b": "mlp.dense_h_to_4h/16",
+   "shape": "2560x10240",
+   "corr": -0.15742047073029153,
+   "scale": -0.21107723376841364,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/4",
+   "b": "mlp.dense_h_to_4h/4",
+   "shape": "2560x10240",
+   "corr": -0.1544343322239764,
+   "scale": -0.1684535059323946,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/20",
+   "b": "mlp.dense_h_to_4h/20",
+   "shape": "2560x10240",
+   "corr": -0.15431965661420002,
+   "scale": -0.17847171063470008,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "mlp.dense_4h_to_h/25",
+   "b": "mlp.dense_h_to_4h/25",
+   "shape": "2560x10240",
+   "corr": -0.14796931593292983,
+   "scale": -0.15754757543354508,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/26",
+   "b": "mlp.dense_h_to_4h/26",
+   "shape": "2560x10240",
+   "corr": -0.14787885256742625,
+   "scale": -0.1619927140271515,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "mlp.dense_4h_to_h/8",
+   "b": "mlp.dense_h_to_4h/8",
+   "shape": "2560x10240",
+   "corr": -0.14686180720564201,
+   "scale": -0.21500863786655533,
+   "shared_fraction": 2.5e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/27",
+   "b": "mlp.dense_h_to_4h/27",
+   "shape": "2560x10240",
+   "corr": -0.14656116025670374,
+   "scale": -0.1639851485148515,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/15",
+   "b": "mlp.dense_h_to_4h/15",
+   "shape": "2560x10240",
+   "corr": -0.1441133643109022,
+   "scale": -0.19522121037140405,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "K/17",
+   "b": "Q/17",
+   "shape": "2560x2560",
+   "corr": 0.1422236072712227,
+   "scale": 0.11450903489098013,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/12",
+   "b": "mlp.dense_h_to_4h/12",
+   "shape": "2560x10240",
+   "corr": -0.14165079900378755,
+   "scale": -0.19703225479474346,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "mlp.dense_4h_to_h/5",
+   "b": "mlp.dense_h_to_4h/5",
+   "shape": "2560x10240",
+   "corr": -0.13868895849136614,
+   "scale": -0.18640842802984453,
+   "shared_fraction": 2.5e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/17",
+   "b": "mlp.dense_h_to_4h/17",
+   "shape": "2560x10240",
+   "corr": -0.13852491700199548,
+   "scale": -0.1924731182795699,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/28",
+   "b": "mlp.dense_h_to_4h/28",
+   "shape": "2560x10240",
+   "corr": -0.13759243497165988,
+   "scale": -0.14431021218011014,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/29",
+   "b": "mlp.dense_h_to_4h/29",
+   "shape": "2560x10240",
+   "corr": -0.13708678433909777,
+   "scale": -0.14126441540019352,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/3",
+   "b": "mlp.dense_h_to_4h/3",
+   "shape": "2560x10240",
+   "corr": -0.13174888947080163,
+   "scale": -0.13088088088088087,
+   "shared_fraction": 2.5e-05
+  },
+  {
+   "a": "K/18",
+   "b": "Q/18",
+   "shape": "2560x2560",
+   "corr": 0.13162653061292875,
+   "scale": 0.10928627185591429,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "mlp.dense_4h_to_h/19",
+   "b": "mlp.dense_h_to_4h/19",
+   "shape": "2560x10240",
+   "corr": -0.13123623070472448,
+   "scale": -0.1682928517979021,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/8",
+   "b": "attention.dense/8^T",
+   "shape": "2560x2560",
+   "corr": -0.12734918122370378,
+   "scale": -0.1577394872822843,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/8^T",
+   "b": "attention.dense/8",
+   "shape": "2560x2560",
+   "corr": -0.12668078770487892,
+   "scale": -0.16450793552258572,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/9",
+   "b": "mlp.dense_h_to_4h/9",
+   "shape": "2560x10240",
+   "corr": -0.1257460998000103,
+   "scale": -0.202852787456446,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/19^T",
+   "b": "attention.dense/19",
+   "shape": "2560x2560",
+   "corr": -0.12539713800780758,
+   "scale": -0.16838123293001583,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/19",
+   "b": "attention.dense/19^T",
+   "shape": "2560x2560",
+   "corr": -0.12507491470903065,
+   "scale": -0.16683516536134807,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "K/15",
+   "b": "Q/15",
+   "shape": "2560x2560",
+   "corr": 0.12500895269992165,
+   "scale": 0.10483188179059778,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "K/2",
+   "b": "Q/2",
+   "shape": "2560x2560",
+   "corr": 0.12448756439020471,
+   "scale": 0.1128544341317003,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "K/19",
+   "b": "Q/19",
+   "shape": "2560x2560",
+   "corr": 0.12365148934382847,
+   "scale": 0.09832509071142848,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "K/16",
+   "b": "Q/16",
+   "shape": "2560x2560",
+   "corr": 0.1222253461242117,
+   "scale": 0.10793067474379203,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "mlp.dense_4h_to_h/18",
+   "b": "mlp.dense_h_to_4h/18",
+   "shape": "2560x10240",
+   "corr": -0.11946615954067188,
+   "scale": -0.16335632770285552,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/30^T",
+   "b": "attention.dense/30",
+   "shape": "2560x2560",
+   "corr": -0.11728996945930016,
+   "scale": -0.10233142354606387,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/9^T",
+   "b": "attention.dense/9",
+   "shape": "2560x2560",
+   "corr": -0.11618407930934788,
+   "scale": -0.15878378378378377,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/9",
+   "b": "attention.dense/9^T",
+   "shape": "2560x2560",
+   "corr": -0.11573132767309978,
+   "scale": -0.1549506955798159,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "K/20",
+   "b": "Q/20",
+   "shape": "2560x2560",
+   "corr": 0.1131664784849905,
+   "scale": 0.07900716073026168,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/6",
+   "b": "mlp.dense_h_to_4h/6",
+   "shape": "2560x10240",
+   "corr": -0.11244523261799641,
+   "scale": -0.17572028593058467,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "V/30",
+   "b": "attention.dense/30^T",
+   "shape": "2560x2560",
+   "corr": -0.11233286076655555,
+   "scale": -0.09393751505244657,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "mlp.dense_4h_to_h/30",
+   "b": "mlp.dense_h_to_4h/30",
+   "shape": "2560x10240",
+   "corr": -0.11216656461980692,
+   "scale": -0.11158255258077883,
+   "shared_fraction": 2.5e-05
+  },
+  {
+   "a": "K/6",
+   "b": "Q/6",
+   "shape": "2560x2560",
+   "corr": 0.11031805105186968,
+   "scale": 0.08603237586679721,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "K/21",
+   "b": "Q/21",
+   "shape": "2560x2560",
+   "corr": 0.10866574547944953,
+   "scale": 0.0741982407320795,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "K/22",
+   "b": "Q/22",
+   "shape": "2560x2560",
+   "corr": 0.10811500624289118,
+   "scale": 0.0719722502027992,
+   "shared_fraction": 2.5e-05
+  },
+  {
+   "a": "V/29",
+   "b": "attention.dense/29^T",
+   "shape": "2560x2560",
+   "corr": -0.10755035732791954,
+   "scale": -0.10819327731092437,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/29^T",
+   "b": "attention.dense/29",
+   "shape": "2560x2560",
+   "corr": -0.10720706902849972,
+   "scale": -0.09976549755301795,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "K/14",
+   "b": "Q/14",
+   "shape": "2560x2560",
+   "corr": 0.10304708353277231,
+   "scale": 0.08385064122021552,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/15",
+   "b": "attention.dense/15^T",
+   "shape": "2560x2560",
+   "corr": -0.10142837741060028,
+   "scale": -0.11102916104167128,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "K/26",
+   "b": "Q/26",
+   "shape": "2560x2560",
+   "corr": 0.10062528505627488,
+   "scale": 0.05883823266410846,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/31",
+   "b": "mlp.dense_h_to_4h/31",
+   "shape": "2560x10240",
+   "corr": -0.10028260090596307,
+   "scale": -0.09395163607179663,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "V/15^T",
+   "b": "attention.dense/15",
+   "shape": "2560x2560",
+   "corr": -0.10021748597753491,
+   "scale": -0.10770123130182481,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "K/10",
+   "b": "Q/10",
+   "shape": "2560x2560",
+   "corr": 0.099982624416416,
+   "scale": 0.07086087043547776,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "K/13",
+   "b": "Q/13",
+   "shape": "2560x2560",
+   "corr": 0.09702969915386908,
+   "scale": 0.07497344045910881,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "K/23",
+   "b": "Q/23",
+   "shape": "2560x2560",
+   "corr": 0.09540886400684324,
+   "scale": 0.05458493029971653,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "K/12",
+   "b": "Q/12",
+   "shape": "2560x2560",
+   "corr": 0.09483431340508662,
+   "scale": 0.08056685412039033,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "K/28",
+   "b": "Q/28",
+   "shape": "2560x2560",
+   "corr": 0.09378140177850174,
+   "scale": 0.05391715755344259,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "K/25",
+   "b": "Q/25",
+   "shape": "2560x2560",
+   "corr": 0.09352982978920436,
+   "scale": 0.050950274339504886,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "K/29",
+   "b": "Q/29",
+   "shape": "2560x2560",
+   "corr": 0.0916266931642205,
+   "scale": 0.051944669913419915,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/12",
+   "b": "attention.dense/12^T",
+   "shape": "2560x2560",
+   "corr": -0.09145577544905646,
+   "scale": -0.10551558752997602,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "K/11",
+   "b": "Q/11",
+   "shape": "2560x2560",
+   "corr": 0.09029210638767826,
+   "scale": 0.06306158938837848,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/12^T",
+   "b": "attention.dense/12",
+   "shape": "2560x2560",
+   "corr": -0.0897068260636489,
+   "scale": -0.10494728911021675,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/2",
+   "b": "mlp.dense_h_to_4h/2",
+   "shape": "2560x10240",
+   "corr": -0.08967114355949375,
+   "scale": -0.07815179525165182,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "K/24",
+   "b": "Q/24",
+   "shape": "2560x2560",
+   "corr": 0.08599155552167584,
+   "scale": 0.04885875632291011,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "V/16",
+   "b": "attention.dense/16^T",
+   "shape": "2560x2560",
+   "corr": -0.08537121933821551,
+   "scale": -0.09542242590410586,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "K/30",
+   "b": "Q/30",
+   "shape": "2560x2560",
+   "corr": 0.08476086856423531,
+   "scale": 0.04772302384230524,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "K/4",
+   "b": "Q/4",
+   "shape": "2560x2560",
+   "corr": 0.08456857211355212,
+   "scale": 0.06730789106365571,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/16^T",
+   "b": "attention.dense/16",
+   "shape": "2560x2560",
+   "corr": -0.08301603600842342,
+   "scale": -0.10014789746391731,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/18^T",
+   "b": "attention.dense/18",
+   "shape": "2560x2560",
+   "corr": -0.08054483150932638,
+   "scale": -0.10393078485594899,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/18",
+   "b": "attention.dense/18^T",
+   "shape": "2560x2560",
+   "corr": -0.08038451624171392,
+   "scale": -0.10288660418106688,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "mlp.dense_4h_to_h/7",
+   "b": "mlp.dense_h_to_4h/7",
+   "shape": "2560x10240",
+   "corr": -0.07970159285959891,
+   "scale": -0.15553715320880535,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "K/1",
+   "b": "Q/1",
+   "shape": "2560x2560",
+   "corr": -0.07918883762686008,
+   "scale": -0.05810863045574399,
+   "shared_fraction": 3e-05
+  },
+  {
+   "a": "mlp.dense_4h_to_h/0",
+   "b": "mlp.dense_h_to_4h/0",
+   "shape": "2560x10240",
+   "corr": 0.07906868133366701,
+   "scale": 0.05716806340872375,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "K/31",
+   "b": "Q/31",
+   "shape": "2560x2560",
+   "corr": 0.07571358531498582,
+   "scale": 0.05375555293855948,
+   "shared_fraction": 3.5e-05
+  },
+  {
+   "a": "K/27",
+   "b": "Q/27",
+   "shape": "2560x2560",
+   "corr": 0.07084721375908175,
+   "scale": 0.039211298602678676,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "K/8",
+   "b": "Q/8",
+   "shape": "2560x2560",
+   "corr": 0.07039192040365816,
+   "scale": 0.046261048710822913,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "K/7",
+   "b": "Q/7",
+   "shape": "2560x2560",
+   "corr": 0.06984032070306645,
+   "scale": 0.05978802092229699,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/5^T",
+   "b": "attention.dense/5",
+   "shape": "2560x2560",
+   "corr": -0.06972321859706285,
+   "scale": -0.08214285714285714,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/5",
+   "b": "attention.dense/5^T",
+   "shape": "2560x2560",
+   "corr": -0.06867397749992213,
+   "scale": -0.08586726599682708,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "K/9",
+   "b": "Q/9",
+   "shape": "2560x2560",
+   "corr": 0.06265328710954263,
+   "scale": 0.041435585237616174,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/25^T",
+   "b": "attention.dense/25",
+   "shape": "2560x2560",
+   "corr": -0.060180439749661675,
+   "scale": -0.06803248370985801,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/25",
+   "b": "attention.dense/25^T",
+   "shape": "2560x2560",
+   "corr": -0.06014490008545141,
+   "scale": -0.0795265780730897,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/17",
+   "b": "attention.dense/17^T",
+   "shape": "2560x2560",
+   "corr": -0.05621751532504386,
+   "scale": -0.06217541834968263,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/10^T",
+   "b": "attention.dense/10",
+   "shape": "2560x2560",
+   "corr": -0.056095867739522985,
+   "scale": -0.08989742961620019,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/28^T",
+   "b": "attention.dense/28",
+   "shape": "2560x2560",
+   "corr": 0.055407213750252995,
+   "scale": 0.07590863947209399,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/11^T",
+   "b": "attention.dense/11",
+   "shape": "2560x2560",
+   "corr": -0.0551660981507928,
+   "scale": -0.06526060070671379,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/10",
+   "b": "attention.dense/10^T",
+   "shape": "2560x2560",
+   "corr": -0.05507707866824912,
+   "scale": -0.0964437237026648,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/23^T",
+   "b": "attention.dense/23",
+   "shape": "2560x2560",
+   "corr": -0.055069138514576746,
+   "scale": -0.07158909314518444,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "K/0",
+   "b": "Q/0",
+   "shape": "2560x2560",
+   "corr": -0.054877125412674366,
+   "scale": -0.03805983217769093,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/11",
+   "b": "attention.dense/11^T",
+   "shape": "2560x2560",
+   "corr": -0.054827014070022724,
+   "scale": -0.0706889740461349,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/23",
+   "b": "attention.dense/23^T",
+   "shape": "2560x2560",
+   "corr": -0.05480289748227117,
+   "scale": -0.07245362484902915,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/17^T",
+   "b": "attention.dense/17",
+   "shape": "2560x2560",
+   "corr": -0.05324608683510891,
+   "scale": -0.06024561136734734,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/24^T",
+   "b": "attention.dense/24",
+   "shape": "2560x2560",
+   "corr": -0.052246504268063675,
+   "scale": -0.0538149779412484,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/24",
+   "b": "attention.dense/24^T",
+   "shape": "2560x2560",
+   "corr": -0.0512280291542278,
+   "scale": -0.0538134317843359,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/28",
+   "b": "attention.dense/28^T",
+   "shape": "2560x2560",
+   "corr": 0.048689379543671904,
+   "scale": 0.07097054147781495,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/21^T",
+   "b": "attention.dense/21",
+   "shape": "2560x2560",
+   "corr": -0.04498735997417434,
+   "scale": -0.09128239352495185,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/13",
+   "b": "attention.dense/13^T",
+   "shape": "2560x2560",
+   "corr": -0.04478699751225627,
+   "scale": -0.04270890998295831,
+   "shared_fraction": 5e-06
+  },
+  {
+   "a": "V/14",
+   "b": "attention.dense/14^T",
+   "shape": "2560x2560",
+   "corr": -0.03819295818115494,
+   "scale": -0.07936187399030695,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/14^T",
+   "b": "attention.dense/14",
+   "shape": "2560x2560",
+   "corr": -0.038085746724042274,
+   "scale": -0.07686434633779526,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "V/21",
+   "b": "attention.dense/21^T",
+   "shape": "2560x2560",
+   "corr": -0.03721379918911117,
+   "scale": -0.08473416731821735,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/13^T",
+   "b": "attention.dense/13",
+   "shape": "2560x2560",
+   "corr": -0.036854226887926056,
+   "scale": -0.0359349133636016,
+   "shared_fraction": 0.0
+  },
+  {
+   "a": "K/3",
+   "b": "Q/3",
+   "shape": "2560x2560",
+   "corr": 0.03535001930383402,
+   "scale": 0.017592624671149665,
+   "shared_fraction": 2e-05
+  },
+  {
+   "a": "V/20^T",
+   "b": "attention.dense/20",
+   "shape": "2560x2560",
+   "corr": -0.021491967113343825,
+   "scale": -0.05368078631685635,
+   "shared_fraction": 1.5e-05
+  },
+  {
+   "a": "V/20",
+   "b": "attention.dense/20^T",
+   "shape": "2560x2560",
+   "corr": -0.02111192775274791,
+   "scale": -0.053201320632985216,
+   "shared_fraction": 1e-05
+  },
+  {
+   "a": "V/27^T",
+   "b": "attention.dense/27",
+   "shape": "2560x2560",
+   "corr": 0.020023061138065033,
+   "scale": 0.031427151216534034,
+   "shared_fraction": 1e-05
+  }
+ ],
+ "max_abs_corr_other_pairs": 0.3849484360267473,
+ "constant_sketches": [],
+ "matrix_sha256": {
+  "Q/0": "534c4d55f40d79caa2093d0fada52011df087a3d04f93575d57a848f34ad752d",
+  "K/0": "5aa5f1a8ee4fcc7ff027c2e4a29dd427bef386c26afcd33e383c4939ee1d2062",
+  "V/0": "8430b33b9768333fb6b3779b1f1fdf5e0cb3c41b40e8fc7354cd734864dd09cd",
+  "attention.dense/0": "28d7cb7e90c2b3bc35501d698911519af2838adaa75451accd2a674d19b54471",
+  "mlp.dense_h_to_4h/0": "2059a5f87213ce8c2494f699056cb4de765374511ab948c66b6f870f7fd5d8c2",
+  "mlp.dense_4h_to_h/0": "40313bc5a3112210c33e9b830fd8e31f977397607743f99a96ac3d3af6332110",
+  "Q/1": "5556e37cfacde2a8947d3392b55ac126319b55459cb5d34804a135e390c325a3",
+  "K/1": "947ffc2dbdc58ef7123c5420999aa555085548b47c088450208b8f7b98f2b500",
+  "V/1": "8076653249edc4fe753db26b621db156baf44bd0b4b65403cd805eb9087db527",
+  "attention.dense/1": "de886d7aadd0c2c0b6536ef13e498042553e0337e3523189d99b0ee7322d7b9f",
+  "mlp.dense_h_to_4h/1": "9294c05e5f10ada0033d35fbb261c77e77f1458c21ea22d539d2965c7930d4a0",
+  "mlp.dense_4h_to_h/1": "f2e71d0c7e1b53607db4c026f6b7fad87a72d59f1cba0423889022f300505547",
+  "Q/2": "bafbbddfd502f2ab3f143f116a5d9a5568c2ca02e95d42cd8e7a591d7ad2a3fa",
+  "K/2": "9ddfa9731771ff88333f628dcd17f129195d8001d31dd34d868a4a6312ebb8f5",
+  "V/2": "fb384474192c6496eb7c82c197de8d9e3a6ca1f26f22dba1a9db66f311de4060",
+  "attention.dense/2": "e0dc70574a8b29f815de0c051c3f1a5573dd22397166a80d729694073f43a4ee",
+  "mlp.dense_h_to_4h/2": "1b238d7a5712ba0f4aca4d34d83d6b0ddc7bb855f88cb8f7d275068f92b3ab57",
+  "mlp.dense_4h_to_h/2": "fb7c89b145826a6a88190d6323dfc0f2407bebc8f3c236ed1a7c84cd2c97d6b1",
+  "Q/3": "abb4db075392032f0c1487a8c6328011d249df9acae37568487b9a2f03e83d73",
+  "K/3": "4f124f9c3c1a0c200e4a346863a35c1ac463694a52d1e3c8dca87c79b74accc9",
+  "V/3": "0a3d4854da79f6527b49bfbea0e07fc382a31a04ca652bc9c1ca0a70cff2ce49",
+  "attention.dense/3": "f758e40cfdd0385930ce77b32c17356fad64a1ebe3cce61597b553c5e785cf2d",
+  "mlp.dense_h_to_4h/3": "6ddad3312c4804322877f3ea2c2444b80e0e2fad9dc59b7e4809cee053231683",
+  "mlp.dense_4h_to_h/3": "e939c4b27bbecb68a372251ab415ebcab8cc553ed70293d8773e69126cde126d",
+  "Q/4": "f6d4904c619400ed5d05575980ed79537de2987adc2e93a627aa3cdf223a28f8",
+  "K/4": "242992c79d65356d38cd2e7281054b69c3ddaf5a4f76eb70ed4eb504f4e5a10b",
+  "V/4": "a2321f1be700e4e6d019d27758cd54f31bc341e47274919c78e9b62ed62a9c54",
+  "attention.dense/4": "57599b69d7edf5349285ad3342cfb291c4d6382141eb2b2a606552a4dbe21bba",
+  "mlp.dense_h_to_4h/4": "f5099e4222b6c10547cacb7cecb476b298c07d8ee993bd07847c20f4c808c7d1",
+  "mlp.dense_4h_to_h/4": "752b29def37cc125ab0b9249798595ec1f7e3571d04dcaa450b26378fcabbe0d",
+  "Q/5": "6d9e7fea739f3aba755b86ae3774b26989fca4b5619eda3b720628ca2cbac5b8",
+  "K/5": "f33c0c403d5529afca3fcbfb159629267bcb5df0fb45e2c4a1c68fb8635b670e",
+  "V/5": "9cecff2ff6a143eedd35b98620d0d10ac080862afabcef8da6e3e4ee005bf123",
+  "attention.dense/5": "bed10c9c28c6689b9496b759a270f6e49d6834ea448c82c126a343c729533cc5",
+  "mlp.dense_h_to_4h/5": "e7bc06fc13f56b9648fa3807c841fad94e93f86dbab588616c6edc37febb5b84",
+  "mlp.dense_4h_to_h/5": "38b062d7bb2796d494a9acbed31a1607345a64d9bdda5854ee02e25f09c40b06",
+  "Q/6": "249352719ee7d7cafd0c15a04d36646a9728e19034862231cdbfe3b9ab8310bb",
+  "K/6": "4a69c0e06bc9bbda83092583648c8075f77067f2484703ae02c173c3f787819c",
+  "V/6": "5ec869d9ec3bd76a8851e364303974817ffa99a01a66f07287a5f501c6f87ec2",
+  "attention.dense/6": "df1987d0374e8fb640bcbae4628f06dc1695e2a5a48696b23ee80b2dd69025ce",
+  "mlp.dense_h_to_4h/6": "11a0f2bfd7a6802d372a95159ffeea9663e76eafbe42b375eae9a66f88e0c069",
+  "mlp.dense_4h_to_h/6": "c32189bbddca421d2593d57e41e3d26f8d1e4de963f939f18c35fb03b7c72d24",
+  "Q/7": "fd0237e520641e97c97771d2f9a7c74ddec091bb59b613b87efbff2d3dfa18f1",
+  "K/7": "aa58493ed226a98c24bbe5ab820353b99d1064ad7e9e08acf298ab70e481a4a1",
+  "V/7": "37e2d18d467da97feddc0784442bd8085ae4eb91ca782d4f4477000d82cbd62b",
+  "attention.dense/7": "69b219c27e4473532d278839710c8b9487746ddca46b00e051dce9b32e57f15c",
+  "mlp.dense_h_to_4h/7": "42dec3e3261646981522c7eb9595a9a5bcd5f8850d8523e9a5ec957ddfddf168",
+  "mlp.dense_4h_to_h/7": "7f837593b804cde0a2d0049b339b38c146f8553e7684b5ba52815066ddaf1ab5",
+  "Q/8": "1f3ff767306d34051c8e56b67bca2d0a43413330583faf2e722e0d8d73dcf40c",
+  "K/8": "0adb40bd06f6d6602dfeccfec94e7ab6d545739cbfc8f10f7c3aa65b1d0f2f02",
+  "V/8": "a0a13a9676d0d94913df9cc131583b2b39ab25984a5d95a02994c5607c0765d9",
+  "attention.dense/8": "e58e985e1b6e771a10a05279d3584ebd7e161b12f8c71d24f498ed9587d15d00",
+  "mlp.dense_h_to_4h/8": "cc26c8ff74315a90a2cf793dd62fb1af326a4417e18e71941275f6a50a78ffec",
+  "mlp.dense_4h_to_h/8": "62bfcacaa20905cccf4cdff8a82d60aa53a1615c415057b55da52821da50486d",
+  "Q/9": "76c9bb87e89ea1bb8e19fc096c3bb4f6210d01cebf8fc837bf49ca1a976de52e",
+  "K/9": "263fa70d3dc08d2e002f0f7c906807d09acc1b50620e017883aec8dd46da2eb9",
+  "V/9": "135efdfa62b140b4cb62c64d3b48e7d49f70827cbe9231c52be70f6474448764",
+  "attention.dense/9": "2d0f809b37c3c8a1230f8495124d12b5d8beaab0c35263794439f4930777fabf",
+  "mlp.dense_h_to_4h/9": "59eff2ca3145590832136c9b5b404421170e8190133e8202f2c492a0b17d2ed4",
+  "mlp.dense_4h_to_h/9": "c0238282a4ff51ff82013ab9d065a0f4df1cbf792869858c3a3100ddab191342",
+  "Q/10": "c27afb308c5048db17d559478d8f881f80b71711795604629bbfeec8c326e213",
+  "K/10": "5e2babee02bcbe044bec057615875d6a274ecb8c40ce1e8298554fd578950ef2",
+  "V/10": "72acb8a3c10fd87e209bb6e0897843ddef9be1dc8c19ed119aa48635ce48feea",
+  "attention.dense/10": "dbe11240bab7475827981c3251ed4c4d1ade73b42d085fb3b06bc3dba9917fd2",
+  "mlp.dense_h_to_4h/10": "5d9501a6f2b072874a7dbe936bfdce941f753751fa6d49f22161e19a75d679d8",
+  "mlp.dense_4h_to_h/10": "6bce6f57048ffcbbdaa3da5fb266da6bcfc49f2ca0db214d626a558d232be798",
+  "Q/11": "73edea9c6ce82d6da92d46ba43f09ae3b69cd57b599b835b93f75e11802f3a7c",
+  "K/11": "0ad93bfc110d6308d6c0158097d0f9ce2dc01ff78e6a2099610568de2fb9772a",
+  "V/11": "6afbe2ec9338fa5515222d307afc88d18ceeceed8c4fbff3ebc88c3bbd1704e1",
+  "attention.dense/11": "039a42e9a1b2d4f6ac06c8a5a01c2cfec8d84a40370f93d37b02faa8cb32b65d",
+  "mlp.dense_h_to_4h/11": "0c6869994ddd934466ce74e0cb57b21f56d3cdbdc7cb6beee4bbd77783793523",
+  "mlp.dense_4h_to_h/11": "5ecad98588a916ee4e5a68f5af2c859bb39cb4aebdab5f6af984b5a824e76f97",
+  "Q/12": "27705e304f3a477256013beb2cd09ad4137fbc18e5e3e41e97330dec95b82a1a",
+  "K/12": "f1f0dd551c51733b0def2231eb0cbbe07a5b6fb31ea7246ed6fb42b04d5f46e1",
+  "V/12": "6dc097737173b04d20e703ae2645de5741b951a34794cc07d258766c43170407",
+  "attention.dense/12": "ffd7063e30bfef9bafe2a7f9a25acf297c4fbc00f8b874babef95d4b4779a9ba",
+  "mlp.dense_h_to_4h/12": "1a9eb37de1a98c39fc07ab82e5a4f313570c52ddd0e225ffe4cadbd7744fa70f",
+  "mlp.dense_4h_to_h/12": "b54d5fecf0a471d3e544095100fe554ff3249ae5cdb978664c86b035e24b29a6",
+  "Q/13": "008db58f680b0dd35547ce90ee6f942294b8d8b9bd9d52680ea2f06fb567466d",
+  "K/13": "197b8fb0af45fd6917190efb48dafeaf4738a34f11899604f07861fa3ab70eb8",
+  "V/13": "6366b11d524c84b736d5e9b22581f4ce590704b00f649c148c2996b84a8e5d57",
+  "attention.dense/13": "9d486524038083763f9abbddb0032bf8510e8388f1ac8e3c19498af66a300252",
+  "mlp.dense_h_to_4h/13": "9d844d51c9ccf17d9f5034c620f7046a49c3a12ec25566da9b19fc3eb964e59d",
+  "mlp.dense_4h_to_h/13": "8e40ddfd27239775aae17ae6ee288cdddc740505260874aeb60038398c405a0e",
+  "Q/14": "638ebc451ff25c76d770dcbd36a47dbcbb917d56dfcd067796c258aa35a4da97",
+  "K/14": "b632223f4e14ccbf9ef585ec04e1a535082761cf0e00863657eae4632e1b7ea9",
+  "V/14": "fa8f8d82ae64282358569f8b4fdcf2e1f2fc54f39e3ce2ee59c2f9dbadf245da",
+  "attention.dense/14": "f701ea72d1f8ff05e24b227c15120b57a42584903d218371e4faca1e109c425a",
+  "mlp.dense_h_to_4h/14": "65c503205a61ff627f1a17cb32bc924c2c7046677c3061b1d75e0f8cdb7463bf",
+  "mlp.dense_4h_to_h/14": "789bbf422211cb552ab8324f0a2809b716991aad59635c7002ab85992b26ca5a",
+  "Q/15": "81c11ac781c98bc1c986d733fe2c271af1585ccc1174ec10c54e855ff64527b9",
+  "K/15": "0b4281a1e01db75c89a57eb0baa5ead499637c34b530f3327d44a7dfffcdfa23",
+  "V/15": "b4f52dcdf791c52b98aeb0ca30d11d275c6a248273b3ebce2e2268e24cc54529",
+  "attention.dense/15": "f8fb08f32605fbbf6e8ac85c62b4923a04c5039c342f2ac15eb546510ebb175c",
+  "mlp.dense_h_to_4h/15": "d58dfcfdbd4ed9dbf2d8217f31d70cd2b35d4672356c72a66b4c3e4c4230955f",
+  "mlp.dense_4h_to_h/15": "0eb3224c94785955d0e7c8f1ba35e3113cf3164f8c59f34146e075f0e5dc1f23",
+  "Q/16": "71305bd14d52ebfa94bb7928c7f3d8b156719fb2b14b02e95f83f17c2e4d17b2",
+  "K/16": "4553c2f06dc83d73498f1f15a86d68146ef0c0fb5d410f9ba8ee0a3dfafaf660",
+  "V/16": "d82e78eee8aead2abed75f2013aa001a6c58ac2976d6aed249fe51940ba03efa",
+  "attention.dense/16": "819641898aaf4f84e69b555fdcc0a0ab247c5aacd4d28b9e6469a464f693417c",
+  "mlp.dense_h_to_4h/16": "5e4ffe3c27d1a4be08c8c971fc2b3dcd97848d581ff3d947ba1f30e114518ae4",
+  "mlp.dense_4h_to_h/16": "839cbfbada465d220e3e004167bd21af512224282a2d5ef936a436fbbbcc590b",
+  "Q/17": "8fb3b6b28349c8f74a736d1255aeaab1d56049bcdedc65ec52876e9acae85141",
+  "K/17": "a2a8c7906e1b8807246da2f44663f025a28ce38b66a0871fc443ea0e3418955e",
+  "V/17": "00c9e686166c9290c8fecbd69768cfdbe98355a1bd522084fa4ab2ff7d7892f0",
+  "attention.dense/17": "9d2fa9ed92002196eba4a73ec452ecb41e7d03ea071767b81c994bef0048f062",
+  "mlp.dense_h_to_4h/17": "5e4c9cbaaec0cb2f89b739424836a34a449715c0e13265c5836bee2ee5c873a7",
+  "mlp.dense_4h_to_h/17": "671fac50b3ddd8d4b2ba9873054dbf4be34250fdc0d5295c5248bce620c79a8e",
+  "Q/18": "0abd91a519442bd4548c88627d2715073d4150c9614d61aa939339d6c1803e23",
+  "K/18": "1d8d9648ad4c6dbe590a8e60af27b112c818617699a1410913e459042b5647e4",
+  "V/18": "85304e5fd6ff85bb1651b9afdb64561349d18c8396c6a3ca6f190f0ab9778b26",
+  "attention.dense/18": "032123b84c500c2d49dba70523138ec4a90d109e87b1f1d991a4eab16f18b65c",
+  "mlp.dense_h_to_4h/18": "9446b542b73e872b6d08e817fa11f64e00fe6a692b0baf3ec67489711312c0c5",
+  "mlp.dense_4h_to_h/18": "f3f0473a5e32b42dd4f321e68e3c0990d8c110639c8cb1561e4fbdb6bedde122",
+  "Q/19": "cff9ec3e039ff186e0aa2ae52574b35fd40bf8414f1cb295969858378e0f2be8",
+  "K/19": "9f89515e6cfb168d4f0dfd3d58664575c0f8b374f1bfba069a8a9442ad03a637",
+  "V/19": "822ea488cdd9c5dce5c5bd0901d43f811247e926719ed1d94144e8ef8010631f",
+  "attention.dense/19": "bd0ecb1bc722254ccc7fe37727b76373be899b5423aecd70f947a6a46a4e6bb3",
+  "mlp.dense_h_to_4h/19": "4454ee0a68e7d42f7ec74313d810e75d929da57ec3dc8bfc311230f930462792",
+  "mlp.dense_4h_to_h/19": "085831a449e0bc072ad3f8275ae304037a2c921d8354d7b9c72112ff7c6da2d6",
+  "Q/20": "69173ca684eb9e17599ce78d9e64c434561ec229f7d8121cd1ea30f5f0f873ba",
+  "K/20": "8c0adf9f13e60dc9cbbdfd9c02e5c8d6f4d4a7f7afc5c2778de28f7243351668",
+  "V/20": "91d8627d8bdabb26911fa6fcdcfb303e3a633c5ce05b3b7b56b060b25466ae03",
+  "attention.dense/20": "2e1a8bd0e169ca2f081ac86e56b98c0c6e24b0137b9c21d2baa18689fb299e12",
+  "mlp.dense_h_to_4h/20": "0398f5919aa640f15fe6f58fc9cf8fcae9186b3ca76469787f2cece0f1244e1d",
+  "mlp.dense_4h_to_h/20": "7d81c8e469f21afe3640641158c757a88166a70024ed783b560546248fc97d09",
+  "Q/21": "867e5ffea48073981d7a9698b0e087e99306dd566dd13a1c2ac2e6bec6ee5ae7",
+  "K/21": "81d3593387cafaa0ccb64cf549d2a629b0bd2f3101d684d29556bb7a7c288649",
+  "V/21": "dbbb668cb7e3c674d9a934518a78872704a8205eeeadd96f3ab2116814c51ff6",
+  "attention.dense/21": "1fc90f1210f57be455a9fff4bba5392405666c436999b0037dc18154eb23abb3",
+  "mlp.dense_h_to_4h/21": "4ee48bd7bb6bd98bfadda4edf21ad0315bc825e71c95b03aca0541f03e00941b",
+  "mlp.dense_4h_to_h/21": "5fe4f8a86ed1a105f92fc7d8e1eb77a2cd029c6bad0082d55181b2f95b29db9d",
+  "Q/22": "d181cda3b0aae0194d912882d498996e4a726dd6bd2f2ea9b5a2209cbd1d7381",
+  "K/22": "ec52c9e79ecabb09197e3a2a1053258d3b1a75c97e1073cef652da192a6ca364",
+  "V/22": "de37c57a8c073c413541a47dd8b3178bd992885afd5085849fc50eacebf1348d",
+  "attention.dense/22": "bb42eae1c2ccd3bfeb0c0a7d6ad103a03a3e7441aedf65ced7ee37a08207e578",
+  "mlp.dense_h_to_4h/22": "0acc03236d16db84fa1ae05c7da2d44749f788d453cc9e5729863c8b0883a321",
+  "mlp.dense_4h_to_h/22": "d12a864d1f3027758d92a8a05070082f83de2cadc7375293dcbc4f4097df2e71",
+  "Q/23": "0748312e5ce16a152cf55fc9237533662f07fd6b6a6d2b0832a1467feb4a829f",
+  "K/23": "c6a3c10268f7a9c23c82763e6a24fd60892956901cbc27a371e6b352f998468f",
+  "V/23": "33be411e7580078be38f642b033e931c8c2e401ad2edf56694bf8b4c7e9047aa",
+  "attention.dense/23": "1dbade6b38eca6a50df9f107d6b3d2ab4f6d4f46f7d3e5736b146642d71af2c0",
+  "mlp.dense_h_to_4h/23": "19717247d2e65cf1625e08d9c82bfa868575e7eb720062b4d7620b543d3c0e5c",
+  "mlp.dense_4h_to_h/23": "7eb737ad0fdd8a886a9cf2bd5dd3c031d89f4a95bee241be92a13ac431f07114",
+  "Q/24": "6165bdfde2e01c950ae243f3af59c356e22dd283a215e56554d4a8f1492d4646",
+  "K/24": "9ae3b0e96618b7f23289f4fea3286bb11f6ae65a4ac72d2b1089d465040648f6",
+  "V/24": "868a8bbd79ee7596bda6507162da6989a9d156134529cec8c291aa3efdd089e6",
+  "attention.dense/24": "80cf730fdf3a03f066fd3c81a9bec2f463a1da5ce2c40a4f1a0283c2a97ec115",
+  "mlp.dense_h_to_4h/24": "2a8963479a742e7e4229b9db97abe92dd3a534d287eca5edb5fc5e1f761188e1",
+  "mlp.dense_4h_to_h/24": "b6742f049696ab795caed6c081e4d695ade223966f81786f0e6246f027004a29",
+  "Q/25": "c5cde60c332cc32d9611308b685e79bb0f8e3ba8fe41e84e4f6e916fa78225b6",
+  "K/25": "d9cf6059e591291a485ed14a7c6fa4151026a6da158a718558e7d72644b7763d",
+  "V/25": "22db548718b101b52f8fc2db6ff8c16001294a0ef2fc7b14c86d92182ab5fd5f",
+  "attention.dense/25": "45dba3f6fcce75917e8da891464f1bb8bcd758786658285a9c5f6ce34831a06f",
+  "mlp.dense_h_to_4h/25": "be51301762b41354ce8584e70341004b51cc03ec56b8570f7c6ec46ed61428c9",
+  "mlp.dense_4h_to_h/25": "00c9ed53176e0dd64b0b9d5b4e8635608bc115377f841f50aaa20ad7f2ffebca",
+  "Q/26": "d205201a87170dcfd3197e3b590f467b9d5f4bddd7f7322e02820fda9fc07b70",
+  "K/26": "fae43dbc017ff5fb06fdc279c80d7583c549b1e359e654c50022d5a7dbdd236d",
+  "V/26": "efb2e2e7842599c8250bc55fa44d0dc3f67d79f187e83553f37e4c3b5bc1c803",
+  "attention.dense/26": "b39fbb0be20184fd7b596afea80b87836edeff8da819dac13e03c5acf8b617fe",
+  "mlp.dense_h_to_4h/26": "396ef6d94422f0daab26a60863b9af6c2b06f284f065c8f198e54259615d595c",
+  "mlp.dense_4h_to_h/26": "8efe06b3e48e3a3ce34e61b89d2d4ac553738cc5ddd11f043040fe6b27d63cf0",
+  "Q/27": "a0514ccc6967f96214faca383fc881398c09b48b193dab2bb21713dc38b22777",
+  "K/27": "43533022b769eb96857521a61ba239ce942b0919f13d9acada996b04121ee2a5",
+  "V/27": "b3a3ee3eef8bd00e767697b83c723db2393160e894d86943ef536015e7dc4c8f",
+  "attention.dense/27": "4d27394824fedd3c911c8e0b23e079003cf2ad7c2b767320216ae714ecd5ea02",
+  "mlp.dense_h_to_4h/27": "bb3908b818c353c335181ef860d0d381996b021d9235935c77be3eb0d60c0d75",
+  "mlp.dense_4h_to_h/27": "989e2f64589cb2170d7d6a87605e8d5857e9585885db5b7787d113fa6f95940d",
+  "Q/28": "a972ecf4547efde5b73ca03aee60723a9c64e046d3921232046f3d955c974534",
+  "K/28": "23b4a575182c49d1576b20bb2cbf5bac07b1859c16ffeb5b4158ef5378c48816",
+  "V/28": "ff517b0bb9d689d033a68f78ccee8d462a55b8318299e171644e19db27f3afa9",
+  "attention.dense/28": "f10029a94f3b1b1d8a2decbe479424a6ac60092ffafe4bed0be12dbfe9c4a8c7",
+  "mlp.dense_h_to_4h/28": "e2a1c5ae6abda3a396c05467133889e70acf3c06e34dbc63494f9de1457c3017",
+  "mlp.dense_4h_to_h/28": "8fed955ffff55d24c4f6328c63120c29aa3b0070c477314339342e4d4440b8ab",
+  "Q/29": "22eeb1f88e6f8a7dc6e729e9f1f9a7c419c4f7b495a3a5b4f62884f35b920c3a",
+  "K/29": "b40dcf73afe5ecc2c9bd3431413872708af67da4d256dbf09a307ecd580660fa",
+  "V/29": "c63585337f4780ea3ac4f7c0e7411b11fa83abef373b6ec120f33c63bf0255a0",
+  "attention.dense/29": "20914b70b0c14273e83332a1feb8d9d003bbe98314e61d0b365aff1f18e7b436",
+  "mlp.dense_h_to_4h/29": "1004237a2f1f69da3b7e2a24e2b58eba841897665517bac23b97cd89a1ded2f7",
+  "mlp.dense_4h_to_h/29": "94732f7e5d55e3257ad1e8cec66899433c71da96dec0dbfa234667150eef2489",
+  "Q/30": "78703c49960f221cab210eaa0f60880411395013155ae793761574502eb48fb3",
+  "K/30": "eb21cce3a44a0f55a894b212ea5d2b12a18a3fa542c6bc3431188db87e372cd8",
+  "V/30": "c23255c9d3c05b092fcb8c9e567f3e62a29dce105d247dbd86f1b2c8991ea96a",
+  "attention.dense/30": "52e8e814aa38259c700b07556d984b35cea04ffaa77188c1bef9eb4b4388aea9",
+  "mlp.dense_h_to_4h/30": "dea9481e7539e874742cacac0fcb0dd4fbaf457945031066512b7032764e670c",
+  "mlp.dense_4h_to_h/30": "8de324e0913d6e78a0cc5b3477b2e0dae3f61feede11ebf93c46c0827e2bc649",
+  "Q/31": "5eb0e5eb10a3d95abf6ffb2be051c19407d75141b7d9a1544f2f3cd4bc808e2d",
+  "K/31": "d14857952f8551ff94dc9d003e0b25933881592123f496cccff75f0fa478c1a2",
+  "V/31": "e746736e9dda4d34a780e3c53048330839d2ffdee1d35f7e336e5bf122a7bfc1",
+  "attention.dense/31": "0d7963cb2766401007599db985437473a7f1f689fb9cd8f49b23db5c6a455595",
+  "mlp.dense_h_to_4h/31": "a0b40e56aa9064010d84a82477d9a75bc03bf5328765e7c32c7c0c9702038885",
+  "mlp.dense_4h_to_h/31": "a2c1b1e9ec12ec5456503c90a572457df73dd50b2ac68287f3e039dee7c04bab"
+ },
+ "tensors": {
+  "gpt_neox.embed_in.weight": {
+   "dtype": "float16",
+   "shape": [
+    50304,
+    2560
+   ],
+   "sha256": "dd6a16c60eef1f0eda1e3a5aa13627eb2d158471efe293b6d9d03d26522bc7e3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e08e44301776bbcc4b5c14b45062c7eadc47a3e25ea1e9b669de58d5e4a6634c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c3dcc8498d6a7acdf81160b00dc8aa3160078a75bc66e11b24bcdccbdd6545d2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "5f0ab8d83e64f5769341d9fef3b68ffbc6beecb73c7de0a62271532ded0712cb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "b7a12ff05445352efe2c2606f6d609fbb72899fb7a480d1b4be1c1832112a5f6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "d043da7355891f0e6791be591989bb0e0d5eb9253016cf86ce7ac9d0f4b674bc",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "c00d2323079b18105fab6a5b25b543404307ae0e8c4caaec87d9007da064128f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "e4b95ff25805ff8a5b253c78751e26e5ab35f4c07f351800843368e9a9580d3c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "5575453cf8757a0c046f3b8f671c11e07b2847bc60c7eb664eaafcf67327a4be",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "84a1d957c5a17d9c3935c625b23544d51ba2ddcbdce8a1b8836752e67c02a1bd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "6c5d0ec82f4459c769b2bf54d9e026df5bfcb6d9459db0b9629b998983d4cebb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "a8f117be2f83b8563b661b92e7c847386e936fe7529aacfb8ae5e05c6c5247bd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "0c81c3e905a60ef1c92238f310c23cf3a682ee23e023fa9c7416e221a648c2e8",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9e162ca0af9c659b0462c75119b573312c09771212f14274434ee91fab70bef8",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9ec484f1d60abb6767d632b9c7a767ffb76818816a2659622b7a8978845b0cdd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e11433cab4d7ac28fe9adbd0e684aa19956c3f36ae93652871757f502fae560d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "8f96b8ea57a1b617290861925b91ba815c26bf793d2906a98603e4ef90a11182",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "5db58b75d2d4d42e81c9414f269766383034fc089801051ba82bbabe3d3c7989",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "acd2c6028fa6b99a2c43dd045d5330e284a23c58abf7b74f721f5628bde9307c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "f55590262d5e5ca2499037286528ed9e67e7b7cf490fbcd5ee7a4eb825930b08",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "6623ee6aa3afe988bb4a55ec310af74887465afc06fca79657188bd48627a4f4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "ff26749bd0b749935398c7303f1310afb255440335f2baf8985d7cb204e70bb7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "2d8981bd250062f26474d4ff61eae865218129de321a76775fbeac232e67c4a6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "163ee79395fb77f3c867dbaf12def48fa01619257b0b57ffda1ff8bee9faf34f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4379e888c47389f7d08b92b400965b5c7f40abdbadc946390c921abb10e0ab65",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "cb0ff7de1c91c80a001e00f6fcecab5ceba1cb2dfabb460fc37b58edda1f1000",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "39d7210cbab75a82df4d0d149d1bf99b50dc4acd7d83aa994adea52fdb794d5a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "bb66ca5473b10edd04184cfeb254389802d14415ca8ea501b40ccdd31a1c597f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "6294edd924b27e5b31d4bb9a1fc75060352cb00a868edcc07e5de57fab8151e5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "16ce583be476bc3a38b9de5b1d7544f80a652fa1974cdec420b22a7d1806c127",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "c1f49ccf78f82e59aead0c782b5dd608c3198e3f8e3e71873af44db9433f8d18",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "0002608b06c704b05c4c5cff39b4195b7e7497cef004f912fc5667b125b89ff4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "b5c8c9d3b19b250df3e1e66a7556767addae6a2078edf8f36aa2709fa773c5df",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "ca9d9fea4a76a95941cd3959e89a25d4b5683f5e33e2e8cfd6ea2f7f3b2094c3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "f694e49a3730d559cdb8fbd5b61834a1882d4057dc42722ba178a0bfbd1b283c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "d7da694e94211ac3e325feb831740725dd33e4155235a7abeb4a37246f5306f3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c26897a90a572ca489f01de8c821c90ccfce2f9c883c456a10add2caf7b1b236",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "32cb71c294d0d5577692040b0da1afee50199243251dd704829c382bcb130f6e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d7432ad976b8f7063ffa549b243e63a64cad79952a51a0c3bbf00983821f0ceb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c10726c8d62584b601804ec0d951fc236b33c26b130f534e60c7c6dc980c9264",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4c1d1d03d54fbb12898be8cd303d63dd973f4fdb08f34e67eacb2cdf7ee1d95d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "e71f6985ae7ffac20ed8edfc171226fbcde84e52fa0b4af3ebf80d8790b9495c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "801e42f7faa6ec1764babbf72a5ac6d65e9fc0543dde29b736efe35db84fd673",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "593943887ae2f1247a9a5ea846679621848f8189c05c6e49bf07f56f01283795",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "327dae5739ddcb1cadd52d8eec867d23e828734e8232792841e278af7cad968c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "6baf1b8d85076a7ffdc8c7e4559b8a280084704c9e0571ca84d4e9db165417d3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "87c8fc28b97c789d701b18f7e0d69dd7f8845d4414add1e18313bd0882b72e69",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "2aa48dd5f0d4e5eeb914edc4df19a69b9a5fced93fc2b1c7bc008e7d7a6d7074",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "874deea4bf56f039d9da7d702d2b7b60c72c813107517e9a60f57e9c4ec4bd98",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d438150428d785d804867569e4159cbd4f21f9582d5cb9647756dd858f533942",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "62a9e7dbc8057b8efd9ffa5b4b8c066226d9bbf23db4d25252059c0467a34c9e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "34ac96ebfa04cd0e020689dbbce3c2dc0394af29945bae6480760dcf367f6282",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "083e43e41907581a8dd3c415ec6a229bd5eb35d10dc181321f641274c628e8aa",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "73e402ff9d7b21a638bcf156ea3c7e081a56f7e25eaabcd8bfe443d4ef32049e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "bfdfa2c11a0d58d73b7acdfa3887ce29bd9e0218d04fa985e9ed3ec7741b85dd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "ffd19ce49edeb4f901f5f12cdf8c4194fe01ad32e7fbfecf08e95f32de557445",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "605b171967fb8c783185063d79d8c6508ba2ea698b14003b6f2aea3479bc0728",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "e426ad67b3794adb2fa00132f71f6c82153ebb243bdc1a46ff9dbf2fe26ccc3c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "cde290989fc0ecddfae518aafda273995e51b84aad3945f7ce17ec2a91ee849d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "2b3d0b509b8483aa824ffea2ff8c14c73e816ea74ddfc1aa7f50d483abd0d94d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "80c171ffe2e474bead1c7b1a3a6f53d216ae6146db13231193ced365d8b8cd26",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "80c8f9cac00c60b5c924ec90d0e71b0929fef23500ebf5661f40d5ac6d61e5c8",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "539c593cadc561da7c5d22cf7105eb83b25b9527de5fe52c5808491437a3032c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "0c1e5d47b5f29e92541ff1e6c27c85b1a02d9ebc42b01c3b35f5674c078167b2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "169b1894b085f027a1977863bd76f61406805ebf9f2f4b919a11265e13b83fbd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "a2789297d78f0fb2250b567b356a884cbce59ee6f1842d780763927ccfcee2db",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "46b805fce67f88f4b5edcf6558765f3100a355c677c79b07142f4ea2d6d79871",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "0e166cf6ecb5bca0e0df93679c4784e4e23bf2d5dc1c49e4f0275f0800fe7bf7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "70a3bb0fe2fab234acd3bd5fe97cd795839c239932dfb2c4e700895789022ac7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "e066fd39cabce8f6532e803b5da703d5d5bbdb5bae769b3d10a300a5f46d965e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "8b3c8d17f28c5fbad3d30724da010af2c41299b54767bbd2d2d0f4dbf0b574da",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "d512ff170ee8f8e5abd8e9a57f0c8a4d6558088154e6196977c08679f1b68fc2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "24ff08ac2ffa2755910c59b073cfdda3fb5303eaeefadea4fcf94c7cc0a386c2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "8fc57d0f2a99e55714e7cd31667789df3b7a4be45de3bb0d541a581c2dcc064b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "f4d6419eaf15d959d274981959cc55d1c11a6e48218bf4e4657f0d669425d756",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "27a396fa222527235f62c74a96c4e13fd0e4adfc143067ec5ef72918fbb073a7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d9b007e9374ba0598f6f89c1ae039d5973ca71991ac5c6ce8213505460c0c9cf",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "0fdd128b1b120e120d2b3e04d56053d91df4b6b9454ab8a2529d68e4cdef1139",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "ea2eda15257698e165527eb4d541667a3ae97651787d5692470f6a9df15d9cff",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "71a5f130df3cfd41cdbdec0c36edd14cef1d6102d6d59f30ee3e55ecbb2928ea",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c1d1a216bb194377adba1f7389fae0c45abf62e7936d8e4017fa167ce8c64ac2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "62448c747b4ee39508eb81d5ea1d9f4c64eac2f55ef1103e64a00433990b5bbb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "7aebf1186408a8b04d1efd4a5642296003660e7869295582490330c4fbd9ab01",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "d42869236a76d1eefdcba1d9c173ae69cbf6b974fb1994eddda2d609fbe130f4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.6.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "83b34511fcf5cd7c900a9b8d31331c90beff5a8a89da024d076c30c07f505ba9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4e9e7b2642f213d1aee42f7a3238e36299428789b2690233de6b566d7540969d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "961949c36b4467c4afbeddfe2a08de5405b132954f3c1ac5738b139359363995",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "16cdb40ecbc02f340b5571bec216813de077db9431328c43726f97f864b4085c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "47e4809c205b235287ea7b23d96203a7ac792d0fea96bb155ec8c4a8a9eb6854",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "e782df2df97c30c10b1b51e955dac3a94840d5a07fed1168612dc683c46b44aa",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "5eb4d1e1c1359670cf563406c06816f5f141e8c00f81c9b743784f2d7b67a395",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "d29f057d3dd4f86f53e0ebc351b53ed4874e2278a44f08f27e1c295667b0e929",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "de6d30176a4dca1ec9371340a5e6a31e7b8b8f6435c63890ca08ba78713e8926",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "6404c9eb86c964df408eb51118abf4c8f0ca0ba008919f1295e4968743ada733",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "40f55547359e0b8e08d327b9a5cb3bb77e4a53db7df230523b26f641504af3dd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "d0bafb99c1f392870e2682a899427121e81300472188e95690ec64861e3f3756",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.7.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "241baea650fe7cab8c946b40a13824f66a0353ad78542c64f58cdfc34fda934e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "64ae2a419e238c5aca65c6e44ac867256958031a8d4ea0977de8fc9ad87d74fa",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c6a2bf12c5651b97a9470689f2e8875cb2bd57a1b56bc0fce378d32de4bbc9c7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d09f6e43023ba358a05a9692aa36fb2b232fcafc4701c9822ec5bb8c2fa274f5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3f00a84a69cc4ff0cc188d431696ed7531ef8b0686fa8a53e3f6b7da9bb501f3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "8f0a1bfb3966aa42a5881cf3b8d3f6530cf411cad762d529a06ef825b4e8cba1",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "d388183e640e06f3787a1f5dff1d597badb018daea0752e8accce0c6996f3820",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "f2c6555407403d2f4f140b29a38cff14af1b4c9da0617f99d82c110883a7cc39",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "88b124ace80d1ea2f5d0f595109b66ef28ed711ca3e48345dca1423ce5209590",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "bdfc6e578c17e64e167148250eb8769486e9266ba66945e7c108414e3f0c5fb0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "28bad84645385c39c4b40b2fe4787070e0ea16ddbbd0cd6be9792b2a1e34e619",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "5c8a3dcc1399b2c36e908dc762fb33b8fd5f4d9b9f9b42bc456c9349550780be",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.8.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "329ff685e579420495e381cfdd755da445ea96a78254c78b51c937c90257fc5a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "1a3cf56691e855d1b55ff6ea2ab80601d75355d34bab0ddaaabb33f244ebedb9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "adbab8fc155c6d3d4cf3048c5027f75570c349d46067b22567f95e9a72ab382e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "a8f3d4774e4c09c4ee41e49c353c1f3e02bb59f346b5dfc5fdfe34a98285c07c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c8f792fdade9a82cc12cd99d9f312cd4f573915595167c270c84d1470e19b2b4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "c228f697ea7f3e4909a921b2051dc933657c9fdec6285bab031cb944487525b2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "af6782b1276d11750e2576e80ef4f3e286f6aadf8fcb07ac6385f87db4a795e7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "03ef717f6fb86f4847f71ab926947e2d3bf97ffd52b802770962679f3a4d493d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "34c613cc2a2bcf91f46c4f245168969377eaa235f038b59034bc40bf3b0739f3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "51c09fb6348710f42c43a13f6db72e7594b381ba1ca383da5a7656a72c9da1f1",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "4948161122a9bcac41d999461fb10db1a1cc12ec641c27f5ad53d428a922d56a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "dabe2587dd0f0a6398b74b040ab867c6465dbceee8790365aa46edf84b1cb43f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.9.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "79ec6359a574625f6972d91b4772ee0af8d762ca17f75da9ca804374ce56939c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "fc5c644d703967a0e52c6664494124b371aae7b8595c4594b7b858ff25aa5861",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c043715be4ee662e5b8a862965de5abd9e36c3c95122b90b64f2d42f7daea9f4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "27a4c4d772d9e758500624bd8ff54272cdf9b3acc75e0f7a9fdce0ef8598545d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "37bcdc16344075d2744d432fdf4541749d542125f39ce7925e02596fd5736883",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "8236069758e39058e36c7e976342e472e0285e2952a206c780c62746bae34ed1",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "5877ea070bdc22ea07e01febd56c1b27538a493d615c751f601d24fcad610322",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "1379f08d3189fd17df634a30a8212717271c51c0d55c807f5e32aa1dad748939",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9b46a95c926fd5978c3ac54b46ccaf46816a854b8eca147842684fd3cac051df",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "3fbfa39b6d84577b01b5ff4bd80e2fc27292efc539c6c3cc3f9b9c5b121adee9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "7b61e7ac085100a0e743ee0344604ec06b75cda3587fff2a737f8454af8433bb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "72cc653483bfb52223c4b6dba6f35264ba0b068c20a5a4a0bc338f6192a7bbfd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.10.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "ce7e0373311c2d927a65aad299f559dcc65e15f581e81dfd7dc7929fb35b3c92",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e13377952fbb9cc137e0194153a60fc52b708ca2ba646465dce65dc1e9803ace",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e7c69af832dd33e947a0ef7e793fdf83dc8ddeb9ab903422538f9deb23a28de4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3e0a12fb3d72d9f667e2c7b44434c67ce95f2701f6ceb93159cabf8929d29137",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "6867f2691dd00447e9f1453115fb532599fb92c94b9d8d9992904a42a0fe26c6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "c174bbf80d3b4e2941a34c030127b4336e4174e22e4f83f2decb10f08e540d90",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "f2987cd67393f9ee88a0c21c660c76f9641a7a592342ac0b64e906a4de3b120a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "3a074e689ecd8fd7d95b33dbd06394c92d9a42a667e0e8f372b6162c80a8713a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d9b1ea321c646fea81a30324b1a676dc82476cc8c7f8838c2c8966b946ecd418",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "a784322ccf99e124fabc8c3e70f43ded0e6d232703507ad64a82045e32ebc1f5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "db9eaadec93a5c4aa9f3388d42074a0f72536a5f099d81d044e37e9f3b246ea0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "2f55e91dcb516ce1d3445ff00510091bfcc25bcc759e1f1782340e5a11c10e20",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.11.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3b4e3dace8ca654da6c60b83de23af74203555525c5212c4d496330a83e2e7b5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e44903361ea41cd2cda8a2e20a9f40715a4362c058504ee5c5b75eeb5c5a8020",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "cc72fe03e8f7bb76614a67511ad2aa50c8a13efbbfbd3385481f4ce2c4fbcba3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "b3174996a1172b9f42f7f864b664274e8b6f61c90716d950294a465a8029b1e3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e51f262f919b600fc427279c884ea7948e8992a6da49c29934eb12e7ddd9ecdb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "411a3b98d820bd93f18a29433cc711d14e70af973f10e68be2c26c80e3b3ba1d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "6c115f8f9da24d37b2c84b2402a63db5504c0f04b4633804a92124e71aaf5a93",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "85796b708fa2f7e79dfde2ba3d6045a56a1947a2bf4495d38662425feace7428",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c9f5815c3759c20709f4b210dd10b32ae0f7ae7d54738afaecb3b506c5c5f749",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "524e830051bd6e0e4e1dcb8da3a15f6c787f6f6fbb88683ff1567ba630abc02e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "0be39d004f34137a731acb81fb7fd562c6ea5a0d57fafe5fa584bfb0617dddfe",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "902b60c9d5e8c9244f6074b975c5405900c8d68eaff3140c07beee80bf2c99c9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.12.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9b5b272f77a285125cfea64bc33b2353f62426c0a90a42a7c0dec49220d6a23a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "38225d964c51b7f0b8f8e9b80b8092ff571ea72a69b34d43e0b9428cd52414da",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "5d60d00b722f3e10529965b51bb213c1daca99753c3e89e646b2fb84de842d3d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9f0975367ad087acbc0eb95fd3fe232bf37a32d6f8a3c71f81783c78875f2dd3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3b61ffb722666cd71c6f7b39dffcc9821d506dbde79acd6f3ff62f5fbb85fa60",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "a563e4e7b9237e0fb81e799b731ce1c766dccd842be9a54c6e842d3ca4f3a6cb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "4ccbd7c91a8d0dadf68235e9eac144b4f9e4926e8df63994292b2e98aef62b43",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "c113136047df7b70a367c44d10be199907d7849769aff8d91d594298d08dde5d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "55169533f670ca98af93f9b8156296ea675c7e1d2f9e15f1c0b71bc1d1de2d02",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "4c027103513954dc884302e02509171db85ad36a6f092a980cd9618456f73471",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "e8f891a013c6844d2e5866025b0219cf41dc91a1d62574ecbc05f09045e0d329",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "c751bf4efdaf5aee5efc60b41cd8853b3c071aa65698a28dd2fcd8625ab78ef4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.13.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "1a92ba536a970a819cb413e42980b9ca3082e284af07d541b939c930caf209c0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9ef28171032e088742d4f3638a4dec17e4b68642b3db4ab032ccd7fd67a123be",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c0455bb4f2890e59929402ab9e8e3700e698311fd6793e5068a9385cd2aefcd2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "438cdfe7a8e6b7cf13771f2cc500b6738b8c9d0a9f45406d49e18ca7bb10664d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e28c9196524213d39dbc0dcd051a201b5a89c651b64350fc4678bbd52c301bd5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "7d7da4a24b51a6b1c5d77590f1bf61f911bc863924fb94d8af3ad818d2d8502e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "d01de95cf29721aedee707142b2a7c361d3764a40e431eb37a6315c99ec6e1a9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "c882b02dfba3ee0b597b515e2cb4d0c091a3662f07254de559ebab36ce1a8b55",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9aff74f346480d867f8c5e9dbf4f3cb01a57f199c2cca22822ddce950e29588a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "f95cff8a34c267f89fd3f238dc214f15b2cbd397ab7ea284d32e0d3e1d02ae53",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "5630acf32ee118210e4126a21d88ea67ccfb29473bd2dcc18526f2f4293591c5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "0465b654b388c3784acb2e60db7979b7de02df66212242d72a4bad6c1f5ff52b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.14.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e71b945b7f66c323f9fcffd9e1cb6fbdf3a7aa10b9e07e0b1f6f9104cf9c9c27",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c3349ab90e3d88ff6719cf75ca0a74befd919c2b7bc580b999a73b80e53feec6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "009d4dabdd2ad8050a885fed515def75fc76a1c5a5bfdcffea49a230cb734616",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "cfc550a5467ae9749b77434fe94490f8c07e3a58718f2d34791f3ef600bbfd8d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e50f514eb587e1cbdca9d5dd0d23c0eccc1dfc351b5a2afc4747f367f8ff4bd3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "1aff8a84aa49b1d88d01bb65e0dbbde2576741d64ea32154d06fc3ad5581b00b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "e75854c8fb579f9feba5186fe2cc31536507435fc121455a44e61301382546d3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "dd364027e1238b6baa154658100d172ec4faa2999aaaddbc562022ad58a7dbf5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "f2bbe54b287f8caa5106f57f501e9964893ef314448fe4cb403764f00a5c0213",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "757c09331c2ca5d7a6d52eb5cb49860064ee4b780ff8181f52ede8fda4c33a6e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "dfd3994e96538162a5b8c955bff21435ccc16be45d9bd6049b7250802a6947e5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "976db0e23f32f9a8f56c84dd396dbc5c9fa7a1190d5518262e99574af71e2677",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.15.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "0c61d5faacaa8c6bee2b41b5b6bc7e03383dd4fc6fb808cb3f85ade1e902de21",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "021efef34c8b0ba6e2a8f5a60bb3ed333522d5db8d2d11a981f6b6a6006e7e64",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "2378ae01172fdd9b5670a93c7ec9184094bca14c9801b47b90b068cb044ad6ac",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "cab644906efda37e24ca5b6722ec7bcda877b99285b5a259acc58d80bedda1f1",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d674ffd0835b9a5789bc9c87b4f8159ea56c2dc96de8cc99f6f45e53a64ea68d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "c9797c3198a97e1813dd99f02c08b4c1e148dda2ff9f6ae38b8554b4f3b64956",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "f7884a7d31a2f6760ec45f9825e4755d46b3a6e9cf0718c6fa18f30025515eea",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "be4a8e774c621231439dd20f3a99b60e83754579e8101e3241c237ccafdeee6a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4d5c4384a829e96e9e287a9386336c86fd5362f96749dd4d76aed1ef4debdb4b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "f34fc2a4d3c7d9fc94681540f4c1c290c22105c5a2568e16ad13788c1132eb19",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "fb2f23bc943300cc0aa03182092b80be0ba5e688c19a3bbe16ad8d794684fff2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "b06b4f9c043f7e6a78abc45a527ffd0a64480bd1df84c7df8e4269de86f67c3d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.16.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c0e64155e5f8bc2f693320e5ef28c4779512b8e48673ace2feef1ad53383ac16",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4c3df7531ecbf023a615cbbf03435148e78a4b76bed735bdbe6abd093a41ae67",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "48731f0ad56ef85e4c4377e77dd40d65d85d7900c8bae762161e6f6796842a06",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e749334e2b4202a74e27b08cf77badd415795615c146df18dfeb7e2e058673a4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "8cc8bc00bf51de2b0b1f84ff82b4d9b6c5f306a22afbf241d1ec83131443a784",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "f3f7c7e89639bf0b45f01960b1fc582ab7df3ee7813f6f11b20acc35aa6b5bad",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "06895540571fa36dd95a0940b999084a510f0c6dbe71ae7ec7d4a8fe4be08f2c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "9fd5deb996d8fbfda133a477623477fdd88ab12e2fabadb72d66a6e83ea7b8cc",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "2c4fd6b701877bd8d6ea375efd13ae5ffbe64bd1135daa8cfbafe02bd8741409",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "2d113e2954dfd26fd9ee5d96d285442f47770ce46a64f32de0f6bef5a8be1257",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "ebe83e907ee0d06205af2de2b654d5359484d3ee1e45d48f588e1def0515f01f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "e9bd17109380f5fbc874b66320fe7ff211b040804b3e3b17d070ef43461483ae",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.17.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3c4b7ad471a9101a8a4bd07be3e6af082405efd534f5b53d052954a910e8b0df",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9fa3e96960ac67cec59ba5933bc0d43a0c259fc784f34ae73752be831129158c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d85d17289201af88a15f85adbead27856546399de57c670d96c17183db9e014a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "93144c8231e9f9ca537a703d46196d4ece272d65999a75958e5fd4b70c13e873",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "fe6e8c9cc87eb5c0dceec3a950b28365f43a103df3171a242a999cbda50b6f21",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "95034f0dee7f5c7e93610ee551050fe586a54e00cc13810aa0328f9b8529bc8b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "853bbdabda7c08d64f25ddd7b9bf3b5e06284cb2c71e20b3ec1c5f2db2d5219a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "d45ed1ef72d6fce1679eadaac1821ed9b20637bb0a93044916f3e72a402329af",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "325d7f2d58ad50b18550e73776e545c28659eea268cbb162d5fe0aad330a1b17",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "088299eb870786b0b2974dc1ebb20463abb362864053de9bc8664aa366c1cdc6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "f4312311dc8430756d6a6815ecf772620eff1ee3ef39bc1f93faa23acf529543",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "d5daf0ac42256a98093784fbe076d160474bdb319cc48c447bca8597307890cf",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.18.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "ae9a5b6dbe333629e11bf9387590609eed007a7520c763d24f36414fbfdfca17",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "800fa2f3d09a5ccfbc773b2848c7006d8f95db401c38c32fa662fd880f4209bc",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "97fefbcd674bcc9f87f2877dcdd2714f26feb7d19cdc8710eed2e5eb24ae1dde",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "97ba3a81ad247087bca1f3992bd91871f064b52fa760a9212d5f79e045175652",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3675c03a44b93e3fbb638eb8aa29d05309f8b88dcd8801cea51f04e212f58819",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "84f1a03556a0524b539a3f4ff098e632190d7aa4fe60bb25785af6df2cd277f1",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "6071c20eedee91484b298344fdd7050a03ee798abf7e78092fe87f646cba5469",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "f4e158d241852ecb5d7ddabbcc08760a14c588bd23641d27da1525007e038ca6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e779e7ecbed3f2c4812cfcd2dd30397b852db98421d53b7dbbffa25d28b6977c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "666f259b2b445c817757574923343553432118becc66fcb3effbbeb8636002dd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "0a3f29a3ad68a5ce9d09f9e2de2455e114da0ceb95cc451fdab37862061a7122",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "4d553fae8c77f104dabbed053f870d6f5e487568b37a124f7116eb8d7cef371f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.19.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9385cf91e1ceaa0655cba793d0fba0ee0c6ceceda9166c2e6d5a5d318c3ee228",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "1871fcc5096660374b284a7c942896af7a1bfa5c4ca304837b22279971717a45",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "5c7755230b5650aa195a320063630bddc659cfbae0a819b6fff5bc5ec80c8e37",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "8cb3d6d67e44368476c2face05ce3cb9cc4661a22ee8be5f186e583875a7e532",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "5855fc6d7d4fdba6bb94fc0198f8f19224c5a8932bb96e2dcfdc1ee33b64bc07",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "8a2283d6e85597c51aad8becfe2b456bf88082b474569932c45e21bcf6e208f0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "e02de8df0b35c3051b4cf7568a6ec0149970179e2e548f2205977a864cb260e2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "e90d3cea18216eb0b178fe4254f76f9f2762691cb8690157c0c738cdea360980",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "db975f4e0a6bd566a3b363275f88c7b219b30223bfc664cba52fdfbe9eec2993",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "24ffd0302da6b8471e620390f03ba9f7b54b22bae59ed56244876260725271b6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "8550baddca16a1b8865b2c3751f5527c4c720ef1f49d894ae8b5c39bc2d3571a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "0da4116c9654243f56a1e368217e1b52d33f43301c0a0a43f441cc0fbf300b1c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.20.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "ad80c0ee719fbfd138110d26d596e79928cd6aa9bec00889a831cfcbec7ba88e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "549426b38b671d2cdd4b8fa75ed5993f021b175f590769b7b39d24e9044bd718",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "11a71051d529208cf1f6cb7115a030c313800a9e3699893d0ed12d76dce8dd59",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "6f2706a19ebec71132cd344ae6f69435457103bfe1bd9646c276830dcacb1e7f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "102776f7f97b15f7aaaf0afca13ba86b373097d638969e86f85fe46a1536c86d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "82588833c515ae73f18b1900aa5d8e1f4439576ce066a8373c8afb32a9dfee27",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "c5614d95afcb4bc0e9dd52412bd7d6ef7e6fa090ab7bdbfc8cc2ac0a722b259b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "bf3c7278e8d960932a3edd2c89b396bea400d777450cb704b78ba747ec02f69b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "7d257fc486a839248ef36e65f34f401f593c4a74aab2abfaef9e3471063cf5d7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "1537c21996366fc536a14729f5b9663c4dc8cda27fe4cea3dc5ef8b333e93bdf",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "1a954ebf3aecf97fc7bd531105e6d77b834a1bcfe7b5445f4dd9b19c8d93b6c2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "9366a098261cece272bf004d1e16211bc0816253bd076ee25ffeeeaba715b55f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.21.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "a9c2ef2b7d27705971031438bd37bce471b59f35c4221579f9c20b8e6ff66dde",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "ca73cc2a7b53f063bdc7b3016f1aafe3614be2a70d08329475ba8de9cb2c6088",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "0c322453bb126f13e1c8afc68bc2f97d23afcead437eeb94275014254bcce146",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "b24517ebf9ae6d3835e04f328bb576d0293ef94f2fc26bfac49e6306db9935a4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "ff4cb900682d749faa0e4d1f34315ed14f75d7dce15eaeda39047827888e14fd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "4f44fb488761ec8ba85d5500130a43f30148d242696b096f53317dbda4404440",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "1459aba72c3607470cf20b9763fac444a5b3af00fd228e935051e1c23cebd215",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "655b42879d68cf36a580be5c4a355b8c9ac8fe61d5991bc0c940c7b7a2641f22",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "45493416b20e05ccf5eb1883cf8755134036e39c2e9d2d73a660fd2b3de411df",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "754975581d98003a996c927655ea3c5c928f3b1f7d04f26b43b2253418eee5ad",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "d9f2f8b2d0b85578cd43584d1a0dbc5cf577bc69db06d9d732ecd4226cd8e7d4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "40476605c12e10d8357b8345304dacf25d8a288179ab990cc3b1b36beff84cad",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.22.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "339979c7e82bde73dace49de0a5d3e859ba6cb74b00026ea908f720ca506425a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "18a82bb7ee280dbb1e740c8b43119f4d10099958d7fed25d2090a7c879f5fdc9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "2f1e0690a1d4901b2bbac0c2cece8a39b44d812d4f8b5303890d0605b707bdd3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "dc405e3f0f9b7fe37b743ece462eb07166f909001f5023f44e7d8dae2bfd217d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "49abab0af5b202b36676d32f5b0268fcb871ee4d9798982dd759e47f1caabd1c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "ac6e5b4ce5ee64148e0d30a9213403e015612baab8ca833c94d2928c5c1a4b51",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "dd9a61432fd6ec32d3a359ea89ce84b10dd0bc93ae57c2315142747ae682c8ce",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "54265209c1b3f7964b8c1115e430c17446ec24ea309cbda233384875e0046124",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "60c054b03b16aa324561c92cbdfec90ed8be4a1418e8a280631559eed4fb5dfd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "c9472592b733b653c555c37a8358e153a2f842a02242963259dc64c02d8ef34b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "01179be820a86cf9df232d47f2cf7ba1cf5ab50d6848a27a781655488df91544",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "96c4a50136374ecfaf73213c45bb8208b69bc3c7d813a2ce9fe7899b1473aa17",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.23.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "6cec4da4009982bbd73114cd78319384445cd7cdf28a9cf2c36202862ff480f9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "fef25a1795b506986819cd80546279c70da090e024f9a06b17b5e2ab6a7d854a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4e503c22e280be1df8886ba2f1db14d45fdf44479f5cbe13e23e1092142520aa",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "2a9b8512f0046c617c879f8f850e6c4aa3512fa7dd313589406002ba40b48692",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4fb48e9d5cb8928d9dd09696b9e4b5e9fc39843c2aeaac4be8135d8f21673d48",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "41d62b463a4e12322d99b30782b836cc90408e9aff0e66a62dcf4b10dd6c4643",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "954c8e6a8f188937acc7c2aa0807e106a88d68ccb6c7eb95fa8e4acd4fac3a09",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "02c50a10264bed3e6b45e84a6c8c552c7e02f176355ecccfc2b01767053ee611",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "f6cdf3c007ba377ab8dbcaddb0f55b2a7eb986422cd57b154a3f9203bd101905",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "b399047df105d0e5905bc0d4b6fc8898f583d5efecf72898e96a461bf088018a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "86343e4e0ba9fe752d25b3a2bb7ef7bd92011dde9f29a86d29f4e30bd0a16b7f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "f734bc87f50e979070ac7d0003b4b1aefcbcc6cbcc259d04bedf2f60d5135d4a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.24.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3eef27eacb9f116008a69425e695de76773f10dfcb76763b48b4e35458716626",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d54097bcabdb198d58b6b7865c0639c7a39f402ff6dc2e24459c6b82c4de5da4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "6618d366c4548b0950ec4a3cac722dd2d473fa6d231f603521621a6d7a225e0d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "2e3ed1ff2b6c529a1237aa2ed697208aaffddcc25a43172c090f5f0a12dbf007",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "9c0f75e967d62697636d7898d673ffde8b8e09ae6b605d383e25f587f78737c5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "e0b52bff1f8e1e8a84b4cd1626d2b4e44be54b29ac077db2633b7a83c4963b12",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "9e741fed53142e3fad65e869423301d747988934587be0bf255fa0aaf4eb67ad",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "d2cd09d7432c0bf42dab8cd0dd15f26b62701bb0408c2ae70bd9d8bee9ac16f6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "3193c857b184982d036f0756df3b18eaf5d7366d90a68d16fb47ea943be32335",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "e96f1a5bf627129857c7a49cad743529d8686b583ee8fb559e90450527b30836",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "8fb56547e40b9b1dbee4c14fddae6bfcbca995effd2d9c24c0d76d12e42bb0f3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "3481f9ba2388195222bd05dc55b54806797309d0d9f3e0574fc021a5e1d05911",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.25.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "919e9eced3124f140e37ba20524584c603a6bedb484ab78186c75de7b17d54e6",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "66a4efed2f6c4d439af75e48ecc07336980b2d1e55afdc4bcbb7ec8cbb048bf5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "e62d60d5bc11996eeb830a03c04e1c505bc1010ea85dbf97f0af352338e5e4c2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c02dddebd6ff92ecfcf78d654dc6cc4d184d122c9106535d34bb0f6fc22ce55d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "bc83fb811a6cfdb79f012fd158a9801a0df3acb733d33fb50056856aa9e2e0d7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "1913365fcadbfd17fb383aa1411b0829a912eac924fc169626e7dd5db3655a11",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "13a2e522f61630d1a6816c23dfcadeed25ae93fdc0008145de0b0dc434b6261f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "1ba2e2b12e5713889919f486685fd2cb8f7668456f639851010b03a48c6465b4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "71418c830c359d38e8e8adfb98f729acf40ff849a065e4afe1113889cce3651b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "188f46f8aa618adc59734dbc86748e1b5406b562e1df01791aca4fe472926c0b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "b1f7ab3139befdd521bfd4d15929fcece21cd978e143b70dcb3f3189ebf9ab3f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "27a9ad1502c08f0d4d88f1eb4761ac636a2822bb5740be6ae16a6f2e7e71ce1d",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.26.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "34d240ef15c3c688aa0a1f05bf5e97ac77dc390224fc71c5ec388a24153c1ea5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "7a9fdff4a2b3133ca04812d733a05fc2d6539caf56ad6faebf31f8bb7d376dc9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "f0294ded90da6b6c36af5c99792d345abc8250bddc648e5aae494163a2b679a0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "b99a7efd2c359919fb768fc1be92771306c319599ea159cf6ba24683d0e58ae4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "0a121dd6c08ce47e56cecd60ee2b43c5e4e637946f76ad2818046fa6b36c3d34",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "30ce6ccf0db1b711cc50fcd326a2144df76d2e8d84c5af76edfd291c2619b49a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "d7b720104f404cba82b95966f0a0b4db4c3b1fa1646112f4bde7afea9050331f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "70abe4f7652bff201bc3fe262c3069e8749f64fdf326d07d779d68c94d25df4b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "dabcb20abc1ba941c751e1002744a77c1bd751fe0231b4c1304cd70a08712ae0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "52c876857ec1df5f175be0e426844f4366ab0e859ff1de7f815a320e6a45e9e3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "7100bc7421d9fd6c7726f543f332b1fba542efb8f0f71dfbac1b683b75ad2774",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "ccd2d42375098d0cc6bd57c6e3e052a8cdd1d149e575de2cf8c205c0392e776b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.27.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "d7d429fc8a338601c74e8311322ac847d9a47b4335618e47533da258f1018ca0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "8e05548412e000e71743b5806b30d1b0af4e75bdf6b9de8beb62c5fc4f668ea9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "75523628aaf923e79d36d1c7701e3ee930d6aeb5bf96d0287dabb6e19a1ac5df",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "f664cef9f4e17e69f45f235e8349e423231c393f8342e07f9f230bcd978f1589",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "427a0558d472cd21f78a616fc00a7341e7ed4234b641a37b232e4f8e1dbe254c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "8607ab2cc8d9450011278cea86289138a559f18b48425149630892572ca2ed74",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "b0e89d2f60a40ee7e381b3c9216dc3372d101a8052d27c9ed00bbf9baabe5a29",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "8873219556f417c8d61dfc9844143e50e276f41e5aa9c0f0ad4f65376a4926d8",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "dd4784df1b206d1537884933d3978263f6689b84d4599e88a0df4a744f9a0cc2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "30dbae66d06316fc295316a75f3a6156ba9016782dd6d8a7e29ecbf841814bdb",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "335105b51db916d80145a4f03e2ea9137fa0167d1bad185007e78de2ee3d6ec8",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "2321aabd1435ad4b0c0a4c84e81897c4b4fd29bea1f6021b40e1929229d10028",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.28.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "24d9e6b1886b2ea2bcfb92c8cc148a0a93bcd42b368a5a657e48af775ee67724",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "4e87ec6928f0dc4b8fc382fef30f4241d146ffbd9f54743a6d5dc2136f116099",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "935d2b3f1f91e97b8ede25831bdc2a5a276d4f61f76b64d6fa43d95132d93b75",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "0eba22904467625cd7cd7a43899f052ada35763e0974c2980916d2fdaf5581ed",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "14657349c200b05b7d8a4f85d7ef7a033f95dfc9180bd92e60d1045794e39199",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "d373589327433e11bad657af091637f04e20003971922528d85c2f7df336c457",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "85ae885b624e3518c1465119d152308adc92b586fa9437eb1e9d0361624e865e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "2822a0072e717334a3e12fdf819da847b688deda054165852fb3f5037a58f7d9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "b7e25f96d519f9cff9163765a9f434eb2395ae1eaa70c03e2c06400d527a8e42",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "b58def5896a2fea430bb59b5ae46ae8dbd51067a4020a71b8c537447a78f084e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "c1cd2adfa99d0b7f19ac507e8a7320426817a6e6d2673ed00fa18da35c775f05",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "f3fb6e2ca1a6e2710f3b563efbd644242757a3b6245316072349cfca386317d9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.29.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "394b7863bdacf42713572af044fe0a9a010c1a5122cd2c02ab2a682b834286a7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "92b46278cef17f7bc6ade5ed77f52516575151b8cb701774e56434c1cd9330b5",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "5568643aec122aa9b4f2d4521b544245e8e00d832697d452976d4a3bab8698e2",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c07233801e6ea1b7cd43e97326b8c869a42911f83af48169e660151b4320e0ad",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "71c21eb3bd9e6b986221c428404306c62999b3df1ff7b81b3fa3dcba053b8b07",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "3676889d74363359cb823c016a077d51e4593f18704e774dc8f2d6a3a7c7da76",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "ced15572fe6b7d17acdd21b89901dfd86ac267a1e3160be02651ce81a6b3e880",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "8c0df24c93a03271fad024ca586a01f470a2268aa6b8a7256636242741cee92e",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "80f23513af0221b0635037f233799b2c186759be1eba513e21f4a4653fbb757b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "96e49ea08e18ab0401c751db0734fabf2ff2fe9c31f589e69bdf478cbaa09f66",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "97c1db7ed5f0b932225d43de48b393e426eb3c5df2a02a3ae8fbe7e7112955cd",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "625bf855236442762fbc53197f75412053a7fadc73c89da7fda6818e02c03d77",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.30.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "c040872f38c0ef80eaf9d2e0aee6bb4953efb09fb2002754234851f630d69b69",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.input_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "201a415c590c0c64bad9dc067edb0752711b667b60f69c01d7d70107d8bf7ff7",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.input_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "ff2862908376ad732aa8b95520383de45fb82e06b4305c0fa701586c184ed8a9",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.post_attention_layernorm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "7fa77bb61162a28dc5db961e0f09c59494d53b78c788993a80a029721c657a86",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.post_attention_layernorm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "af23eaa9add0a9616b50214facedc1c72977339785c7ea45893596e6f30a420a",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.attention.bias": {
+   "dtype": "uint8",
+   "shape": [
+    1,
+    1,
+    2048,
+    2048
+   ],
+   "sha256": "83dd5f1a5a07912d2e7dbb73b75edeb2ce4c1f1d6ec48144a887bd4a4f72325b",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.attention.masked_bias": {
+   "dtype": "float16",
+   "shape": [],
+   "sha256": "67587acca92f43dc61b4c60e1fe7fb9e4b5820bf2d236de1af052de57219f27f",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.attention.rotary_emb.inv_freq": {
+   "dtype": "float16",
+   "shape": [
+    10
+   ],
+   "sha256": "7375201700efe91877e4a981dc0659bdba4922484825c3f150a355bcd8675bc4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.attention.query_key_value.weight": {
+   "dtype": "float16",
+   "shape": [
+    7680,
+    2560
+   ],
+   "sha256": "1eea7ea732d4800591134995f481ae2f1622722bbba2914cecf246871db7a37c",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.attention.query_key_value.bias": {
+   "dtype": "float16",
+   "shape": [
+    7680
+   ],
+   "sha256": "572b3963dbe604f4df47ad658a951925df3abaa579497c132a2a3a786b6eca35",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.attention.dense.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    2560
+   ],
+   "sha256": "3d98d15e824b6fb416be78f5d9c3ed3dcc766bda486a5d22ec3e39d6c19062a8",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.attention.dense.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "44579376fc3917b9f0d9819ec024db0a14bc6606ade1c92969535e006e7dfee4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.mlp.dense_h_to_4h.weight": {
+   "dtype": "float16",
+   "shape": [
+    10240,
+    2560
+   ],
+   "sha256": "2262a3b97339ab8e1c71eb03b37ea0c239bf57734cff0be24042381a0e1b8ce3",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.mlp.dense_h_to_4h.bias": {
+   "dtype": "float16",
+   "shape": [
+    10240
+   ],
+   "sha256": "aa665fb2ddd8528be4b856afbf83f7ca5e5da28ecdfd6b8114917fe3ef5297a0",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.mlp.dense_4h_to_h.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560,
+    10240
+   ],
+   "sha256": "0865145621d218f16cec8c1b3d2d41c3cc35c1a2cd633ca2e5fe0747624ed259",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.layers.31.mlp.dense_4h_to_h.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "44579376fc3917b9f0d9819ec024db0a14bc6606ade1c92969535e006e7dfee4",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.final_layer_norm.weight": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "028a815b610d12bc2b21892f85a7df037e6800636de991461fcb692eff688868",
+   "shard": "pytorch_model.bin"
+  },
+  "gpt_neox.final_layer_norm.bias": {
+   "dtype": "float16",
+   "shape": [
+    2560
+   ],
+   "sha256": "88436d79e16d82c1dfa97df4f5ebb42f7cc7657951abeeb846e58384b44fd5c2",
+   "shard": "pytorch_model.bin"
+  },
+  "embed_out.weight": {
+   "dtype": "float16",
+   "shape": [
+    50304,
+    2560
+   ],
+   "sha256": "892e446ad8ed5c583a7ff9136a9b321bdacbe4fcfb2e275a29305d4d247b2ba7",
+   "shard": "pytorch_model.bin"
+  }
+ }
+}
