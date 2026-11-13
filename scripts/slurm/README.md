@@ -301,7 +301,7 @@ Every read here follows A9.10.2. `extension_run.py` and `olmo_early.py` pick the
    ```bash
    sbatch repo/scripts/slurm/format_check_28b.sbatch
    ```
-   Copy back `format_check_2.8b.json` and `rmt-format28-<jobid>.out`, check the verdict, commit, push and pull. On `VERDICT STOP`, the 2.8B tasks 0–5 refuse; tasks 6 and 7 (`.bin`) do not need it.
+   Copy back `format_check_2.8b.json` and `rmt-format28-<jobid>.out`, check the verdict, commit, push and pull. This runs in Stage A of 7.2; on `VERDICT STOP`, see Stage B there.
 
 ### 7.1 Sizes
 
@@ -323,28 +323,60 @@ Memory: the largest matrix, 12B mlp (5120 × 20480 float64, 0.84 GB), needs abou
 
 ### 7.2 Commands
 
+All jobs share one stream folder (`env.sh` sets `RMT_STREAM_DIR` unconditionally, so per-job folders are not possible) and therefore one budget, `RMT_STREAM_BUDGET_GB=170`. The throttles keep the combined peak under it: about 143 GB for the counted array while six 12B tasks run, 11.1 GB for the format check, and at most about 10–11 GB each for OLMo (`%2`) and 2.8B (`%2`). A download that would exceed the budget raises `DiskSpaceError` before anything is fetched. That task then fails and writes nothing; resubmit just its index.
+
+**Stage A (now): the 2.8B format check, the 36 counted tasks and the 31 OLMo tasks.** 7.0 steps 1 and 2 are done (`d95eab7`, `b66d8e3`).
+
 ```bash
 source /projects/aiskunks/raut.om/rmt-stability/env.sh
 cd "$RMT_ROOT" && mkdir -p logs outputs
-git -C repo pull --ff-only && git -C repo status --short   # must print nothing
-ls outputs/step0_sketch_{1b,1.4b,6.9b,12b}.npz             # the restart references must be there
+git -C repo pull --ff-only && git -C repo log --oneline -1   # c3a7878 or later
+git -C repo status --short                                    # must print nothing
+ls outputs/step0_sketch_{1b,1.4b,6.9b,12b}.npz               # restart references: all four must exist
 export RMT_STREAM_BUDGET_GB=170
-df -h "$RMT_STREAM_DIR"
-
-# counted models: 36 tasks, 6 at a time, 12B first
-sbatch repo/scripts/slurm/extension.sbatch
-
-# 2.8B exploratory replication (after 7.0 step 3 is committed): step0 first, the rest after it
-J0=$(sbatch --parsable --export=ALL,TASKSET=explore28 --array=0 repo/scripts/slurm/extension.sbatch)
-sbatch --dependency=afterok:$J0 --export=ALL,TASKSET=explore28 --array=1-7%4 repo/scripts/slurm/extension.sbatch
-
-# early OLMo (after 7.0 step 2 is committed): 31 tasks, 8 at a time
-sbatch repo/scripts/slurm/olmo_early.sbatch
-
-squeue -u "$USER" -o "%.18i %.12j %.8T %.10M %R"
+JF=$(sbatch --parsable repo/scripts/slurm/format_check_28b.sbatch)
+JC=$(sbatch --parsable repo/scripts/slurm/extension.sbatch)          # 36 tasks, %6, 12B = tasks 0-8 first
+JO=$(sbatch --parsable --array=0-30%2 repo/scripts/slurm/olmo_early.sbatch)
+echo "format $JF  counted $JC  olmo $JO"
 ```
 
-Each task logs one line per matrix (bulk KS, best-case KS and σ/σ̂, `EDGE` if on the grid boundary, IPR, r, kurtosis; `cos0` at step512, step1000, step36000, step72000 and step143000) and ends with pass counts per type, the restart check where it applies, and the `wrote …` line. A task that stops partway resumes from `outputs/ext_<model>_<rev>.partial.json` when resubmitted with the same index, e.g. `sbatch --array=3 repo/scripts/slurm/extension.sbatch`. A task that refuses (invalid checkpoint, hash mismatch, missing prerequisite) writes nothing; send its log.
+**Stage B (after `format_check_2.8b.json` shows PASS and is committed): the 2.8B exploratory tasks.**
+
+```bash
+source /projects/aiskunks/raut.om/rmt-stability/env.sh && cd "$RMT_ROOT"
+git -C repo pull --ff-only && git -C repo status --short
+export RMT_STREAM_BUDGET_GB=170
+J0=$(sbatch --parsable --export=ALL,TASKSET=explore28 --array=0 repo/scripts/slurm/extension.sbatch)
+sbatch --dependency=afterok:$J0 --export=ALL,TASKSET=explore28 --array=1-7%2 repo/scripts/slurm/extension.sbatch
+```
+
+Pulling while Stage A runs is safe: the pull only adds a result file, and tasks that start later record the newer `code_commit`.
+
+On `VERDICT STOP`, do not run Stage B as written. Task 0 (step0) and tasks 1–5 read the F16 shards and refuse. Tasks 6–7 (step36000 and step72000, from the `.bin`) would still run, but they need task 0's step-0 sketch for the cosines with step0. Send the log first.
+
+**Monitoring.**
+
+```bash
+squeue -u "$USER" -o "%.18i %.14j %.8T %.10M %.6C %R"
+sacct -j "$JC" --format=JobID%20,State,Elapsed,MaxRSS,ExitCode | less
+tail -f logs/rmt-ext-${JC}_0.out                                   # 12B step0
+grep -l "^wrote" logs/rmt-ext-${JC}_*.out | wc -l                  # finished counted tasks (of 36)
+grep -lE "Traceback|Error|refus|invalid" logs/rmt-ext-*.out logs/rmt-olmo-early-*.out logs/rmt-format28-*.out
+ls outputs/ext_*_*.json | grep -v _full | wc -l; ls outputs/olmo_early_*.json | grep -v _full | wc -l
+du -sh "$RMT_STREAM_DIR"                                           # should stay under 170 GB
+```
+
+Expected times:
+- format check: about 3 h;
+- each 12B task: about 6 h; each 6.9B task: about 2.7 h; the counted array as a whole: roughly 14–20 h;
+- each OLMo task: about 15 min;
+- each 2.8B task: about 40 min.
+
+These are scaled from the A9.4 job, so allow up to about 2×.
+
+Each task logs one line per matrix: bulk KS, best-case KS and σ/σ̂ (`EDGE` if on the grid boundary), IPR, r and kurtosis, plus `cos0` at step512, step1000, step36000, step72000 and step143000. The log ends with pass counts per type, the median cosine with step0 where it is recorded, and the `wrote …` line.
+
+A task that stops partway resumes from `outputs/ext_<model>_<rev>.partial.json` when resubmitted with the same index, e.g. `sbatch --array=3 repo/scripts/slurm/extension.sbatch`. A task that refuses (invalid checkpoint, hash mismatch, missing prerequisite, `DiskSpaceError`) writes nothing; send its log.
 
 ### 7.3 Copy back, then H6/H7
 
