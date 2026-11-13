@@ -31,6 +31,7 @@ results/extension/step0_check_*_full.json
 !results/extension/integrity_step0_*.json
 !results/extension/provenance_*.json
 !results/extension/lfs_hash_audit_olmo.json
+!results/extension/restart_rule_stage1_check.json
 !results/extension/format_check_2.8b.json
 !results/extension/ext_*.json
 !results/extension/olmo_early_*.json

@@ -901,3 +901,65 @@ This amendment is written after the A9.3 step-0 checks and before any step1000, 
 ### A9.10.4 Context for the 6.9B and 12B step-0 results
 
 The Pythia README (section "Erata") states: "the 6.9B and 12B models accidentially used a different initializaiton due to not having the initialization value specified in the config file." This is recorded as context for their A9.3 results. It changes no rule.
+
+### A9.11 Restart rule revised, November 13, 2026
+
+This amendment revises the A9.7 (v) restart definition, as clarified in A9.9. It is written before any regime statistic, gate result or restart cosine of the five new models has been computed at step1000, step72000 or step143000, and before any of their weights at step1000 or later has been read, apart from the A9.10.2 provenance test on 12B step143000 described below. It changes no statistic, threshold, gate, count or hypothesis.
+
+**What had been read when this was written.**
+- Everything listed in A9.10.
+- The A9.10.2 provenance test for Pythia-12B step143000 (`results/extension/provenance_12b_step143000.json`, verdict VALID).
+  - It read the three step143000 `.bin` shards and the shards of 12B step49000, step51000, step57000, step59000 and step142000.
+  - It computed only sketch cosines between those checkpoints. It computed no cosine with step0, and no regime, gate or H6/H7 statistic.
+- The A9.3 step-0 results of all five models, committed in `results/extension/step0_check_*.json` and `integrity_step0_*.json`.
+  - 1B, 1.4B, 6.9B and 12B pass.
+  - 2.8B fails: all 192 matrices have KS ≥ 0.02.
+- Hugging Face metadata for `allenai/OLMo-1B-0724-hf`, recorded in `results/extension/lfs_hash_audit_olmo.json`: the LFS SHA-256 of every weight file at every branch. No weight bytes were fetched.
+- A check of the restart rule on the Stage 1 models, `results/extension/restart_rule_stage1_check.json` (`scripts/restart_rule_stage1_check.py`).
+  - Models: Pythia-70M, 160M and 410M, seed 0.
+  - Data: the locally cached F32 safetensors read in Stage 1, at step0, step1000, step8000, step36000, step72000 and step143000. No earlier checkpoints were cached.
+  - Computed: each A9.9 restart-set matrix's sketch cosine with its own step0, on the A9.9 positions, and the median over the set. No weights of Pythia-1B to 12B were read, and no regime, gate or H7 statistic was computed.
+
+### A9.11.1 The A9.7 (v) rule flags normal warmup as a restart
+
+Median sketch cosine with own step0, over the A9.9 restart set (range in brackets):
+
+| Model | step1000 | step8000 | step36000 | step72000 | step143000 |
+|---|---|---|---|---|---|
+| 70M | **0.939** [0.74, 0.98] | 0.334 | 0.167 | 0.130 | 0.116 |
+| 160M | **0.970** [0.83, 0.99] | 0.426 | 0.176 | 0.132 | 0.116 |
+| 410M | **0.987** [0.93, 1.00] | 0.633 | 0.259 | 0.185 | 0.160 |
+
+- At step1000, all three medians exceed 0.9. The A9.7 (v) rule would therefore record a restart in each model.
+- None of these runs restarted. The cosine falls steadily from step0 through step143000 in all three.
+- At step1000 the runs are still in their learning-rate warmup. The weights are still close to their initialization, and the closeness grows with model size.
+- The five new models are larger, so the first wording would almost certainly flag every one of them at step1000. Each would then count as not meeting H7, and H7 would fail by rule rather than by the data.
+- This is the same problem as with the first wording of A9.10.2.
+- At step72000 and step143000, the medians (0.12 to 0.19) are far below 0.9, so the first wording would not misfire for H6.
+
+### A9.11.2 Revised restart definition
+
+The rule is revised for this reason, before any step1000 or later weights of the new models are read. It replaces the restart definition of A9.7 (v) and A9.9; everything else in A9.7 (v) and A9.9 stands, including the matrix set, the sketch positions and the consequences.
+
+**Definition.** A checkpoint is a restart if both hold:
+- (i) its median sketch cosine with step0 exceeds 0.9;
+- (ii) that median exceeds the median cosine with step0 of the previous analysed checkpoint of the same model by more than 0.05. The previous checkpoint is step512 for step1000, step36000 for step72000, and step72000 for step143000.
+
+That is, the weights jump back toward their initialization.
+
+**What the revision adds.**
+- The cosine with step0 is also computed at step512 and step36000, on the same sketch, as a reference for (ii).
+- These two checkpoints are already among the nine A9.1 checkpoints, so nothing new is downloaded.
+
+**Checks against known cases.**
+- **The A6.1 restarts.** PolyPythia 410M seeds 3 and 4 went from about 0.19 before the restart to 0.975 and 0.996 after it. Both conditions hold, so both still count as restarts.
+- **The Stage 1 runs.** The cosine falls from each checkpoint to the next, so condition (ii) never holds and none counts as a restart.
+  - The step512 → step1000 comparison could not be checked on the Stage 1 models, because step512 is not cached locally.
+
+**Limitation.** A restart from step0 within the first few hundred steps would leave the cosine almost unchanged. Neither wording of the rule can tell such a restart from slow early training.
+
+### A9.11.3 OLMo hash audit
+
+`scripts/lfs_hash_audit.py` listed every weight file at all 1,447 branches of `allenai/OLMo-1B-0724-hf`. No weight-file hash appears at more than one branch, `main` excluded. `main`'s own two shards appear at no step branch either.
+
+At the 32 early branches (step0 and the 31 of A9.7 (iv)), every commit and file size equals `hf_meta.json`, and every shard is unique to its branch. Under A9.10.2, all 31 A9.7 (iv) checkpoints are read from their own safetensors shards, and no provenance test is needed.
