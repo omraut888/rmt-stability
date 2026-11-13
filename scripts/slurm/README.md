@@ -281,3 +281,90 @@ rsync -av --ignore-existing --include='provenance_12b_step143000.json' --exclude
 rsync -av --ignore-existing --include='rmt-provenance-<jobid>.out' --exclude='*' "$EXP:$R/logs/" results/extension/cluster_logs/
 git status --short        # 1 result file and 1 log
 ```
+
+## 7. Main extension run (A9.8 step 5): H6/H7 inputs, A9.7 statistics, 2.8B replication, early OLMo
+
+Every read here follows A9.10.2. `extension_run.py` and `olmo_early.py` pick the files from the hash audit before downloading, refuse a checkpoint with no verified file, and compare every downloaded file's SHA-256 with the audit before reading it. Per matrix they compute the A9.4 statistics (bulk KS, the A3.2 best-case fit, bulk IPR, r, excess kurtosis, the flags) through `extension_stats.matrix_record`. It gives the same numbers as `format_check.matrix_record` with 2 SVDs instead of 5 (tested). At step1000, step72000 and step143000 they also record each matrix's sketch cosine with its own step0 and apply the A9.9 restart rule.
+
+### 7.0 Prerequisites (once, in this order)
+
+1. **A9.3 results committed.** `extension_run.py` and `h6_h7.py` refuse without `results/extension/step0_check_<model>.json` for all five models. Copy them back as in section 5 and commit. Keep `outputs/step0_sketch_<model>.npz` on the cluster: they are the restart references.
+2. **OLMo hash audit** (metadata only, on the Mac; 1,447 branches, about 30–60 minutes with rate-limit waits; resumable):
+   ```bash
+   cd ~/projects/rmt-stability
+   PYTHONPATH=src:scripts .venv/bin/python scripts/lfs_hash_audit.py --repo allenai/OLMo-1B-0724-hf \
+       --out results/extension/lfs_hash_audit_olmo.json
+   git add results/extension/lfs_hash_audit_olmo.json && git commit -m "OLMo hash audit (A9.10.1 method)" && git push
+   ```
+   If it reports a shared hash on one of the 31 early branches, stop: that branch needs a provenance test first.
+3. **2.8B format check** (A9.10.2, for the F16 shards used at step0 to step8000). About 11.1 GB, about 3 hours:
+   ```bash
+   sbatch repo/scripts/slurm/format_check_28b.sbatch
+   ```
+   Copy back `format_check_2.8b.json` and `rmt-format28-<jobid>.out`, check the verdict, commit, push and pull. On `VERDICT STOP`, the 2.8B tasks 0–5 refuse; tasks 6 and 7 (`.bin`) do not need it.
+
+### 7.1 Sizes
+
+Estimates from the A9.4 job (1B: about 7 s per 2048³ unit of SVD work on 16 threads with the old 5-SVD code, about 3.2 s with the new code), scaled by m²n. The real times may be up to about 2× longer; the limits allow for that.
+
+| Job | Tasks | Download per task | Compute per task | Total download |
+|---|---|---|---|---|
+| counted 12B | 9 | 23.84 GB | about 6 h | 214.6 GB |
+| counted 6.9B | 9 | 13.85 GB | about 2.7 h | 124.7 GB |
+| counted 1.4B | 9 | 2.93 GB | about 15 min | 26.4 GB |
+| counted 1B | 9 | 2.09 GB | about 10 min | 18.8 GB |
+| 2.8B format check | 1 | 11.1 GB | about 3 h | 11.1 GB |
+| 2.8B replication | 8 | 5.55–5.68 GB | about 40 min | 44.6 GB |
+| OLMo early | 31 | 5.12 GB | about 15 min | 158.7 GB |
+
+Pythia comes to 440 GB (A9.8 planned about 435, plus the 2.8B format check), and OLMo to 159 GB. Everything is streamed: each task deletes its checkpoint when done. Disk in use at once is at most the throttle × the largest download: `%6` × 23.84 GB ≈ 143 GB for the counted array, because the 12B tasks run first. Set a budget so concurrent tasks cannot overfill the stream folder (`streaming.py` checks each download against it), e.g. `export RMT_STREAM_BUDGET_GB=170` before `sbatch`.
+
+Memory: the largest matrix, 12B mlp (5120 × 20480 float64, 0.84 GB), needs about 5 GB with its SVD; one `.bin` shard is memory-mapped at a time. 64 GB per task is ample.
+
+### 7.2 Commands
+
+```bash
+source /projects/aiskunks/raut.om/rmt-stability/env.sh
+cd "$RMT_ROOT" && mkdir -p logs outputs
+git -C repo pull --ff-only && git -C repo status --short   # must print nothing
+ls outputs/step0_sketch_{1b,1.4b,6.9b,12b}.npz             # the restart references must be there
+export RMT_STREAM_BUDGET_GB=170
+df -h "$RMT_STREAM_DIR"
+
+# counted models: 36 tasks, 6 at a time, 12B first
+sbatch repo/scripts/slurm/extension.sbatch
+
+# 2.8B exploratory replication (after 7.0 step 3 is committed): step0 first, the rest after it
+J0=$(sbatch --parsable --export=ALL,TASKSET=explore28 --array=0 repo/scripts/slurm/extension.sbatch)
+sbatch --dependency=afterok:$J0 --export=ALL,TASKSET=explore28 --array=1-7%4 repo/scripts/slurm/extension.sbatch
+
+# early OLMo (after 7.0 step 2 is committed): 31 tasks, 8 at a time
+sbatch repo/scripts/slurm/olmo_early.sbatch
+
+squeue -u "$USER" -o "%.18i %.12j %.8T %.10M %R"
+```
+
+Each task logs one line per matrix (bulk KS, best-case KS and σ/σ̂, `EDGE` if on the grid boundary, IPR, r, kurtosis; `cos0` at restart checkpoints) and ends with pass counts per type, the restart check where it applies, and the `wrote …` line. A task that stops partway resumes from `outputs/ext_<model>_<rev>.partial.json` when resubmitted with the same index, e.g. `sbatch --array=3 repo/scripts/slurm/extension.sbatch`. A task that refuses (invalid checkpoint, hash mismatch, missing prerequisite) writes nothing; send its log.
+
+### 7.3 Copy back, then H6/H7
+
+On the Mac, when tasks finish (repeat as they come in):
+
+```bash
+cd ~/projects/rmt-stability
+EXP=explorer; R=/projects/aiskunks/raut.om/rmt-stability
+rsync -av --ignore-existing --exclude='*_full.json' --exclude='*.partial.json' \
+    --include='ext_*.json' --include='olmo_early_*.json' --exclude='*' "$EXP:$R/outputs/" results/extension/
+rsync -av --ignore-existing --include='rmt-ext-*.out' --include='rmt-olmo-early-*.out' --exclude='*' \
+    "$EXP:$R/logs/" results/extension/cluster_logs/
+```
+
+When all 36 counted records are in, the confirmatory analysis reads only committed files and prints the verdicts:
+
+```bash
+PYTHONPATH=src:scripts .venv/bin/python scripts/h6_h7.py          # writes results/extension/h6_h7.json
+PYTHONPATH=src:scripts .venv/bin/python scripts/extension_summary.py
+PYTHONPATH=src:scripts .venv/bin/python scripts/olmo_early.py --summarize
+```
+
+`h6_h7.py` checks each record against the A9.10.2 selection, the pinned commit and the committed thresholds. It then applies the A9.5/A9.6 counts, the undecided rules (grid boundary for H6; A9.2 fallback CI for both), the A9.3, restart, A9.10.2 and A9.10.3 consequences, and the 4-of-5 kill. It ends with `VERDICT H6: …` and `VERDICT H7: …`.

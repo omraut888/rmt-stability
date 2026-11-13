@@ -30,6 +30,15 @@ results/extension/*
 results/extension/step0_check_*_full.json
 !results/extension/integrity_step0_*.json
 !results/extension/provenance_*.json
+!results/extension/lfs_hash_audit_olmo.json
+!results/extension/format_check_2.8b.json
+!results/extension/ext_*.json
+!results/extension/olmo_early_*.json
+!results/extension/h6_h7.json
+!results/extension/summary_extension.json
+!results/extension/summary_olmo_early.json
+results/extension/*_full.json
+results/extension/*.partial.json
 !results/exploratory/
 results/exploratory/*
 !results/exploratory/trap_real_data.json

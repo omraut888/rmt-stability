@@ -23,6 +23,13 @@ decision differs. Rule (A9.4): if any decision differs, the extension stops
 (verdict STOP, exit code 2); otherwise the fp16 .bin files are used throughout
 (verdict PASS, exit code 0).
 
+--model 2.8b runs the same procedure for A9.10.2 ("checked as A9.4 checked
+formats") on Pythia-2.8B step72000: model.safetensors (F16) against
+pytorch_model.bin (fp16), both first checked to have hashes unique to the branch
+(results/extension/lfs_hash_audit.json) and to match those hashes after download.
+Outputs format_check_2.8b.json and format_check_2.8b_full.json; a PASS lets the
+2.8B exploratory replication read the F16 sharded safetensors at step0 to step8000.
+
 Outputs in --out-dir (scripts/outputs.py: $RMT_ROOT/outputs on the cluster, so
 the repo checkout stays clean): format_check.json (committed to results/extension/:
 per-matrix statistics from both files, the differences, the verdict) and
@@ -54,6 +61,18 @@ HF_META = ROOT / "results" / "extension" / "hf_meta.json"
 OUT_NAMES = ["format_check.json", "format_check_full.json"]
 REPO, REV = "EleutherAI/pythia-1b", "step36000"
 FILES = ["config.json", "model.safetensors", "pytorch_model.bin"]
+AUDIT = ROOT / "results" / "extension" / "lfs_hash_audit.json"
+# --model 2.8b: the A9.10.2 check of the 2.8B F16 safetensors against its fp16 .bin, at step72000,
+# the only 2.8B A9.1 branch where both formats have hashes unique to the branch (A9.10.1)
+CHECKS = {
+    "1b": dict(repo=REPO, rev=REV, out_names=OUT_NAMES, shapes=["2048x2048", "2048x8192"],
+               dtypes={"safetensors": ["float32"], "bin": ["torch.float16"]}, audit_check=False,
+               amendment="A9.4", label="Pythia-1B step36000: F32 safetensors vs fp16 .bin"),
+    "2.8b": dict(repo="EleutherAI/pythia-2.8b", rev="step72000",
+                 out_names=["format_check_2.8b.json", "format_check_2.8b_full.json"], shapes=["2560x2560", "2560x10240"],
+                 dtypes={"safetensors": ["float16"], "bin": ["torch.float16"]}, audit_check=True,
+                 amendment="A9.10.2 (as A9.4)", label="Pythia-2.8B step72000: F16 safetensors vs fp16 .bin"),
+}
 FORMATS = {"safetensors": "F32", "bin": "fp16"}
 DIFF_STATS = ["bulk_ks", "best_ks", "bulk_ipr"]
 FLAGS = ["pass_a", "pass_a_best", "pass_b"]
@@ -144,46 +163,73 @@ def compare(cells):
                       "A9.4: no gate decision differs; the fp16 .bin files are used throughout (A9.1)"))
 
 
-def pinned_commit():
-    meta = json.loads(HF_META.read_text())["pythia"][REPO]["branches"][REV]
+def pinned_commit(spec=None):
+    spec = spec or CHECKS["1b"]
+    meta = json.loads(HF_META.read_text())["pythia"][spec["repo"]]["branches"][spec["rev"]]
     return meta["commit"], meta["files"], meta.get("safetensors_dtypes", {})
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--model", default="1b", choices=list(CHECKS))
     outputs.add_out_dir(p)
     args = p.parse_args()
+    spec = CHECKS[args.model]
+    repo, rev = spec["repo"], spec["rev"]
     out = outputs.out_dir(args.out_dir)
-    outputs.refuse_existing(out, OUT_NAMES)
-    out_path, full_path = (out / n for n in OUT_NAMES)
+    outputs.refuse_existing(out, spec["out_names"])
+    out_path, full_path = (out / n for n in spec["out_names"])
     print(f"output folder {out}", flush=True)
-    th_all = load_thresholds(["2048x2048", "2048x8192"])  # refuses before any download if missing
-    sha, meta_files, meta_dtypes = pinned_commit()
-    print(f"{REPO}@{REV}, pinned commit {sha}; threads {thread_settings()}; host {socket.gethostname()}",
+    th_all = load_thresholds(spec["shapes"])  # refuses before any download if missing
+    sha, meta_files, meta_dtypes = pinned_commit() if args.model == "1b" else pinned_commit(spec)
+    audit_sha = None
+    if spec["audit_check"]:  # A9.10.2: both files must have hashes unique to the branch
+        from provenance_test import occurrences
+        branches = json.loads(AUDIT.read_text())["branches"][repo]
+        occ = occurrences(branches)
+        br = branches[rev]
+        if br["commit"] != sha:
+            raise SystemExit(f"audit commit {br['commit']} is not the pinned {sha}")
+        audit_sha = {f: br["files"][f]["sha256"] for f in FILES if f != "config.json"}
+        shared = [f for f, h in audit_sha.items() if occ[h] != {rev}]
+        if shared:
+            raise SystemExit(f"{repo}@{rev}: {shared} not unique to the branch (A9.10.2)")
+    print(f"{repo}@{rev}, pinned commit {sha}; threads {thread_settings()}; host {socket.gethostname()}",
           flush=True)
 
     from streaming import streamed  # imported here so the refusals above need no network
     t0 = time.time()
-    with streamed(REPO, sha, FILES) as (folder, info):
+    with streamed(repo, sha, FILES) as (folder, info):
         if info["sha"] != sha:
             raise RuntimeError(f"resolved commit {info['sha']} is not the pinned {sha}")
         sizes = {f: (folder / f).stat().st_size for f in FILES}
         if sizes != meta_files:
             raise RuntimeError(f"file sizes {sizes} differ from hf_meta.json {meta_files}")
+        if audit_sha is not None:
+            from step0_extension import file_sha256
+            for f, h in audit_sha.items():
+                got = file_sha256(folder / f)
+                if got != h:
+                    raise RuntimeError(f"{f}: sha256 {got} is not the audited {h}")
+                print(f"{f}: sha256 {got[:16]}… = audit", flush=True)
         cfg = json.loads((folder / "config.json").read_text())
         th = load_thresholds(list(shapes(cfg)))
-        assert th == th_all, "config shapes are not the two 2048 shapes"
+        assert th == th_all, f"config shapes are not {spec['shapes']}"
         print(f"downloaded {info['bytes'] / 1e9:.2f} GB in {info['download_s']:.0f}s; "
               f"{cfg['num_hidden_layers']} layers, shapes {list(th)}", flush=True)
         print("columns: safetensors then bin; flags P/F = (a), best-case (a), (b)", flush=True)
         fmts = open_formats(folder)
         cells, svs = analyse(fmts, cfg, th, log=lambda s: print(s, flush=True))
         dtypes = {fmt: sorted(set(r.dtypes.values())) for fmt, r in fmts.items()}
-    if dtypes != {"safetensors": ["float32"], "bin": ["torch.float16"]}:
+    if dtypes != spec["dtypes"]:
         raise RuntimeError(f"unexpected stored dtypes {dtypes}")
 
     report = compare(cells)
-    rec = dict(amendment="A9.4", repo=REPO, revision=REV, commit=sha, files=info["files"], bytes=info["bytes"],
+    if args.model == "2.8b":  # what the verdict licenses here (A9.10.2, A9.10.3)
+        report["rule"] = ("A9.10.2: no gate decision differs; the 2.8B F16 safetensors may be used where its .bin "
+                          "is not unique (exploratory replication only)" if report["verdict"] == "PASS" else
+                          "A9.10.2: a gate decision differs; the 2.8B F16 safetensors are not used")
+    rec = dict(amendment=spec["amendment"], repo=repo, revision=rev, commit=sha, files=info["files"], bytes=info["bytes"],
                stored_dtypes=dtypes, hf_meta_safetensors_dtypes=meta_dtypes, thresholds=th,
                code_commit=os.environ.get("RMT_COMMIT"), host=socket.gethostname(), threads=thread_settings(),
                finished=datetime.now().isoformat(timespec="seconds"), runtime_s=round(time.time() - t0, 1),
@@ -192,7 +238,7 @@ def main():
                                                                  for k, v in svs.items()})))
     out_path.write_text(json.dumps(rec, indent=1))
 
-    print("\nsummary (A9.4 format check, Pythia-1B step36000: F32 safetensors vs fp16 .bin)")
+    print(f"\nsummary ({spec['amendment']} format check, {spec['label']})")
     print(f"stored dtypes {dtypes}; {report['n_matrices']} matrices")
     for s, d in report["largest_differences"].items():
         print(f"  {s:<9} largest |diff| {d['max_abs']:.3g} at {d['at']} "

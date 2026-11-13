@@ -75,11 +75,13 @@ def _normalised_sq_sv(s, m, n):
     return (s / estimate_sigma(s, m, n)) ** 2 / n
 
 
-def bulk_ks(W):
-    """Gate (a): KS distance of the median-normalised bulk (<= TW99) to MP."""
+def bulk_ks(W, s=None):
+    """Gate (a): KS distance of the median-normalised bulk (<= TW99) to MP.
+
+    s: the singular values np.linalg.svd(orient(W)[0], compute_uv=False), if already computed."""
     Y, _ = orient(W)
     m, n = Y.shape
-    lam = _normalised_sq_sv(np.linalg.svd(Y, compute_uv=False), m, n)
+    lam = _normalised_sq_sv(np.linalg.svd(Y, compute_uv=False) if s is None else s, m, n)
     return ks_vs_mp(lam[lam <= tw_edge_threshold(m, n, 0.99)], m / n)
 
 

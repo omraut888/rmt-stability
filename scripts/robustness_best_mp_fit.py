@@ -42,11 +42,13 @@ GRID = np.union1d(np.geomspace(0.25, 2.0, 401), [1.0])
 REFINE = 201
 
 
-def best_mp_fit(Y):
-    """(best-case KS, sigma / sigma_hat at the optimum, bulk size, r) for an oriented matrix."""
+def best_mp_fit(Y, s=None):
+    """(best-case KS, sigma / sigma_hat at the optimum, bulk size, r) for an oriented matrix.
+
+    s: np.linalg.svd(Y, compute_uv=False), if already computed."""
     m, n = Y.shape
     beta = m / n
-    s = np.linalg.svd(Y, compute_uv=False)
+    s = np.linalg.svd(Y, compute_uv=False) if s is None else s
     sq = s ** 2 / (estimate_sigma(s, m, n) ** 2 * n)  # normalised by sigma_hat
     tw = tw_edge_threshold(m, n, 0.99)
 

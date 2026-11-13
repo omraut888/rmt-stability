@@ -63,10 +63,12 @@ WINDOW, TOP_WINDOW, N_BOTTOM = 2, 2, 40
 GATE_KS, PASS_C = 0.02, 82
 
 
-def spectrum(Y):
-    """(normalised squared singular values, TW99 threshold, TW99 outlier count)."""
+def spectrum(Y, s=None):
+    """(normalised squared singular values, TW99 threshold, TW99 outlier count).
+
+    s: np.linalg.svd(Y, compute_uv=False), if already computed."""
     m, n = Y.shape
-    s = np.linalg.svd(Y, compute_uv=False)
+    s = np.linalg.svd(Y, compute_uv=False) if s is None else s
     lam = (s / estimate_sigma(s, m, n)) ** 2 / n
     tw = tw_edge_threshold(m, n, 0.99)
     return lam, tw, int(np.sum(lam > tw))
