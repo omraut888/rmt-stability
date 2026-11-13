@@ -55,14 +55,14 @@ def main():
             cos = {k: sketch_cosine(ref[k], v) for k, v in sk.items()}
             rc = restart_check(cos, cfg["num_hidden_layers"])
             by_type = {t: float(np.median([v for k, v in cos.items() if k.split("/")[0] == t])) for t in TYPES}
-            res[model][rev] = dict(median=rc["median"], n=rc["n"], restart_by_a9_7_v=rc["restart"],
+            res[model][rev] = dict(median=rc["median"], n=rc["n"], restart_by_a9_7_v=rc["above_threshold"],
                                    embed_in_cosine=rc["embed_in_cosine"], median_by_type=by_type,
                                    min_restart_set=float(min(cos[k] for k in cos if k.split("/")[0] in RESTART_TYPES)),
                                    max_restart_set=float(max(cos[k] for k in cos if k.split("/")[0] in RESTART_TYPES)),
                                    cosines=cos)
             print(f"pythia-{model} {rev:<10} median {rc['median']:.4f} over {rc['n']} "
                   f"[{res[model][rev]['min_restart_set']:.4f}, {res[model][rev]['max_restart_set']:.4f}]"
-                  f" -> {'RESTART' if rc['restart'] else 'no restart'} under A9.7 (v); embed_in {rc['embed_in_cosine']:.4f};"
+                  f" -> {'RESTART' if rc['above_threshold'] else 'no restart'} under A9.7 (v); embed_in {rc['embed_in_cosine']:.4f};"
                   f" by type " + ", ".join(f"{t} {v:.3f}" for t, v in by_type.items()), flush=True)
     OUT.write_text(json.dumps(dict(purpose="A9.11: does the A9.7 (v) rule flag normal training?", revisions=REVS,
                                    sketch="step0_extension.sketch_positions (A9.9)", models=res), indent=1))

@@ -10,7 +10,8 @@ exploratory replication (A9.10.3), 2.8B.
         all nine checkpoints at which more than half the matrices fail (a);
   (iii) best-case (a) pass counts at every checkpoint after step0, the median
         optimal sigma / sigma_hat, and how many optima sit on the grid edge;
-  (v)   the restart medians at step1000, step72000 and step143000, and embed_in;
+  (v)   the medians of the cosine with step0 at step512, step1000, step36000, step72000
+        and step143000, embed_in, and the A9.11.2 restart decision at the H6/H7 checkpoints;
   (vi)  by model (70M to 12B) and type, at step72000 and step143000, the median over
         layers of bulk KS / (a) threshold and of absolute bulk KS. 70M, 160M and 410M
         come from the Stage 1 trajectory summaries (results/stage1/).
@@ -25,6 +26,7 @@ import numpy as np
 
 import outputs
 from extension_run import CHECKPOINTS, COUNTED, EXPLORATORY, RESTART_REVS
+from restart_rule import COSINE_REVS, PREVIOUS, is_restart
 from pythia import TYPES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,8 +51,10 @@ def model_summary(recs):
                                     median_sigma_ratio=float(np.median([c["sigma_ratio"] for c in rec["matrices"].values()
                                                                         if c["type"] == t])))
                             for t in TYPES} for r, rec in recs.items() if r != "step0"}
-    out["restart"] = {r: {k: recs[r]["restart"][k] for k in ("median", "n", "restart", "embed_in_cosine")}
-                      for r in RESTART_REVS if r in recs and "restart" in recs[r]}
+    out["step0_cosine"] = {r: {k: recs[r]["step0_cosine"][k] for k in ("median", "n", "embed_in_cosine")}
+                           for r in COSINE_REVS if r in recs and "step0_cosine" in recs[r]}
+    out["restart"] = {r: is_restart(out["step0_cosine"][r]["median"], out["step0_cosine"][PREVIOUS[r]]["median"])
+                      for r in RESTART_REVS if r in out["step0_cosine"] and PREVIOUS[r] in out["step0_cosine"]}
     out["scaling"] = {r: {t: dict(median_ks_over_threshold=float(np.median([c["bulk_ks"] / c["ks_threshold"] for c in cs])),
                                   median_bulk_ks=float(np.median([c["bulk_ks"] for c in cs])))
                           for t in TYPES for cs in [[c for c in recs[r]["matrices"].values() if c["type"] == t]]}
@@ -98,7 +102,8 @@ def main():
                                            for t in TYPES))
             print("  first §4 checkpoint with > half of layers failing (a):", s["first_majority_failing_a_section4"])
             print("  first of nine checkpoints with > half failing (a):", s["first_majority_failing_a_all9"])
-            print("  restart medians:", {r: round(v["median"], 4) for r, v in s["restart"].items()})
+            print("  cosine with step0:", {r: round(v["median"], 4) for r, v in s["step0_cosine"].items()},
+                  "; A9.11.2 restarts:", {r: v["restart"] for r, v in s["restart"].items()})
     print("\nscaling (vi): median bulk KS / (a) threshold, step143000")
     for model, s in res["scaling"].items():
         if "step143000" in s:

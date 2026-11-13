@@ -284,7 +284,7 @@ git status --short        # 1 result file and 1 log
 
 ## 7. Main extension run (A9.8 step 5): H6/H7 inputs, A9.7 statistics, 2.8B replication, early OLMo
 
-Every read here follows A9.10.2. `extension_run.py` and `olmo_early.py` pick the files from the hash audit before downloading, refuse a checkpoint with no verified file, and compare every downloaded file's SHA-256 with the audit before reading it. Per matrix they compute the A9.4 statistics (bulk KS, the A3.2 best-case fit, bulk IPR, r, excess kurtosis, the flags) through `extension_stats.matrix_record`. It gives the same numbers as `format_check.matrix_record` with 2 SVDs instead of 5 (tested). At step1000, step72000 and step143000 they also record each matrix's sketch cosine with its own step0 and apply the A9.9 restart rule.
+Every read here follows A9.10.2. `extension_run.py` and `olmo_early.py` pick the files from the hash audit before downloading, refuse a checkpoint with no verified file, and compare every downloaded file's SHA-256 with the audit before reading it. Per matrix they compute the A9.4 statistics (bulk KS, the A3.2 best-case fit, bulk IPR, r, excess kurtosis, the flags) through `extension_stats.matrix_record`. It gives the same numbers as `format_check.matrix_record` with 2 SVDs instead of 5 (tested). At step512, step1000, step36000, step72000 and step143000 they also record each matrix's sketch cosine with its own step0 and the median over the A9.9 set. `h6_h7.py` makes the A9.11.2 restart decision from two records: a median above 0.9 that is also more than 0.05 above the previous analysed checkpoint's (step512 for step1000, step36000 for step72000, step72000 for step143000).
 
 ### 7.0 Prerequisites (once, in this order)
 
@@ -344,7 +344,7 @@ sbatch repo/scripts/slurm/olmo_early.sbatch
 squeue -u "$USER" -o "%.18i %.12j %.8T %.10M %R"
 ```
 
-Each task logs one line per matrix (bulk KS, best-case KS and σ/σ̂, `EDGE` if on the grid boundary, IPR, r, kurtosis; `cos0` at restart checkpoints) and ends with pass counts per type, the restart check where it applies, and the `wrote …` line. A task that stops partway resumes from `outputs/ext_<model>_<rev>.partial.json` when resubmitted with the same index, e.g. `sbatch --array=3 repo/scripts/slurm/extension.sbatch`. A task that refuses (invalid checkpoint, hash mismatch, missing prerequisite) writes nothing; send its log.
+Each task logs one line per matrix (bulk KS, best-case KS and σ/σ̂, `EDGE` if on the grid boundary, IPR, r, kurtosis; `cos0` at step512, step1000, step36000, step72000 and step143000) and ends with pass counts per type, the restart check where it applies, and the `wrote …` line. A task that stops partway resumes from `outputs/ext_<model>_<rev>.partial.json` when resubmitted with the same index, e.g. `sbatch --array=3 repo/scripts/slurm/extension.sbatch`. A task that refuses (invalid checkpoint, hash mismatch, missing prerequisite) writes nothing; send its log.
 
 ### 7.3 Copy back, then H6/H7
 

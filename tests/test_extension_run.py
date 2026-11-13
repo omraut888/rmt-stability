@@ -92,7 +92,10 @@ def trajectory():
         sd[pre + "mlp.dense_h_to_4h.weight"] = torch.randn(FF, HIDDEN, generator=g)
         sd[pre + "mlp.dense_4h_to_h.weight"] = torch.randn(HIDDEN, FF, generator=g)
     later = {k: v + 0.05 * torch.randn(*v.shape, generator=g) for k, v in sd.items()}
-    return {"step0": {k: v.half() for k, v in sd.items()}, "step1000": {k: v.half() for k, v in later.items()}}
+    mid = {k: (sd[k] + later[k]) / 2 for k in sd}
+    return {"step0": {k: v.half() for k, v in sd.items()}, "step1000": {k: v.half() for k, v in later.items()},
+            "step512": {k: v.half() for k, v in mid.items()},
+            "step128": {k: (0.75 * sd[k] + 0.25 * later[k]).half() for k in sd}}  # distinct bytes (A9.10.2)
 
 
 @pytest.fixture
@@ -152,12 +155,13 @@ def test_step0_then_restart_cosines(fake, monkeypatch):
         run(tmp_path, "step1000", monkeypatch)
     rec0 = run(tmp_path, "step0", monkeypatch)
     assert rec0["n_matrices"] == 12 and rec0["selection"].startswith("unique")
-    assert "a93_rerun" in rec0 and "restart" not in rec0
+    assert "a93_rerun" in rec0 and "step0_cosine" not in rec0
     # use the run's own step0 sketches as the A9.3 reference, as step0_extension would have written them
     shutil.copyfile(tmp_path / "out" / "ext_sketch_1b_step0.npz", tmp_path / "out" / "step0_sketch_1b.npz")
     rec = run(tmp_path, "step1000", monkeypatch)
-    r = rec["restart"]
-    assert r["n"] == 4 * LAYERS and 0.99 < r["median"] < 1 and r["restart"] is True  # tiny drift: same weights
+    r = rec["step0_cosine"]
+    assert r["n"] == 4 * LAYERS and 0.99 < r["median"] < 1 and r["above_threshold"] is True  # tiny drift
+    assert "restart" not in r and "restart" not in rec  # decided with the previous checkpoint (A9.11.2)
     assert 0.99 < r["embed_in_cosine"] < 1
     # an independent cosine for one matrix, on the A9.9 positions
     Y = torch.cat([traj["step0"]["gpt_neox.layers.1.mlp.dense_h_to_4h.weight"].float()]).numpy().astype(np.float64).T
@@ -200,3 +204,14 @@ def test_refuses_without_committed_step0_check(fake, monkeypatch):
     (outputs.COMMITTED_DIR / "step0_check_1b.json").unlink()
     with pytest.raises(SystemExit, match="step0_check_1b.json"):
         run(tmp_path, "step0", monkeypatch)
+
+
+def test_step0_cosine_also_at_step512_not_at_step128(fake, monkeypatch):
+    tmp_path, _ = fake
+    run(tmp_path, "step0", monkeypatch)
+    shutil.copyfile(tmp_path / "out" / "ext_sketch_1b_step0.npz", tmp_path / "out" / "step0_sketch_1b.npz")
+    assert er.COSINE_REVS == ["step512", "step1000", "step36000", "step72000", "step143000"]
+    r512 = run(tmp_path, "step512", monkeypatch)["step0_cosine"]
+    r1000 = run(tmp_path, "step1000", monkeypatch)["step0_cosine"]
+    assert r512["n"] == 4 * LAYERS and r512["median"] > r1000["median"]  # halfway: closer to step0
+    assert "step0_cosine" not in run(tmp_path, "step128", monkeypatch)

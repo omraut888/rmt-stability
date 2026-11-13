@@ -21,7 +21,12 @@ TH = load_thresholds()
 LAYERS = {"1b": 16, "1.4b": 24, "2.8b": 32, "6.9b": 32, "12b": 36}
 
 
-def record(model, rev, ratio=2.0, edge=(), restart_median=0.2, exact=()):
+# medians of the cosine with step0 along a normal run (warmup keeps step512 and step1000 near 1)
+NORMAL = {"step512": 0.99, "step1000": 0.97, "step36000": 0.25, "step72000": 0.18, "step143000": 0.16}
+REVS = sorted(set(hh.H6_REVS + hh.H7_REVS) | {"step512", "step36000"})
+
+
+def record(model, rev, ratio=2.0, edge=(), median=None, exact=()):
     """An ext_<model>_<rev>.json as extension_run writes it, with every matrix at `ratio` x its threshold."""
     cfg = META["pythia"][f"EleutherAI/pythia-{model}"]["config"]
     sq, rect = sorted(shapes(cfg), key=lambda s: int(s.split("x")[1]))
@@ -37,8 +42,9 @@ def record(model, rev, ratio=2.0, edge=(), restart_median=0.2, exact=()):
                               sigma_ratio_at_grid_edge=key in edge)
     rec = dict(commit=sel["commit"], files=sel["sha256"], format=sel["format"],
                thresholds={s: TH[s] for s in (sq, rect)}, n_matrices=len(cells), matrices=cells)
-    if rev in er.RESTART_REVS:
-        rec["restart"] = dict(median=restart_median, n=4 * LAYERS[model], restart=restart_median > 0.9)
+    if rev in NORMAL:
+        m = NORMAL[rev] if median is None else median
+        rec["step0_cosine"] = dict(median=m, n=4 * LAYERS[model], above_threshold=m > 0.9)
     return rec
 
 
@@ -54,7 +60,7 @@ def committed(tmp_path, monkeypatch):
             v = a93.get(m, "FAIL" if m == "2.8b" else "PASS")
             (tmp_path / f"step0_check_{m}.json").write_text(json.dumps(dict(verdict=v)))
         for m in er.COUNTED:
-            for rev in hh.H6_REVS + hh.H7_REVS:
+            for rev in REVS:
                 kw = overrides.get((m, rev), {})
                 if kw is None:
                     (tmp_path / f"ext_{m}_{rev}.json").unlink(missing_ok=True)
@@ -95,16 +101,42 @@ def test_at_threshold_is_not_exceeding(committed):
     assert res["models"]["1b"]["H7"]["n_fail"] == 48 and not res["models"]["1b"]["H7"]["meets"]  # needs 49
 
 
+def test_normal_warmup_is_not_a_restart(committed):
+    res = hh.analyse(committed())  # step1000 at 0.97 after step512 at 0.98-0.99: above 0.9, but no jump
+    for m in er.COUNTED:
+        d = res["models"][m]["H7"]["restart_checks"]["step1000"]
+        assert d["condition_i"] and not d["condition_ii"] and not d["restart"]
+    assert res["H7"]["n_meeting"] == 4
+
+
+def test_step1000_at_0_97_after_step512_at_0_98(committed):
+    res = hh.analyse(committed(overrides={("1b", "step512"): dict(median=0.98), ("1b", "step1000"): dict(median=0.97)}))
+    assert res["models"]["1b"]["H7"]["meets"]
+
+
 def test_restart_at_step1000_removes_the_model_from_h7_only(committed):
-    res = hh.analyse(committed(overrides={("6.9b", "step1000"): dict(restart_median=0.95)}))
+    res = hh.analyse(committed(overrides={("6.9b", "step512"): dict(median=0.90),
+                                          ("6.9b", "step1000"): dict(median=0.995)}))
     h7 = res["models"]["6.9b"]["H7"]
     assert h7["criterion_holds"] and not h7["meets"] and "restart at step1000" in h7["not_meeting_reasons"][0]
     assert res["models"]["6.9b"]["H6"]["meets"] and res["H7"]["verdict"].startswith("FAILS")
 
 
-def test_restart_at_an_h6_checkpoint(committed):
-    res = hh.analyse(committed(overrides={("12b", "step143000"): dict(restart_median=0.97)}))
+def test_a6_1_like_restart_at_an_h6_checkpoint(committed):
+    res = hh.analyse(committed(overrides={("12b", "step143000"): dict(median=0.975)}))  # from step72000's 0.18
     assert not res["models"]["12b"]["H6"]["meets"] and res["models"]["12b"]["H7"]["meets"]
+    assert res["models"]["12b"]["H6"]["restart_checks"]["step143000"]["restart"]
+
+
+def test_exactly_0_05_above_and_exactly_0_9_are_not_restarts(committed):
+    res = hh.analyse(committed(overrides={("1b", "step512"): dict(median=0.9), ("1b", "step1000"): dict(median=0.95),
+                                          ("1.4b", "step36000"): dict(median=0.1), ("1.4b", "step72000"): dict(median=0.9)}))
+    assert res["models"]["1b"]["H7"]["meets"] and res["models"]["1.4b"]["H6"]["meets"]
+
+
+def test_missing_reference_record_refuses(committed):
+    with pytest.raises(SystemExit, match="no committed record"):
+        hh.analyse(committed(overrides={("1b", "step512"): None}))
 
 
 def test_a93_failure_of_a_counted_model(committed):

@@ -25,10 +25,13 @@ fit, bulk IPR, r, excess kurtosis, the (a), best-case (a) and (b) flags and the
 grid-edge flag. These cover A9.7 (i), (ii) and (iii), and the H6 and H7 inputs.
 At step0 the A9.3 statistics are added from the same singular values.
 
-Restart cosines (A9.7 (v), A9.9) at step1000, step72000 and step143000: every
-matrix's sketch cosine with its own step0, on the step-0 sketch positions, and
-restart_rule.restart_check (median over Q, K, V and mlp.dense_h_to_4h; embed_in
-descriptive). The step0 reference is step0_sketch_<model>.npz from
+Cosines with step0 (A9.7 (v), A9.9, A9.11.2) at step512, step1000, step36000,
+step72000 and step143000: every matrix's sketch cosine with its own step0, on the
+step-0 sketch positions, and restart_rule.restart_check (median over Q, K, V and
+mlp.dense_h_to_4h; embed_in descriptive). The A9.11.2 restart decision compares a
+checkpoint's median with the previous analysed checkpoint's (step512 for step1000,
+step36000 for step72000, step72000 for step143000), so it is made from the two
+records by h6_h7.py and extension_summary.py, not here. The step0 reference is step0_sketch_<model>.npz from
 step0_extension.py (A9.9) for the counted models. For 2.8b it is
 ext_sketch_2.8b_step0.npz, written by this script's own 2.8b step0 run from the
 verified sharded safetensors (A9.10.3), because the A9.3 2.8b step0 file is stale.
@@ -62,7 +65,7 @@ from derive_regime_thresholds import load_thresholds, thread_settings
 from extension_stats import matrix_record
 from provenance_test import bin_names, occurrences, shared_files, step_of
 from pythia import BIN_INDEX, TYPES, BinCheckpoint, load_layer, shapes
-from restart_rule import EMBED, restart_check, sketch_cosine
+from restart_rule import COSINE_REVS, EMBED, restart_check, sketch_cosine
 from step0_extension import N_MATRICES, file_sha256, sketch_positions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +75,7 @@ COUNTED = ["1b", "1.4b", "6.9b", "12b"]
 EXPLORATORY = ["2.8b"]
 CHECKPOINTS = ["step0", "step128", "step256", "step512", "step1000", "step8000", "step36000", "step72000",
                "step143000"]
-RESTART_REVS = ["step1000", "step72000", "step143000"]
+RESTART_REVS = ["step1000", "step72000", "step143000"]  # the H6/H7 checkpoints the rule decides
 ST_INDEX = "model.safetensors.index.json"
 ST_SINGLE = "model.safetensors"
 _ST_SHARD = re.compile(r"model-\d{5}-of-\d{5}\.safetensors")
@@ -250,10 +253,10 @@ def main():
     if sel["commit"] != meta["branches"][rev]["commit"]:
         raise SystemExit(f"audit commit {sel['commit']} is not hf_meta.json's pinned {meta['branches'][rev]['commit']}")
     ref = None
-    if rev in RESTART_REVS:
+    if rev in COSINE_REVS:
         rp = reference_sketch_path(model, out)
         if not rp.exists():
-            raise SystemExit(f"no step-0 sketch {rp}: needed for the A9.7 (v) restart cosines")
+            raise SystemExit(f"no step-0 sketch {rp}: needed for the cosines with step0 (A9.7 (v), A9.11.2)")
         ref = load_sketch(rp)
     role = "counted (H6, H7)" if model in COUNTED else "exploratory replication only (A9.10.3)"
     print(f"{repo}@{rev} [{role}], commit {sel['commit']}; {sel['format']} {sel['files']} ({sel['how']}); "
@@ -309,8 +312,8 @@ def main():
                n_matrices=len(cells), pass_counts=pass_counts(cells))
     if ref is not None:
         cos = dict(st["cosines"], **({EMBED: embed_cos} if embed_cos is not None else {}))
-        rec["restart"] = dict(restart_check(cos, cfg["num_hidden_layers"]), reference=reference_sketch_path(model, out).name,
-                              cosines=cos)
+        rec["step0_cosine"] = dict(restart_check(cos, cfg["num_hidden_layers"]),
+                                   reference=reference_sketch_path(model, out).name, cosines=cos)
     if rev == "step0":
         keep = {k: np.asarray(v, np.float32) for k, v in st["sketch"].items()}
         spos = {s: sketch_positions(*map(int, s.split("x"))) for s in {c["shape"] for c in cells.values()}}
@@ -341,11 +344,11 @@ def main():
         v = pc[t]
         print(f"  {t:<18} (a) {v['pass_a']:3d}/{v['n']}  best-case (a) {v['pass_a_best']:3d}/{v['n']}"
               f"  (b) {v['pass_b']:3d}/{v['n']}  sigma at grid edge {v['grid_edge']}")
-    if "restart" in rec:
-        r = rec["restart"]
-        print(f"  restart check: median cosine with own step0 {r['median']:.4f} over {r['n']} matrices "
-              f"(threshold {r['threshold']}): {'RESTART' if r['restart'] else 'no restart'}; "
-              f"embed_in {r['embed_in_cosine']}")
+    if "step0_cosine" in rec:
+        r = rec["step0_cosine"]
+        print(f"  cosine with own step0: median {r['median']:.4f} over {r['n']} matrices "
+              f"({'above' if r['above_threshold'] else 'not above'} {r['threshold']}); embed_in {r['embed_in_cosine']}; "
+              "the A9.11.2 restart decision also needs the previous checkpoint's median (h6_h7.py)")
     if rev == "step0":
         print(f"  A9.3 rerun: {rec['a93_rerun']}")
     print(f"wrote {', '.join(str(out / n) for n in names)}; total {time.time() - t0:.0f}s")

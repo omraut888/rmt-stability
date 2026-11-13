@@ -2,7 +2,8 @@
 
 Inputs, all committed in results/extension/:
   step0_check_<model>.json          A9.3 verdict, all five models
-  ext_<model>_<rev>.json            extension_run.py records at step1000, step72000, step143000
+  ext_<model>_<rev>.json            extension_run.py records at step1000, step72000, step143000,
+                                    and at step512 and step36000 (the A9.11.2 reference medians)
   lfs_hash_audit.json, provenance_*.json, hf_meta.json   checkpoint validity (A9.10.2)
 and the thresholds in results/synthetic/ (A9.2), including any 500-simulation fallback.
 
@@ -20,9 +21,11 @@ step1000; undecided as (2) above. The criterion holds if at least 49 of 96, 73 o
 
 A model counts as not meeting a hypothesis, whatever its count, if
   - it failed its A9.3 step-0 check (A9.3, A9.5, A9.6);
-  - a restart is detected at a checkpoint the hypothesis uses (A9.7 (v), A9.9:
-    median sketch cosine with own step0 above 0.9 over Q, K, V and mlp.dense_h_to_4h;
-    step72000 or step143000 for H6, step1000 for H7);
+  - a restart is detected at a checkpoint the hypothesis uses (step72000 or
+    step143000 for H6, step1000 for H7). A9.11.2: the median sketch cosine with own
+    step0 over Q, K, V and mlp.dense_h_to_4h (A9.9) exceeds 0.9, and exceeds the
+    median of the previous analysed checkpoint (step512 for step1000, step36000 for
+    step72000, step72000 for step143000) by more than 0.05 (restart_rule.is_restart);
   - a checkpoint the hypothesis uses is invalid under A9.10.2;
   - it is Pythia-2.8B (A9.10.3: its analyses are an exploratory replication only).
 Counts are still reported for such models, descriptively.
@@ -45,7 +48,7 @@ from pathlib import Path
 import outputs
 from derive_regime_thresholds import OUT_DIR as THRESHOLD_DIR, load_thresholds
 from extension_run import AUDIT, COUNTED, EXPLORATORY, HF_META, InvalidCheckpoint, choose_files
-from restart_rule import RESTART_COSINE
+from restart_rule import PREVIOUS, is_restart
 from step0_extension import N_MATRICES
 
 MODELS = ["1b", "1.4b", "2.8b", "6.9b", "12b"]
@@ -147,7 +150,7 @@ def analyse(committed=None, threshold_dir=None):
             raise SystemExit(f"no committed {a93_path.name}: every A9.3 step-0 result is needed (A9.8 step 4)")
         a93 = json.loads(a93_path.read_text())["verdict"]
         recs, invalid, missing = {}, {}, []
-        for rev in H7_REVS + H6_REVS:
+        for rev in H7_REVS + H6_REVS + sorted({PREVIOUS[r] for r in H7_REVS + H6_REVS} - set(H6_REVS)):
             rec, why = load_record(model, rev, committed, audit, meta, thresholds)
             if rec is not None:
                 recs[rev] = rec
@@ -165,14 +168,20 @@ def analyse(committed=None, threshold_dir=None):
                 reasons.append(f"A9.3 step-0 check {a93}")
             if model in EXPLORATORY:
                 reasons.append("A9.10.3: Pythia-2.8B counts as not meeting H6 and H7")
+            checks = {}
             for rev in revs:
                 if rev in invalid:
                     reasons.append(f"{rev} invalid under A9.10.2")
-                r = recs.get(rev, {}).get("restart")
-                if r is not None and r["restart"]:
-                    reasons.append(f"restart at {rev} (median cosine with own step0 {r['median']:.4f} > {RESTART_COSINE})")
-            h = dict(required=required[model], restart_checks={rev: (recs[rev].get("restart") or {}).get("median")
-                                                               for rev in revs if rev in recs})
+                prev = PREVIOUS[rev]
+                if rev in recs and prev in recs:
+                    d = checks[rev] = is_restart(recs[rev]["step0_cosine"]["median"], recs[prev]["step0_cosine"]["median"])
+                    if d["restart"]:
+                        reasons.append(f"restart at {rev} (A9.11.2: median cosine with own step0 {d['median']:.4f} > "
+                                       f"{d['threshold']}, and {d['rise']:+.4f} above {prev}'s {d['previous_median']:.4f})")
+                elif rev in recs and model in COUNTED:
+                    raise SystemExit(f"pythia-{model}: the A9.11.2 restart decision at {rev} needs {prev}, "
+                                     f"which is {invalid.get(prev, 'missing')}")
+            h = dict(required=required[model], restart_checks=checks)
             if all(rev in recs for rev in revs):
                 per, n_fail = (count_h6(recs["step72000"], recs["step143000"], cis) if hyp == "H6"
                                else count_h7(recs["step1000"], cis))
@@ -209,7 +218,9 @@ def main():
             und = f", {h['n_undecided']} undecided" if h.get("n_undecided") else ""
             status = "MEETS" if h["meets"] else "does not meet"
             why = f" ({'; '.join(h['not_meeting_reasons'])})" if h["not_meeting_reasons"] else ""
-            print(f"  pythia-{model:<5} {count:>8} (needs {h['required']}){und}; restart medians {h['restart_checks']}"
+            rs = ", ".join(f"{r} {d['median']:.3f} ({d['rise']:+.3f} vs {d['previous_median']:.3f})"
+                           for r, d in h["restart_checks"].items())
+            print(f"  pythia-{model:<5} {count:>8} (needs {h['required']}){und}; cosine with step0: {rs or '-'}"
                   f" -> {status}{why}")
         r = res[hyp]
         print(f"VERDICT {hyp}: {r['verdict']}; models meeting it: {r['n_meeting']} {r['models_meeting']}")
