@@ -1,0 +1,73 @@
+commit 654141780cf2de42a126f619763ef0fdb3269e87
+host c0604 job 11760178 array task none threads 4
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-09T17:41:30-0500
+stream dir /projects/aiskunks/raut.om/rmt-stability/stream, budget unset GB
+provenance test 12b step143000; output /projects/aiskunks/raut.om/rmt-stability/outputs/provenance_12b_step143000.json; host c0604
+EleutherAI/pythia-12b@step143000: shared files {'pytorch_model-00001-of-00003.bin': ['step50000', 'step58000', 'step143000'], 'pytorch_model-00002-of-00003.bin': ['step50000', 'step58000', 'step143000'], 'pytorch_model-00003-of-00003.bin': ['step58000', 'step143000']}
+shared file pytorch_model-00001-of-00003.bin: downloading once
+  pytorch_model-00001-of-00003.bin: sha256 9d21715462588073… = audit; 83s
+  60 restart matrices from 30 stored tensors
+shared file pytorch_model-00002-of-00003.bin: downloading once
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  pytorch_model-00002-of-00003.bin: sha256 4ce3319dbdf23e96… = audit; 131s
+  63 restart matrices from 31 stored tensors
+shared file pytorch_model-00003-of-00003.bin: downloading once
+  pytorch_model-00003-of-00003.bin: sha256 eb82155af2c813a9… = audit; 105s
+  21 restart matrices from 11 stored tensors
+eligible neighbours to read: ['step49000', 'step51000', 'step57000', 'step59000', 'step142000']
+neighbour step49000
+  pytorch_model-00001-of-00003.bin: sha256 6e2326a189f65325… = audit; 196s
+  pytorch_model-00002-of-00003.bin: sha256 e8d43b7981fe344f… = audit; 152s
+  pytorch_model-00003-of-00003.bin: sha256 36d108b0ad63e587… = audit; 145s
+neighbour step51000
+  pytorch_model-00001-of-00003.bin: sha256 9dcfd80c3d09ff5a… = audit; 199s
+  pytorch_model-00002-of-00003.bin: sha256 df820866720c0cf8… = audit; 146s
+  pytorch_model-00003-of-00003.bin: sha256 04ba5864e49cb61e… = audit; 100s
+neighbour step57000
+  pytorch_model-00001-of-00003.bin: sha256 4251aab512dd917c… = audit; 110s
+  pytorch_model-00002-of-00003.bin: sha256 dd4304156b8cb068… = audit; 79s
+  pytorch_model-00003-of-00003.bin: sha256 826d807bf9934c6e… = audit; 35s
+neighbour step59000
+  pytorch_model-00001-of-00003.bin: sha256 474911428f678638… = audit; 83s
+  pytorch_model-00002-of-00003.bin: sha256 29ef68861091e1a9… = audit; 64s
+  pytorch_model-00003-of-00003.bin: sha256 d2c10e926ef1ba36… = audit; 30s
+neighbour step142000
+  pytorch_model-00001-of-00003.bin: sha256 b3e6d9000b765aa3… = audit; 56s
+  pytorch_model-00002-of-00003.bin: sha256 64c615e2ca0d9367… = audit; 55s
+  pytorch_model-00003-of-00003.bin: sha256 28d535b18cf826fd… = audit; 36s
+
+pytorch_model-00001-of-00003.bin (sha256 9d21715462588073…, 60 matrices)
+  carrier  step50000 neighbour  step49000 (below): median cosine 0.896100 [0.860003, 0.954680]
+  carrier  step50000 neighbour  step51000 (above): median cosine 0.904588 [0.870495, 0.957880]
+  carrier  step50000 d = 0.0954125
+  carrier  step58000 neighbour  step57000 (below): median cosine 0.925629 [0.898542, 0.966388]
+  carrier  step58000 neighbour  step59000 (above): median cosine 0.932019 [0.906733, 0.969023]
+  carrier  step58000 d = 0.0679809
+  carrier step143000 neighbour step142000 (below): median cosine 0.999853 [0.999705, 0.999894]
+  carrier step143000 d = 0.000147026
+  -> genuine at step143000; conditions (i) and (ii) hold
+
+pytorch_model-00002-of-00003.bin (sha256 4ce3319dbdf23e96…, 63 matrices)
+  carrier  step50000 neighbour  step49000 (below): median cosine 0.906461 [0.867105, 0.923800]
+  carrier  step50000 neighbour  step51000 (above): median cosine 0.913689 [0.876387, 0.929830]
+  carrier  step50000 d = 0.086311
+  carrier  step58000 neighbour  step57000 (below): median cosine 0.932585 [0.901470, 0.946292]
+  carrier  step58000 neighbour  step59000 (above): median cosine 0.937750 [0.908969, 0.951122]
+  carrier  step58000 d = 0.0622497
+  carrier step143000 neighbour step142000 (below): median cosine 0.999869 [0.999813, 0.999950]
+  carrier step143000 d = 0.00013091
+  -> genuine at step143000; conditions (i) and (ii) hold
+
+pytorch_model-00003-of-00003.bin (sha256 eb82155af2c813a9…, 21 matrices)
+  carrier  step58000 neighbour  step57000 (below): median cosine 0.922262 [0.881708, 0.933997]
+  carrier  step58000 neighbour  step59000 (above): median cosine 0.928769 [0.891173, 0.938971]
+  carrier  step58000 d = 0.0712312
+  carrier step143000 neighbour step142000 (below): median cosine 0.999861 [0.999837, 0.999934]
+  carrier step143000 d = 0.000138951
+  -> genuine at step143000; conditions (i) and (ii) hold
+
+VERDICT VALID: every shared file is assigned to the target branch
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/provenance_12b_step143000.json; total 2987s
+end 2026-11-09T18:31:26-0500 exit 0
