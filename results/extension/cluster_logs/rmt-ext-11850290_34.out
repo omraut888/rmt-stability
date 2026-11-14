@@ -1,0 +1,117 @@
+commit 9ba045d6736e89bb7d62e1c43507c48001123a87
+host c0592 job 11859642 array task 34 threads 16
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-13T19:37:18-0500
+taskset counted task 34: pythia-1b step72000; stream dir /projects/aiskunks/raut.om/rmt-stability/stream, budget 170 GB
+EleutherAI/pythia-1b@step72000 [counted (H6, H7)], commit 566a4a2d532632221abdb8e8da1be1fb621a47a6; bin ['pytorch_model.bin'] (unique (A9.10.2)); output /projects/aiskunks/raut.om/rmt-stability/outputs; threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'}; host c0592
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+pytorch_model.bin: sha256 f1d67ce4dbb431ee… = audit
+step72000 Q                  layer  0   2048x2048 | bulk KS 0.10811 (F) | best 0.03470 (F) at 0.493 | IPR 4.296 (F) | r 323 | kurt   1.354 | cos0 0.2196
+step72000 K                  layer  0   2048x2048 | bulk KS 0.10376 (F) | best 0.03412 (F) at 0.488 | IPR 4.105 (F) | r 309 | kurt   1.353 | cos0 0.2424
+step72000 V                  layer  0   2048x2048 | bulk KS 0.06371 (F) | best 0.03392 (F) at 0.727 | IPR 3.615 (F) | r 197 | kurt   0.382 | cos0 0.3698
+step72000 attention.dense    layer  0   2048x2048 | bulk KS 0.08335 (F) | best 0.02794 (F) at 0.702 | IPR 3.676 (F) | r 281 | kurt   2.406 | cos0 0.0699
+step72000 mlp.dense_h_to_4h  layer  0   2048x8192 | bulk KS 0.14099 (F) | best 0.10299 (F) at 0.916 | IPR 4.230 (F) | r   6 | kurt   0.034 | cos0 0.5105
+step72000 mlp.dense_4h_to_h  layer  0   2048x8192 | bulk KS 0.11656 (F) | best 0.08865 (F) at 0.929 | IPR 10.520 (F) | r   5 | kurt   0.757 | cos0 0.2200
+step72000 Q                  layer  1   2048x2048 | bulk KS 0.14425 (F) | best 0.03270 (F) at 0.327 | IPR 4.431 (F) | r 401 | kurt   1.344 | cos0 0.1963
+step72000 K                  layer  1   2048x2048 | bulk KS 0.14968 (F) | best 0.03467 (F) at 0.308 | IPR 4.424 (F) | r 409 | kurt   1.443 | cos0 0.2166
+step72000 V                  layer  1   2048x2048 | bulk KS 0.06724 (F) | best 0.02442 (F) at 0.774 | IPR 3.757 (F) | r 238 | kurt   0.214 | cos0 0.3374
+step72000 attention.dense    layer  1   2048x2048 | bulk KS 0.07099 (F) | best 0.02691 (F) at 0.738 | IPR 3.488 (F) | r 244 | kurt   1.345 | cos0 0.1032
+step72000 mlp.dense_h_to_4h  layer  1   2048x8192 | bulk KS 0.17307 (F) | best 0.06394 (F) at 0.751 | IPR 3.160 (P) | r 335 | kurt   0.079 | cos0 0.2559
+step72000 mlp.dense_4h_to_h  layer  1   2048x8192 | bulk KS 0.05756 (F) | best 0.02147 (F) at 0.952 | IPR 3.553 (F) | r 175 | kurt   4.790 | cos0 0.0677
+step72000 Q                  layer  2   2048x2048 | bulk KS 0.07036 (F) | best 0.03338 (F) at 0.721 | IPR 3.825 (F) | r 229 | kurt   0.318 | cos0 0.1717
+step72000 K                  layer  2   2048x2048 | bulk KS 0.06907 (F) | best 0.03492 (F) at 0.705 | IPR 3.536 (F) | r 217 | kurt   0.421 | cos0 0.1898
+step72000 V                  layer  2   2048x2048 | bulk KS 0.04790 (F) | best 0.01820 (F) at 0.871 | IPR 3.321 (F) | r 178 | kurt   0.095 | cos0 0.3264
+step72000 attention.dense    layer  2   2048x2048 | bulk KS 0.04611 (F) | best 0.02092 (F) at 0.876 | IPR 3.033 (P) | r 166 | kurt   0.285 | cos0 0.0810
+step72000 mlp.dense_h_to_4h  layer  2   2048x8192 | bulk KS 0.08821 (F) | best 0.02970 (F) at 0.904 | IPR 3.137 (P) | r 251 | kurt   0.081 | cos0 0.2922
+step72000 mlp.dense_4h_to_h  layer  2   2048x8192 | bulk KS 0.06505 (F) | best 0.01703 (F) at 0.940 | IPR 3.170 (P) | r 216 | kurt   1.509 | cos0 0.0722
+step72000 Q                  layer  3   2048x2048 | bulk KS 0.06891 (F) | best 0.02783 (F) at 0.751 | IPR 3.705 (F) | r 234 | kurt   0.270 | cos0 0.1989
+step72000 K                  layer  3   2048x2048 | bulk KS 0.05988 (F) | best 0.03097 (F) at 0.785 | IPR 3.494 (F) | r 195 | kurt   0.582 | cos0 0.2098
+step72000 V                  layer  3   2048x2048 | bulk KS 0.04482 (F) | best 0.02092 (F) at 0.881 | IPR 3.202 (P) | r 163 | kurt   0.125 | cos0 0.3799
+step72000 attention.dense    layer  3   2048x2048 | bulk KS 0.06142 (F) | best 0.02715 (F) at 0.782 | IPR 3.179 (P) | r 210 | kurt   0.191 | cos0 0.1396
+step72000 mlp.dense_h_to_4h  layer  3   2048x8192 | bulk KS 0.06613 (F) | best 0.01657 (F) at 0.940 | IPR 3.267 (P) | r 225 | kurt   3.921 | cos0 0.2746
+step72000 mlp.dense_4h_to_h  layer  3   2048x8192 | bulk KS 0.05776 (F) | best 0.01637 (F) at 0.950 | IPR 3.750 (F) | r 197 | kurt   3.817 | cos0 0.0683
+step72000 Q                  layer  4   2048x2048 | bulk KS 0.07977 (F) | best 0.03121 (F) at 0.683 | IPR 3.827 (F) | r 268 | kurt   0.388 | cos0 0.1592
+step72000 K                  layer  4   2048x2048 | bulk KS 0.08773 (F) | best 0.03351 (F) at 0.632 | IPR 4.765 (F) | r 281 | kurt   0.393 | cos0 0.1815
+step72000 V                  layer  4   2048x2048 | bulk KS 0.04445 (F) | best 0.02152 (F) at 0.885 | IPR 3.077 (P) | r 161 | kurt   0.125 | cos0 0.3099
+step72000 attention.dense    layer  4   2048x2048 | bulk KS 0.04778 (F) | best 0.02190 (F) at 0.871 | IPR 3.057 (P) | r 173 | kurt   0.257 | cos0 0.0780
+step72000 mlp.dense_h_to_4h  layer  4   2048x8192 | bulk KS 0.07011 (F) | best 0.01783 (F) at 0.934 | IPR 3.349 (F) | r 233 | kurt   1.270 | cos0 0.2677
+step72000 mlp.dense_4h_to_h  layer  4   2048x8192 | bulk KS 0.07626 (F) | best 0.02113 (F) at 0.926 | IPR 3.508 (F) | r 239 | kurt   1.914 | cos0 0.0664
+step72000 Q                  layer  5   2048x2048 | bulk KS 0.06566 (F) | best 0.03077 (F) at 0.756 | IPR 3.559 (F) | r 221 | kurt   0.333 | cos0 0.1474
+step72000 K                  layer  5   2048x2048 | bulk KS 0.05786 (F) | best 0.03033 (F) at 0.801 | IPR 3.569 (F) | r 192 | kurt   0.354 | cos0 0.1607
+step72000 V                  layer  5   2048x2048 | bulk KS 0.04972 (F) | best 0.02110 (F) at 0.865 | IPR 3.075 (P) | r 182 | kurt   0.110 | cos0 0.2940
+step72000 attention.dense    layer  5   2048x2048 | bulk KS 0.05778 (F) | best 0.02636 (F) at 0.815 | IPR 3.405 (F) | r 199 | kurt   0.212 | cos0 0.0788
+step72000 mlp.dense_h_to_4h  layer  5   2048x8192 | bulk KS 0.06905 (F) | best 0.01868 (F) at 0.937 | IPR 3.515 (F) | r 229 | kurt   1.502 | cos0 0.2647
+step72000 mlp.dense_4h_to_h  layer  5   2048x8192 | bulk KS 0.07369 (F) | best 0.01832 (F) at 0.931 | IPR 3.556 (F) | r 244 | kurt   1.643 | cos0 0.0611
+step72000 Q                  layer  6   2048x2048 | bulk KS 0.06789 (F) | best 0.02924 (F) at 0.755 | IPR 3.639 (F) | r 233 | kurt   0.328 | cos0 0.1300
+step72000 K                  layer  6   2048x2048 | bulk KS 0.05670 (F) | best 0.02743 (F) at 0.811 | IPR 3.500 (F) | r 196 | kurt   0.382 | cos0 0.1344
+step72000 V                  layer  6   2048x2048 | bulk KS 0.05717 (F) | best 0.02279 (F) at 0.837 | IPR 3.446 (F) | r 208 | kurt   0.206 | cos0 0.2733
+step72000 attention.dense    layer  6   2048x2048 | bulk KS 0.06510 (F) | best 0.03011 (F) at 0.782 | IPR 3.432 (F) | r 217 | kurt   0.239 | cos0 0.0722
+step72000 mlp.dense_h_to_4h  layer  6   2048x8192 | bulk KS 0.07149 (F) | best 0.01696 (F) at 0.935 | IPR 3.402 (F) | r 241 | kurt   0.169 | cos0 0.2596
+step72000 mlp.dense_4h_to_h  layer  6   2048x8192 | bulk KS 0.06699 (F) | best 0.01821 (F) at 0.938 | IPR 3.677 (F) | r 221 | kurt   0.762 | cos0 0.0617
+step72000 Q                  layer  7   2048x2048 | bulk KS 0.07586 (F) | best 0.02981 (F) at 0.739 | IPR 3.515 (F) | r 256 | kurt   0.464 | cos0 0.1526
+step72000 K                  layer  7   2048x2048 | bulk KS 0.07044 (F) | best 0.03060 (F) at 0.764 | IPR 3.439 (F) | r 236 | kurt   0.464 | cos0 0.1702
+step72000 V                  layer  7   2048x2048 | bulk KS 0.04484 (F) | best 0.02415 (F) at 0.891 | IPR 3.099 (P) | r 160 | kurt   0.130 | cos0 0.2792
+step72000 attention.dense    layer  7   2048x2048 | bulk KS 0.05958 (F) | best 0.03362 (F) at 0.783 | IPR 3.205 (P) | r 181 | kurt   0.168 | cos0 0.0728
+step72000 mlp.dense_h_to_4h  layer  7   2048x8192 | bulk KS 0.07611 (F) | best 0.01877 (F) at 0.930 | IPR 3.488 (F) | r 251 | kurt   0.181 | cos0 0.2363
+step72000 mlp.dense_4h_to_h  layer  7   2048x8192 | bulk KS 0.06757 (F) | best 0.01899 (F) at 0.934 | IPR 3.921 (F) | r 224 | kurt   0.487 | cos0 0.0570
+step72000 Q                  layer  8   2048x2048 | bulk KS 0.08142 (F) | best 0.02936 (F) at 0.704 | IPR 3.494 (F) | r 275 | kurt   0.288 | cos0 0.1201
+step72000 K                  layer  8   2048x2048 | bulk KS 0.07330 (F) | best 0.03087 (F) at 0.729 | IPR 3.372 (F) | r 245 | kurt   0.377 | cos0 0.1330
+step72000 V                  layer  8   2048x2048 | bulk KS 0.05495 (F) | best 0.02234 (F) at 0.849 | IPR 3.165 (P) | r 197 | kurt   0.101 | cos0 0.2666
+step72000 attention.dense    layer  8   2048x2048 | bulk KS 0.07600 (F) | best 0.02753 (F) at 0.734 | IPR 3.276 (P) | r 261 | kurt   0.149 | cos0 0.0590
+step72000 mlp.dense_h_to_4h  layer  8   2048x8192 | bulk KS 0.08646 (F) | best 0.02151 (F) at 0.913 | IPR 3.478 (F) | r 270 | kurt   0.159 | cos0 0.2290
+step72000 mlp.dense_4h_to_h  layer  8   2048x8192 | bulk KS 0.07457 (F) | best 0.02172 (F) at 0.926 | IPR 3.780 (F) | r 233 | kurt   0.618 | cos0 0.0586
+step72000 Q                  layer  9   2048x2048 | bulk KS 0.07164 (F) | best 0.02942 (F) at 0.740 | IPR 3.276 (P) | r 239 | kurt   0.257 | cos0 0.1176
+step72000 K                  layer  9   2048x2048 | bulk KS 0.05836 (F) | best 0.02755 (F) at 0.814 | IPR 3.364 (F) | r 198 | kurt   0.334 | cos0 0.1327
+step72000 V                  layer  9   2048x2048 | bulk KS 0.03868 (F) | best 0.02064 (F) at 0.908 | IPR 3.272 (P) | r 140 | kurt   0.112 | cos0 0.2659
+step72000 attention.dense    layer  9   2048x2048 | bulk KS 0.06139 (F) | best 0.02911 (F) at 0.780 | IPR 3.038 (P) | r 208 | kurt   0.115 | cos0 0.0607
+step72000 mlp.dense_h_to_4h  layer  9   2048x8192 | bulk KS 0.08319 (F) | best 0.01940 (F) at 0.919 | IPR 3.514 (F) | r 268 | kurt   0.147 | cos0 0.2357
+step72000 mlp.dense_4h_to_h  layer  9   2048x8192 | bulk KS 0.05778 (F) | best 0.02027 (F) at 0.947 | IPR 4.054 (F) | r 183 | kurt   0.489 | cos0 0.0585
+step72000 Q                  layer 10   2048x2048 | bulk KS 0.07104 (F) | best 0.02981 (F) at 0.745 | IPR 3.500 (F) | r 240 | kurt   0.273 | cos0 0.1186
+step72000 K                  layer 10   2048x2048 | bulk KS 0.06461 (F) | best 0.03027 (F) at 0.789 | IPR 3.610 (F) | r 219 | kurt   0.301 | cos0 0.1279
+step72000 V                  layer 10   2048x2048 | bulk KS 0.02556 (F) | best 0.01628 (F) at 0.949 | IPR 3.859 (F) | r  97 | kurt   0.156 | cos0 0.2690
+step72000 attention.dense    layer 10   2048x2048 | bulk KS 0.03156 (F) | best 0.02362 (F) at 0.956 | IPR 3.370 (F) | r  95 | kurt   0.227 | cos0 0.0558
+step72000 mlp.dense_h_to_4h  layer 10   2048x8192 | bulk KS 0.09127 (F) | best 0.02394 (F) at 0.910 | IPR 3.068 (P) | r 278 | kurt   0.103 | cos0 0.2269
+step72000 mlp.dense_4h_to_h  layer 10   2048x8192 | bulk KS 0.06743 (F) | best 0.02224 (F) at 0.936 | IPR 3.848 (F) | r 210 | kurt   0.518 | cos0 0.0581
+step72000 Q                  layer 11   2048x2048 | bulk KS 0.08492 (F) | best 0.03181 (F) at 0.658 | IPR 3.236 (P) | r 279 | kurt   0.299 | cos0 0.1321
+step72000 K                  layer 11   2048x2048 | bulk KS 0.07343 (F) | best 0.03213 (F) at 0.725 | IPR 3.923 (F) | r 242 | kurt   0.375 | cos0 0.1357
+step72000 V                  layer 11   2048x2048 | bulk KS 0.06912 (F) | best 0.02300 (F) at 0.783 | IPR 3.124 (P) | r 245 | kurt   0.236 | cos0 0.2840
+step72000 attention.dense    layer 11   2048x2048 | bulk KS 0.06485 (F) | best 0.02964 (F) at 0.774 | IPR 3.118 (P) | r 220 | kurt   0.263 | cos0 0.0726
+step72000 mlp.dense_h_to_4h  layer 11   2048x8192 | bulk KS 0.08570 (F) | best 0.02466 (F) at 0.909 | IPR 3.111 (P) | r 261 | kurt   0.076 | cos0 0.2572
+step72000 mlp.dense_4h_to_h  layer 11   2048x8192 | bulk KS 0.05976 (F) | best 0.01972 (F) at 0.948 | IPR 3.610 (F) | r 191 | kurt   0.564 | cos0 0.0681
+step72000 Q                  layer 12   2048x2048 | bulk KS 0.05672 (F) | best 0.03008 (F) at 0.823 | IPR 3.514 (F) | r 184 | kurt   0.248 | cos0 0.1243
+step72000 K                  layer 12   2048x2048 | bulk KS 0.05402 (F) | best 0.03016 (F) at 0.845 | IPR 3.203 (P) | r 173 | kurt   0.250 | cos0 0.1314
+step72000 V                  layer 12   2048x2048 | bulk KS 0.05901 (F) | best 0.01767 (F) at 0.840 | IPR 3.161 (P) | r 213 | kurt   0.269 | cos0 0.2682
+step72000 attention.dense    layer 12   2048x2048 | bulk KS 0.04238 (F) | best 0.02454 (F) at 0.892 | IPR 3.835 (F) | r 142 | kurt   0.408 | cos0 0.0505
+step72000 mlp.dense_h_to_4h  layer 12   2048x8192 | bulk KS 0.08772 (F) | best 0.02477 (F) at 0.905 | IPR 3.083 (P) | r 270 | kurt   0.045 | cos0 0.2568
+step72000 mlp.dense_4h_to_h  layer 12   2048x8192 | bulk KS 0.04013 (F) | best 0.02173 (F) at 0.967 | IPR 3.566 (F) | r 101 | kurt   0.429 | cos0 0.0660
+step72000 Q                  layer 13   2048x2048 | bulk KS 0.04865 (F) | best 0.03230 (F) at 0.880 | IPR 3.819 (F) | r 136 | kurt   0.326 | cos0 0.1291
+step72000 K                  layer 13   2048x2048 | bulk KS 0.05266 (F) | best 0.03369 (F) at 0.849 | IPR 3.428 (F) | r 159 | kurt   0.280 | cos0 0.1368
+step72000 V                  layer 13   2048x2048 | bulk KS 0.04609 (F) | best 0.02263 (F) at 0.861 | IPR 4.108 (F) | r 169 | kurt   0.225 | cos0 0.2702
+step72000 attention.dense    layer 13   2048x2048 | bulk KS 0.01583 (F) | best 0.01499 (F) at 0.996 | IPR 3.691 (F) | r  40 | kurt   0.597 | cos0 0.0599
+step72000 mlp.dense_h_to_4h  layer 13   2048x8192 | bulk KS 0.08378 (F) | best 0.02675 (F) at 0.907 | IPR 3.098 (P) | r 258 | kurt   0.029 | cos0 0.2766
+step72000 mlp.dense_4h_to_h  layer 13   2048x8192 | bulk KS 0.03142 (F) | best 0.01914 (F) at 0.978 | IPR 4.240 (F) | r  74 | kurt   0.778 | cos0 0.0699
+step72000 Q                  layer 14   2048x2048 | bulk KS 0.05329 (F) | best 0.02533 (F) at 0.842 | IPR 3.090 (P) | r 182 | kurt   0.342 | cos0 0.1331
+step72000 K                  layer 14   2048x2048 | bulk KS 0.04068 (F) | best 0.02414 (F) at 0.899 | IPR 3.291 (P) | r 141 | kurt   0.227 | cos0 0.1365
+step72000 V                  layer 14   2048x2048 | bulk KS 0.01763 (F) | best 0.00799 (F) at 0.978 | IPR 3.556 (F) | r  21 | kurt   0.172 | cos0 0.2900
+step72000 attention.dense    layer 14   2048x2048 | bulk KS 0.01659 (F) | best 0.01176 (F) at 0.980 | IPR 3.968 (F) | r  43 | kurt   0.434 | cos0 0.0607
+step72000 mlp.dense_h_to_4h  layer 14   2048x8192 | bulk KS 0.07735 (F) | best 0.02259 (F) at 0.920 | IPR 3.119 (P) | r 242 | kurt   0.052 | cos0 0.2688
+step72000 mlp.dense_4h_to_h  layer 14   2048x8192 | bulk KS 0.03276 (F) | best 0.01841 (F) at 0.976 | IPR 3.973 (F) | r  82 | kurt   1.761 | cos0 0.0644
+step72000 Q                  layer 15   2048x2048 | bulk KS 0.04166 (F) | best 0.02553 (F) at 0.895 | IPR 3.452 (F) | r 134 | kurt   0.374 | cos0 0.1394
+step72000 K                  layer 15   2048x2048 | bulk KS 0.03912 (F) | best 0.02477 (F) at 0.910 | IPR 3.538 (F) | r 129 | kurt   0.265 | cos0 0.1474
+step72000 V                  layer 15   2048x2048 | bulk KS 0.01693 (F) | best 0.01257 (F) at 0.985 | IPR 4.246 (F) | r  64 | kurt   0.184 | cos0 0.3014
+step72000 attention.dense    layer 15   2048x2048 | bulk KS 0.00889 (F) | best 0.00360 (P) at 0.990 | IPR 10.444 (F) | r  12 | kurt   0.574 | cos0 0.0614
+step72000 mlp.dense_h_to_4h  layer 15   2048x8192 | bulk KS 0.07127 (F) | best 0.02437 (F) at 0.923 | IPR 3.198 (P) | r 223 | kurt   0.243 | cos0 0.2463
+step72000 mlp.dense_4h_to_h  layer 15   2048x8192 | bulk KS 0.04346 (F) | best 0.01971 (F) at 0.967 | IPR 4.960 (F) | r 123 | kurt   6.458 | cos0 0.0591
+
+summary (pythia-1b step72000, counted (H6, H7))
+  Q                  (a)   0/16  best-case (a)   0/16  (b)   3/16  sigma at grid edge 0
+  K                  (a)   0/16  best-case (a)   0/16  (b)   2/16  sigma at grid edge 0
+  V                  (a)   0/16  best-case (a)   0/16  (b)   8/16  sigma at grid edge 0
+  attention.dense    (a)   0/16  best-case (a)   1/16  (b)   7/16  sigma at grid edge 0
+  mlp.dense_h_to_4h  (a)   0/16  best-case (a)   0/16  (b)   9/16  sigma at grid edge 0
+  mlp.dense_4h_to_h  (a)   0/16  best-case (a)   0/16  (b)   1/16  sigma at grid edge 0
+  all                (a)   0/96  best-case (a)   1/96  (b)  30/96  sigma at grid edge 0
+  cosine with own step0: median 0.2279 over 64 matrices (not above 0.9); embed_in 0.1300905739835227; the A9.11.2 restart decision also needs the previous checkpoint's median (h6_h7.py)
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/ext_1b_step72000.json, /projects/aiskunks/raut.om/rmt-stability/outputs/ext_1b_step72000_full.json; total 578s
+end 2026-11-13T19:47:05-0500 exit 0
