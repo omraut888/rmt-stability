@@ -226,8 +226,7 @@ are the last to cross.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{onset.pdf}
-  \caption{In every model the output projections leave the regime first, and in
-  Pythia-6.9B and 12B the other matrix types remain inside it at step 1000. Fraction of
+  \caption{In Pythia-1B to 12B the output projections leave the regime first, and in Pythia-6.9B and 12B nearly all other matrices remain inside it at step 1000. Fraction of
   matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
   vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
   410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
@@ -485,6 +484,6 @@ itself and are not introduced by our loader.
 
 For the extension, a hash audit of every published weight file
 across all branches found stale single-file weights in
-Pythia-2.8B, which explain its failed step-0 check, and shared
+Pythia-2.8B, consistent with its failed step-0 check, and shared
 files at Pythia-12B's final checkpoint, which a provenance test
 assigned to that checkpoint (Appendix~\ref{app:integrity}).
