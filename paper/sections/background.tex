@@ -44,7 +44,7 @@ Checkpoints from the same training run share noise, which
 complicates comparisons between their singular directions.
 With independent noise, the windowed overlap between noise
 directions (Section~\ref{sec:persistence-test}) sits near the
-floor $(2w+1)/m$. Shared noise can raise this overlap even when
+floor $(2w+1)/m$, slightly less for directions whose window is truncated at the end of the spectrum. Shared noise can raise this overlap even when
 no signal is present. This is the correlated-noise trap:
 exceeding the independent-noise floor does not by itself
 establish persistence of learned structure.

@@ -55,8 +55,7 @@ supporting the use of 100 trials.
   bottom 40 directions relative to the independent-noise floor, as
   the noise correlation $\rho$ grows. The observed overlap (three
   seeds) tracks the $\rho$-calibrated null (mean and 97.5th
-  percentile), reaching 5.1 times the floor at $\rho = 0.8$ and 22
-  times at $\rho = 0.95$. (b) All 252 Pythia matrices, step 72000
+  percentile), reaching 5.2 times the floor at $\rho = 0.8$ and 23 times at $\rho = 0.95$. (b) All 252 Pythia matrices, step 72000
   against step 143000: observed-to-floor ratio against the
   estimated $\hat{\rho}$. The synthetic curve is shown for scale
   only; it is not a calibrated null for these weights.}
@@ -69,13 +68,13 @@ copy is a $768 \times 3072$ matrix with six planted spikes
 ($x = 3$, 2, 1.5, 1.2, 1.0 and 0.85) in its top directions;
 we measure the windowed overlap ($w = 2$) of the bottom 40
 directions against the independent-noise floor
-$(2w+1)/m \approx 0.0065$. This isolates whether shared noise
+$4.925/m \approx 0.0064$ (the mean window size over the bottom 40 directions, truncated at the end of the spectrum, divided by $m$). This isolates whether shared noise
 alone can make those directions appear stable across copies.
 
 Bottom-direction overlap rises well above the floor as $\rho$
 increases (Figure~\ref{fig:trap}a). Averaged over three seeds,
 the overlap is 0.0332 at $\rho = 0.8$ and 0.1452 at
-$\rho = 0.95$, about 5.1 and 22 times the floor, despite the
+$\rho = 0.95$, about 5.2 and 23 times the floor, despite the
 absence of signal in those directions.
 
 The correlation-calibrated null accounts for this increase.

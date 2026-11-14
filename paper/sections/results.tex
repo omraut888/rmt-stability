@@ -44,23 +44,23 @@ because no calibrated null is available for these
 out-of-regime weights. We compare steps 72000 and 143000
 using the bottom 40 singular directions of each Pythia
 matrix, measuring their windowed overlap ($w=2$) against
-the independent-noise floor $(2w+1)/m$. All 252 matrices
+the independent-noise floor $4.925/m$ (the mean window size over the bottom 40 directions, truncated at the end of the spectrum, divided by $m$). All 252 matrices
 lie above that floor, with observed-to-floor ratios
-ranging from 1.94 to about 117 (Figure~\ref{fig:trap}b).
+ranging from 1.97 to about 119 (Figure~\ref{fig:trap}b).
 
 The estimated noise correlation is high and increases with
 model size. Across matrices, $\hat{\rho}$ ranges from 0.64
 to 0.98. The overlap ratio and $\hat{\rho}$ are positively
 correlated, with Spearman correlations of 0.44, 0.70 and
 0.74 for 70M, 160M and 410M. Median ratios by matrix type
-are about 4 to 8 for attention projections and 16 to 95 for
+are about 4 to 8 for attention projections and 16 to 96 for
 MLP projections (Figure~\ref{fig:trap-type}).
 
 Shared noise can produce large ratios without any persistent
 signal. In our synthetic noise-only case
 ($768 \times 3072$, Gaussian noise), correlations of
 $\rho = 0.8$ and $\rho = 0.95$, both within the observed
-range, produce overlaps about 5 and 22 times the floor. A
+range, produce overlaps about 5 and 23 times the floor. A
 naive test based only on exceeding the floor would therefore
 label the bottom directions ``stable'' in every matrix, even
 though shared noise alone can produce the same qualitative
