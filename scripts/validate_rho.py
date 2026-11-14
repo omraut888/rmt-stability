@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from rmt.null import residual_correlation, simulated_cross_overlap_null
-from rmt.overlap import squared_overlaps, windowed_overlap
+from rmt.overlap import iid_floor, squared_overlaps, windowed_overlap
 from validate_heavy_tail import wilson
 
 OUT_DIR = Path(__file__).resolve().parents[1] / "results" / "synthetic"
@@ -27,7 +27,7 @@ k = len(xs)
 RHOS = [0.0, 0.3, 0.5, 0.8, 0.95]
 WINDOW = 2
 N_BOTTOM = 40  # matches the null's default
-FLOOR = (2 * WINDOW + 1) / m  # bottom overlap if directions were random
+FLOOR = iid_floor(m, N_BOTTOM, WINDOW)  # bottom overlap if directions were random (truncated windows)
 
 
 def run_seed(seed, null_trials, top_window=0):

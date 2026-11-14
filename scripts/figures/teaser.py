@@ -6,7 +6,7 @@ Reads only committed results JSONs; no weights are read.
   results/h5/analysis_160m.json                      (c) scripts/analyze_h5.py
 
   teaser.pdf  (a) synthetic, 768 x 3072: bottom-40 windowed overlap (w = 2) over the
-              iid floor (2w+1)/m against the true noise correlation rho, mean over the
+              iid floor (4.925/m, truncated windows) against the true noise correlation rho, mean over the
               3 data seeds (amber), with the rho-null mean (violet) and the floor at 1
               (grey). The same quantities as trap.pdf (a).
               (b) Pythia-70M/160M/410M, seed 0: median over all matrices of bulk KS over

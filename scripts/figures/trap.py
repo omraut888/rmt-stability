@@ -1,13 +1,14 @@
 """Figure: the correlated-noise trap, synthetic and real.
 
 Reads
-  results/synthetic/synthetic_validation_rho.json  (scripts/validate_rho.py; §2, entry 4 of §8)
-  results/exploratory/trap_real_data.json          (scripts/trap_real_data.py; A4.6 (i))
+  results/exploratory/trap_exact_floor.json  (scripts/trap_exact_floor.py: the raw overlaps of
+      results/synthetic/synthetic_validation_rho.json and results/exploratory/trap_real_data.json
+      divided by the exact iid floor, rmt.overlap.iid_floor = 4.925/m for 40 directions, w = 2)
 No weights are read.
 
   trap.pdf          (a) synthetic, 768 x 3072, 6 spikes: windowed overlap (w = 2) of
                     the bottom 40 directions between two copies, divided by the iid
-                    floor (2w+1)/m, against the true noise correlation rho. Observed
+                    floor (4.925/m), against the true noise correlation rho. Observed
                     per data seed (amber), the rho-calibrated null mean and its 97.5%
                     value (violet), the iid floor (grey).
                     (b) real weights, Pythia-70M/160M/410M, step72000 vs step143000:
@@ -24,19 +25,18 @@ import style as S
 
 
 def synthetic():
-    d = S.load("synthetic/synthetic_validation_rho.json")["runs"]
-    seeds = sorted(d)
-    rhos = sorted(d[seeds[0]], key=float)
+    """(rho, observed / floor per seed x rho, null mean / floor, null 97.5% / floor), exact floor."""
+    d = S.load("exploratory/trap_exact_floor.json")["synthetic"]
+    rhos = d["rhos"]
     x = np.array([float(r) for r in rhos])
-    floor = d[seeds[0]][rhos[0]]["bottom_floor"]
-    obs = np.array([[d[s][r]["bottom_obs"] for r in rhos] for s in seeds]) / floor
-    null_mean = np.array([[d[s][r]["bottom_null_mean"] for r in rhos] for s in seeds]).mean(0) / floor
-    null_hi = np.array([[d[s][r]["bottom_null_hi"] for r in rhos] for s in seeds]).mean(0) / floor
+    obs = np.array([d["by_rho"][r]["obs_over_floor"] for r in rhos]).T
+    null_mean = np.array([np.mean(d["by_rho"][r]["null_mean_over_floor"]) for r in rhos])
+    null_hi = np.array([d["by_rho"][r]["mean_null_hi"] for r in rhos])
     return x, obs, null_mean, null_hi
 
 
 def real():
-    d = S.load("exploratory/trap_real_data.json")["models"]
+    d = S.load("exploratory/trap_exact_floor.json")["real"]["models"]
     return {m: list(d[m]["matrices"].values()) for m in S.MODELS}
 
 

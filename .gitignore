@@ -45,6 +45,7 @@ results/extension/*.partial.json
 !results/exploratory/
 results/exploratory/*
 !results/exploratory/trap_real_data.json
+!results/exploratory/trap_exact_floor.json
 !results/exploratory/summary_*.json
 !results/exploratory/integrity_polypythia.json
 !results/exploratory/summary_polypythia_excl_restarts.json

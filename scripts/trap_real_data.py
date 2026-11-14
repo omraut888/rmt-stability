@@ -5,7 +5,7 @@ show the trap, not to test stability. For every matrix of Pythia-70M, 160M and
 410M (local cache), step72000 against step143000:
   - bottom-40 windowed overlap: the mean over the bottom 40 left singular
     directions i of windowed_overlap(|U72^T U143|^2, i, w = 2), as in
-    validate_rho.py, against the iid floor (2w + 1)/m; reported as obs/floor;
+    validate_rho.py, against the iid floor (mean truncated window size)/m (rmt.overlap.iid_floor; 4.925/m for 40 and w = 2); reported as obs/floor;
   - the union-subspace rho_hat (rmt.null.residual_correlation, method "union")
     with r = max(r72, r143), the TW99 outlier counts of the two matrices
     (stage1_gate_and_regime.spectrum).
@@ -24,7 +24,7 @@ import numpy as np
 
 from pythia import TYPES, config, load_layer, open_rev
 from rmt.null import residual_correlation
-from rmt.overlap import squared_overlaps, windowed_overlap
+from rmt.overlap import iid_floor, squared_overlaps, windowed_overlap
 from stage1_gate_and_regime import spectrum
 
 OUT_DIR = Path(__file__).resolve().parents[1] / "results" / "exploratory"
@@ -39,7 +39,7 @@ def trap_cell(Ya, Yb):
     Ub = np.linalg.svd(Yb, full_matrices=False)[0]
     O = squared_overlaps(Ua, Ub)
     bottom = float(np.mean([windowed_overlap(O, i, WINDOW) for i in range(m - N_BOTTOM, m)]))
-    floor = (2 * WINDOW + 1) / m
+    floor = iid_floor(m, N_BOTTOM, WINDOW)
     ra, rb = spectrum(Ya)[2], spectrum(Yb)[2]
     r = max(ra, rb)
     return dict(shape=f"{m}x{Ya.shape[1]}", bottom_overlap=bottom, floor=floor, obs_over_floor=bottom / floor,
