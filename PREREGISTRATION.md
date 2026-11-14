@@ -1166,3 +1166,157 @@ None of these bears on H6 or H7, and none is a confirmatory claim.
   - It is reported separately and cannot change A10.1 or A10.2.
   - 2.8B step143000 has no verified file. Its files are shared with other branches, and no provenance test was run for it, because A9.10.2 required one only for the counted models. Under A9.10.3 it is therefore not analysed, and the replication has no step72000–step143000 pair.
 - A9.7 (v) asks for the restart cosines. They are recorded in A10.1 and A10.2. No restart was found, so no checkpoint is reported separately.
+
+## Amendment 11 — November 14, 2026
+
+Everything above this line, including Amendments 1 to 10, is unchanged. This amendment declares three exploratory analyses before any of them is run. It states in advance how each result will be interpreted.
+
+These analyses are exploratory, and they change no earlier verdict:
+- H1 to H3 stay withdrawn (A2.2, A3.1).
+- H5 stays failed (A5.2).
+- H6 stays supported, and H7 stays failed (A10).
+
+Their only role is to scope what the gate-(a) failure of trained weights can be taken to mean.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 10.
+- Two referee reports on the paper. They raise the question that A11.1 tests: whether gate (a) fails because the background departs from MP, or only because the signal rank of trained matrices is far above the six spikes the thresholds were calibrated with.
+- Values computed from committed records only, for a factual audit of the paper. No weight was read.
+  - **TW99 outlier counts.** From `results/stage1/summary_trajectory_*.json` and `results/extension/ext_*_{step72000,step143000}.json`. The per-shape percentiles of r/m used below, at step72000 and step143000 together:
+
+    | Shape (source) | 10th | 50th | 90th |
+    |---|---|---|---|
+    | 768 × 768 (160M) | 0.080 | 0.130 | 0.218 |
+    | 768 × 3072 (160M) | 0.057 | 0.105 | 0.127 |
+    | 2048 × 2048 (1B, 1.4B) | 0.042 | 0.102 | 0.133 |
+    | 2048 × 8192 (1B, 1.4B) | 0.041 | 0.109 | 0.132 |
+    | 5120 × 5120 (12B) | 0.066 | 0.104 | 0.140 |
+    | 5120 × 20480 (12B) | 0.089 | 0.122 | 0.148 |
+
+  - **Best-case optima.** The optimal σ/σ̂, the bulk size and r at the optimum, from `results/stage1/summary_best_mp_fit.json` and the extension records.
+  - **Trap ratios.** The `bottom_obs`, `bottom_null_hi` and `obs_over_floor` values in `results/synthetic/synthetic_validation_rho.json` and `results/exploratory/trap_real_data.json`.
+  - **Draw-level H5 values.** From `results/h5/draw_level.json`.
+- The Pythia-2.8B exploratory records (A9.10.3) had not been read when this was written.
+- No control matrix (A11.1) had been simulated. No ECDF curve (A11.2) and no fixed-fraction statistic (A11.3) had been computed.
+
+### A11.0 Audit note: best-case optima at the boundary of the search
+
+A3.2 searches σ/σ̂ over a 401-point geometric grid from 0.25 to 2, plus 1, and refines around the coarse minimum with 201 evenly spaced points. A9.5 counts a matrix as undecided for H6 if its best-case optimum "lies on the boundary of the σ/σ̂ search range". The code implemented this as an exact test, `ratio <= GRID[0] or ratio >= GRID[-1]`, applied after refinement. A refined optimum a hair above 0.25 therefore escaped it.
+
+**Revised definition, for reporting.** An optimum is at the boundary if it lies within the first grid step above σ/σ̂ = 0.25, that is, at or below the first grid point, σ/σ̂ ≤ 0.251303. The same holds at the upper end, within the last step below 2. There, no optimum lies in either record set.
+
+Under this definition, the boundary optima are as follows (best-case KS divided by the threshold in brackets).
+
+**Pythia-12B, three cases.** All are attention.dense:
+- layer 35 at step72000: 0.250463 (22.1);
+- layer 34 at step143000: 0.250026 (30.2);
+- layer 35 at step143000: 0.250208 (40.5).
+
+**Stage 1, ten cases** (`results/stage1/summary_best_mp_fit.json`):
+
+| Model | Matrix | Checkpoint | σ/σ̂ | Best-case KS / threshold |
+|---|---|---|---|---|
+| 70M | attention.dense/2 | step72000 | 0.251303 | 3.26 |
+| 70M | attention.dense/3 | step72000 | 0.251303 | 3.82 |
+| 70M | Q/4 | step72000 | 0.251303 | 4.40 |
+| 70M | K/4 | step143000 | 0.25 | 5.24 |
+| 70M | Q/5 | step143000 | 0.250704 | 5.60 |
+| 160M | Q/10 | step72000 | 0.25 | 7.88 |
+| 160M | K/4 | step143000 | 0.25 | 5.54 |
+| 160M | V/8 | step143000 | 0.25 | 5.36 |
+| 160M | V/9 | step143000 | 0.25 | 6.39 |
+| 160M | Q/10 | step143000 | 0.251303 | 8.45 |
+
+The five at exactly 0.25 are the five that the paper reports at the lower edge of the search. Even these ten remain 3.26 to 8.45 times their thresholds.
+
+**Consequence for H6.** Counting the two 12B matrices with a boundary optimum at either H6 checkpoint as undecided (attention.dense/34 and /35), 12B's H6 count becomes 214 of 216, against 206 required. 12B still meets the criterion, so H6 is unchanged (A10.1). No other counted model has a boundary optimum.
+
+**Scope of A10.** The A10 statements that no best-case optimum lies on the edge of the search hold only under the exact-equality rule. Under the definition above they do not. This note corrects the record. It changes no verdict.
+
+### A11.1 Rank-matched Gaussian control
+
+**Question.** Does gate (a) fail on matrices that are exactly Gaussian noise plus a high-rank signal? If so, the failure of trained weights need not reflect a non-MP background.
+
+**Matrices.** Y = X + Z, built as follows.
+- Z has i.i.d. N(0, 1/n) entries, so σ = 1.
+- X = U diag(x) Vᵀ, with U (m × r) and V (n × r) Haar-random orthonormal.
+- Each matrix is oriented m ≤ n.
+
+The noise is Gaussian by construction, so the background is MP up to finite-size effects.
+
+**Shapes.** Six: m × m and m × 4m, at m = 768, 2048 and 5120.
+- These are the 160M, 1B/1.4B/OLMo and 12B shapes, which already have committed (a) and (b) thresholds (`regime_thresholds.json`, `regime_thresholds_olmo_1b.json`, `regime_thresholds_pythia_large.json`).
+- No new threshold is derived.
+
+**Signal rank.** r = round(q · m), with q taken from the table above for that shape: its 10th, 50th and 90th percentile. That gives three ranks per shape.
+
+**Spike strengths.** In units of the BBP threshold x_c = β^{1/4}, with β = m/n. Two families, both run:
+
+- **(S1) Spread, fixed in advance.** log₁₀(x/x_c) is uniform on [log₁₀ 0.5, log₁₀ 4].
+  - About a third of the spikes fall below the threshold, where they leave no outlier but perturb the bulk.
+  - The rest lie above it, up to 4 x_c.
+- **(S2) Empirical, matched to real outliers.** Before any control matrix is simulated, x̂ is computed for every singular value above λ₊ of every step-143000 matrix of the matching shape.
+  - x̂ comes from the BBP inversion at σ̂ (`rmt.spiked.signal_from_observed`, with x_c from `rmt.spiked.bbp_threshold`), using singular values already stored in `ext_<model>_step143000_full.json` (1B, 12B) and the Stage 1 caches (160M).
+  - Its quantiles are committed with a summary before simulation.
+  - In each control matrix, r strengths are resampled with replacement from that shape's x̂ values.
+  - x̂ comes from the BBP inversion applied to real matrices whose bulk is not MP, so the strengths are approximate. S2 matches the observed outlier positions, not the true signal strengths.
+  - S2 is not a free choice made after seeing control results. Its source and procedure are fixed here; only the numbers come from the records.
+
+**Pipeline.** Unchanged code, against the existing thresholds:
+- σ̂ from the median singular value (Eq. 2), τ₉₉, and bulk = values ≤ τ₉₉;
+- bulk KS and gate (a);
+- bulk IPR and gate (b);
+- the A3.2 best-case search (same grid and refinement, bulk re-selected at each σ).
+
+**Replicates and seeds.**
+- 100 replicates per cell (shape × r level × strength family, 36 cells), 3,600 matrices in all.
+- Matrix j of cell c uses `np.random.SeedSequence([11, c, j])`. This stream shares no seed with the threshold simulations (A1.5, A9.2).
+
+**Reported per cell.**
+- Pass rates for gate (a), best-case (a) and gate (b), with Wilson 95% intervals.
+- The planted r/m and the observed r/m at σ̂ (TW99 count).
+- The minimizing σ/σ̂ and the retained bulk fraction at the optimum: median and 10th–90th percentiles.
+
+Trained matrices of the same shape are reported next to each cell, in the same r/m band: their observed r/m and their gate-(a) pass rate.
+
+**Interpretation, fixed in advance.** The primary statistic is the gate-(a) pass rate at σ̂, per cell; best-case (a) is secondary. A cell's result is:
+- **"mostly pass"** if the lower Wilson bound of its pass rate is at least 0.5 and the point estimate is at least 0.8;
+- **"mostly fail"** if the upper Wilson bound is at most 0.5 and the point estimate is at most 0.2;
+- **"intermediate"** otherwise.
+
+Each outcome maps to a fixed claim:
+1. **Controls mostly pass gate (a), while real weights fail.** This holds for every shape at the 50th-percentile r/m, and for at least the 10th-percentile r/m at every shape. The real-weight failure is then evidence of a departure beyond high-rank signal in a Gaussian background. The paper's claim stands: trained weights are inconsistent with an MP background, not only with six spikes.
+2. **Controls mostly fail gate (a)** at the 50th-percentile r/m in most shapes (at least four of six). Gate (a) then cannot distinguish a non-MP background from high signal rank. The paper's claim is narrowed to "inconsistent with a low-rank spiked MP reference". No claim is made about the background.
+3. **Anything else is intermediate.** Pass rates are reported per r/m and shape. The claim is scoped cell by cell: "departure beyond high-rank Gaussian signal" only where controls of matching shape and r/m mostly pass, and "inconsistent with a low-rank spiked reference" elsewhere.
+
+These rules apply separately to S1 and S2. If S1 and S2 disagree, S2 decides the scoped claim, because it matches the real outlier strengths, and the disagreement is reported. Best-case (a) results are reported under the same labels but do not decide the claim.
+
+### A11.2 Descriptive: signed ECDF − MP curves
+
+For representative matrices, the signed difference F_emp(λ) − F_MP(λ) is plotted against normalized λ.
+- **Matrices.** For each matrix type, the layer with the median bulk KS at step143000, in Pythia-160M, 1B and 12B.
+- **Checkpoints.** step0; the first checkpoint at which that matrix fails gate (a); step143000.
+- **Two scales.** At σ̂ and at its best-case σ.
+- **Marked on each plot.** λ₋, λ₊ and τ₉₉, and the excluded fraction r/m.
+- **Inputs.** Existing singular values only: the extension `*_full.json` files (on Explorer, `$RMT_ROOT/outputs`) and, for 160M, the cached Stage 1 weights. No new weights are downloaded.
+
+This analysis is descriptive. It decides nothing.
+
+### A11.3 Descriptive: fixed-retained-fraction sensitivity of gate (a)
+
+Gate (a)'s bulk is defined by τ₉₉, so its membership moves with σ. This sensitivity analysis fixes the membership by rank instead.
+- **Bulk.** For f ∈ {0.5, 0.6, 0.7, 0.8, 0.9}, the bulk is the ⌈f · m⌉ smallest normalized squared singular values.
+- **Statistic.** The KS distance between the bulk's ECDF and the MP law truncated at its own f-quantile and renormalized, minimized over σ/σ̂ on the A3.2 grid.
+- **Thresholds.** The 99th percentile of the same statistic over Gaussian-plus-six-spike matrices, computed the same way. That is 1,000 simulations per shape for m = 768 and 2048, and 200 for m = 4096 and 5120, with the order-statistic 95% CI. One simulated set serves all five values of f.
+- **Matrices.** All step72000 and step143000 matrices of 160M (cached), 1B, 1.4B, 6.9B and 12B (from `*_full.json`).
+- **Reported.** Pass counts per model, type and f.
+
+This analysis is descriptive. It decides nothing.
+
+### A11.4 Order and reporting
+
+1. This amendment is committed and pushed.
+2. The S2 x̂ summary is computed and committed.
+3. A11.1 is run, then A11.2 and A11.3.
+
+Every result is reported, whatever it is. The paper's claim about the regime failure is restated according to A11.1 before the revised paper is posted.
