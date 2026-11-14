@@ -1,0 +1,1600 @@
+{
+ "amendment": "A9.7 (iv)",
+ "checkpoints": [
+  "step1000-tokens2B",
+  "step2000-tokens4B",
+  "step3000-tokens6B",
+  "step4000-tokens8B",
+  "step4500-tokens9B",
+  "step5000-tokens10B",
+  "step6000-tokens12B",
+  "step7000-tokens14B",
+  "step8000-tokens16B",
+  "step9000-tokens18B",
+  "step10000-tokens20B",
+  "step11000-tokens23B",
+  "step12000-tokens25B",
+  "step13000-tokens27B",
+  "step14000-tokens29B",
+  "step15000-tokens31B",
+  "step16000-tokens33B",
+  "step17000-tokens35B",
+  "step18000-tokens37B",
+  "step19000-tokens39B",
+  "step20000-tokens41B",
+  "step21000-tokens44B",
+  "step22000-tokens46B",
+  "step23000-tokens48B",
+  "step24000-tokens50B",
+  "step25000-tokens52B",
+  "step26000-tokens54B",
+  "step27000-tokens56B",
+  "step28000-tokens58B",
+  "step29000-tokens60B",
+  "step30000-tokens62B"
+ ],
+ "missing": [],
+ "pass_counts": {
+  "step1000-tokens2B": {
+   "q": {
+    "n": 16,
+    "pass_a": 15,
+    "pass_a_best": 16,
+    "pass_b": 15
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 15,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 16,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 14,
+    "pass_a_best": 16,
+    "pass_b": 14
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 16,
+    "pass_a_best": 16,
+    "pass_b": 15
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 16,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 2,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 92,
+    "pass_a_best": 98,
+    "pass_b": 108
+   }
+  },
+  "step2000-tokens4B": {
+   "q": {
+    "n": 16,
+    "pass_a": 14,
+    "pass_a_best": 15,
+    "pass_b": 13
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 15,
+    "pass_a_best": 16,
+    "pass_b": 14
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 16,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 9,
+    "pass_a_best": 14,
+    "pass_b": 7
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 16,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 16,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 86,
+    "pass_a_best": 93,
+    "pass_b": 96
+   }
+  },
+  "step3000-tokens6B": {
+   "q": {
+    "n": 16,
+    "pass_a": 14,
+    "pass_a_best": 15,
+    "pass_b": 12
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 15,
+    "pass_a_best": 16,
+    "pass_b": 15
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 14,
+    "pass_a_best": 15,
+    "pass_b": 13
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 7,
+    "pass_b": 8
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 7,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 15,
+    "pass_a_best": 16,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 65,
+    "pass_a_best": 85,
+    "pass_b": 96
+   }
+  },
+  "step4000-tokens8B": {
+   "q": {
+    "n": 16,
+    "pass_a": 14,
+    "pass_a_best": 14,
+    "pass_b": 11
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 14,
+    "pass_a_best": 16,
+    "pass_b": 13
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 7,
+    "pass_a_best": 14,
+    "pass_b": 9
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 4
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 15,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 9,
+    "pass_a_best": 15,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 44,
+    "pass_a_best": 78,
+    "pass_b": 85
+   }
+  },
+  "step4500-tokens9B": {
+   "q": {
+    "n": 16,
+    "pass_a": 12,
+    "pass_a_best": 14,
+    "pass_b": 12
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 13,
+    "pass_a_best": 15,
+    "pass_b": 12
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 2,
+    "pass_a_best": 7,
+    "pass_b": 8
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 4
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 10,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 5,
+    "pass_a_best": 14,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 32,
+    "pass_a_best": 63,
+    "pass_b": 84
+   }
+  },
+  "step5000-tokens10B": {
+   "q": {
+    "n": 16,
+    "pass_a": 11,
+    "pass_a_best": 13,
+    "pass_b": 10
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 13,
+    "pass_a_best": 14,
+    "pass_b": 11
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 2,
+    "pass_a_best": 5,
+    "pass_b": 7
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 4
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 7,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 1,
+    "pass_a_best": 6,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 27,
+    "pass_a_best": 46,
+    "pass_b": 79
+   }
+  },
+  "step6000-tokens12B": {
+   "q": {
+    "n": 16,
+    "pass_a": 7,
+    "pass_a_best": 13,
+    "pass_b": 11
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 10,
+    "pass_a_best": 13,
+    "pass_b": 11
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 1,
+    "pass_a_best": 3,
+    "pass_b": 7
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 18,
+    "pass_a_best": 37,
+    "pass_b": 79
+   }
+  },
+  "step7000-tokens14B": {
+   "q": {
+    "n": 16,
+    "pass_a": 6,
+    "pass_a_best": 8,
+    "pass_b": 5
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 8,
+    "pass_a_best": 13,
+    "pass_b": 8
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 1,
+    "pass_a_best": 2,
+    "pass_b": 6
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 2,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 2,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 15,
+    "pass_a_best": 27,
+    "pass_b": 70
+   }
+  },
+  "step8000-tokens16B": {
+   "q": {
+    "n": 16,
+    "pass_a": 6,
+    "pass_a_best": 8,
+    "pass_b": 5
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 7,
+    "pass_a_best": 9,
+    "pass_b": 8
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 7
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 14
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 13,
+    "pass_a_best": 18,
+    "pass_b": 69
+   }
+  },
+  "step9000-tokens18B": {
+   "q": {
+    "n": 16,
+    "pass_a": 5,
+    "pass_a_best": 8,
+    "pass_b": 6
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 5,
+    "pass_a_best": 8,
+    "pass_b": 5
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 6
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 10,
+    "pass_a_best": 17,
+    "pass_b": 65
+   }
+  },
+  "step10000-tokens20B": {
+   "q": {
+    "n": 16,
+    "pass_a": 4,
+    "pass_a_best": 6,
+    "pass_b": 6
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 5,
+    "pass_a_best": 6,
+    "pass_b": 4
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 9,
+    "pass_a_best": 13,
+    "pass_b": 64
+   }
+  },
+  "step11000-tokens23B": {
+   "q": {
+    "n": 16,
+    "pass_a": 4,
+    "pass_a_best": 6,
+    "pass_b": 3
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 4,
+    "pass_a_best": 7,
+    "pass_b": 4
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 6
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 8,
+    "pass_a_best": 14,
+    "pass_b": 63
+   }
+  },
+  "step12000-tokens25B": {
+   "q": {
+    "n": 16,
+    "pass_a": 4,
+    "pass_a_best": 5,
+    "pass_b": 3
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 4,
+    "pass_a_best": 6,
+    "pass_b": 3
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 8,
+    "pass_a_best": 12,
+    "pass_b": 61
+   }
+  },
+  "step13000-tokens27B": {
+   "q": {
+    "n": 16,
+    "pass_a": 3,
+    "pass_a_best": 5,
+    "pass_b": 2
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 4,
+    "pass_a_best": 6,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 5
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 7,
+    "pass_a_best": 12,
+    "pass_b": 56
+   }
+  },
+  "step14000-tokens29B": {
+   "q": {
+    "n": 16,
+    "pass_a": 3,
+    "pass_a_best": 6,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 3,
+    "pass_a_best": 5,
+    "pass_b": 2
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 5
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 6,
+    "pass_a_best": 12,
+    "pass_b": 56
+   }
+  },
+  "step15000-tokens31B": {
+   "q": {
+    "n": 16,
+    "pass_a": 2,
+    "pass_a_best": 6,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 3,
+    "pass_a_best": 5,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 1,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 5,
+    "pass_a_best": 12,
+    "pass_b": 53
+   }
+  },
+  "step16000-tokens33B": {
+   "q": {
+    "n": 16,
+    "pass_a": 2,
+    "pass_a_best": 6,
+    "pass_b": 2
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 1,
+    "pass_a_best": 5,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 5
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 3,
+    "pass_a_best": 11,
+    "pass_b": 53
+   }
+  },
+  "step17000-tokens35B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 5
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 10,
+    "pass_b": 55
+   }
+  },
+  "step18000-tokens37B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 0
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 9,
+    "pass_b": 54
+   }
+  },
+  "step19000-tokens39B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 13
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 10,
+    "pass_b": 51
+   }
+  },
+  "step20000-tokens41B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 0
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 13
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 9,
+    "pass_b": 47
+   }
+  },
+  "step21000-tokens44B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 0
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 12
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 9,
+    "pass_b": 47
+   }
+  },
+  "step22000-tokens46B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 4
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 0
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 9
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 9,
+    "pass_b": 46
+   }
+  },
+  "step23000-tokens48B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 11
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 7,
+    "pass_b": 47
+   }
+  },
+  "step24000-tokens50B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 0
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 7
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 6,
+    "pass_b": 40
+   }
+  },
+  "step25000-tokens52B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 0
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 10
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 6,
+    "pass_b": 44
+   }
+  },
+  "step26000-tokens54B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 0
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 0
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 10
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 15
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 13
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 6,
+    "pass_b": 40
+   }
+  },
+  "step27000-tokens56B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 1
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 9
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 6,
+    "pass_b": 42
+   }
+  },
+  "step28000-tokens58B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 1
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 3
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 9
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 14
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 6,
+    "pass_b": 44
+   }
+  },
+  "step29000-tokens60B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 2,
+    "pass_b": 0
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 2,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 9
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 4,
+    "pass_b": 43
+   }
+  },
+  "step30000-tokens62B": {
+   "q": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 3,
+    "pass_b": 0
+   },
+   "k": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 2,
+    "pass_b": 0
+   },
+   "v": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 2
+   },
+   "o": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 1
+   },
+   "gate": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 10
+   },
+   "up": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "down": {
+    "n": 16,
+    "pass_a": 0,
+    "pass_a_best": 0,
+    "pass_b": 16
+   },
+   "all": {
+    "n": 112,
+    "pass_a": 0,
+    "pass_a_best": 5,
+    "pass_b": 45
+   }
+  }
+ },
+ "first_majority_failing_a": {
+  "q": "step6000-tokens12B",
+  "k": "step8000-tokens16B",
+  "v": "step4000-tokens8B",
+  "o": "step3000-tokens6B",
+  "gate": "step3000-tokens6B",
+  "up": "step4500-tokens9B",
+  "down": "step1000-tokens2B",
+  "all": "step4000-tokens8B"
+ },
+ "note": "the step-0 copies of A7.1 affect the step0 reference only; step0 is not among these checkpoints"
+}
