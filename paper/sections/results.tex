@@ -273,8 +273,9 @@ These are PolyPythia 410M seeds 3 and 4. A public discussion
 flagged the restarts, which we verified independently by
 comparing the weights with their initialization and with
 the preceding checkpoints (Appendix~\ref{app:integrity}).
-Excluding these two final checkpoints, none of the 1008
-remaining 410M matrices passes gate (a) at step 143000.
+Excluding these two final checkpoints, none of the 1152
+410M matrices from the main run and the seven unrestarted
+PolyPythia seeds passes gate (a) at step 143000.
 Including them adds 34 passing matrices, all from seed 4's
 restarted checkpoint. We report these checkpoints separately
 because they do not represent the same uninterrupted
@@ -300,8 +301,8 @@ checkpoint itself contains copies, which do not occur in the
 trained checkpoints. At each later trained checkpoint (steps 727000 and 1454000), none of the
 112 matrices passes gate (a). The median KS distance is
 roughly 18 to 19.5 times the corresponding threshold,
-placing the trained OLMo matrices further from passing than
-those in Pythia.
+a median KS of about 0.07--0.08, similar to Pythia-1B at the
+same shapes.
 
 In the models tested, the failure of the MP-like bulk
 assumption is therefore not specific to one training run
