@@ -471,7 +471,7 @@ cannot assign is invalid, and its model counts as not meeting the
 affected hypothesis.
 
 A checkpoint is also checked for a restart, a return of the
-weights to their initialization. A checkpoint counts as a restart
+weights to their initialization (Figure~\ref{fig:restart-cosine}). A checkpoint counts as a restart
 if its median sketch cosine with step 0 exceeds 0.9 and exceeds
 that of the previous analysed checkpoint by more than 0.05, that
 is, if the weights move back toward their initialization; a

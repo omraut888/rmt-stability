@@ -166,8 +166,12 @@ not hold for these trained weights.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{h6_h7_outcome.pdf}
-  \caption{Placeholder caption (P8). (a) H6 and (b) H7: fraction of each model's matrices
-  failing, against the required count; Pythia-2.8B is not counted.}
+  \caption{H6 is supported and H7 is not. (a) Fraction of matrices
+  failing gate (a) at both step 72000 and step 143000 under the best-case noise scale, for
+  Pythia-1B to 12B; the bar marks the required 95\%. (b) Fraction failing gate (a) at step
+  1000; the bar marks the required majority. Filled markers: criterion holds; open markers:
+  not met. Pythia-2.8B counts as not meeting either hypothesis because it failed its step-0
+  check. Each criterion must hold in four of five models.}
   \label{fig:h6h7-outcome}
 \end{figure}
 
@@ -222,17 +226,23 @@ are the last to cross.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{onset.pdf}
-  \caption{Placeholder caption (P8). Fraction of layers failing gate (a) by matrix type and
-  training step, Pythia-70M to 12B.}
+  \caption{In every model the output projections leave the regime first, and in
+  Pythia-6.9B and 12B the other matrix types remain inside it at step 1000. Fraction of
+  matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
+  vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
+  410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
+  in that range.}
   \label{fig:onset}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{scaling.pdf}
-  \caption{Placeholder caption (P8). (a) Bulk KS over its threshold and (b) absolute bulk KS
-  at step 143000 against Pythia model size: median and interquartile range over all matrices
-  of each model; in (b), each shape's threshold as a step line.}
+  \caption{The ratio of bulk KS to its threshold grows with model size, but the bulk
+  KS itself does not. (a) Median and interquartile range over all matrices of each model at
+  step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the regime
+  gate. (b) The same for the absolute bulk KS, with the gate-(a) thresholds of square
+  ($h \times h$) and MLP ($h \times 4h$) shapes drawn as step lines.}
   \label{fig:scaling}
 \end{figure}
 

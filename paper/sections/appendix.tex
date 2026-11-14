@@ -197,8 +197,20 @@ type.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{olmo_early_by_type.pdf}
-  \caption{Placeholder caption (P8). Early OLMo-1B-0724: fraction of layers passing gate (a)
-  by matrix type against training tokens, step 0 to step 30000.}
+  \caption{OLMo's matrices leave the regime within its first 17000 steps, the MLP
+  down projections first. Fraction of matrices passing gate (a) per matrix type over the
+  first 62B training tokens (steps 1000 to 30000), with step 0 shown for reference.}
   \label{fig:olmo-early}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.62\linewidth]{restart_cosine.pdf}
+  \caption{Similarity to initialization falls at every step in every Pythia model, so no
+  checkpoint is a restart. Median sketch cosine with step 0 over the query, key, value and
+  MLP up matrices, by training step; the dashed line marks 0.9. At step 1000 every model lies
+  above 0.9, which is why the first restart rule would have flagged ordinary warmup
+  (Amendment~9.11).}
+  \label{fig:restart-cosine}
 \end{figure}
 
