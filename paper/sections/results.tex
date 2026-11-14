@@ -315,7 +315,9 @@ or one model family.
   \centering
   \includegraphics[width=\linewidth]{h5_effects.pdf}
   \caption{Bulk randomization is no more damaging than subspace-matched noise
-  for most matrix types; attention output is the exception.
+  in most units of every type except attention output, where it is more damaging
+  in all 12 units; the K and MLP-down medians are slightly higher under bulk
+  randomization although most of their units go the other way.
   Pythia-160M at step 143000, full bulk: relative perplexity
   increase per unit (arithmetic mean and range over three draws) under bulk
   randomization, subspace-matched noise and isotropic noise, by
