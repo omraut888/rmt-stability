@@ -298,15 +298,17 @@ validated separately (for example, $\hat{x} = 2.986$ for
 $x = 3$), but the null was not calibrated jointly with
 estimated $\hat{x}$ and a $\tau_{99}$-based $r$.
 
-An observed overlap below the null band indicates more
+For top directions, an observed overlap below the null band indicates more
 change than shared noise explains. Because about 2.5\% of
 comparisons fall on each side of a 95\% band by chance,
 individual out-of-band results are not interpreted;
-instead, the fraction below the band in each model is tested
-against 2.5\% with a one-sided binomial test
-($\alpha = 0.01$); a significant excess above the band
-would instead trigger a recheck of the null, not an
-interpretation.
+instead, the fraction of top directions below the band in each
+model is tested against 2.5\% with a one-sided binomial test
+($\alpha = 0.01$), and a significant excess of top directions
+above the band would trigger a recheck of the null, not an
+interpretation. H3 made no directional prediction: it asked
+whether bottom-direction overlaps exceed the null's 97.5th
+percentile.
 
 On real trained weights, this test was never run as a
 confirmatory test because the regime gate in
