@@ -1,29 +1,31 @@
 \section{Limitations}
 \label{sec:limitations}
 
-Our model coverage is limited to two families, with Pythia
-sizes from 70M to 410M and OLMo at approximately 1B
-parameters. Replication across seeds supports consistency
-within this set, but does not establish the same result for
-larger models, other architectures or different training
-procedures.
+Our coverage extends to 12B parameters in one model family,
+Pythia, with the 2.8B model excluded from the confirmatory
+extension. OLMo provides a second family, but its early
+checkpoint series covers only the first 62B training tokens,
+and its trained checkpoints only the midpoint and the end of
+training. The onset results therefore have limited coverage
+across families and training schedules.
 
 The regime gate tests a specific reference model, not every
 possible description of noise. Its thresholds come from
 Gaussian noise plus six planted spikes, using 1000 simulations
 per shape. Trained matrices have far more outliers than six
-(median $r$ of 45 to 146 at step 143000), which tilts the gate
+(median $r$ by type of 45 to 146 at step 143000 in
+Pythia-70M to 410M, and 163 to 708 in 1B to 12B), which tilts the gate
 toward failure; the best-case scale search addresses only part
 of this. Failure rejects compatibility with that calibrated
 reference; it does not identify the source of the departure or
 establish a heavy-tailed alternative.
 
-The best-case scale search is bounded and numerical. Five
-fitted scales lie at the search boundary, although their KS
-distances remain 5.2--7.9 times the gate threshold. We
-therefore cannot claim a global minimum over all positive
-noise scales. The KS statistic is also evaluated on a finite
-grid rather than as an exact continuous supremum.
+The best-case noise-scale search is bounded and numerical. Five
+optima in Stage~1 lie at the grid boundary, with KS distances
+still 5.2--7.9 times the gate threshold; no optimum in the
+extension lies at the boundary. All reported minima are relative
+to the scale grid searched, and the KS statistic itself is
+evaluated on a finite grid.
 
 H5 has a narrow functional scope. Its interpretable
 confirmatory result comes from Pythia-160M; the 70M trained
@@ -53,14 +55,22 @@ rates overstate the excess expected there. The draw-level
 reanalysis has only three replicates and was declared after the
 H5 outcome.
 
-The checkpoint integrity checks are partial. We verified the
-two identified restarts and the copies in OLMo's initialization
-checkpoint, but did not audit every checkpoint in either suite.
-Finding no restart for 410M seed 6 at the points checked does
-not exclude an event between them. OLMo's \texttt{main} and
-step-1454000 weights were compared through their statistics,
-not directly, and how OLMo's initialization produced repeated
-matrices was not checked against its training code.
+The extension audits file metadata across all checkpoint
+branches and uses a single cosine-based provenance test for
+shared files, and the restart check uses a sketch of matrix
+entries rather than full matrices. These checks assess file
+identity and consistency with the expected checkpoint trajectory;
+we did not verify checkpoint contents against the original
+training logs.
+The audit does not cover Pythia-70M to 410M or the PolyPythia
+seeds: there we verified the two identified restarts but did not
+audit every checkpoint, and finding no restart for 410M seed 6 at
+the points checked does not exclude an event between them.
+OLMo's \texttt{main} and step-1454000 weights were compared
+through their statistics, not directly. We verified the copies in
+OLMo's initialization checkpoint, but how its initialization
+produced repeated matrices was not checked against its training
+code.
 
 Not every analysis decision preceded all data. Only the 160M
 thresholds were derived before any trained weights were read;
@@ -73,3 +83,14 @@ was written after the outcome. These decisions are recorded in
 the amendment history and should not be read as prospective
 confirmation. At 70M, two step-0 failures among 36 matrices
 ($p = 0.050$) remain unexplained.
+
+We revised two decision rules after reviewing checkpoint metadata
+and a check on the Stage~1 models, but before reading the weights
+governed by those rules, apart from a provenance test that
+computed only cosines between checkpoints. The decline in the
+step-1000 failure share that motivated H7 was also not monotone:
+Pythia-1B broke the trend, with 75\% of its matrices failing.
+Finally, Pythia-6.9B and 12B used a different initialization
+from the smaller models, so the step at which a model crosses
+the gate may reflect both its starting point and how its spectrum
+changes during training; our design cannot separate the two.
