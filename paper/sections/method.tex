@@ -416,3 +416,95 @@ than relying only on variation across windows. Both were
 declared after the H5 outcome was known but before they
 were run, so neither could change the pre-registered
 outcome.
+
+\subsection{Extension to larger models and earlier checkpoints}
+\label{sec:method-extension}
+
+We extend the analysis to five larger Pythia models (1B, 1.4B,
+2.8B, 6.9B and 12B) to test whether the regime failure persists
+at larger scales. We analyze nine checkpoints per model, adding
+steps 128, 256 and 512 to the six of
+Section~\ref{sec:models}. We also add the 31 published OLMo
+checkpoints in the first 2\% of its training (steps 1000 to
+30000) to track when its weights begin to leave the reference
+regime. Amendment~9 pre-registers the extension before any of
+the added weights were read.
+
+Two confirmatory hypotheses test the regime finding at these
+scales. H6 predicts that, in each model, at least 95\% of
+matrices fail gate (a) at both step 72000 and step 143000 even
+under the best-case noise scale of Section~\ref{sec:regime-gate}.
+It could fail if enough matrices in the larger models retain an
+MP-like bulk or recover the fit when the noise scale is
+adjusted; the closest trained matrix in the smaller models was
+within a factor of 1.09 of its threshold. H7 predicts that more
+than half of each model's matrices fail gate (a), at the
+median-based $\hat{\sigma}$, at step 1000. It could fail if larger
+models leave the regime later; in the smaller models, the share
+failing at step 1000 already fell with size. Each hypothesis
+requires at least four of the five models to meet its criterion.
+
+The counting rules are conservative. A matrix is undecided, and
+counts as not failing, if its best-case optimum lies on the edge
+of the noise-scale search or if its statistic falls inside the
+confidence interval of a threshold derived with the fallback of
+500 simulations. A model that fails its step-0 check counts as
+not meeting either hypothesis: it remains among the five but
+cannot contribute toward the four required.
+
+Three checks precede the hypothesis tests. First, thresholds for
+the six new matrix shapes were derived by the procedure of
+Section~\ref{sec:regime-gate} and committed before the gate was
+run on any matrix of those shapes; Pythia-1B and 1.4B share
+OLMo's shapes and reuse its thresholds. Second, a format check
+computed every gate statistic from both the 32-bit and the 16-bit
+published files of Pythia-1B at step 36000, a checkpoint neither
+hypothesis uses; the statistics were identical, so the 16-bit
+files, the only format published at every checkpoint, are used
+throughout. Third, each model's step-0 check tests whether the
+instrument recognizes its initialization.
+
+Every file read is checked against an audit of the published
+files' hashes across all branches of each repository. The audit
+found files shared between branches, which cannot all be genuine.
+For a shared file needed by a hypothesis, a provenance test
+assigns it to the branch whose immediate neighbours (about 1000
+steps away, with files of their own) it matches: its best median
+cosine with a neighbour must exceed 0.99, and its distance
+($1 - \text{cosine}$) must be at most one fifth of that at any
+other branch carrying the file. Only cosines are computed, so the
+test reveals nothing about the hypotheses. A checkpoint the test
+cannot assign is invalid, and its model counts as not meeting the
+affected hypothesis.
+
+A checkpoint is also checked for a restart, a return of the
+weights to their initialization. A checkpoint counts as a restart
+if its median sketch cosine with step 0 exceeds 0.9 and exceeds
+that of the previous analysed checkpoint by more than 0.05, that
+is, if the weights move back toward their initialization; a
+restart at a hypothesis checkpoint means the model does not meet
+that hypothesis.
+
+Two of these rules were revised before the data they govern were
+read, because their first versions would have decided the outcome
+by construction. The first integrity rule declared every shared
+file invalid; the hash audit showed this would invalidate
+Pythia-12B's final checkpoint and make H6 fail regardless of the
+weights, so it was replaced by the provenance test. The first
+restart rule flagged any checkpoint within cosine 0.9 of step 0;
+a check on the already-analysed smaller models showed cosines of
+0.94 to 0.99 at step 1000 during ordinary learning-rate warmup,
+so it would have flagged every model, and the rule was revised to
+require a move back toward initialization. Both revisions, and
+the reasons for them, are recorded in dated amendments committed
+before any weights at step 1000 or later of the new models were
+read.
+
+The step-0 check excluded Pythia-2.8B: its published single-file
+weights are stale copies shared across dozens of branches, so its
+step-0 file holds trained weights. Under the pre-registered rule,
+2.8B counts as not meeting H6 and H7; its genuine files are
+analysed separately as an exploratory replication. We also report,
+as exploratory, the onset of failure at every checkpoint, the
+best-case fit at every trained checkpoint, the early OLMo
+checkpoints, and scaling across model sizes.
