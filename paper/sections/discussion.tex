@@ -12,8 +12,7 @@ Claims built on that reference need a domain check first. The
 bulk-fit and localization gates provide a relatively
 inexpensive screen before running the simulation-based null.
 
-H7 fails because only two of the five larger Pythia models cross
-the majority-failure threshold by step 1000. The two that do not,
+H7 fails because only two of the four counted larger Pythia models cross the majority-failure threshold by step 1000 (2.8B counts as not meeting H7 under the step-0 rule). The two that do not,
 Pythia-6.9B and 12B, are also the two that used a different
 initialization, and at step 1000 their weights remain closer to
 it (median cosine 0.999, against 0.986 and 0.990 in 1B and 1.4B).
@@ -108,15 +107,10 @@ which decisions were fixed in advance and which findings remain
 exploratory.
 
 The extension produced one confirmatory success and one failure:
-H6 was supported and H7 was not. Two rules were revised before
-the weights they govern were read, because their first versions
+H6 was supported and H7 was not. Two rules were revised before the weights they govern were read (apart from a provenance test that computed only cosines between checkpoints), because their first versions
 would have decided the outcome by construction. The first
 integrity rule would have invalidated Pythia-12B's final
-checkpoint and made H6 fail whatever the weights showed; its
-replacement made H6 testable rather than true, since 12B's
-checkpoint then had to pass a provenance test fixed before any
-file was read. The first restart rule would have flagged ordinary
-warmup as a restart in every model; under either version, H7
+checkpoint and made H6 fail whatever the weights showed; its replacement did not make H6 true but made it testable, since 12B's checkpoint then had to pass a provenance test fixed before any file in the test was read. The first restart rule would have flagged ordinary warmup as a restart in each of the four counted models; under either version, H7
 fails. The dated amendments record why each rule changed and what
 had been seen at the time. This is where pre-registration mattered
 most: it let us repair rules that would have made the tests
