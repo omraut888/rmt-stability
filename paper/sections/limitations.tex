@@ -20,10 +20,13 @@ of this. Failure rejects compatibility with that calibrated
 reference; it does not identify the source of the departure or
 establish a heavy-tailed alternative.
 
-The best-case noise-scale search is bounded and numerical. Five
-optima in Stage~1 lie at the grid boundary, with KS distances
-still 5.2--7.9 times the gate threshold; no optimum in the
-extension lies at the boundary. All reported minima are relative
+The best-case noise-scale search is bounded and numerical. Ten
+optima in Stage~1 and three in the extension lie within the first
+grid step of the boundary (Amendment~11), with KS distances still
+3.3--8.5 and 22--41 times the gate threshold. The search also
+re-selects the bulk (values at or below $\tau_{99}$) at each scale,
+so at its optimum it can retain as little as 37--38\% of the
+spectrum (median 77\% in Pythia-70M to 410M and 83\% in 1B to 12B). All reported minima are relative
 to the scale grid searched, and the KS statistic itself is
 evaluated on a finite grid.
 

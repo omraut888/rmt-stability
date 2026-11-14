@@ -106,10 +106,11 @@ Section~\ref{sec:regime-gate}, none of the 504 trained
 matrix--checkpoint observations passes gate (a). The
 median minimized KS distance remains 3.4, 4.3 and 4.5
 times the corresponding threshold for 70M, 160M and 410M.
-For 5 of the 504 observations the minimum lies at the
-lower edge of the search ($\sigma/\hat{\sigma} = 0.25$), so
-their minimized KS is an upper bound; even these remain
-5.2 to 7.9 times their thresholds. The mismatch therefore
+For 10 of the 504 observations the minimum lies within the
+first grid step of the lower edge of the search
+($\sigma/\hat{\sigma} \leq 0.2513$; Amendment~11), so their minimized KS
+may be an upper bound; even these remain 3.3 to 8.5 times their
+thresholds. The mismatch therefore
 cannot be explained by the median-based noise estimate
 choosing the wrong scale.
 
@@ -203,9 +204,11 @@ both step 72000 and step 143000 even under the best-case noise
 scale: 95 of 96, 144 of 144, 192 of 192 and 216 of 216, against
 required counts of 92, 137, 183 and 206. Pythia-2.8B counts as
 not meeting H6 because it failed its step-0 check, so the
-criterion holds in exactly the four of five models required. No
-matrix is undecided: no shape needed the fallback, and no
-best-case optimum lies on the edge of the search. The only
+criterion holds in exactly the four of five models required. No shape needed the fallback. Three Pythia-12B attention-output
+optima lie within the first grid step of the lower edge of the
+search (Amendment~11); counting the two affected matrices as
+undecided leaves 214 of 216 failing, still above the 206
+required, and no other matrix is undecided. The only
 matrix in these four models that does not fail is the layer-15
 attention output projection of Pythia-1B, whose best-case KS is
 0.98 times its threshold at step 72000 and 0.95 times at step
