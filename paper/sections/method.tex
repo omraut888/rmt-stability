@@ -141,9 +141,9 @@ calibrated, so we first require the matrix to pass a regime
 gate.
 
 We start at initialization to check the instrument itself.
-Each step-0 matrix must have a full-spectrum KS distance
-below 0.02 and no normalized squared singular values above
-$\tau_{99}$. This checks whether our analysis recognizes
+Every step-0 matrix must have KS $< 0.02$, and the number of
+matrices with a value above $\tau_{99}$ must be consistent with
+the 1\% expected under noise. This checks whether our analysis recognizes
 the expected noise spectrum before we apply it to trained
 weights.
 
