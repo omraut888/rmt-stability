@@ -183,10 +183,7 @@ best-case optimum lies on the edge of the search. The only
 matrix in these four models that does not fail is the layer-15
 attention output projection of Pythia-1B, whose best-case KS is
 0.98 times its threshold at step 72000 and 0.95 times at step
-143000. No checkpoint is a restart, and every counted checkpoint
-was read from files that are unique to it or, for Pythia-12B at
-step 143000, assigned to it by the provenance test, by a margin
-of more than 400 times the required factor.
+143000. No checkpoint is a restart, and every counted checkpoint was read from files unique to it, except Pythia-1B at step 0, read from a file it shares with step 1 and accepted as genuine, and Pythia-12B at step 143000, whose files the provenance test assigned to it, with a distance more than 400 times smaller than at any other branch carrying the same files.
 
 H7 fails (Figure~\ref{fig:h6h7-outcome}b). At step 1000, more than
 half of the matrices fail gate (a) in Pythia-1B (72 of 96) and
@@ -194,19 +191,13 @@ half of the matrices fail gate (a) in Pythia-1B (72 of 96) and
 required 97) or 12B (72 of 216, 37 short of 109), so the
 criterion holds in only two of five models. No step-1000
 checkpoint is a restart: the median cosine with step 0 is
-0.986 to 0.999, but it fell from step 512 in every model. Under
-the original restart rule, every model would have counted as a
-restart at step 1000, and H7 would have failed with zero of five;
+0.986 to 0.999, but it fell from step 512 in every model. Under the original restart rule, each of the four counted models would have counted as a restart at step 1000, and H7 would have failed with zero of five;
 the revision did not decide the outcome.
 
-The output projections, attention output and MLP down, are the
-first matrices to leave the regime in every model
-(Figure~\ref{fig:onset}). Their first failures appear at step
-512, and by step 1000 a majority of them fail in every model. In
+In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices to leave the regime (Figure~\ref{fig:onset}): their first failures appear at step 256 in 1B and 1.4B and at step 512 in 6.9B and 12B, and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
 Pythia-1B and 1.4B, query and key matrices follow by step 1000.
 In 6.9B and 12B, every query, key, value and MLP up matrix but
-one still passes at step 1000, and all of them fail by step
-8000. These two models also used a different initialization
+one still passes at step 1000, and all but one fail by step 8000. These two models also used a different initialization
 from the smaller ones, so this comparison cannot separate the
 effect of model size from that of initialization on when the
 departure begins.
@@ -215,8 +206,7 @@ The ratio of bulk KS to its threshold grows with model size
 (Figure~\ref{fig:scaling}a): at step 143000 its median by type
 ranges from 5 to 14 in Pythia-70M to 410M and from 30 to 52 in
 12B. The absolute bulk KS does not grow (Figure~\ref{fig:scaling}b):
-its median by type is 0.04 to 0.09 across Pythia-1B to 12B, lower
-than in the smaller models. The larger ratios therefore reflect
+its median by type is 0.04 to 0.09 across Pythia-1B to 12B, lower overall than in the smaller models. The larger ratios therefore reflect
 the tighter thresholds of larger matrix shapes rather than a
 larger departure from MP, and ratios should not be compared
 across shapes as effect sizes.
@@ -226,8 +216,7 @@ output projections (Figure~\ref{fig:olmo-early}). The MLP down
 projections fail first, all 16 by step 1000, followed by the
 attention output and gate projections at step 3000. A majority
 of all 112 matrices fails by step 4000, about 0.3\% of OLMo's
-training, and from step 17000 onward none passes. Unlike Pythia,
-where value matrices cross last, OLMo's query and key matrices
+training, and from step 17000 onward none passes. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
 are the last to cross.
 
 \begin{figure}[t]
