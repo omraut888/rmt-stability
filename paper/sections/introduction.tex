@@ -88,8 +88,9 @@ The paper makes six contributions:
 
     \item We document widespread failure of the MP-like
     bulk reference, early in training in Pythia. At steps 72000 and 143000, no trained matrix
-    passes in the main Pythia runs, even under the best-fitting
-    noise scale (0 of 504 matrix--checkpoints); across ten seeds,
+    passes in the main 70M--410M runs, even under the best-fitting
+    noise scale (0 of 504 matrix--checkpoints), and 2 of 1296 pass
+    in Pythia-1B to 12B (Section~\ref{sec:res-h6h7}); across ten seeds,
     all but 1 of 9792 Pythia matrix--checkpoints fail from step
     8000, and OLMo fails at every trained checkpoint. This
     includes attention-output matrices, which prior work finds
@@ -116,10 +117,13 @@ The paper makes six contributions:
 
 Our empirical scope is Pythia-70M, 160M and 410M across ten
 seeds each~\citep{biderman2023pythia,vanderwal2025polypythias},
-OLMo-1B-0724~\citep{groeneveld2024olmo}, and the synthetic
-conditions reported here. Functional tests perturb single
+the main runs of Pythia-1B, 1.4B, 6.9B and
+12B~\citep{biderman2023pythia}, OLMo-1B-0724~\citep{groeneveld2024olmo},
+and the synthetic conditions reported here. Pythia-2.8B is
+excluded from the confirmatory tests because its published
+weight files are stale (Section~\ref{sec:res-integrity}). Functional tests perturb single
 matrices and measure perplexity on 200 WikiText-103
 windows~\citep{merity2016pointer} of 512 tokens. We make no
-claim that these findings establish the behavior of larger
-models, other architectures, other tasks or joint
+claim that these findings establish the behavior of models
+beyond 12B, other architectures, other tasks or joint
 interventions.

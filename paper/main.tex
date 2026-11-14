@@ -65,13 +65,15 @@ independent-noise floor. A correlation-calibrated null accounts
 for this effect under Gaussian noise, but loses calibration
 under strongly heavy-tailed and structured alternatives.
 Trained transformer weights leave the reference regime across
-30 Pythia runs and in OLMo-1B. In Pythia, a majority of
-matrices fail the bulk-fit gate by 0.7\% of training, and all
-but 1 of 9792 matrix--checkpoints fail from 5.6\%. In the main
-Pythia runs, all 504 late-training matrix--checkpoints fail
-even after optimizing the noise scale, with median
-discrepancies of 3.4--4.5 times the threshold, and OLMo fails
-in all 112 matrices at every trained checkpoint. These results
+30 Pythia runs from 70M to 410M, in Pythia-1B to 12B and in
+OLMo-1B. A majority of matrices fail the bulk-fit gate by 0.7\%
+of training in Pythia-70M to 1.4B and by 5.6\% in 6.9B and 12B,
+and all but 2 of 12384 Pythia matrix--checkpoints fail from
+5.6\%. Late in training, all 504 matrix--checkpoints of the main
+70M--410M runs and 1294 of 1296 in 1B--12B fail even after
+optimizing the noise scale, with median discrepancies of
+3.4--11.8 times the threshold, and OLMo fails in all 112
+matrices at every trained checkpoint. These results
 trigger withdrawal of the pre-registered persistence
 hypotheses.
 A separate functional test preserves every singular value while
@@ -102,10 +104,12 @@ comes from a tracked results file under \texttt{results/}, and every
 figure is regenerated from those files alone by the scripts in
 \texttt{scripts/figures/}. The pre-registration
 (\texttt{PREREGISTRATION.md}) was committed at \texttt{f8f7f7b}
-before any real-model weights were read, and Amendments 1--8 were
+before any real-model weights were read, and Amendments 1--10 were
 committed at \texttt{b260048}, \texttt{eaea2b7}, \texttt{dfcba60},
 \texttt{65e926d}, \texttt{c2681b1}, \texttt{e93080d} (with a note at
-\texttt{dc127ba}), \texttt{c4ea3ef} and \texttt{b5f0964}.
+\texttt{dc127ba}), \texttt{c4ea3ef}, \texttt{b5f0964}, \texttt{43b7888}
+(extended at \texttt{ecb20ac}, \texttt{d36ae6d} and \texttt{5ba20b0})
+and \texttt{61679ae}.
 Amendment~1 is dated October 26, 2026 and was committed at 00:18 on
 October 27. All models are public Hugging Face checkpoints (Pythia,
 PolyPythia and OLMo-1B-0724) at the revisions recorded in the

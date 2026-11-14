@@ -1,13 +1,14 @@
 \section{Results}
 \label{sec:results}
 
-No pre-registered hypothesis is confirmed (Table~\ref{tab:verdicts}).
+Of the pre-registered hypotheses, only H6 is supported; H5 and H7 fail, and H1--H3 were
+withdrawn (Table~\ref{tab:verdicts}).
 
 \begin{table}[t]
   \centering
   \scriptsize
-  \caption{No pre-registered hypothesis is confirmed: the persistence hypotheses were withdrawn when
-  the regime gate failed, and H5 did not meet its criterion.}
+  \caption{Only H6 is supported: the persistence hypotheses were withdrawn when the regime gate
+  failed, and H5 and H7 did not meet their criteria.}
   \label{tab:verdicts}
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
     \toprule
@@ -25,6 +26,11 @@ No pre-registered hypothesis is confirmed (Table~\ref{tab:verdicts}).
       & Dropped & Dropped before any trained weights were read & A1.6 \\
     H5: randomizing the bulk raises loss more than subspace-matched noise, per unit
       & Not met; fails & 24 of 72 units at 160M, against 36; 70M step-0 check failed & A5.1, A5.2 \\
+    H6: at least 95\% of trained matrices fail gate (a) under the best-case noise scale at steps
+    72000 and 143000, per model (Pythia-1B to 12B)
+      & Supported & 4 of 5 models: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216; 2.8B not counted & A9.5, A10.1 \\
+    H7: more than half of matrices fail gate (a) at step 1000, per model (Pythia-1B to 12B)
+      & Not met; fails & 2 of 5 models: 6.9B 65/192 (needs 97), 12B 72/216 (needs 109); 2.8B not counted & A9.6, A10.2 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -130,12 +136,14 @@ not hold for these trained weights.
   \centering
   \includegraphics[width=\linewidth]{gate_stats.pdf}
   \caption{Step-0 matrices fit the bulk reference (251 of 252 pass both
-  gates); no trained matrix does, even at the best-fitting noise scale.
+  gates); almost no trained matrix does, even at the best-fitting noise scale.
   (a) Bulk KS (gate a) against bulk-vector IPR (gate b), each divided
   by its shape's threshold, at step 0 and step 143000 for Pythia-70M,
   160M and 410M; values below 1 pass. (b) Best-case KS over threshold
-  against KS at the median-based $\hat{\sigma}$ for the 504 trained
-  matrix--checkpoints; none falls below 1.}
+  against KS at the median-based $\hat{\sigma}$ for the trained
+  matrix--checkpoints at steps 72000 and 143000: 504 for Pythia-70M to
+  410M and 1296 for 1B to 12B. Two fall below 1, both Pythia-1B
+  attention output in layer 15 (0.98 and 0.95).}
   \label{fig:gate}
 \end{figure}
 
@@ -145,10 +153,26 @@ not hold for these trained weights.
   \caption{Most matrices leave the MP bulk by step 1000 (0.7\% of training)
   and all by step 8000 (5.6\%). Median and interquartile range of
   bulk KS over threshold across matrices, by training step, for the
-  main Pythia runs; the dashed line marks the regime gate.}
+  main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
+  Onset in Pythia-1B to 12B, including steps 128--512, is in
+  Figure~\ref{fig:onset}.}
   \label{fig:trajectory}
 \end{figure}
 
+
+\subsection{H6 and H7: Pythia-1B to 12B}
+\label{sec:res-h6h7}
+
+% Placeholder: P4 prose (paper_replacements.md) goes here, with the H6/H7 outcome figure.
+\TODO{H6/H7 results prose (P4).}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{onset.pdf}
+  \caption{Placeholder caption (P8). Fraction of layers failing gate (a) by matrix type and
+  training step, Pythia-70M to 12B.}
+  \label{fig:onset}
+\end{figure}
 
 \subsection{Replication across seeds and in OLMo}
 \label{sec:res-replication}
@@ -361,8 +385,8 @@ alone cannot account for uncertainty across those draws.
 \label{sec:res-transparency}
 \label{sec:res-integrity}
 
-We record changes to the analysis and its reporting in eight dated amendments (October 26 to
-November 2). Each records what had
+We record changes to the analysis and its reporting in ten dated amendments (October 26 to
+November 14); the ninth was extended on November 7, 9 and 13. Each records what had
 been read before it was written, with git timestamps providing
 the chronology. Appendix~\ref{app:amendments} summarizes the
 amendment history and Appendix~\ref{app:integrity} gives the

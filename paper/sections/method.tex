@@ -189,9 +189,10 @@ threshold. Table~\ref{tab:thresholds} reports the thresholds
 and their 95\% confidence intervals computed from order
 statistics. The 160M thresholds were derived before any
 trained weights were read; the 70M and 410M thresholds
-after 160M's trained weights had been examined, and the
-OLMo thresholds after the Pythia results; in each case
-before the gate was evaluated on that model.
+after 160M's trained weights had been examined, the
+OLMo thresholds after the Pythia results, and those for
+Pythia-2.8B, 6.9B and 12B before any of their weights were
+read; in each case before the gate was evaluated on that model.
 
 We exclude a matrix from confirmatory persistence analysis
 if it fails any gate criterion. If more than half of a
@@ -226,13 +227,20 @@ median-based estimate.
     $768\times3072$  & 160M & 0.01025 [0.01011, 0.01107] & 3.428 [3.388, 3.562] \\
     $1024\times1024$ & 410M & 0.00714 [0.00667, 0.00725] & 3.448 [3.399, 3.537] \\
     $1024\times4096$ & 410M & 0.00783 [0.00766, 0.00808] & 3.390 [3.340, 3.452] \\
-    $2048\times2048$ & OLMo-1B & 0.00366 [0.00358, 0.00388] & 3.296 [3.272, 3.375] \\
-    $2048\times8192$ & OLMo-1B & 0.00404 [0.00395, 0.00421] & 3.272 [3.247, 3.313] \\
+    $2048\times2048$ & OLMo-1B; 1B, 1.4B & 0.00366 [0.00358, 0.00388] & 3.296 [3.272, 3.375] \\
+    $2048\times8192$ & OLMo-1B; 1B, 1.4B & 0.00404 [0.00395, 0.00421] & 3.272 [3.247, 3.313] \\
+    $2560\times2560$   & 2.8B & 0.00311 [0.00298, 0.00319] & 3.282 [3.251, 3.325] \\
+    $2560\times10240$  & 2.8B & 0.00325 [0.00316, 0.00339] & 3.255 [3.237, 3.282] \\
+    $4096\times4096$   & 6.9B & 0.00193 [0.00189, 0.00203] & 3.211 [3.195, 3.243] \\
+    $4096\times16384$  & 6.9B & 0.00203 [0.00195, 0.00220] & 3.194 [3.169, 3.246] \\
+    $5120\times5120$   & 12B  & 0.00150 [0.00146, 0.00159] & 3.186 [3.175, 3.205] \\
+    $5120\times20480$  & 12B  & 0.00170 [0.00164, 0.00177] & 3.149 [3.137, 3.171] \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   {\scriptsize Sources: \src{results/synthetic/regime_thresholds.json} (160M),
-  \src{results/synthetic/regime_thresholds_70m_410m.json}, \src{results/synthetic/regime_thresholds_olmo_1b.json}.}
+  \src{results/synthetic/regime_thresholds_70m_410m.json}, \src{results/synthetic/regime_thresholds_olmo_1b.json},
+  \src{results/synthetic/regime_thresholds_pythia_large.json}.}
 \end{table}
 
 \subsection{The calibrated persistence test}
