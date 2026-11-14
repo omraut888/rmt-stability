@@ -1,0 +1,334 @@
+{
+ "note": "Recorded after the fact on 2026-11-14 from the local Hugging Face cache (refs and snapshots). Stage 1 read these repositories through the same cache but did not record the commits at the time. For LFS files the blob name is the SHA-256 of the file.",
+ "recorded": "2026-11-14T15:01:44+00:00",
+ "cache": "/Users/omraut/.cache/huggingface/hub",
+ "repos": {
+  "EleutherAI/pythia-70m": {
+   "step0": {
+    "commit": "87c8ac0ba129db9b084502d341c6ca8dec0fa01f",
+    "ref_mtime": "2026-10-27T17:53:18+00:00",
+    "snapshot_mtime": "2026-10-27T17:53:28+00:00",
+    "files": {
+     "config.json": {
+      "blob": "d7a9196e329eaf06d6e2802fed376e7459834236",
+      "size": 567,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "d79376dea581ee877ff492247ec2c7b658caf9e46809d82fe023738ba2c2759f",
+      "size": 281715176,
+      "sha256": "d79376dea581ee877ff492247ec2c7b658caf9e46809d82fe023738ba2c2759f"
+     }
+    }
+   },
+   "step1000": {
+    "commit": "0fa739a8417c3c7d2a98ed3b283cacec67fd61df",
+    "ref_mtime": "2026-10-27T17:53:28+00:00",
+    "snapshot_mtime": "2026-10-27T17:53:38+00:00",
+    "files": {
+     "config.json": {
+      "blob": "d7a9196e329eaf06d6e2802fed376e7459834236",
+      "size": 567,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "4e51461f86fc501fe64240f5af01bd13fa4cef73a75c09567d16be32884c9936",
+      "size": 281715176,
+      "sha256": "4e51461f86fc501fe64240f5af01bd13fa4cef73a75c09567d16be32884c9936"
+     }
+    }
+   },
+   "step8000": {
+    "commit": "f912434e6d0ecb727c8dbe3721de8749a29f92c1",
+    "ref_mtime": "2026-10-27T17:53:38+00:00",
+    "snapshot_mtime": "2026-10-27T17:53:47+00:00",
+    "files": {
+     "config.json": {
+      "blob": "d7a9196e329eaf06d6e2802fed376e7459834236",
+      "size": 567,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "415c83118269ff719201433efa8f578c4ba8ab8276c519a4112b418557fd921d",
+      "size": 281715176,
+      "sha256": "415c83118269ff719201433efa8f578c4ba8ab8276c519a4112b418557fd921d"
+     }
+    }
+   },
+   "step36000": {
+    "commit": "6539118837f2417b455c2e0583977f2bb88904ca",
+    "ref_mtime": "2026-10-27T17:53:47+00:00",
+    "snapshot_mtime": "2026-10-27T17:54:06+00:00",
+    "files": {
+     "config.json": {
+      "blob": "d7a9196e329eaf06d6e2802fed376e7459834236",
+      "size": 567,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "0cf21c6b05d4b701051ee7b6408b151d531bf5fdce836e674acd3ae251b8ab5c",
+      "size": 281715176,
+      "sha256": "0cf21c6b05d4b701051ee7b6408b151d531bf5fdce836e674acd3ae251b8ab5c"
+     }
+    }
+   },
+   "step72000": {
+    "commit": "0c6777105ff6a4fa11a3b8fe2c374a9334844b66",
+    "ref_mtime": "2026-10-27T17:54:07+00:00",
+    "snapshot_mtime": "2026-10-27T17:54:15+00:00",
+    "files": {
+     "config.json": {
+      "blob": "d7a9196e329eaf06d6e2802fed376e7459834236",
+      "size": 567,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "f2c83ee002ef182d506676738e74384abbd3193ea15cef27e55e6b300fd1e47f",
+      "size": 281715176,
+      "sha256": "f2c83ee002ef182d506676738e74384abbd3193ea15cef27e55e6b300fd1e47f"
+     }
+    }
+   },
+   "step143000": {
+    "commit": "de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852",
+    "ref_mtime": "2026-10-27T17:54:16+00:00",
+    "snapshot_mtime": "2026-10-27T17:54:26+00:00",
+    "files": {
+     "config.json": {
+      "blob": "d7a9196e329eaf06d6e2802fed376e7459834236",
+      "size": 567,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "3d6f1f190fc3f2c5731e5e883777e29ff8fedb49d68b2add6ad830977d557ec7",
+      "size": 281715176,
+      "sha256": "3d6f1f190fc3f2c5731e5e883777e29ff8fedb49d68b2add6ad830977d557ec7"
+     }
+    }
+   }
+  },
+  "EleutherAI/pythia-160m": {
+   "step0": {
+    "commit": "0cf035e7d55e9b2fbec7f2db0c0c32670146b9b1",
+    "ref_mtime": "2026-10-25T07:57:34+00:00",
+    "snapshot_mtime": "2026-10-25T07:57:48+00:00",
+    "files": {
+     "config.json": {
+      "blob": "b8368ff94f3bcf3088de5e9912251fc0208ae524",
+      "size": 569,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "191c061529df0bd9a6661e66d7f591f925143c91b9598f2a6a1e45b1d4defcc4",
+      "size": 649308728,
+      "sha256": "191c061529df0bd9a6661e66d7f591f925143c91b9598f2a6a1e45b1d4defcc4"
+     }
+    }
+   },
+   "step1000": {
+    "commit": "f711eaa4e5158955f6fcdff84a2145158b739f77",
+    "ref_mtime": "2026-10-25T07:57:48+00:00",
+    "snapshot_mtime": "2026-10-25T07:58:05+00:00",
+    "files": {
+     "config.json": {
+      "blob": "b8368ff94f3bcf3088de5e9912251fc0208ae524",
+      "size": 569,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "046c10f5f18bc22ee624f37401f7736a35b2a4e167a3e46cafeefc895302862b",
+      "size": 649308728,
+      "sha256": "046c10f5f18bc22ee624f37401f7736a35b2a4e167a3e46cafeefc895302862b"
+     }
+    }
+   },
+   "step8000": {
+    "commit": "efd022a43b3330576e60ae82bf5d71619f404997",
+    "ref_mtime": "2026-10-25T07:58:05+00:00",
+    "snapshot_mtime": "2026-10-25T07:58:19+00:00",
+    "files": {
+     "config.json": {
+      "blob": "b8368ff94f3bcf3088de5e9912251fc0208ae524",
+      "size": 569,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "e262e51c17d2c47be413fb4e0da69adcad8507a2c3e5b5e7390faeaba934a8db",
+      "size": 649308728,
+      "sha256": "e262e51c17d2c47be413fb4e0da69adcad8507a2c3e5b5e7390faeaba934a8db"
+     }
+    }
+   },
+   "step36000": {
+    "commit": "b4789743284a9d0df2f0b9676e8a26c45b8da27e",
+    "ref_mtime": "2026-10-25T07:58:19+00:00",
+    "snapshot_mtime": "2026-10-25T07:58:35+00:00",
+    "files": {
+     "config.json": {
+      "blob": "b8368ff94f3bcf3088de5e9912251fc0208ae524",
+      "size": 569,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "6ce5313419f03226f0e6f003e0d00b8c14514a62529daf968bfa056b71ea5446",
+      "size": 649308728,
+      "sha256": "6ce5313419f03226f0e6f003e0d00b8c14514a62529daf968bfa056b71ea5446"
+     }
+    }
+   },
+   "step72000": {
+    "commit": "a1046b6608b5054e7ba3ec45819cdbd6810cb2f2",
+    "ref_mtime": "2026-10-25T07:58:35+00:00",
+    "snapshot_mtime": "2026-10-25T07:58:50+00:00",
+    "files": {
+     "config.json": {
+      "blob": "b8368ff94f3bcf3088de5e9912251fc0208ae524",
+      "size": 569,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "d9fce86f6f13728a6baf194b2f442ef7f6cd0e923b2d5156459bd94cff80cdfe",
+      "size": 649308728,
+      "sha256": "d9fce86f6f13728a6baf194b2f442ef7f6cd0e923b2d5156459bd94cff80cdfe"
+     }
+    }
+   },
+   "step143000": {
+    "commit": "b56d9bee36300031aeea723b73c4d62ac7fa71a2",
+    "ref_mtime": "2026-10-25T07:58:51+00:00",
+    "snapshot_mtime": "2026-10-27T21:31:56+00:00",
+    "files": {
+     "config.json": {
+      "blob": "b8368ff94f3bcf3088de5e9912251fc0208ae524",
+      "size": 569,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "580ecb9f6f3f5754edfb7443c51661b90bfb0d1704ed478d911bb2a2591a4859",
+      "size": 649308728,
+      "sha256": "580ecb9f6f3f5754edfb7443c51661b90bfb0d1704ed478d911bb2a2591a4859"
+     },
+     "special_tokens_map.json": {
+      "blob": "0204ed10c186a4c7c68f55dff8f26087a45898d6",
+      "size": 99,
+      "sha256": null
+     },
+     "tokenizer.json": {
+      "blob": "f74dfbfab8f97770a87769c739fb080c21c8bacc",
+      "size": 2113710,
+      "sha256": null
+     },
+     "tokenizer_config.json": {
+      "blob": "f1860edb10f80bcaf7b023fce47c68a23b724c23",
+      "size": 396,
+      "sha256": null
+     }
+    }
+   }
+  },
+  "EleutherAI/pythia-410m": {
+   "step0": {
+    "commit": "8bba10b3d3588a20deaaeacca9efc46a680ca91d",
+    "ref_mtime": "2026-10-27T17:54:26+00:00",
+    "snapshot_mtime": "2026-10-27T17:55:17+00:00",
+    "files": {
+     "config.json": {
+      "blob": "0425fa136ba3f95d9428d832cfd7bfd82c78bf1f",
+      "size": 570,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "f9ec7d84609f07cfa1b7998881b674f2feb83f2e8f53de33b905e0323f3d930d",
+      "size": 1621370224,
+      "sha256": "f9ec7d84609f07cfa1b7998881b674f2feb83f2e8f53de33b905e0323f3d930d"
+     }
+    }
+   },
+   "step1000": {
+    "commit": "1091939841611a37efe2bdfdf2bfd4f7778b0b0c",
+    "ref_mtime": "2026-10-27T17:55:18+00:00",
+    "snapshot_mtime": "2026-10-27T17:56:02+00:00",
+    "files": {
+     "config.json": {
+      "blob": "0425fa136ba3f95d9428d832cfd7bfd82c78bf1f",
+      "size": 570,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "2924aab4a9f8bf103fe7d20b0332793febfca61c23358d3e5c99fbe09ea2fcf0",
+      "size": 1621370224,
+      "sha256": "2924aab4a9f8bf103fe7d20b0332793febfca61c23358d3e5c99fbe09ea2fcf0"
+     }
+    }
+   },
+   "step8000": {
+    "commit": "8e89b393da981e212cfdf890de1fe7dbc2d8b6b9",
+    "ref_mtime": "2026-10-27T17:56:03+00:00",
+    "snapshot_mtime": "2026-10-27T17:56:45+00:00",
+    "files": {
+     "config.json": {
+      "blob": "0425fa136ba3f95d9428d832cfd7bfd82c78bf1f",
+      "size": 570,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "6627cb0ac679a952fa96f2829fd72550b2d100e4724394f5f66e05b15ef25793",
+      "size": 1621370224,
+      "sha256": "6627cb0ac679a952fa96f2829fd72550b2d100e4724394f5f66e05b15ef25793"
+     }
+    }
+   },
+   "step36000": {
+    "commit": "2cbeb3d7ccc819b2a2a71852e1c117c051b89cef",
+    "ref_mtime": "2026-10-27T17:56:45+00:00",
+    "snapshot_mtime": "2026-10-27T17:58:13+00:00",
+    "files": {
+     "config.json": {
+      "blob": "0425fa136ba3f95d9428d832cfd7bfd82c78bf1f",
+      "size": 570,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "3ae000740ed7c759cf7e976d4284212b83eb584a9c45a1dfedcae4cb79ddc610",
+      "size": 1621370224,
+      "sha256": "3ae000740ed7c759cf7e976d4284212b83eb584a9c45a1dfedcae4cb79ddc610"
+     }
+    }
+   },
+   "step72000": {
+    "commit": "b50bdce30dafe951bc179c8c9058e3cc92dc20f5",
+    "ref_mtime": "2026-10-27T17:58:14+00:00",
+    "snapshot_mtime": "2026-10-27T17:59:36+00:00",
+    "files": {
+     "config.json": {
+      "blob": "0425fa136ba3f95d9428d832cfd7bfd82c78bf1f",
+      "size": 570,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "73ef6c1eb60c3e5df32ee05be28de927774ea50783435f170fbed4d3c4001d70",
+      "size": 1621370224,
+      "sha256": "73ef6c1eb60c3e5df32ee05be28de927774ea50783435f170fbed4d3c4001d70"
+     }
+    }
+   },
+   "step143000": {
+    "commit": "bba6a464f54bbf08fc174cfb351d9794d58af21d",
+    "ref_mtime": "2026-10-27T17:59:37+00:00",
+    "snapshot_mtime": "2026-10-27T18:00:49+00:00",
+    "files": {
+     "config.json": {
+      "blob": "0425fa136ba3f95d9428d832cfd7bfd82c78bf1f",
+      "size": 570,
+      "sha256": null
+     },
+     "model.safetensors": {
+      "blob": "2c9d9c8dfa1023ab9f5048ddc4d379c87c46c7ebf12d043a0421d15d53a316df",
+      "size": 1621370224,
+      "sha256": "2c9d9c8dfa1023ab9f5048ddc4d379c87c46c7ebf12d043a0421d15d53a316df"
+     }
+    }
+   }
+  }
+ }
+}

@@ -13,6 +13,7 @@ results/*
 !results/synthetic/
 !results/stage1/
 results/stage1/*
+!results/stage1/hf_meta_stage1.json
 !results/stage1/summary_*.json
 !results/h5/
 results/h5/*
