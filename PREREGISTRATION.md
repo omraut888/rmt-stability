@@ -963,3 +963,206 @@ That is, the weights jump back toward their initialization.
 `scripts/lfs_hash_audit.py` listed every weight file at all 1,447 branches of `allenai/OLMo-1B-0724-hf`. No weight-file hash appears at more than one branch, `main` excluded. `main`'s own two shards appear at no step branch either.
 
 At the 32 early branches (step0 and the 31 of A9.7 (iv)), every commit and file size equals `hf_meta.json`, and every shard is unique to its branch. Under A9.10.2, all 31 A9.7 (iv) checkpoints are read from their own safetensors shards, and no provenance test is needed.
+
+## Amendment 10 — November 14, 2026
+
+Everything above this line, including Amendments 1 to 9, is unchanged. This amendment records the outcomes of H6 and H7 and summarises the A9.7 exploratory results of the counted models and of early OLMo. It changes no rule, threshold, count or hypothesis. The Pythia-2.8B exploratory replication (A9.10.3) is still running and is not part of this record; it will be reported in a later amendment.
+
+**What had been read when this was written.**
+- Everything listed in A9.10 and A9.11.
+- The A9.10.2 (as A9.4) format check for Pythia-2.8B step72000 (`results/extension/format_check_2.8b.json`, verdict PASS). The two formats gave identical statistics for all 192 matrices, so no gate decision differed.
+- The main-run records of A9.8 step 5: 36 records for Pythia-1B, 1.4B, 6.9B and 12B, each at the nine A9.1 checkpoints (`results/extension/ext_<model>_<rev>.json`), and the 31 early-OLMo records of A9.7 (iv) (`results/extension/olmo_early_<rev>.json`), with their Slurm logs.
+  - All were computed with code commit `9ba045d`. No analysis code has changed since then.
+  - Before commit, `scripts/verify_main_run.py` checked every record and log:
+    - commits against `hf_meta.json` and the LFS audit, and files against the A9.10.2 selection;
+    - thresholds, the matrix set, every pass flag against its statistic, and the pass counts;
+    - the restart cosines, and the step-0 A9.3 rerun;
+    - each log's task, logged hashes and exit status.
+
+    It found no problem.
+- The outputs of `scripts/h6_h7.py` (`results/extension/h6_h7.json`), `scripts/extension_summary.py` (`summary_extension.json`) and `scripts/olmo_early.py --summarize` (`summary_olmo_early.json`).
+
+**Checkpoint validity (A9.10.2).**
+- 35 of the 36 counted checkpoints were read from fp16 `.bin` files unique to their branch.
+- 12B step143000 was read from the files its provenance test assigned to it (`provenance_12b_step143000.json`, VALID).
+- 1B step0 was read from the file shared with step1 only, accepted as step0's under A9.10.2.
+- All 31 early-OLMo checkpoints were read from shards unique to their branch.
+- No counted checkpoint is invalid, and no model lost a hypothesis for an integrity reason.
+- Every step-0 rerun reproduced its committed A9.3 sketch exactly, with no difference in step-0 KS.
+
+### A10.1 H6 outcome: supported
+
+The criterion of A9.5 holds in 4 of the 5 models:
+
+| Model | Failing best-case (a) at step72000 and step143000 | Required | Criterion |
+|---|---|---|---|
+| 1B | 95 of 96 | 92 | holds |
+| 1.4B | 144 of 144 | 137 | holds |
+| 2.8B | not counted | 183 | not met (A9.3 FAIL; A9.10.3) |
+| 6.9B | 192 of 192 | 183 | holds |
+| 12B | 216 of 216 | 206 | holds |
+
+**H6 is supported.** The kill criterion needs at least 4 of 5. Because 2.8B counts as not meeting H6, a single further failure among the other four would have killed it.
+
+- **Undecided matrices.** None (A9.2, A9.5).
+  - No shape needed the 500-simulation fallback.
+  - No best-case optimum lies on the boundary of the σ/σ̂ search range at step72000 or step143000. In fact none does at any checkpoint after step0.
+- **The one non-failing matrix.** 1B attention.dense, layer 15. Its best-case KS is 0.98 times its threshold at step72000 and 0.95 times at step143000, so it passes best-case (a) at both. Its optima are not on the grid edge.
+- **The closest failing matrices.** The smallest best-case KS over threshold among failing matrices is 2.19 (1B), 1.87 (1.4B), 6.04 (6.9B) and 8.25 (12B).
+- **Restart check (A9.11.2).** No checkpoint is a restart. At step72000 and step143000 every median cosine with step0 is below 0.9, so condition (i) fails. The median also falls at every step:
+
+| Model | step36000 | step72000 | step143000 |
+|---|---|---|---|
+| 1B | 0.294 | 0.228 | 0.205 |
+| 1.4B | 0.334 | 0.245 | 0.216 |
+| 6.9B | 0.612 | 0.466 | 0.420 |
+| 12B | 0.623 | 0.477 | 0.429 |
+
+### A10.2 H7 outcome: fails
+
+The criterion of A9.6 holds in 2 of the 5 models:
+
+| Model | Failing (a) at step1000 | Required | Criterion |
+|---|---|---|---|
+| 1B | 72 of 96 | 49 | holds |
+| 1.4B | 104 of 144 | 73 | holds |
+| 2.8B | not counted | 97 | not met (A9.3 FAIL; A9.10.3) |
+| 6.9B | 65 of 192 | 97 | not met, 32 short |
+| 12B | 72 of 216 | 109 | not met, 37 short |
+
+**H7 fails.** It holds in fewer than 4 of 5 models.
+
+- **Undecided matrices.** None, for the same reasons as in A10.1.
+- **Not a near miss.** In 6.9B no matrix is within 5% of its threshold at step1000, and in 12B three are. No reassignment of near-threshold matrices could close either gap.
+- **Restart check (A9.11.2).** No step1000 checkpoint is a restart. Condition (i) holds in every model, but in each the median fell from step512, so condition (ii) fails:
+
+| Model | step512 | step1000 | Rise |
+|---|---|---|---|
+| 1B | 0.997 | 0.986 | −0.011 |
+| 1.4B | 0.998 | 0.990 | −0.008 |
+| 6.9B | 1.000 | 0.999 | −0.001 |
+| 12B | 1.000 | 0.999 | −0.001 |
+
+  Under the first wording of A9.7 (v), all four models would have been recorded as restarts at step1000, and so as not meeting H7 (A9.11.1). Under that wording H7 would also have failed, with 0 of 5 instead of 2 of 5.
+- **Which matrices fail.** This is descriptive.
+  - In 6.9B and 12B at step1000, the failing matrices are all 32 (6.9B) or 36 (12B) attention.dense matrices, all mlp.dense_4h_to_h matrices, and in 6.9B one Q.
+  - Every other Q, K, V and mlp.dense_h_to_4h matrix in these two models still passes (a).
+  - In 1B and 1.4B at step1000, nearly all Q, K and output-projection matrices fail. V largely passes (2 of 16 and 1 of 24 fail). mlp.dense_h_to_4h fails in 12 of 16 (1B) and 12 of 24 (1.4B).
+
+**Size and initialization are confounded.** The two models that do not meet H7, 6.9B and 12B, are also the two that used a different initialization (A9.10.4, the Pythia README erratum). This record cannot separate an effect of size from an effect of initialization on onset timing.
+- Both models passed A9.3, so their step-0 matrices fit the reference.
+- At step1000 their weights are closer to step0 (median cosine 0.999) than those of 1B and 1.4B (0.986 and 0.990).
+
+### A10.3 How these outcomes were decided
+
+Both outcomes follow from the rules of A9.5 and A9.6. They are counted as A9.2, A9.5 and A9.6 define, with checkpoint validity under A9.10.2, 2.8B treated under A9.3 and A9.10.3, and the restart definition of A9.11.2.
+- Every one of these rules, including the two revisions, was committed before any step1000 or later weight of the five new models was read. The one exception is the A9.10.2 provenance test on 12B step143000, which computed only cosines between checkpoints.
+  - A9.10 (`d36ae6d`, November 9) revised the file-integrity rule.
+  - A9.11 (`5ba20b0`, November 13, 09:20) revised the restart rule.
+- The code that applies them was committed at `c3a7878` (09:30) and `9ba045d` (09:40). The jobs began at 09:50.
+- No rule, threshold, count, code or hypothesis was changed after the data were read.
+- `scripts/h6_h7.py` was run once on the committed records. An independent recount from the records gave the same counts.
+
+### A10.4 Exploratory results (A9.7), descriptive only
+
+None of these bears on H6 or H7, and none is a confirmatory claim.
+
+**(i)–(ii) Onset, all nine checkpoints.**
+- **Steps 0 to 256.** Nearly every matrix passes (a) in every model. At step256, 1B passes 95 of 96 and 1.4B 143 of 144, and the other models pass all.
+- **Step512.** The first failures appear, concentrated in the output projections, attention.dense and mlp.dense_4h_to_h:
+
+  | Model | attention.dense failing | mlp.dense_4h_to_h failing |
+  |---|---|---|
+  | 1B | 15 of 16 | 15 of 16 |
+  | 1.4B | 24 of 24 | 24 of 24 |
+  | 6.9B | 14 of 32 | 3 of 32 |
+  | 12B | 36 of 36 | 35 of 36 |
+
+  Q, K, V and mlp.dense_h_to_4h still almost all pass.
+- **Order.** The output projections lead in every model.
+  - In 1B and 1.4B, Q and K follow by step1000.
+  - In 6.9B and 12B, Q, K, V and mlp.dense_h_to_4h hold until step1000 and fail by step8000.
+  - V never crosses earlier than any other type. It crosses at step8000 in every model: last in 1B, tied with mlp.dense_h_to_4h in 1.4B, and tied with Q, K and mlp.dense_h_to_4h in 6.9B and 12B.
+- **First checkpoint with more than half the layers failing (a), of all nine:**
+
+  | Model | attention.dense | mlp.dense_4h_to_h | Q | K | V | mlp.dense_h_to_4h |
+  |---|---|---|---|---|---|---|
+  | 1B | step512 | step512 | step1000 | step1000 | step8000 | step1000 |
+  | 1.4B | step512 | step512 | step1000 | step1000 | step8000 | step8000 |
+  | 6.9B | step1000 | step1000 | step8000 | step8000 | step8000 | step8000 |
+  | 12B | step512 | step512 | step8000 | step8000 | step8000 | step8000 |
+
+- **Step8000 onward.** No matrix in any of the four models passes (a), except one 6.9B V at step8000.
+- **Gate (b).** Gate (b) continues to pass for many trained matrices, as in Stage 1. At step143000 it passes for 27, 48, 49 and 55 matrices in 1B, 1.4B, 6.9B and 12B.
+
+**(iii) Best-case fit.**
+- **Grid edge.** No best-case optimum lies on the edge of the σ/σ̂ grid at any checkpoint after step0 of any counted model.
+- **Optimal σ/σ̂.** The median, averaged over types, falls from about 1.00 at step512 to:
+
+  | Model | Median σ/σ̂ at step143000 |
+  |---|---|
+  | 1B | 0.84 |
+  | 1.4B | 0.84 |
+  | 6.9B | 0.87 |
+  | 12B | 0.86 |
+
+  Per-type medians range from 0.69 to 0.95.
+- **Passes.**
+  - Best-case (a) still passes most matrices at step1000 in 1B and 1.4B: 64 of 96 and 96 of 144.
+  - In 6.9B and 12B at step1000, best-case (a) passes almost only the matrices that already pass (a) at σ̂: 130 against 127 (6.9B), and 144 against 144 (12B).
+  - From step8000 onward, at most 3 matrices per model per checkpoint pass best-case (a).
+
+**(iv) Early OLMo-1B-0724.**
+- Over the 31 checkpoints from step1000 (2B tokens) to step30000 (62B tokens), passes of (a) fall from 92 of 112 at step1000 to 0 from step17000 (35B tokens) onward.
+- The first checkpoint at which more than half the matrices of a type fail (a):
+
+  | Type | First checkpoint |
+  |---|---|
+  | down | step1000 (16 of 16 fail) |
+  | o, gate | step3000 |
+  | v | step4000 |
+  | up | step4500 |
+  | q | step6000 |
+  | k | step8000 |
+  | all types pooled | step4000 |
+
+- As in Pythia, the output projections (down, o) lead. Unlike Pythia, q and k are the last types to cross, not v.
+
+**(vi) Scaling, 70M to 12B.**
+- The median over layers of bulk KS divided by its (a) threshold, at step143000, rises with size:
+
+  | Model | KS / threshold, range over types |
+  |---|---|
+  | 70M | 5.1–10.4 |
+  | 160M | 7.9–14.0 |
+  | 410M | 7.4–13.6 |
+  | 1B | 12.8–20.0 |
+  | 1.4B | 12.3–20.9 |
+  | 6.9B | 22.3–39.5 |
+  | 12B | 30.2–51.6 |
+
+- **Caveat.** The absolute median bulk KS does not rise with size.
+  - Over the six types it is 0.047–0.079 (1B), 0.045–0.079 (1.4B), 0.043–0.080 (6.9B) and 0.045–0.086 (12B), roughly constant across these four models.
+  - It is 0.065–0.133 (70M), 0.070–0.124 (160M) and 0.053–0.097 (410M).
+  - The (a) threshold shrinks as the matrix dimension grows:
+
+    | Model | (a) KS threshold |
+    |---|---|
+    | 70M | 0.0128–0.0141 |
+    | 410M | 0.0071–0.0078 |
+    | 1B, 1.4B | 0.0037–0.0040 |
+    | 6.9B | 0.0019–0.0020 |
+    | 12B | 0.0015–0.0017 |
+  - The rise in the ratio therefore reflects mainly the finer resolution of the test at larger shapes, not a larger departure of the spectrum. Neither quantity is evidence that larger models depart further from the reference.
+
+**Integrity.**
+- Every counted checkpoint is valid under A9.10.2, read as recorded above.
+- The A9.10.1 audit found stale files at Pythia-2.8B. It also found shared files at 12B step143000, which the provenance test resolved. The OLMo audit found no shared file (A9.11.3).
+- The 2.8B step-0 failure of A9.3 is consistent with its stale `.bin` (A9.10.3). The 2.8B analyses from verified files are the exploratory replication still running.
+
+### A10.5 What remains
+
+- The Pythia-2.8B exploratory replication (A9.10.3) will be recorded in a later amendment.
+  - It is reported separately and cannot change A10.1 or A10.2.
+  - 2.8B step143000 has no verified file. Its files are shared with other branches, and no provenance test was run for it, because A9.10.2 required one only for the counted models. Under A9.10.3 it is therefore not analysed, and the replication has no step72000–step143000 pair.
+- A9.7 (v) asks for the restart cosines. They are recorded in A10.1 and A10.2. No restart was found, so no checkpoint is reported separately.
