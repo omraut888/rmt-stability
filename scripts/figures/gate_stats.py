@@ -3,16 +3,18 @@
 Reads
   results/stage1/summary_trajectory_<size>.json  gates (a) and (b) per matrix (A2.3 (ii))
   results/stage1/summary_best_mp_fit.json        best-case sigma for gate (a) (A3.2, A4.1)
+  results/extension/ext_<model>_<rev>.json        best-case fits of 1B, 1.4B, 6.9B, 12B (A9.5, A10.1)
 No weights are read.
 
   gate_stats.pdf  (a) every matrix of Pythia-70M, 160M and 410M at step0 (grey) and
                   step143000 (teal): bulk KS (gate a) against bulk-vector IPR (gate b),
                   each divided by its shape's threshold. A matrix is in the regime only
                   inside the dashed corner (both <= 1). Marker shape is model size.
-                  (b) the 504 trained matrix-checkpoints (step72000 and step143000):
-                  best-case KS, minimised over sigma, against KS at the median sigma_hat,
-                  both divided by the threshold. Points below the diagonal are where the
-                  search helped; none reaches 1.
+                  (b) the trained matrix-checkpoints at step72000 and step143000, all seven
+                  Pythia sizes (504 for 70M-410M, 1296 for 1B-12B): best-case KS, minimised
+                  over sigma, against KS at the median sigma_hat, both divided by the threshold.
+                  Points below the diagonal are where the search helped. Two fall below 1, both
+                  1B attention.dense layer 15 (0.98 at step72000, 0.95 at step143000).
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -60,14 +62,17 @@ def main():
 
     bf = S.load("stage1/summary_best_mp_fit.json")["models"]
     lo, hi = np.inf, 0
-    for m in S.MODELS:
-        recs = list(bf[m]["matrices"].values())
+    for m in S.ALL_MODELS:
+        if m in S.STAGE1_MODELS:
+            recs = list(bf[m]["matrices"].values())
+        else:
+            recs = [c for rev in ("step72000", "step143000") for c in S.ext_record(m, rev)["matrices"].values()]
         x = np.array([r["bulk_ks"] / r["ks_threshold"] for r in recs])
         y = np.array([r["best_ks"] / r["ks_threshold"] for r in recs])
         lo, hi = min(lo, y.min(), x.min()), max(hi, x.max())
-        st = S.MODEL_STYLE[m]
-        b.scatter(x, y, s=7, marker=st["marker"], facecolor="none", edgecolor=st["color"], lw=0.6,
-                  label=S.MODEL_LABEL[m], zorder=3)
+        st = S.ALL_STYLE[m]
+        b.scatter(x, y, s=5, marker=st["marker"], facecolor="none", edgecolor=st["color"], lw=0.5,
+                  label=f"Pythia-{S.ALL_LABEL[m]}", zorder=3)
     lim = (min(lo, 1.0) / 1.3, hi * 1.3)
     b.plot(lim, lim, color=S.GREY_DARK, lw=0.6, zorder=1)
     S.gate_line(b)
@@ -77,7 +82,7 @@ def main():
     b.set_ylim(lim)
     b.set_xlabel(r"KS / threshold at median $\hat\sigma$")
     b.set_ylabel(r"best-case KS / threshold")
-    b.legend(loc="upper left", handletextpad=0.2)
+    b.legend(loc="upper left", handletextpad=0.2, ncol=2, columnspacing=0.6, labelspacing=0.25)
     S.panel_label(b, "(b)", x=-0.22, y=1.04)
     S.save(fig, "gate_stats.pdf")
 
