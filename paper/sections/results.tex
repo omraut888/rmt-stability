@@ -137,7 +137,7 @@ not hold for these trained weights.
   \includegraphics[width=\linewidth]{gate_stats.pdf}
   \caption{Step-0 matrices fit the bulk reference (251 of 252 pass both
   gates); almost no trained matrix does, even at the best-fitting noise scale.
-  (a) Bulk KS (gate a) against bulk-vector IPR (gate b), each divided
+  (a) Bulk KS for gate (a) against bulk-vector IPR for gate (b), each divided
   by its shape's threshold, at step 0 and step 143000 for Pythia-70M,
   160M and 410M; values below 1 pass. (b) Best-case KS over threshold
   against KS at the median-based $\hat{\sigma}$ for the trained
@@ -159,9 +159,31 @@ not hold for these trained weights.
   \label{fig:trajectory}
 \end{figure}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{replication.pdf}
+  \caption{The failure replicates across seeds and in a second model family.
+  (a--c) Fraction of matrices passing gate (a) by training step for
+  Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
+  are marked and excluded. (d) OLMo-1B bulk KS over threshold for
+  its 112 matrices at each checkpoint: all pass at step 0 and none
+  at the trained checkpoints.}
+  \label{fig:replication}
+\end{figure}
 
 \subsection{Regime failure at larger scales and its onset}
 \label{sec:res-h6h7}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{onset.pdf}
+  \caption{In Pythia-1B to 12B the output projections leave the regime first, and in Pythia-6.9B and 12B nearly all other matrices remain inside it at step 1000. Fraction of
+  matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
+  vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
+  410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
+  in that range.}
+  \label{fig:onset}
+\end{figure}
 
 \begin{figure}[t]
   \centering
@@ -225,40 +247,17 @@ are the last to cross.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{onset.pdf}
-  \caption{In Pythia-1B to 12B the output projections leave the regime first, and in Pythia-6.9B and 12B nearly all other matrices remain inside it at step 1000. Fraction of
-  matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
-  vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
-  410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
-  in that range.}
-  \label{fig:onset}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
   \includegraphics[width=\linewidth]{scaling.pdf}
   \caption{The ratio of bulk KS to its threshold grows with model size, but the bulk
   KS itself does not. (a) Median and interquartile range over all matrices of each model at
   step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the regime
-  gate. (b) The same for the absolute bulk KS, with the gate-(a) thresholds of square
+  gate. (b) The same for the absolute bulk KS, with the gate (a) thresholds of square
   ($h \times h$) and MLP ($h \times 4h$) shapes drawn as step lines.}
   \label{fig:scaling}
 \end{figure}
 
 \subsection{Replication across seeds and in OLMo}
 \label{sec:res-replication}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{replication.pdf}
-  \caption{The failure replicates across seeds and in a second model family.
-  (a--c) Fraction of matrices passing gate (a) by training step for
-  Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
-  are marked and excluded. (d) OLMo-1B bulk KS over threshold for
-  its 112 matrices at each checkpoint: all pass at step 0 and none
-  at the trained checkpoints.}
-  \label{fig:replication}
-\end{figure}
 
 The same pattern repeats across the 30 Pythia runs: three
 model sizes with ten seeds each. Almost every matrix passes
