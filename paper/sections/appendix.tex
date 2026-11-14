@@ -169,6 +169,35 @@ pairs share 34--97\% of their entries. The trained checkpoints
 contain no copies, and our loader requests the correct distinct
 tensor for every matrix at every checkpoint.
 
+Before any trained checkpoint of the five larger Pythia models was
+read for the hypotheses, we listed the hash of every published
+weight file at every branch of their repositories (155 branches
+each) and of OLMo-1B-0724 (1447 branches), excluding \texttt{main}.
+In Pythia-2.8B, the single \texttt{pytorch\_model.bin} read by the
+step-0 check is the same file at 39 branches (every branch from
+step 0 to step 26000, plus steps 53000 and 103000), and the single
+\texttt{model.safetensors} is shared across 76 branches between
+steps 0 and 140000; its sharded safetensors, published up to step
+25000, are unique. At step 143000 both single files are shared with
+other branches, so 2.8B's final checkpoint has no verified file. A
+public report had described the stale safetensors; that the
+\texttt{.bin} is also stale is our own finding. In Pythia-12B, the
+three shards at step 143000 also appear at step 58000, and two of
+them at step 50000. In Pythia-1B, steps 0 and 1 share both files;
+since 1B passed its step-0 check and the learning-rate warmup may
+leave the weights unchanged after the first update, the file is
+accepted as step 0's. Pythia-1.4B, 6.9B and OLMo have no shared
+files.
+
+The provenance test assigned all three shared 12B shards to step
+143000. Their best median cosine with step 142000 exceeds 0.9998,
+and their distance ($1 - \text{cosine}$) is 0.00013 to 0.00015,
+against 0.062 to 0.071 at the other branches carrying them, more
+than 400 times larger and far beyond the required factor of five.
+Two format checks, on Pythia-1B at step 36000 and Pythia-2.8B at
+step 72000, computed every gate statistic from both published file
+formats and found them identical.
+
 \section{Per-type figures}
 \label{app:pertype}
 

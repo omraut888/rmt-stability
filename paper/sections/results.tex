@@ -482,3 +482,9 @@ At step 0, only 99 of 112 matrices are distinct up to scaling;
 no such copies occur in the trained checkpoints. We verified
 that the copies are present in the initialization checkpoint
 itself and are not introduced by our loader.
+
+For the extension, a hash audit of every published weight file
+across all branches found stale single-file weights in
+Pythia-2.8B, which explain its failed step-0 check, and shared
+files at Pythia-12B's final checkpoint, which a provenance test
+assigned to that checkpoint (Appendix~\ref{app:integrity}).
