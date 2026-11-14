@@ -7,7 +7,8 @@ No weights are read. 2.8B is not shown (A9.3, A9.10.3).
 
   onset.pdf  one panel per matrix type: the fraction of layers failing gate (a) (bulk KS at the
              median sigma_hat above its shape's threshold) against training step. Extension models
-             solid; Stage 1 models (70M, 160M, 410M; no checkpoints between 0 and 1000) dashed. The
+             solid (6.9B and 12B slightly thicker); Stage 1 models (70M, 160M, 410M) dashed from
+             step 1000, with step 0 as a marker only, since they have no checkpoints between. The
              vertical line marks step 1000, the H7 checkpoint; the horizontal line marks one half.
 """
 import matplotlib.pyplot as plt
@@ -15,6 +16,7 @@ import numpy as np
 
 import style as S
 
+THICK = {"6.9b", "12b"}  # slightly thicker lines, so the two larger models stand out
 STEP0_X = 16  # steps 128 to 512 sit between 10^2 and 10^3, so step 0 goes further left
 
 
@@ -47,8 +49,13 @@ def main():
         ax.axhline(0.5, color=S.INK, lw=0.6, ls="--", zorder=1)
         for m, (x, f) in data.items():
             st = S.ALL_STYLE[m]
-            ax.plot(x, f[t], ls="--" if m in S.STAGE1_MODELS else "-", lw=0.9, ms=3,
-                    label=f"Pythia-{S.ALL_LABEL[m]}", **st, zorder=3)
+            lw = 1.5 if m in THICK else 0.9
+            if m in S.STAGE1_MODELS:
+                # no checkpoints between step 0 and step 1000: the step-0 marker stands alone
+                ax.plot(x[:1], f[t][:1], ls="none", ms=3, **st, zorder=3)
+                ax.plot(x[1:], f[t][1:], ls="--", lw=lw, ms=3, label=f"Pythia-{S.ALL_LABEL[m]}", **st, zorder=3)
+            else:
+                ax.plot(x, f[t], ls="-", lw=lw, ms=3, label=f"Pythia-{S.ALL_LABEL[m]}", **st, zorder=3)
         S.step_axis(ax, ticks=(1e2, 1e3, 1e4, 1e5), labels=("$10^2$", "$10^3$", "$10^4$", "$10^5$"),
                     step0_x=STEP0_X)
         ax.set_ylim(-0.03, 1.03)
