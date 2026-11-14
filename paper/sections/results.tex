@@ -73,7 +73,7 @@ calibrated null for these trained weights, and no such null
 was run. We therefore cannot separate the observed overlap
 into contributions from shared noise and learned structure.
 
-\subsection{Trained weights leave the random-matrix regime early}
+\subsection{Trained weights of Pythia-70M to 410M leave the random-matrix regime early}
 \label{sec:res-regime}
 \label{sec:results-regime}
 
@@ -297,7 +297,7 @@ in a second model family. At step 0, all 112 matrices pass
 gate (a), and 111 pass (a) and (b) together; only 99 of them
 are distinct up to scaling, because the initialization
 checkpoint itself contains copies, which do not occur in the
-trained checkpoints. At every trained checkpoint, none of the
+trained checkpoints. At each later trained checkpoint (steps 727000 and 1454000), none of the
 112 matrices passes gate (a). The median KS distance is
 roughly 18 to 19.5 times the corresponding threshold,
 placing the trained OLMo matrices further from passing than

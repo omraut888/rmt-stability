@@ -7,7 +7,7 @@ Reads
 No weights are read.
 
   gate_stats.pdf  (a) every matrix of Pythia-70M, 160M and 410M at step0 (grey) and
-                  step143000 (teal): bulk KS (gate a) against bulk-vector IPR (gate b),
+                  step143000 (teal): bulk KS for gate (a) against bulk-vector IPR for gate (b),
                   each divided by its shape's threshold. A matrix is in the regime only
                   inside the dashed corner (both <= 1). Marker shape is model size.
                   (b) the trained matrix-checkpoints at step72000 and step143000, all seven
@@ -50,8 +50,8 @@ def main():
     a.set_yscale("log")
     a.axvline(1.0, color=S.INK, lw=0.6, ls="--", zorder=1)
     a.axhline(1.0, color=S.INK, lw=0.6, ls="--", zorder=1)
-    a.set_xlabel("bulk KS / threshold (gate a)")
-    a.set_ylabel("bulk IPR / threshold (gate b)")
+    a.set_xlabel("bulk KS / threshold for gate (a)")
+    a.set_ylabel("bulk IPR / threshold for gate (b)")
     handles = [plt.Line2D([], [], ls="none", marker="o", mfc="none", mec=c, label=STEP_LABEL[r])
                for r, c in STEPS.items()]
     handles += [plt.Line2D([], [], ls="none", marker=S.MODEL_STYLE[m]["marker"], mfc="none",

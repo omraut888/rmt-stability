@@ -3,8 +3,7 @@
 
 The regime finding limits how an MP-based noise reference can
 be used to interpret trained transformer weights. Across every
-model tested, trained weights leave the calibrated regime, and
-in Pythia they do so early in training
+model tested, trained weights leave the calibrated regime, and in Pythia-70M to 1.4B they do so by step 1000, and in 6.9B and 12B by step 8000
 (Section~\ref{sec:results-regime}). MP bulk fits, BBP overlap
 predictions and Tracy--Widom thresholds therefore cannot be
 assumed to support calibrated inference on these weights.

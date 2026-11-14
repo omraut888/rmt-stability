@@ -55,8 +55,7 @@ strongly heavy-tailed and structured alternatives.
 
 The trained weights then fail the regime checks needed to
 justify that null. Across Pythia-70M to 410M and ten seeds, the bulk
-departs from the MP reference early in training, and OLMo's
-trained checkpoints fail the same checks. In the main Pythia
+departs from the MP reference early in training, and OLMo's mid- and end-of-training checkpoints fail the same checks. In the main Pythia
 runs, even choosing the noise scale to minimize the discrepancy
 does not restore the fit. Under the pre-registered rule, these
 failures withdraw the confirmatory persistence hypotheses
@@ -72,7 +71,7 @@ checkpoints also show that the failure develops over time: a
 majority of matrices fail by step 4000, and none passes from step
 17000 onward.
 
-We therefore ask a separate functional question that does not
+Because the gate fails, we also ask a separate functional question that does not
 require the spiked-model null: does the model depend on the
 bulk's orientation when every singular value is preserved? H5
 compares bulk randomization with equal-norm, subspace-matched
@@ -128,9 +127,7 @@ Our empirical scope is Pythia-70M, 160M and 410M across ten
 seeds each~\citep{biderman2023pythia,vanderwal2025polypythias},
 the main runs of Pythia-1B, 1.4B, 6.9B and
 12B~\citep{biderman2023pythia}, OLMo-1B-0724~\citep{groeneveld2024olmo},
-and the synthetic conditions reported here. Pythia-2.8B is
-excluded from the confirmatory tests because its published
-weight files are stale (Section~\ref{sec:res-integrity}). Functional tests perturb single
+and the synthetic conditions reported here. Pythia-2.8B counts as not meeting the confirmatory criteria because it failed its step-0 check, which is consistent with its stale published files (Section~\ref{sec:res-integrity}). Functional tests perturb single
 matrices and measure perplexity on 200 WikiText-103
 windows~\citep{merity2016pointer} of 512 tokens. We make no
 claim that these findings establish the behavior of models
