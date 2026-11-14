@@ -1,0 +1,164 @@
+commit 9ba045d6736e89bb7d62e1c43507c48001123a87
+host c0633 job 11858237 array task 19 threads 16
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-13T18:11:38-0500
+taskset counted task 19: pythia-1.4b step128; stream dir /projects/aiskunks/raut.om/rmt-stability/stream, budget 170 GB
+EleutherAI/pythia-1.4b@step128 [counted (H6, H7)], commit 9a5e4ba9ae5d81dbaa5c44edeb64f4cb9d2feb8e; bin ['pytorch_model.bin'] (unique (A9.10.2)); output /projects/aiskunks/raut.om/rmt-stability/outputs; threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'}; host c0633
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+pytorch_model.bin: sha256 d29a769fe9edf549… = audit
+step128 Q                  layer  0   2048x2048 | bulk KS 0.00138 (P) | best 0.00113 (P) at 1.000 | IPR 3.032 (P) | r   0 | kurt   0.000
+step128 K                  layer  0   2048x2048 | bulk KS 0.00147 (P) | best 0.00116 (P) at 1.000 | IPR 3.038 (P) | r   0 | kurt   0.002
+step128 V                  layer  0   2048x2048 | bulk KS 0.00145 (P) | best 0.00129 (P) at 1.000 | IPR 2.912 (P) | r   0 | kurt  -0.002
+step128 attention.dense    layer  0   2048x2048 | bulk KS 0.00349 (P) | best 0.00150 (P) at 0.996 | IPR 3.066 (P) | r   4 | kurt   0.000
+step128 mlp.dense_h_to_4h  layer  0   2048x8192 | bulk KS 0.00157 (P) | best 0.00123 (P) at 1.000 | IPR 3.019 (P) | r   0 | kurt   0.000
+step128 mlp.dense_4h_to_h  layer  0   2048x8192 | bulk KS 0.00120 (P) | best 0.00118 (P) at 1.000 | IPR 2.988 (P) | r   0 | kurt  -0.000
+step128 Q                  layer  1   2048x2048 | bulk KS 0.00157 (P) | best 0.00132 (P) at 0.999 | IPR 3.082 (P) | r   0 | kurt  -0.000
+step128 K                  layer  1   2048x2048 | bulk KS 0.00146 (P) | best 0.00137 (P) at 0.999 | IPR 2.978 (P) | r   0 | kurt  -0.000
+step128 V                  layer  1   2048x2048 | bulk KS 0.00138 (P) | best 0.00138 (P) at 1.000 | IPR 3.024 (P) | r   0 | kurt   0.000
+step128 attention.dense    layer  1   2048x2048 | bulk KS 0.00190 (P) | best 0.00132 (P) at 1.001 | IPR 3.150 (P) | r   0 | kurt   0.000
+step128 mlp.dense_h_to_4h  layer  1   2048x8192 | bulk KS 0.00144 (P) | best 0.00130 (P) at 1.000 | IPR 3.025 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer  1   2048x8192 | bulk KS 0.00179 (P) | best 0.00124 (P) at 1.000 | IPR 3.003 (P) | r   0 | kurt  -0.001
+step128 Q                  layer  2   2048x2048 | bulk KS 0.00194 (P) | best 0.00118 (P) at 1.001 | IPR 2.883 (P) | r   0 | kurt   0.001
+step128 K                  layer  2   2048x2048 | bulk KS 0.00159 (P) | best 0.00126 (P) at 1.001 | IPR 3.022 (P) | r   0 | kurt   0.001
+step128 V                  layer  2   2048x2048 | bulk KS 0.00165 (P) | best 0.00118 (P) at 0.999 | IPR 3.041 (P) | r   0 | kurt   0.003
+step128 attention.dense    layer  2   2048x2048 | bulk KS 0.00133 (P) | best 0.00113 (P) at 0.999 | IPR 3.248 (P) | r   1 | kurt   0.004
+step128 mlp.dense_h_to_4h  layer  2   2048x8192 | bulk KS 0.00172 (P) | best 0.00117 (P) at 1.000 | IPR 2.950 (P) | r   0 | kurt  -0.002
+step128 mlp.dense_4h_to_h  layer  2   2048x8192 | bulk KS 0.00182 (P) | best 0.00113 (P) at 0.999 | IPR 3.045 (P) | r   1 | kurt  -0.000
+step128 Q                  layer  3   2048x2048 | bulk KS 0.00136 (P) | best 0.00109 (P) at 1.000 | IPR 3.056 (P) | r   0 | kurt   0.004
+step128 K                  layer  3   2048x2048 | bulk KS 0.00137 (P) | best 0.00115 (P) at 1.000 | IPR 2.949 (P) | r   0 | kurt   0.004
+step128 V                  layer  3   2048x2048 | bulk KS 0.00232 (P) | best 0.00118 (P) at 0.998 | IPR 3.057 (P) | r   0 | kurt  -0.001
+step128 attention.dense    layer  3   2048x2048 | bulk KS 0.00126 (P) | best 0.00125 (P) at 1.000 | IPR 3.048 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_h_to_4h  layer  3   2048x8192 | bulk KS 0.00130 (P) | best 0.00130 (P) at 1.000 | IPR 3.026 (P) | r   0 | kurt   0.001
+step128 mlp.dense_4h_to_h  layer  3   2048x8192 | bulk KS 0.00164 (P) | best 0.00164 (P) at 1.000 | IPR 3.055 (P) | r   0 | kurt  -0.002
+step128 Q                  layer  4   2048x2048 | bulk KS 0.00158 (P) | best 0.00109 (P) at 1.001 | IPR 3.181 (P) | r   0 | kurt   0.003
+step128 K                  layer  4   2048x2048 | bulk KS 0.00172 (P) | best 0.00105 (P) at 0.999 | IPR 3.117 (P) | r   0 | kurt   0.000
+step128 V                  layer  4   2048x2048 | bulk KS 0.00140 (P) | best 0.00140 (P) at 1.000 | IPR 3.053 (P) | r   0 | kurt  -0.001
+step128 attention.dense    layer  4   2048x2048 | bulk KS 0.00101 (P) | best 0.00101 (P) at 1.000 | IPR 2.987 (P) | r   0 | kurt   0.001
+step128 mlp.dense_h_to_4h  layer  4   2048x8192 | bulk KS 0.00176 (P) | best 0.00145 (P) at 1.000 | IPR 3.022 (P) | r   0 | kurt   0.002
+step128 mlp.dense_4h_to_h  layer  4   2048x8192 | bulk KS 0.00150 (P) | best 0.00146 (P) at 1.000 | IPR 3.065 (P) | r   0 | kurt   0.001
+step128 Q                  layer  5   2048x2048 | bulk KS 0.00141 (P) | best 0.00125 (P) at 1.000 | IPR 3.027 (P) | r   0 | kurt   0.003
+step128 K                  layer  5   2048x2048 | bulk KS 0.00132 (P) | best 0.00132 (P) at 1.000 | IPR 2.994 (P) | r   0 | kurt   0.002
+step128 V                  layer  5   2048x2048 | bulk KS 0.00125 (P) | best 0.00107 (P) at 1.000 | IPR 2.857 (P) | r   0 | kurt  -0.002
+step128 attention.dense    layer  5   2048x2048 | bulk KS 0.00137 (P) | best 0.00126 (P) at 1.001 | IPR 3.107 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_h_to_4h  layer  5   2048x8192 | bulk KS 0.00199 (P) | best 0.00141 (P) at 1.000 | IPR 3.000 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_4h_to_h  layer  5   2048x8192 | bulk KS 0.00124 (P) | best 0.00123 (P) at 1.000 | IPR 2.970 (P) | r   0 | kurt   0.000
+step128 Q                  layer  6   2048x2048 | bulk KS 0.00165 (P) | best 0.00123 (P) at 0.999 | IPR 3.137 (P) | r   0 | kurt  -0.004
+step128 K                  layer  6   2048x2048 | bulk KS 0.00130 (P) | best 0.00101 (P) at 1.000 | IPR 2.944 (P) | r   0 | kurt   0.001
+step128 V                  layer  6   2048x2048 | bulk KS 0.00141 (P) | best 0.00118 (P) at 1.000 | IPR 3.146 (P) | r   0 | kurt   0.001
+step128 attention.dense    layer  6   2048x2048 | bulk KS 0.00170 (P) | best 0.00116 (P) at 1.001 | IPR 2.965 (P) | r   0 | kurt   0.005
+step128 mlp.dense_h_to_4h  layer  6   2048x8192 | bulk KS 0.00147 (P) | best 0.00110 (P) at 1.000 | IPR 2.977 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_4h_to_h  layer  6   2048x8192 | bulk KS 0.00130 (P) | best 0.00130 (P) at 1.000 | IPR 3.148 (P) | r   0 | kurt  -0.000
+step128 Q                  layer  7   2048x2048 | bulk KS 0.00141 (P) | best 0.00130 (P) at 1.001 | IPR 2.909 (P) | r   0 | kurt  -0.001
+step128 K                  layer  7   2048x2048 | bulk KS 0.00267 (P) | best 0.00154 (P) at 1.002 | IPR 3.078 (P) | r   0 | kurt   0.001
+step128 V                  layer  7   2048x2048 | bulk KS 0.00166 (P) | best 0.00133 (P) at 1.001 | IPR 3.178 (P) | r   0 | kurt  -0.003
+step128 attention.dense    layer  7   2048x2048 | bulk KS 0.00129 (P) | best 0.00129 (P) at 1.000 | IPR 2.981 (P) | r   0 | kurt  -0.005
+step128 mlp.dense_h_to_4h  layer  7   2048x8192 | bulk KS 0.00149 (P) | best 0.00146 (P) at 1.000 | IPR 2.945 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_4h_to_h  layer  7   2048x8192 | bulk KS 0.00195 (P) | best 0.00140 (P) at 1.000 | IPR 2.965 (P) | r   0 | kurt  -0.001
+step128 Q                  layer  8   2048x2048 | bulk KS 0.00125 (P) | best 0.00125 (P) at 1.000 | IPR 2.980 (P) | r   0 | kurt  -0.001
+step128 K                  layer  8   2048x2048 | bulk KS 0.00238 (P) | best 0.00143 (P) at 1.001 | IPR 3.044 (P) | r   0 | kurt   0.001
+step128 V                  layer  8   2048x2048 | bulk KS 0.00258 (P) | best 0.00126 (P) at 1.002 | IPR 3.127 (P) | r   0 | kurt  -0.001
+step128 attention.dense    layer  8   2048x2048 | bulk KS 0.00116 (P) | best 0.00106 (P) at 1.000 | IPR 2.990 (P) | r   0 | kurt   0.004
+step128 mlp.dense_h_to_4h  layer  8   2048x8192 | bulk KS 0.00158 (P) | best 0.00158 (P) at 1.000 | IPR 3.080 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer  8   2048x8192 | bulk KS 0.00186 (P) | best 0.00125 (P) at 1.000 | IPR 3.035 (P) | r   0 | kurt   0.001
+step128 Q                  layer  9   2048x2048 | bulk KS 0.00236 (P) | best 0.00101 (P) at 1.002 | IPR 3.004 (P) | r   0 | kurt  -0.002
+step128 K                  layer  9   2048x2048 | bulk KS 0.00196 (P) | best 0.00119 (P) at 1.001 | IPR 2.923 (P) | r   0 | kurt  -0.001
+step128 V                  layer  9   2048x2048 | bulk KS 0.00164 (P) | best 0.00164 (P) at 1.000 | IPR 3.086 (P) | r   0 | kurt   0.001
+step128 attention.dense    layer  9   2048x2048 | bulk KS 0.00125 (P) | best 0.00120 (P) at 0.999 | IPR 3.186 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_h_to_4h  layer  9   2048x8192 | bulk KS 0.00146 (P) | best 0.00137 (P) at 1.000 | IPR 2.977 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer  9   2048x8192 | bulk KS 0.00196 (P) | best 0.00147 (P) at 1.000 | IPR 3.033 (P) | r   0 | kurt   0.001
+step128 Q                  layer 10   2048x2048 | bulk KS 0.00113 (P) | best 0.00096 (P) at 1.000 | IPR 3.038 (P) | r   0 | kurt  -0.000
+step128 K                  layer 10   2048x2048 | bulk KS 0.00125 (P) | best 0.00125 (P) at 1.000 | IPR 3.106 (P) | r   0 | kurt  -0.005
+step128 V                  layer 10   2048x2048 | bulk KS 0.00212 (P) | best 0.00124 (P) at 1.001 | IPR 2.938 (P) | r   0 | kurt   0.003
+step128 attention.dense    layer 10   2048x2048 | bulk KS 0.00125 (P) | best 0.00125 (P) at 1.000 | IPR 3.030 (P) | r   0 | kurt   0.000
+step128 mlp.dense_h_to_4h  layer 10   2048x8192 | bulk KS 0.00141 (P) | best 0.00119 (P) at 1.000 | IPR 3.270 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_4h_to_h  layer 10   2048x8192 | bulk KS 0.00150 (P) | best 0.00105 (P) at 1.000 | IPR 2.986 (P) | r   0 | kurt  -0.001
+step128 Q                  layer 11   2048x2048 | bulk KS 0.00172 (P) | best 0.00147 (P) at 1.000 | IPR 3.070 (P) | r   0 | kurt  -0.002
+step128 K                  layer 11   2048x2048 | bulk KS 0.00120 (P) | best 0.00109 (P) at 1.000 | IPR 3.150 (P) | r   0 | kurt  -0.005
+step128 V                  layer 11   2048x2048 | bulk KS 0.00147 (P) | best 0.00111 (P) at 0.999 | IPR 3.180 (P) | r   0 | kurt   0.001
+step128 attention.dense    layer 11   2048x2048 | bulk KS 0.00228 (P) | best 0.00172 (P) at 1.001 | IPR 2.954 (P) | r   0 | kurt   0.001
+step128 mlp.dense_h_to_4h  layer 11   2048x8192 | bulk KS 0.00129 (P) | best 0.00125 (P) at 1.000 | IPR 3.032 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer 11   2048x8192 | bulk KS 0.00202 (P) | best 0.00153 (P) at 0.999 | IPR 3.319 (F) | r   0 | kurt  -0.000
+step128 Q                  layer 12   2048x2048 | bulk KS 0.00157 (P) | best 0.00120 (P) at 1.001 | IPR 2.975 (P) | r   0 | kurt   0.001
+step128 K                  layer 12   2048x2048 | bulk KS 0.00131 (P) | best 0.00116 (P) at 1.000 | IPR 2.898 (P) | r   0 | kurt   0.001
+step128 V                  layer 12   2048x2048 | bulk KS 0.00124 (P) | best 0.00124 (P) at 1.000 | IPR 3.085 (P) | r   0 | kurt  -0.001
+step128 attention.dense    layer 12   2048x2048 | bulk KS 0.00228 (P) | best 0.00132 (P) at 1.001 | IPR 2.941 (P) | r   0 | kurt   0.001
+step128 mlp.dense_h_to_4h  layer 12   2048x8192 | bulk KS 0.00155 (P) | best 0.00126 (P) at 1.000 | IPR 3.039 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer 12   2048x8192 | bulk KS 0.00131 (P) | best 0.00117 (P) at 1.000 | IPR 3.032 (P) | r   0 | kurt  -0.000
+step128 Q                  layer 13   2048x2048 | bulk KS 0.00146 (P) | best 0.00138 (P) at 0.999 | IPR 3.024 (P) | r   0 | kurt   0.003
+step128 K                  layer 13   2048x2048 | bulk KS 0.00182 (P) | best 0.00123 (P) at 0.999 | IPR 2.951 (P) | r   0 | kurt  -0.001
+step128 V                  layer 13   2048x2048 | bulk KS 0.00165 (P) | best 0.00119 (P) at 0.999 | IPR 3.130 (P) | r   0 | kurt  -0.001
+step128 attention.dense    layer 13   2048x2048 | bulk KS 0.00128 (P) | best 0.00109 (P) at 1.000 | IPR 2.959 (P) | r   0 | kurt   0.001
+step128 mlp.dense_h_to_4h  layer 13   2048x8192 | bulk KS 0.00163 (P) | best 0.00128 (P) at 0.999 | IPR 3.049 (P) | r   0 | kurt   0.001
+step128 mlp.dense_4h_to_h  layer 13   2048x8192 | bulk KS 0.00164 (P) | best 0.00147 (P) at 1.000 | IPR 3.096 (P) | r   0 | kurt  -0.000
+step128 Q                  layer 14   2048x2048 | bulk KS 0.00159 (P) | best 0.00116 (P) at 1.000 | IPR 3.071 (P) | r   0 | kurt  -0.005
+step128 K                  layer 14   2048x2048 | bulk KS 0.00155 (P) | best 0.00140 (P) at 0.999 | IPR 2.994 (P) | r   0 | kurt   0.004
+step128 V                  layer 14   2048x2048 | bulk KS 0.00114 (P) | best 0.00114 (P) at 1.000 | IPR 3.090 (P) | r   0 | kurt  -0.002
+step128 attention.dense    layer 14   2048x2048 | bulk KS 0.00163 (P) | best 0.00135 (P) at 1.000 | IPR 3.233 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_h_to_4h  layer 14   2048x8192 | bulk KS 0.00155 (P) | best 0.00126 (P) at 1.000 | IPR 3.029 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_4h_to_h  layer 14   2048x8192 | bulk KS 0.00154 (P) | best 0.00123 (P) at 1.000 | IPR 3.071 (P) | r   0 | kurt  -0.002
+step128 Q                  layer 15   2048x2048 | bulk KS 0.00158 (P) | best 0.00113 (P) at 1.001 | IPR 2.923 (P) | r   0 | kurt   0.003
+step128 K                  layer 15   2048x2048 | bulk KS 0.00170 (P) | best 0.00121 (P) at 0.999 | IPR 3.024 (P) | r   0 | kurt  -0.001
+step128 V                  layer 15   2048x2048 | bulk KS 0.00159 (P) | best 0.00156 (P) at 0.999 | IPR 3.128 (P) | r   0 | kurt  -0.000
+step128 attention.dense    layer 15   2048x2048 | bulk KS 0.00186 (P) | best 0.00116 (P) at 1.001 | IPR 2.875 (P) | r   0 | kurt   0.002
+step128 mlp.dense_h_to_4h  layer 15   2048x8192 | bulk KS 0.00200 (P) | best 0.00116 (P) at 1.000 | IPR 2.989 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_4h_to_h  layer 15   2048x8192 | bulk KS 0.00157 (P) | best 0.00140 (P) at 1.000 | IPR 2.972 (P) | r   0 | kurt  -0.001
+step128 Q                  layer 16   2048x2048 | bulk KS 0.00142 (P) | best 0.00132 (P) at 1.000 | IPR 3.054 (P) | r   0 | kurt  -0.005
+step128 K                  layer 16   2048x2048 | bulk KS 0.00238 (P) | best 0.00141 (P) at 1.001 | IPR 2.914 (P) | r   0 | kurt  -0.003
+step128 V                  layer 16   2048x2048 | bulk KS 0.00227 (P) | best 0.00130 (P) at 1.001 | IPR 2.911 (P) | r   0 | kurt   0.005
+step128 attention.dense    layer 16   2048x2048 | bulk KS 0.00177 (P) | best 0.00144 (P) at 1.001 | IPR 3.022 (P) | r   0 | kurt   0.006
+step128 mlp.dense_h_to_4h  layer 16   2048x8192 | bulk KS 0.00136 (P) | best 0.00113 (P) at 1.000 | IPR 3.008 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer 16   2048x8192 | bulk KS 0.00182 (P) | best 0.00133 (P) at 1.000 | IPR 3.017 (P) | r   0 | kurt  -0.000
+step128 Q                  layer 17   2048x2048 | bulk KS 0.00188 (P) | best 0.00127 (P) at 1.001 | IPR 2.928 (P) | r   0 | kurt  -0.005
+step128 K                  layer 17   2048x2048 | bulk KS 0.00157 (P) | best 0.00116 (P) at 0.999 | IPR 3.178 (P) | r   0 | kurt   0.000
+step128 V                  layer 17   2048x2048 | bulk KS 0.00127 (P) | best 0.00119 (P) at 1.000 | IPR 2.945 (P) | r   0 | kurt   0.003
+step128 attention.dense    layer 17   2048x2048 | bulk KS 0.00124 (P) | best 0.00121 (P) at 1.000 | IPR 3.252 (P) | r   0 | kurt  -0.002
+step128 mlp.dense_h_to_4h  layer 17   2048x8192 | bulk KS 0.00153 (P) | best 0.00126 (P) at 1.000 | IPR 3.064 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer 17   2048x8192 | bulk KS 0.00194 (P) | best 0.00145 (P) at 1.000 | IPR 2.989 (P) | r   0 | kurt   0.001
+step128 Q                  layer 18   2048x2048 | bulk KS 0.00208 (P) | best 0.00148 (P) at 1.002 | IPR 3.028 (P) | r   0 | kurt  -0.003
+step128 K                  layer 18   2048x2048 | bulk KS 0.00161 (P) | best 0.00125 (P) at 0.999 | IPR 2.954 (P) | r   0 | kurt  -0.001
+step128 V                  layer 18   2048x2048 | bulk KS 0.00114 (P) | best 0.00114 (P) at 1.000 | IPR 3.041 (P) | r   0 | kurt   0.003
+step128 attention.dense    layer 18   2048x2048 | bulk KS 0.00228 (P) | best 0.00141 (P) at 0.998 | IPR 3.036 (P) | r   0 | kurt  -0.002
+step128 mlp.dense_h_to_4h  layer 18   2048x8192 | bulk KS 0.00182 (P) | best 0.00117 (P) at 1.000 | IPR 3.029 (P) | r   0 | kurt   0.000
+step128 mlp.dense_4h_to_h  layer 18   2048x8192 | bulk KS 0.00139 (P) | best 0.00124 (P) at 1.000 | IPR 2.960 (P) | r   1 | kurt  -0.001
+step128 Q                  layer 19   2048x2048 | bulk KS 0.00144 (P) | best 0.00123 (P) at 1.000 | IPR 3.178 (P) | r   0 | kurt  -0.000
+step128 K                  layer 19   2048x2048 | bulk KS 0.00153 (P) | best 0.00121 (P) at 0.999 | IPR 2.939 (P) | r   0 | kurt   0.001
+step128 V                  layer 19   2048x2048 | bulk KS 0.00167 (P) | best 0.00140 (P) at 0.999 | IPR 3.115 (P) | r   0 | kurt   0.001
+step128 attention.dense    layer 19   2048x2048 | bulk KS 0.00152 (P) | best 0.00116 (P) at 0.999 | IPR 3.201 (P) | r   0 | kurt   0.003
+step128 mlp.dense_h_to_4h  layer 19   2048x8192 | bulk KS 0.00119 (P) | best 0.00112 (P) at 1.000 | IPR 3.025 (P) | r   0 | kurt  -0.002
+step128 mlp.dense_4h_to_h  layer 19   2048x8192 | bulk KS 0.00138 (P) | best 0.00127 (P) at 1.000 | IPR 3.008 (P) | r   1 | kurt   0.000
+step128 Q                  layer 20   2048x2048 | bulk KS 0.00123 (P) | best 0.00123 (P) at 1.000 | IPR 2.963 (P) | r   0 | kurt   0.002
+step128 K                  layer 20   2048x2048 | bulk KS 0.00106 (P) | best 0.00106 (P) at 1.000 | IPR 2.921 (P) | r   0 | kurt  -0.002
+step128 V                  layer 20   2048x2048 | bulk KS 0.00135 (P) | best 0.00121 (P) at 0.999 | IPR 3.015 (P) | r   0 | kurt  -0.001
+step128 attention.dense    layer 20   2048x2048 | bulk KS 0.00219 (P) | best 0.00127 (P) at 0.998 | IPR 3.005 (P) | r   0 | kurt   0.000
+step128 mlp.dense_h_to_4h  layer 20   2048x8192 | bulk KS 0.00237 (P) | best 0.00148 (P) at 1.001 | IPR 3.039 (P) | r   0 | kurt   0.001
+step128 mlp.dense_4h_to_h  layer 20   2048x8192 | bulk KS 0.00193 (P) | best 0.00162 (P) at 1.000 | IPR 2.960 (P) | r   1 | kurt   0.002
+step128 Q                  layer 21   2048x2048 | bulk KS 0.00183 (P) | best 0.00121 (P) at 0.999 | IPR 3.232 (P) | r   0 | kurt   0.000
+step128 K                  layer 21   2048x2048 | bulk KS 0.00134 (P) | best 0.00132 (P) at 1.000 | IPR 3.040 (P) | r   0 | kurt   0.003
+step128 V                  layer 21   2048x2048 | bulk KS 0.00106 (P) | best 0.00101 (P) at 1.000 | IPR 3.108 (P) | r   0 | kurt   0.002
+step128 attention.dense    layer 21   2048x2048 | bulk KS 0.00219 (P) | best 0.00132 (P) at 1.001 | IPR 2.994 (P) | r   0 | kurt  -0.001
+step128 mlp.dense_h_to_4h  layer 21   2048x8192 | bulk KS 0.00136 (P) | best 0.00136 (P) at 1.000 | IPR 2.982 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer 21   2048x8192 | bulk KS 0.00208 (P) | best 0.00133 (P) at 0.999 | IPR 3.016 (P) | r   1 | kurt  -0.002
+step128 Q                  layer 22   2048x2048 | bulk KS 0.00182 (P) | best 0.00130 (P) at 0.998 | IPR 3.198 (P) | r   0 | kurt  -0.005
+step128 K                  layer 22   2048x2048 | bulk KS 0.00138 (P) | best 0.00135 (P) at 1.001 | IPR 3.043 (P) | r   0 | kurt  -0.003
+step128 V                  layer 22   2048x2048 | bulk KS 0.00131 (P) | best 0.00115 (P) at 1.000 | IPR 2.995 (P) | r   0 | kurt   0.002
+step128 attention.dense    layer 22   2048x2048 | bulk KS 0.00131 (P) | best 0.00127 (P) at 1.000 | IPR 3.116 (P) | r   1 | kurt  -0.005
+step128 mlp.dense_h_to_4h  layer 22   2048x8192 | bulk KS 0.00149 (P) | best 0.00149 (P) at 1.000 | IPR 3.025 (P) | r   0 | kurt  -0.000
+step128 mlp.dense_4h_to_h  layer 22   2048x8192 | bulk KS 0.00193 (P) | best 0.00147 (P) at 1.000 | IPR 3.032 (P) | r   1 | kurt   0.001
+step128 Q                  layer 23   2048x2048 | bulk KS 0.00162 (P) | best 0.00124 (P) at 0.999 | IPR 3.131 (P) | r   0 | kurt   0.002
+step128 K                  layer 23   2048x2048 | bulk KS 0.00141 (P) | best 0.00113 (P) at 1.000 | IPR 3.030 (P) | r   0 | kurt  -0.000
+step128 V                  layer 23   2048x2048 | bulk KS 0.00149 (P) | best 0.00116 (P) at 1.000 | IPR 2.972 (P) | r   0 | kurt  -0.002
+step128 attention.dense    layer 23   2048x2048 | bulk KS 0.00195 (P) | best 0.00134 (P) at 1.001 | IPR 3.252 (P) | r   1 | kurt   0.001
+step128 mlp.dense_h_to_4h  layer 23   2048x8192 | bulk KS 0.00141 (P) | best 0.00113 (P) at 1.000 | IPR 3.097 (P) | r   0 | kurt   0.002
+step128 mlp.dense_4h_to_h  layer 23   2048x8192 | bulk KS 0.00154 (P) | best 0.00135 (P) at 1.000 | IPR 3.043 (P) | r   1 | kurt   0.001
+
+summary (pythia-1.4b step128, counted (H6, H7))
+  Q                  (a)  24/24  best-case (a)  24/24  (b)  24/24  sigma at grid edge 0
+  K                  (a)  24/24  best-case (a)  24/24  (b)  24/24  sigma at grid edge 0
+  V                  (a)  24/24  best-case (a)  24/24  (b)  24/24  sigma at grid edge 0
+  attention.dense    (a)  24/24  best-case (a)  24/24  (b)  24/24  sigma at grid edge 0
+  mlp.dense_h_to_4h  (a)  24/24  best-case (a)  24/24  (b)  24/24  sigma at grid edge 0
+  mlp.dense_4h_to_h  (a)  24/24  best-case (a)  24/24  (b)  23/24  sigma at grid edge 0
+  all                (a) 144/144  best-case (a) 144/144  (b) 143/144  sigma at grid edge 0
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/ext_1.4b_step128.json, /projects/aiskunks/raut.om/rmt-stability/outputs/ext_1.4b_step128_full.json; total 819s
+end 2026-11-13T18:25:20-0500 exit 0
