@@ -1,0 +1,129 @@
+"""Amendment 11 code: cells and seeds, control matrices, labels and outcomes, x_hat, ECDF curves,
+the fixed-retained-fraction statistic, and the rank table against the committed records."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
+
+import a11  # noqa: E402
+from rmt.spiked import bbp_threshold  # noqa: E402
+
+
+def test_cells_are_36_in_a_fixed_order_with_distinct_seeds():
+    cs = a11.cells()
+    assert len(cs) == 36 and [c["index"] for c in cs] == list(range(36))
+    assert {(c["shape"], c["level"], c["family"]) for c in cs} == {
+        (s, lv, f) for s in a11.SHAPES for lv in a11.RM_LEVELS for f in a11.FAMILIES}
+    assert cs[0] == dict(index=0, shape="768x768", level="p10", family="S1")
+    draws = {a11.rng_for(c, j).integers(0, 2 ** 62) for c in range(36) for j in range(3)}
+    assert len(draws) == 108
+    assert a11.rng_for(5, 7).standard_normal(3).tolist() == a11.rng_for(5, 7).standard_normal(3).tolist()
+
+
+def test_rank_table_matches_the_committed_records():
+    for s in a11.SHAPES:
+        q = a11.rm_quantiles(s)
+        for lv in a11.RM_LEVELS:
+            assert round(q[lv], 3) == a11.RM_TABLE[s][lv], (s, lv)
+
+
+def test_s1_strengths_span_the_bbp_threshold():
+    beta = 0.25
+    x = a11.strengths("S1", 30000, beta, np.random.default_rng(0)) / bbp_threshold(beta)
+    assert x.min() >= 0.5 and x.max() <= 4.0
+    assert abs(np.mean(x < 1) - 1 / 3) < 0.01
+
+
+def test_s2_needs_xhat_and_resamples_it():
+    with pytest.raises(ValueError):
+        a11.strengths("S2", 5, 1.0, np.random.default_rng(0))
+    x = a11.strengths("S2", 1000, 1.0, np.random.default_rng(0), xhat_over_xc=[2.0, 3.0])
+    assert set(np.round(x, 9)) == {2.0, 3.0}
+
+
+def test_control_matrix_has_the_planted_singular_values():
+    rng = np.random.default_rng(1)
+    m, n, x = 200, 800, np.array([6.0, 4.0, 3.0])
+    Y = a11.control_matrix(m, n, x, rng)
+    s = np.linalg.svd(Y, compute_uv=False)
+    # far above the threshold, the top singular values sit near sqrt((x + 1/x)(x + beta/x))
+    beta = m / n
+    pred = np.sqrt((x + 1 / x) * (x + beta / x))
+    assert np.allclose(s[:3], pred, rtol=0.05)
+    assert s[3] < 1 + np.sqrt(beta) + 0.1
+
+
+@pytest.mark.parametrize("k,n,lab", [(80, 100, "mostly pass"), (79, 100, "intermediate"), (20, 100, "mostly fail"),
+                                     (21, 100, "intermediate"), (4, 5, "intermediate"), (0, 5, "mostly fail"),
+                                     (50, 100, "intermediate")])
+def test_labels(k, n, lab):
+    assert a11.label(k, n) == lab
+
+
+def test_wilson_matches_known_values():
+    lo, hi = a11.wilson(80, 100)
+    assert abs(lo - 0.7112) < 1e-3 and abs(hi - 0.8666) < 1e-3
+
+
+def test_outcomes():
+    allp = {(s, lv): "mostly pass" for s in a11.SHAPES for lv in a11.RM_LEVELS}
+    assert a11.outcome(allp) == 1
+    p90_fails = {**allp, **{(s, "p90"): "mostly fail" for s in a11.SHAPES}}
+    assert a11.outcome(p90_fails) == 1  # outcome 1 needs p10 and p50 only
+    four = {**allp, **{(s, "p50"): "mostly fail" for s in a11.SHAPES[:4]}}
+    assert a11.outcome(four) == 2
+    three = {**allp, **{(s, "p50"): "mostly fail" for s in a11.SHAPES[:3]}}
+    assert a11.outcome(three) == 3
+    one_p10 = {**allp, **{(a11.SHAPES[0], "p10"): "intermediate"}}
+    assert a11.outcome(one_p10) == 3
+
+
+def test_xhat_inverts_the_bbp_map():
+    m, n = 400, 1600
+    beta = m / n
+    rng = np.random.default_rng(2)
+    x = np.array([8.0, 5.0, 3.0])
+    s = np.linalg.svd(a11.control_matrix(m, n, x, rng), compute_uv=False)
+    xh = np.sort(a11.xhat_over_xc(s, m, n))[::-1] * bbp_threshold(beta)
+    assert len(xh) >= 3 and np.allclose(xh[:3], x, rtol=0.08)
+
+
+def test_ecdf_curves_near_zero_for_noise():
+    m, n = 300, 1200
+    s = np.linalg.svd(np.random.default_rng(3).standard_normal((m, n)) / np.sqrt(n), compute_uv=False)
+    c = a11.ecdf_curves(s, m, n, 1.0, grid=200)
+    assert np.nanmax(np.abs(c["bulk"])) < 0.06 and c["excluded_fraction"] < 0.02
+    assert c["lambda_minus"] < c["lambda_plus"] < c["tau99"]
+
+
+def test_fixed_fraction_ks_small_for_noise_and_large_for_a_shifted_bulk():
+    m, n = 300, 1200
+    rng = np.random.default_rng(4)
+    s = np.linalg.svd(rng.standard_normal((m, n)) / np.sqrt(n), compute_uv=False)
+    ks, ratio = a11.ff_ks(s, m, n, 0.8)
+    assert ks < 0.06 and 0.9 < ratio < 1.1
+    # a heavy-tailed matrix does not fit any truncated MP well
+    s_t = np.linalg.svd(rng.standard_t(2.5, (m, n)) / np.sqrt(n), compute_uv=False)
+    assert a11.ff_ks(s_t, m, n, 0.8)[0] > ks
+
+
+def test_control_refuses_s2_without_committed_xhat(tmp_path):
+    with pytest.raises(SystemExit, match="xhat"):
+        a11.load_xhat("768x768", committed=tmp_path)
+
+
+def test_run_cell_small(tmp_path, monkeypatch):
+    # a 2-replicate run of cell 0 (768 x 768, S1) writes a complete, resumable record
+    out = tmp_path / "out"
+    out.mkdir()
+    monkeypatch.setattr(a11, "COMMITTED", ROOT / "results" / "extension")
+    res = a11.run_cell(0, out, reps=2, log=lambda *a: None)
+    assert res["rank"] == round(0.080 * 768) and len(res["matrices"]) == 2
+    assert json.loads((out / "a11_control_cell00.json").read_text())["matrices"][1]["rep"] == 1
+    with pytest.raises(SystemExit, match="refusing"):
+        a11.run_cell(0, out, reps=2, log=lambda *a: None)

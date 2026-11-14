@@ -400,3 +400,14 @@ PYTHONPATH=src:scripts .venv/bin/python scripts/olmo_early.py --summarize
 ```
 
 `h6_h7.py` checks each record against the A9.10.2 selection, the pinned commit and the committed thresholds. It then applies the A9.5/A9.6 counts, the undecided rules (grid boundary for H6; A9.2 fallback CI for both), the A9.3, restart, A9.10.2 and A9.10.3 consequences, and the 4-of-5 kill. It ends with `VERDICT H6: …` and `VERDICT H7: …`.
+
+## 8. Amendment 11 (exploratory): rank-matched control and descriptive analyses
+
+All four jobs run `scripts/a11.py`; none downloads weights. Order (A11.4), each step committed before the next:
+
+1. `a11_xhat.sbatch` (2 tasks: 1b, 12b) reads `$RMT_OUTPUT_DIR/ext_<model>_step143000_full.json`; 160m runs on the Mac
+   (`python scripts/a11.py xhat --model 160m --out-dir results/extension`). Commit `results/extension/a11_xhat_{160m,1b,12b}.json`.
+2. `a11_control.sbatch` (36 cells, `%6`, about 36 node-hours; the 5120 x 20480 cells take about 4 h each). S2 cells refuse
+   to start without the committed x_hat files. Summarize with `a11.py control-summary --in-dir <folder of cell files>`.
+3. `a11_ff_thresholds.sbatch` (8 shapes); commit `results/extension/a11_ff_thresholds_*.json`.
+4. `a11_post.sbatch` (6 tasks: ecdf 1b, 12b; ff-real 1b, 1.4b, 6.9b, 12b); 160m ecdf and ff-real run on the Mac.

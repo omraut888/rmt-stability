@@ -42,6 +42,7 @@ def test_unique_shards_ignores_main_and_refuses_shared():
 
 def test_run_refuses_without_the_olmo_audit(tmp_path, monkeypatch):
     monkeypatch.setattr(oe, "AUDIT", tmp_path / "missing.json")
+    monkeypatch.setattr(outputs, "COMMITTED_DIR", tmp_path)  # the committed OLMo records would refuse first
     with pytest.raises(SystemExit, match="lfs_hash_audit.py"):
         oe.run("step1000-tokens2B", tmp_path)
 
