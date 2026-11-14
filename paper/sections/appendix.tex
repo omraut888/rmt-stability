@@ -134,8 +134,7 @@ seed 3's restart and from 24.1 to 2.7 at seed 4's, against 2.7 at
 step 0.
 
 The files themselves are intact: the SHA-256 hash of every
-checkpoint file equals its Hugging Face LFS hash, every commit
-matches the one recorded during analysis, and each repository's
+checkpoint file equals its Hugging Face LFS hash, every commit used in the analysis matches the one recorded at the time, and each repository's
 155 branches share one configuration. The two seeds start from
 distinct initializations (cosine $-0.0007$ to $0.0013$ across all
 19 compared matrices). The restarts were first reported in a
@@ -209,7 +208,7 @@ type.
   \centering
   \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
   \caption{Every matrix type leaves the bulk reference; V lags by one
-  checkpoint at every size, and MLP up at 160M and 410M.
+  checkpoint at every size, and MLP up at 410M.
   Figure~\ref{fig:trajectory} by matrix type.}
   \label{fig:trajectory-type}
 \end{figure}
