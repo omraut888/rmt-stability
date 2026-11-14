@@ -64,7 +64,7 @@ unstable.
 
 We then pre-register an extension to ask whether the late-training
 failure persists at larger scales and whether it appears as early
-as it did in the original runs. Four of five Pythia sizes from 1B
+as it did in the main Pythia-70M to 410M runs. Four of five Pythia sizes from 1B
 to 12B meet the late-training criterion, supporting H6, while only
 two meet the step-1000 criterion, so H7 fails. The early OLMo
 checkpoints also show that the failure develops over time: a
@@ -95,8 +95,7 @@ The paper makes six contributions:
 
     \item We document failure of the MP-like bulk reference across
     seeds, model sizes and two families, including under best-case
-    noise-scale fits: no trained matrix passes in the original Pythia
-    runs at steps 72000 and 143000 (0 of 504 matrix--checkpoints), and
+    noise-scale fits: no trained matrix passes in the main Pythia-70M to 410M runs at steps 72000 and 143000 (0 of 504 matrix--checkpoints), and
     1294 of 1296 fail in Pythia-1B to 12B. The pre-registered
     extension supports this late-training failure up to 12B but does
     not support a common early onset
