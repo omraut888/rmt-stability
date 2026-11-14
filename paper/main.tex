@@ -71,7 +71,7 @@ supports the late-training failure: in four of five models, at
 least 95\% of matrices fail even at the best-fitting scale (H6).
 It does not support a common early onset: only two models meet the
 step-1000 criterion (H7), with the largest models still mostly
-inside the reference at that step. In OLMo-1B, all 112 matrices fail at every trained checkpoint, and a majority already fail by step 4000. A functional test that randomizes bulk
+inside the reference at that step. In OLMo-1B, a majority of matrices fail by step 4000, none passes from step 17000 onward, and all 112 fail at the mid- and end-of-training checkpoints. A functional test that randomizes bulk
 orientation while preserving every singular value misses its
 criterion, with 24 of 72 Pythia-160M units showing significant
 excess damage over matched noise against 36 required, and an A/A
