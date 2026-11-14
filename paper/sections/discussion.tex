@@ -12,6 +12,28 @@ Claims built on that reference need a domain check first. The
 bulk-fit and localization gates provide a relatively
 inexpensive screen before running the simulation-based null.
 
+H7 fails because only two of the five larger Pythia models cross
+the majority-failure threshold by step 1000. The two that do not,
+Pythia-6.9B and 12B, are also the two that used a different
+initialization, and at step 1000 their weights remain closer to
+it (median cosine 0.999, against 0.986 and 0.990 in 1B and 1.4B).
+Larger models may take longer to leave the regime, or the
+different initialization may slow or delay the change; both could
+contribute, and our checkpoints cannot separate them. We can
+report when each model crosses the gate, but not isolate the
+effect of size on the rate of spectral change.
+
+A ratio to a calibrated threshold measures how far a statistic
+lies beyond a decision boundary, not how large the underlying
+discrepancy is. In our extension, the ratio of bulk KS to its
+threshold rises with model size while the absolute bulk KS stays
+roughly flat, at about 0.04 to 0.09 across Pythia-1B to 12B; most
+of the increase comes from thresholds shrinking as matrices grow.
+When comparing spectral statistics across models of different
+sizes, reporting the raw statistic alongside its threshold makes
+clear whether the discrepancy itself has grown, and ratios should
+not be read as effect sizes.
+
 Failure of the noise model does not mean that the weights are
 all signal. A non-MP spectrum can arise from structured noise
 or heavy tails, and our synthetic checks show that noise alone
@@ -84,3 +106,19 @@ amendment written after the outcome restricted the decision to
 stages of the analysis. Recording that chronology makes clear
 which decisions were fixed in advance and which findings remain
 exploratory.
+
+The extension produced one confirmatory success and one failure:
+H6 was supported and H7 was not. Two rules were revised before
+the weights they govern were read, because their first versions
+would have decided the outcome by construction. The first
+integrity rule would have invalidated Pythia-12B's final
+checkpoint and made H6 fail whatever the weights showed; its
+replacement made H6 testable rather than true, since 12B's
+checkpoint then had to pass a provenance test fixed before any
+file was read. The first restart rule would have flagged ordinary
+warmup as a restart in every model; under either version, H7
+fails. The dated amendments record why each rule changed and what
+had been seen at the time. This is where pre-registration mattered
+most: it let us repair rules that would have made the tests
+uninformative, while committing in advance to report whatever
+the repaired rules produced.
