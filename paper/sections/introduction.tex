@@ -54,7 +54,7 @@ works in the Gaussian reference setting but fails under
 strongly heavy-tailed and structured alternatives.
 
 The trained weights then fail the regime checks needed to
-justify that null. Across Pythia sizes and seeds, the bulk
+justify that null. Across Pythia-70M to 410M and ten seeds, the bulk
 departs from the MP reference early in training, and OLMo's
 trained checkpoints fail the same checks. In the main Pythia
 runs, even choosing the noise scale to minimize the discrepancy
@@ -62,6 +62,15 @@ does not restore the fit. Under the pre-registered rule, these
 failures withdraw the confirmatory persistence hypotheses
 H1--H3; they do not establish that learned directions are
 unstable.
+
+We then pre-register an extension to ask whether the late-training
+failure persists at larger scales and whether it appears as early
+as it did in the original runs. Four of five Pythia sizes from 1B
+to 12B meet the late-training criterion, supporting H6, while only
+two meet the step-1000 criterion, so H7 fails. The early OLMo
+checkpoints also show that the failure develops over time: a
+majority of matrices fail by step 4000, and none passes from step
+17000 onward.
 
 We therefore ask a separate functional question that does not
 require the spiked-model null: does the model depend on the
@@ -86,18 +95,15 @@ The paper makes six contributions:
     rescue it under the tested heavy-tailed alternatives
     (Section~\ref{sec:validation-domain}).
 
-    \item We document widespread failure of the MP-like
-    bulk reference, early in training in Pythia. At steps 72000 and 143000, no trained matrix
-    passes in the main 70M--410M runs, even under the best-fitting
-    noise scale (0 of 504 matrix--checkpoints), and 2 of 1296 pass
-    in Pythia-1B to 12B (Section~\ref{sec:res-h6h7}); across ten seeds,
-    all but 1 of 9792 Pythia matrix--checkpoints fail from step
-    8000, and OLMo fails at every trained checkpoint. This
-    includes attention-output matrices, which prior work finds
-    develop fewer outliers than query matrices, possibly because
-    they train in a lazy regime~\citep{staats2024small}
-    (Sections~\ref{sec:results-regime}
-    and~\ref{sec:res-replication}).
+    \item We document failure of the MP-like bulk reference across
+    seeds, model sizes and two families, including under best-case
+    noise-scale fits: no trained matrix passes in the original Pythia
+    runs at steps 72000 and 143000 (0 of 504 matrix--checkpoints), and
+    1294 of 1296 fail in Pythia-1B to 12B. The pre-registered
+    extension supports this late-training failure up to 12B but does
+    not support a common early onset
+    (Sections~\ref{sec:results-regime}, \ref{sec:res-replication}
+    and~\ref{sec:res-h6h7}).
 
     \item We test bulk orientation while preserving singular
     values and report the negative confirmatory outcome: bulk
@@ -110,9 +116,12 @@ The paper makes six contributions:
     $p \leq 0.01$, against about 1\% expected
     (Section~\ref{sec:res-aa}).
 
-    \item We document the amendment chronology and verify
-    checkpoint restarts and repeated initialization matrices
-    in public model suites (Section~\ref{sec:res-integrity}).
+    \item We document the amendment chronology and the integrity of
+    the checkpoints we read: mid-training restarts in two PolyPythia
+    runs, repeated initialization matrices in OLMo, and, from a hash
+    audit across all branches, stale files in Pythia-2.8B and shared
+    files in Pythia-12B resolved by a provenance test
+    (Section~\ref{sec:res-integrity}, Appendix~\ref{app:integrity}).
 \end{enumerate}
 
 Our empirical scope is Pythia-70M, 160M and 410M across ten
