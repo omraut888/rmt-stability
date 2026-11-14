@@ -1,0 +1,133 @@
+commit 9ba045d6736e89bb7d62e1c43507c48001123a87
+host c0239 job 11853279 array task 22 threads 16
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-13T14:13:34-0500
+allenai/OLMo-1B-0724-hf@step22000-tokens46B, commit 10181bdda66b0402820691eb72ffe6b9f2065bea; shards ['model-00001-of-00002.safetensors', 'model-00002-of-00002.safetensors'] unique (A9.10.2); output /projects/aiskunks/raut.om/rmt-stability/outputs; threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'}; host c0239
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model-00001-of-00002.safetensors: sha256 9ec3016095c12a2b… = audit
+model-00002-of-00002.safetensors: sha256 883f1fe7cc9794ec… = audit
+step22000-tokens46B q     layer  0 | bulk KS 0.04126 (F) | best 0.00686 (F) | IPR 3.848 (F) | r 134 | kurt    1.25
+step22000-tokens46B k     layer  0 | bulk KS 0.02547 (F) | best 0.00947 (F) | IPR 3.332 (F) | r  97 | kurt    0.66
+step22000-tokens46B v     layer  0 | bulk KS 0.01254 (F) | best 0.00452 (F) | IPR 3.233 (P) | r  47 | kurt    0.01
+step22000-tokens46B o     layer  0 | bulk KS 0.05938 (F) | best 0.01890 (F) | IPR 3.485 (F) | r 215 | kurt   21.63
+step22000-tokens46B gate  layer  0 | bulk KS 0.04123 (F) | best 0.00729 (F) | IPR 3.822 (F) | r 151 | kurt    0.03
+step22000-tokens46B up    layer  0 | bulk KS 0.03886 (F) | best 0.00735 (F) | IPR 3.249 (P) | r 141 | kurt   -0.08
+step22000-tokens46B down  layer  0 | bulk KS 0.11300 (F) | best 0.03634 (F) | IPR 3.202 (P) | r 274 | kurt    3.00
+step22000-tokens46B q     layer  1 | bulk KS 0.03977 (F) | best 0.00870 (F) | IPR 3.852 (F) | r 143 | kurt    0.34
+step22000-tokens46B k     layer  1 | bulk KS 0.04188 (F) | best 0.00822 (F) | IPR 4.195 (F) | r 146 | kurt    0.62
+step22000-tokens46B v     layer  1 | bulk KS 0.02604 (F) | best 0.01438 (F) | IPR 3.364 (F) | r  99 | kurt    0.04
+step22000-tokens46B o     layer  1 | bulk KS 0.08242 (F) | best 0.02500 (F) | IPR 3.782 (F) | r 283 | kurt    1.13
+step22000-tokens46B gate  layer  1 | bulk KS 0.05980 (F) | best 0.01551 (F) | IPR 3.101 (P) | r 208 | kurt    0.03
+step22000-tokens46B up    layer  1 | bulk KS 0.04604 (F) | best 0.01478 (F) | IPR 3.206 (P) | r 166 | kurt   -0.03
+step22000-tokens46B down  layer  1 | bulk KS 0.07527 (F) | best 0.02212 (F) | IPR 3.081 (P) | r 237 | kurt    1.37
+step22000-tokens46B q     layer  2 | bulk KS 0.06224 (F) | best 0.01500 (F) | IPR 4.042 (F) | r 223 | kurt    1.47
+step22000-tokens46B k     layer  2 | bulk KS 0.05998 (F) | best 0.01566 (F) | IPR 4.326 (F) | r 214 | kurt    1.49
+step22000-tokens46B v     layer  2 | bulk KS 0.03242 (F) | best 0.01500 (F) | IPR 3.127 (P) | r 122 | kurt    0.00
+step22000-tokens46B o     layer  2 | bulk KS 0.06192 (F) | best 0.02650 (F) | IPR 3.591 (F) | r 217 | kurt    0.41
+step22000-tokens46B gate  layer  2 | bulk KS 0.04708 (F) | best 0.01445 (F) | IPR 3.287 (F) | r 169 | kurt    0.04
+step22000-tokens46B up    layer  2 | bulk KS 0.03998 (F) | best 0.01249 (F) | IPR 3.039 (P) | r 147 | kurt   -0.02
+step22000-tokens46B down  layer  2 | bulk KS 0.07739 (F) | best 0.01747 (F) | IPR 3.245 (P) | r 261 | kurt    0.24
+step22000-tokens46B q     layer  3 | bulk KS 0.05807 (F) | best 0.01507 (F) | IPR 3.673 (F) | r 209 | kurt    0.51
+step22000-tokens46B k     layer  3 | bulk KS 0.05187 (F) | best 0.01519 (F) | IPR 4.728 (F) | r 187 | kurt    0.72
+step22000-tokens46B v     layer  3 | bulk KS 0.04850 (F) | best 0.01461 (F) | IPR 3.289 (P) | r 180 | kurt    0.05
+step22000-tokens46B o     layer  3 | bulk KS 0.09337 (F) | best 0.02424 (F) | IPR 3.565 (F) | r 316 | kurt    0.25
+step22000-tokens46B gate  layer  3 | bulk KS 0.05041 (F) | best 0.01283 (F) | IPR 3.445 (F) | r 183 | kurt    0.08
+step22000-tokens46B up    layer  3 | bulk KS 0.04826 (F) | best 0.01276 (F) | IPR 3.190 (P) | r 179 | kurt   -0.02
+step22000-tokens46B down  layer  3 | bulk KS 0.06265 (F) | best 0.01855 (F) | IPR 3.243 (P) | r 204 | kurt    0.23
+step22000-tokens46B q     layer  4 | bulk KS 0.03737 (F) | best 0.00926 (F) | IPR 3.962 (F) | r 136 | kurt    0.90
+step22000-tokens46B k     layer  4 | bulk KS 0.03756 (F) | best 0.00850 (F) | IPR 4.905 (F) | r 131 | kurt    0.93
+step22000-tokens46B v     layer  4 | bulk KS 0.04591 (F) | best 0.01137 (F) | IPR 8.402 (F) | r 162 | kurt    0.35
+step22000-tokens46B o     layer  4 | bulk KS 0.10541 (F) | best 0.02101 (F) | IPR 3.663 (F) | r 354 | kurt    1.21
+step22000-tokens46B gate  layer  4 | bulk KS 0.05433 (F) | best 0.01562 (F) | IPR 3.202 (P) | r 190 | kurt    0.03
+step22000-tokens46B up    layer  4 | bulk KS 0.04784 (F) | best 0.01436 (F) | IPR 3.049 (P) | r 171 | kurt   -0.03
+step22000-tokens46B down  layer  4 | bulk KS 0.05013 (F) | best 0.01511 (F) | IPR 3.128 (P) | r 171 | kurt    0.24
+step22000-tokens46B q     layer  5 | bulk KS 0.02477 (F) | best 0.00521 (F) | IPR 5.087 (F) | r  90 | kurt    0.84
+step22000-tokens46B k     layer  5 | bulk KS 0.02589 (F) | best 0.00480 (F) | IPR 6.606 (F) | r  88 | kurt    1.09
+step22000-tokens46B v     layer  5 | bulk KS 0.04249 (F) | best 0.00556 (F) | IPR 6.598 (F) | r 135 | kurt    0.61
+step22000-tokens46B o     layer  5 | bulk KS 0.09514 (F) | best 0.01734 (F) | IPR 3.977 (F) | r 326 | kurt    4.07
+step22000-tokens46B gate  layer  5 | bulk KS 0.05322 (F) | best 0.01457 (F) | IPR 3.147 (P) | r 189 | kurt    0.02
+step22000-tokens46B up    layer  5 | bulk KS 0.04488 (F) | best 0.01390 (F) | IPR 3.099 (P) | r 159 | kurt   -0.03
+step22000-tokens46B down  layer  5 | bulk KS 0.04238 (F) | best 0.01503 (F) | IPR 3.035 (P) | r 148 | kurt    0.81
+step22000-tokens46B q     layer  6 | bulk KS 0.00561 (F) | best 0.00142 (P) | IPR 3.000 (P) | r  13 | kurt    0.19
+step22000-tokens46B k     layer  6 | bulk KS 0.00533 (F) | best 0.00119 (P) | IPR 3.736 (F) | r  14 | kurt    0.16
+step22000-tokens46B v     layer  6 | bulk KS 0.00855 (F) | best 0.00681 (F) | IPR 2.856 (P) | r  12 | kurt   -0.12
+step22000-tokens46B o     layer  6 | bulk KS 0.04854 (F) | best 0.01993 (F) | IPR 3.692 (F) | r 178 | kurt    0.78
+step22000-tokens46B gate  layer  6 | bulk KS 0.05233 (F) | best 0.01478 (F) | IPR 3.142 (P) | r 182 | kurt   -0.01
+step22000-tokens46B up    layer  6 | bulk KS 0.04406 (F) | best 0.01482 (F) | IPR 3.039 (P) | r 153 | kurt   -0.03
+step22000-tokens46B down  layer  6 | bulk KS 0.04457 (F) | best 0.01409 (F) | IPR 3.181 (P) | r 154 | kurt    0.04
+step22000-tokens46B q     layer  7 | bulk KS 0.00944 (F) | best 0.00185 (P) | IPR 5.638 (F) | r  27 | kurt    0.13
+step22000-tokens46B k     layer  7 | bulk KS 0.00911 (F) | best 0.00239 (P) | IPR 4.723 (F) | r  27 | kurt    0.19
+step22000-tokens46B v     layer  7 | bulk KS 0.01055 (F) | best 0.00701 (F) | IPR 5.192 (F) | r  33 | kurt   -0.02
+step22000-tokens46B o     layer  7 | bulk KS 0.05989 (F) | best 0.01913 (F) | IPR 3.609 (F) | r 217 | kurt    2.60
+step22000-tokens46B gate  layer  7 | bulk KS 0.05083 (F) | best 0.01525 (F) | IPR 3.128 (P) | r 176 | kurt   -0.02
+step22000-tokens46B up    layer  7 | bulk KS 0.04096 (F) | best 0.01609 (F) | IPR 2.953 (P) | r 138 | kurt   -0.04
+step22000-tokens46B down  layer  7 | bulk KS 0.04592 (F) | best 0.01534 (F) | IPR 3.048 (P) | r 157 | kurt    0.02
+step22000-tokens46B q     layer  8 | bulk KS 0.01629 (F) | best 0.00357 (P) | IPR 5.332 (F) | r  52 | kurt    0.17
+step22000-tokens46B k     layer  8 | bulk KS 0.01398 (F) | best 0.00276 (P) | IPR 5.365 (F) | r  47 | kurt    0.40
+step22000-tokens46B v     layer  8 | bulk KS 0.03046 (F) | best 0.00783 (F) | IPR 6.183 (F) | r 109 | kurt    0.62
+step22000-tokens46B o     layer  8 | bulk KS 0.12379 (F) | best 0.01892 (F) | IPR 5.834 (F) | r 403 | kurt    5.50
+step22000-tokens46B gate  layer  8 | bulk KS 0.04579 (F) | best 0.01384 (F) | IPR 3.059 (P) | r 162 | kurt    0.00
+step22000-tokens46B up    layer  8 | bulk KS 0.03757 (F) | best 0.01509 (F) | IPR 3.016 (P) | r 127 | kurt   -0.04
+step22000-tokens46B down  layer  8 | bulk KS 0.04932 (F) | best 0.01634 (F) | IPR 3.121 (P) | r 167 | kurt    0.03
+step22000-tokens46B q     layer  9 | bulk KS 0.00999 (F) | best 0.00239 (P) | IPR 5.191 (F) | r  34 | kurt    0.07
+step22000-tokens46B k     layer  9 | bulk KS 0.01058 (F) | best 0.00259 (P) | IPR 4.061 (F) | r  32 | kurt    0.16
+step22000-tokens46B v     layer  9 | bulk KS 0.01595 (F) | best 0.00594 (F) | IPR 5.713 (F) | r  55 | kurt    0.13
+step22000-tokens46B o     layer  9 | bulk KS 0.09301 (F) | best 0.01985 (F) | IPR 4.958 (F) | r 320 | kurt    3.96
+step22000-tokens46B gate  layer  9 | bulk KS 0.04419 (F) | best 0.01304 (F) | IPR 3.071 (P) | r 154 | kurt   -0.01
+step22000-tokens46B up    layer  9 | bulk KS 0.03737 (F) | best 0.01546 (F) | IPR 3.060 (P) | r 125 | kurt   -0.04
+step22000-tokens46B down  layer  9 | bulk KS 0.04904 (F) | best 0.01742 (F) | IPR 2.982 (P) | r 163 | kurt    0.03
+step22000-tokens46B q     layer 10 | bulk KS 0.02745 (F) | best 0.00682 (F) | IPR 5.596 (F) | r  98 | kurt    0.59
+step22000-tokens46B k     layer 10 | bulk KS 0.02446 (F) | best 0.00570 (F) | IPR 6.041 (F) | r  87 | kurt    0.87
+step22000-tokens46B v     layer 10 | bulk KS 0.04273 (F) | best 0.00699 (F) | IPR 5.933 (F) | r 144 | kurt    0.78
+step22000-tokens46B o     layer 10 | bulk KS 0.13552 (F) | best 0.02214 (F) | IPR 5.406 (F) | r 437 | kurt    4.19
+step22000-tokens46B gate  layer 10 | bulk KS 0.04313 (F) | best 0.01382 (F) | IPR 3.138 (P) | r 156 | kurt    0.02
+step22000-tokens46B up    layer 10 | bulk KS 0.03689 (F) | best 0.01367 (F) | IPR 3.119 (P) | r 132 | kurt   -0.03
+step22000-tokens46B down  layer 10 | bulk KS 0.04816 (F) | best 0.01814 (F) | IPR 3.150 (P) | r 159 | kurt    0.03
+step22000-tokens46B q     layer 11 | bulk KS 0.01929 (F) | best 0.00422 (F) | IPR 5.089 (F) | r  64 | kurt    0.25
+step22000-tokens46B k     layer 11 | bulk KS 0.01819 (F) | best 0.00347 (P) | IPR 4.004 (F) | r  60 | kurt    0.35
+step22000-tokens46B v     layer 11 | bulk KS 0.03706 (F) | best 0.00845 (F) | IPR 5.987 (F) | r 128 | kurt    0.52
+step22000-tokens46B o     layer 11 | bulk KS 0.12292 (F) | best 0.02444 (F) | IPR 3.870 (F) | r 397 | kurt    3.46
+step22000-tokens46B gate  layer 11 | bulk KS 0.04072 (F) | best 0.01231 (F) | IPR 3.275 (F) | r 150 | kurt    0.06
+step22000-tokens46B up    layer 11 | bulk KS 0.03723 (F) | best 0.01253 (F) | IPR 3.174 (P) | r 137 | kurt   -0.02
+step22000-tokens46B down  layer 11 | bulk KS 0.05071 (F) | best 0.01830 (F) | IPR 3.162 (P) | r 163 | kurt    0.07
+step22000-tokens46B q     layer 12 | bulk KS 0.03114 (F) | best 0.00971 (F) | IPR 4.487 (F) | r 117 | kurt    0.78
+step22000-tokens46B k     layer 12 | bulk KS 0.02854 (F) | best 0.00821 (F) | IPR 4.625 (F) | r 107 | kurt    0.83
+step22000-tokens46B v     layer 12 | bulk KS 0.06448 (F) | best 0.01144 (F) | IPR 5.229 (F) | r 218 | kurt    1.35
+step22000-tokens46B o     layer 12 | bulk KS 0.17284 (F) | best 0.02482 (F) | IPR 5.160 (F) | r 519 | kurt    4.10
+step22000-tokens46B gate  layer 12 | bulk KS 0.04802 (F) | best 0.01356 (F) | IPR 3.300 (F) | r 171 | kurt    0.02
+step22000-tokens46B up    layer 12 | bulk KS 0.04477 (F) | best 0.01330 (F) | IPR 3.038 (P) | r 163 | kurt   -0.03
+step22000-tokens46B down  layer 12 | bulk KS 0.04192 (F) | best 0.02028 (F) | IPR 3.008 (P) | r 128 | kurt    0.03
+step22000-tokens46B q     layer 13 | bulk KS 0.04002 (F) | best 0.01363 (F) | IPR 4.409 (F) | r 150 | kurt    0.74
+step22000-tokens46B k     layer 13 | bulk KS 0.03650 (F) | best 0.01083 (F) | IPR 4.391 (F) | r 134 | kurt    0.85
+step22000-tokens46B v     layer 13 | bulk KS 0.06364 (F) | best 0.01519 (F) | IPR 4.399 (F) | r 223 | kurt    0.60
+step22000-tokens46B o     layer 13 | bulk KS 0.13129 (F) | best 0.02787 (F) | IPR 4.897 (F) | r 404 | kurt    1.22
+step22000-tokens46B gate  layer 13 | bulk KS 0.05176 (F) | best 0.01462 (F) | IPR 3.324 (F) | r 183 | kurt    0.09
+step22000-tokens46B up    layer 13 | bulk KS 0.04939 (F) | best 0.01236 (F) | IPR 3.096 (P) | r 180 | kurt   -0.01
+step22000-tokens46B down  layer 13 | bulk KS 0.03756 (F) | best 0.01941 (F) | IPR 3.127 (P) | r 109 | kurt    0.04
+step22000-tokens46B q     layer 14 | bulk KS 0.03458 (F) | best 0.01251 (F) | IPR 3.706 (F) | r 129 | kurt    0.90
+step22000-tokens46B k     layer 14 | bulk KS 0.03294 (F) | best 0.01015 (F) | IPR 4.329 (F) | r 123 | kurt    1.01
+step22000-tokens46B v     layer 14 | bulk KS 0.05106 (F) | best 0.01662 (F) | IPR 4.076 (F) | r 186 | kurt    0.54
+step22000-tokens46B o     layer 14 | bulk KS 0.12444 (F) | best 0.03185 (F) | IPR 4.653 (F) | r 355 | kurt    1.25
+step22000-tokens46B gate  layer 14 | bulk KS 0.04977 (F) | best 0.01384 (F) | IPR 3.521 (F) | r 178 | kurt    0.10
+step22000-tokens46B up    layer 14 | bulk KS 0.05065 (F) | best 0.01202 (F) | IPR 3.124 (P) | r 187 | kurt   -0.00
+step22000-tokens46B down  layer 14 | bulk KS 0.03755 (F) | best 0.02144 (F) | IPR 3.138 (P) | r  94 | kurt    0.03
+step22000-tokens46B q     layer 15 | bulk KS 0.03874 (F) | best 0.01074 (F) | IPR 3.849 (F) | r 141 | kurt    0.39
+step22000-tokens46B k     layer 15 | bulk KS 0.03610 (F) | best 0.00985 (F) | IPR 4.120 (F) | r 134 | kurt    0.42
+step22000-tokens46B v     layer 15 | bulk KS 0.03439 (F) | best 0.02404 (F) | IPR 4.265 (F) | r 125 | kurt    0.51
+step22000-tokens46B o     layer 15 | bulk KS 0.10801 (F) | best 0.02936 (F) | IPR 4.221 (F) | r 337 | kurt    1.06
+step22000-tokens46B gate  layer 15 | bulk KS 0.05656 (F) | best 0.01463 (F) | IPR 3.120 (P) | r 199 | kurt   -0.01
+step22000-tokens46B up    layer 15 | bulk KS 0.05411 (F) | best 0.01340 (F) | IPR 3.051 (P) | r 198 | kurt   -0.03
+step22000-tokens46B down  layer 15 | bulk KS 0.04968 (F) | best 0.02612 (F) | IPR 3.074 (P) | r 122 | kurt    0.04
+
+summary (OLMo-1B step22000-tokens46B)
+  q     (a)   0/16  best-case (a)   4/16  (b)   1/16
+  k     (a)   0/16  best-case (a)   5/16  (b)   0/16
+  v     (a)   0/16  best-case (a)   0/16  (b)   4/16
+  o     (a)   0/16  best-case (a)   0/16  (b)   0/16
+  gate  (a)   0/16  best-case (a)   0/16  (b)   9/16
+  up    (a)   0/16  best-case (a)   0/16  (b)  16/16
+  down  (a)   0/16  best-case (a)   0/16  (b)  16/16
+  all   (a)   0/112  best-case (a)   9/112  (b)  46/112
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/olmo_early_step22000-tokens46B.json; total 855s
+end 2026-11-13T14:27:57-0500 exit 0
