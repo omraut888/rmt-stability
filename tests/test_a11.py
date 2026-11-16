@@ -127,3 +127,32 @@ def test_run_cell_small(tmp_path, monkeypatch):
     assert json.loads((out / "a11_control_cell00.json").read_text())["matrices"][1]["rep"] == 1
     with pytest.raises(SystemExit, match="refusing"):
         a11.run_cell(0, out, reps=2, log=lambda *a: None)
+
+
+def _labels(value):
+    return {(s, lv): value for s in a11.SHAPES for lv in a11.RM_LEVELS}
+
+
+def test_a13_tie_break_takes_the_more_conservative_family():
+    passing, failing = _labels("mostly pass"), _labels("mostly fail")
+    # S1 says the claim stands (1), S2 that it is narrowed (2): S2 fails more and decides
+    d = a11.decide({"S1": 1, "S2": 2}, {"S1": passing, "S2": failing})
+    assert d["outcome"] == 2 and d["decided_by"] == "S2" and set(d["cells"].values()) == {"mostly fail"}
+    # the reverse: S1 fails more and decides, even though A11.1 would have let S2 decide
+    d = a11.decide({"S1": 2, "S2": 1}, {"S1": failing, "S2": passing})
+    assert d["outcome"] == 2 and d["decided_by"] == "S1"
+    # intermediate beats "claim stands"
+    assert a11.decide({"S1": 1, "S2": 3}, {"S1": passing, "S2": passing})["outcome"] == 3
+    assert a11.decide({"S1": 3, "S2": 3}, {"S1": passing, "S2": passing})["decided_by"] == "S1 and S2 agree"
+    assert a11.decide({"S1": 1, "S2": None}, {"S1": passing, "S2": {}})["outcome"] is None
+
+
+def test_a13_cells_take_the_more_failing_label():
+    s1 = _labels("mostly pass")
+    s2 = dict(s1)
+    s2[(a11.SHAPES[0], "p50")] = "intermediate"
+    s1[(a11.SHAPES[1], "p90")] = "mostly fail"
+    d = a11.decide({"S1": 3, "S2": 3}, {"S1": s1, "S2": s2})
+    assert d["cells"][(a11.SHAPES[0], "p50")] == "intermediate"
+    assert d["cells"][(a11.SHAPES[1], "p90")] == "mostly fail"
+    assert d["cells"][(a11.SHAPES[2], "p10")] == "mostly pass"

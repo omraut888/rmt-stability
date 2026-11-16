@@ -14,7 +14,8 @@ Subcommands (outputs to --out-dir, default $RMT_OUTPUT_DIR, else $RMT_ROOT/outpu
       Output: a11_control_cell<ii>.json (resumable from a11_control_cell<ii>.partial.json).
   control-summary --in-dir D
       Pass rates with Wilson 95% intervals, the A11.1 labels per cell, the A11.1 outcome per
-      family, and the trained matrices of each shape in the matching r/m band.
+      family, the A13 decision (if S1 and S2 disagree, the more conservative family decides,
+      overall and cell by cell), and the trained matrices of each shape in the matching r/m band.
       Output: a11_control_summary.json.
   ecdf --model {160m,1b,12b}
       A11.2 signed ECDF - MP curves for the representative matrix of each type.
@@ -212,6 +213,27 @@ def outcome(labels):
     return 3
 
 
+# A13: if S1 and S2 disagree, the more conservative result decides (the family whose controls fail more).
+OUTCOME_RANK = {1: 0, 3: 1, 2: 2}  # 1 claim stands < 3 intermediate < 2 claim narrowed
+LABEL_RANK = {"mostly pass": 0, "intermediate": 1, "mostly fail": 2}
+
+
+def decide(outcomes, labels):
+    """A13 tie-break. outcomes: {family: 1, 2, 3 or None}; labels: {family: {(shape, level): label}}.
+
+    Returns the deciding outcome and family, and for each cell the label that scopes the claim
+    (the more failing of the two families' labels). None until both families are complete."""
+    if any(outcomes.get(f) is None for f in FAMILIES):
+        return dict(outcome=None, decided_by=None, cells=None)
+    o1, o2 = outcomes["S1"], outcomes["S2"]
+    if o1 == o2:
+        by = "S1 and S2 agree"
+    else:
+        by = "S1" if OUTCOME_RANK[o1] > OUTCOME_RANK[o2] else "S2"
+    cells = {k: max((labels[f][k] for f in FAMILIES), key=LABEL_RANK.get) for k in labels["S1"]}
+    return dict(outcome=max(o1, o2, key=OUTCOME_RANK.get), decided_by=by, cells=cells)
+
+
 def summarize_control(in_dir, out, committed=None):
     res = dict(amendment="A11.1", cells={}, missing=[], outcome={})
     labs = {f: {} for f in FAMILIES}
@@ -235,8 +257,11 @@ def summarize_control(in_dir, out, committed=None):
         labs[c["family"]][(c["shape"], c["level"])] = row["pass_a"]["label"]
     for f in FAMILIES:
         res["outcome"][f] = outcome(labs[f]) if len(labs[f]) == len(SHAPES) * len(RM_LEVELS) else None
-    o1, o2 = res["outcome"]["S1"], res["outcome"]["S2"]
-    res["decides"] = "S2" if (o1 != o2 and o2 is not None) else "S1 and S2 agree"
+    d = decide(res["outcome"], labs)
+    res["decision"] = dict(rule="A13: if S1 and S2 disagree, the family whose controls fail more decides; both are reported",
+                           outcome=d["outcome"], decided_by=d["decided_by"],
+                           scoped_cell_labels=None if d["cells"] is None else
+                           {f"{s}/{lv}": lab for (s, lv), lab in d["cells"].items()})
     res["trained"] = {}
     for s in SHAPES:
         rows = sorted(trained_rows(s, committed))

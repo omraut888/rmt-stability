@@ -1420,3 +1420,31 @@ The median sketch cosine with step0 over the restart set (128 matrices) falls at
 ### A12.6 What this does not change
 
 H6 stays supported and H7 stays failed (A10). 2.8B counts as not meeting either, under A9.3 and A9.10.3, whatever these records show.
+
+## Amendment 13 — November 16, 2026
+
+Everything above this line, including Amendments 1 to 12, is unchanged, except that this amendment revises the tie-break between the two strength families of A11.1. It is written after the S2 x̂ summaries were committed and before any control matrix was simulated. It changes no other rule, threshold, cutoff or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 12.
+- The three S2 x̂ summaries (`results/extension/a11_xhat_{160m,1b,12b}.json`, commit `7cef29f`), with the logs of Explorer job 11914071.
+- No control matrix (A11.1) had been simulated. No A11.2 or A11.3 statistic had been computed.
+
+### A13.1 What the summaries show
+
+Every S2 strength lies above the BBP threshold: x̂/x_c > 1 for all values in all six shapes (minimum 1.001). This follows from the method. The BBP inversion is defined only for singular values above the MP edge λ₊, so it returns no strength below the threshold.
+
+S2 therefore contains no sub-threshold spikes. Those are the spikes most likely to distort the bulk without producing outliers. S1 includes them: about a third of its strengths lie below x_c.
+
+A11.1 let S2 decide if the families disagreed, on the grounds that S2 matches the real outliers. Read literally, that rule would let the family without sub-threshold spikes, and so likely the more lenient one, decide the claim.
+
+### A13.2 Revised tie-break
+
+If S1 and S2 disagree, the claim is scoped by the family whose controls fail more, which is the more conservative result. Both families are reported in full. This replaces the sentence in A11.1 beginning "If S1 and S2 disagree, S2 decides the scoped claim."
+
+- **Overall.** The outcome taken is the more conservative of the two families' outcomes. From least to most conservative:
+  - outcome 1 (the claim stands);
+  - outcome 3 (intermediate);
+  - outcome 2 (the claim is narrowed).
+- **Cell by cell.** For an intermediate outcome, the label that scopes the claim in each cell is the more failing of the two families' labels. From least to most failing: "mostly pass", "intermediate", "mostly fail".
+- **Implementation.** The code is `scripts/a11.py`, function `decide`, called by `control-summary`.
