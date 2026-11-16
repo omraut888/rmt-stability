@@ -249,6 +249,13 @@ of all 112 matrices fails by step 4000, about 0.3\% of OLMo's
 training, and from step 17000 onward none passes. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
 are the last to cross.
 
+Pythia-2.8B, analyzed only as an exploratory replication from its
+verified files, shows the same pattern: its sharded step-0 files
+pass the step-0 check, all 192 matrices fail gate (a) at step 72000
+even under the best-case noise scale, and at step 1000 137 of 192
+already fail, with the output projections first, as in Pythia-1B
+and 1.4B (Amendment~12).
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{scaling.pdf}
@@ -462,8 +469,7 @@ alone cannot account for uncertainty across those draws.
 \label{sec:res-transparency}
 \label{sec:res-integrity}
 
-We record changes to the analysis and its reporting in eleven dated amendments (October 26 to
-November 14); the ninth was extended on November 7, 9 and 13. Each records what had
+We record changes to the analysis and its reporting in thirteen dated amendments (October 26 to November 16); the ninth was extended on November 7, 9 and 13. Each records what had
 been read before it was written, with git timestamps providing
 the chronology. Appendix~\ref{app:amendments} summarizes the
 amendment history and Appendix~\ref{app:integrity} gives the

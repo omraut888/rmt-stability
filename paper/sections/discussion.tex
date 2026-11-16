@@ -17,7 +17,11 @@ initialization, and at step 1000 their weights remain closer to
 it (median cosine 0.999, against 0.986 and 0.990 in 1B and 1.4B).
 Larger models may take longer to leave the regime, or the
 different initialization may slow or delay the change; both could
-contribute, and our checkpoints cannot separate them. We can
+contribute, and our checkpoints cannot separate them.
+Pythia-2.8B, which shares the smaller models' initialization,
+crosses by step 1000 like 1B and 1.4B (Amendment~12); this is
+consistent with, but cannot establish, a role for initialization
+in the later onset of 6.9B and 12B. We can
 report when each model crosses the gate, but not isolate the
 effect of size on the rate of spectral change.
 
