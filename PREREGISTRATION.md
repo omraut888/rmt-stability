@@ -1320,3 +1320,103 @@ This analysis is descriptive. It decides nothing.
 3. A11.1 is run, then A11.2 and A11.3.
 
 Every result is reported, whatever it is. The paper's claim about the regime failure is restated according to A11.1 before the revised paper is posted.
+
+## Amendment 12 — November 16, 2026
+
+Everything above this line, including Amendments 1 to 11, is unchanged. This amendment records the Pythia-2.8B exploratory replication of A9.10.3. It is descriptive only. Under A9.3 and A9.10.3, 2.8B counts as not meeting H6 and H7, and nothing here can change H6, H7 or any other verdict (A10, A11).
+
+**What had been read when this was written.**
+- Everything listed in Amendment 11.
+- The eight Pythia-2.8B records of the exploratory taskset (`results/extension/ext_2.8b_{step0,step128,step256,step512,step1000,step8000,step36000,step72000}.json`), with their Slurm logs (`rmt-ext-11867575_0.out`, `rmt-ext-11867576_{1..7}.out`). They were computed with code commit `71fd106`, which has the same analysis code as the main run's `9ba045d`.
+- `results/extension/summary_extension.json`, regenerated with these records. Its counted sections are unchanged.
+- The H6/H7 analysis, recomputed in memory with these records present. Both verdicts and all counted models' counts are unchanged.
+- The A11.1 S2 x̂ summaries for Pythia-160M, 1B and 12B (`results/extension/a11_xhat_{160m,1b,12b}.json`), computed and committed at `7cef29f`. They are BBP inversions of step-143000 singular values of those three models. They cannot affect anything recorded here, which concerns only Pythia-2.8B and no A11 statistic.
+- No control matrix (A11.1), ECDF curve (A11.2) or fixed-fraction statistic (A11.3) had been computed.
+
+### A12.1 Files read (A9.10.2)
+
+Every record was checked before commit:
+- its commit against `hf_meta.json` and the hash audit;
+- its files against the A9.10.2 selection, and the hashes in its log against the audit;
+- its thresholds, its 192 matrices, every pass flag against its statistic, the pass counts and the restart cosines.
+
+No problem was found.
+
+| Checkpoints | Files read | Basis |
+|---|---|---|
+| step0, step128, step256, step512, step1000, step8000 | F16 sharded safetensors (2 shards) | Unique to their branches; the alternative format of A9.10.2, permitted by the committed 2.8B format check (`format_check_2.8b.json`, PASS) |
+| step36000, step72000 | fp16 `pytorch_model.bin` | Unique to their branches |
+| step143000 | none | No published format at this branch has hashes unique to it, and no provenance test was run. It has no verified file and is not analysed (A9.10.3) |
+
+### A12.2 The step-0 check, from the sharded files
+
+The A9.3 statistics at step0, computed from the unique sharded safetensors:
+- the largest full-spectrum KS distance is 0.0023, so all 192 matrices are below 0.02;
+- one matrix has a value above TW99, against a binomial limit of 6 of 192.
+
+The sharded step-0 files therefore look like an initialization by the A9.3 rule. All 192 matrices pass gate (a), and 191 pass gate (b).
+
+The A9.3 result recorded in A9.10 stands. That check read the single `pytorch_model.bin`, which the audit found shared with 38 other branches, and failed, with all 192 matrices at KS ≥ 0.02 (largest 0.237). A9.3 decides by the file it read, so 2.8B still counts as not meeting H6 and H7. The two results are consistent with the account in A9.10.3 that the single `.bin` is stale.
+
+### A12.3 Onset by type
+
+Matrices passing gate (a), per type (32 layers each):
+
+| Checkpoint | Q | K | V | attn. output | MLP up | MLP down | All (of 192) |
+|---|---|---|---|---|---|---|---|
+| step0 | 32 | 32 | 32 | 32 | 32 | 32 | 192 |
+| step128 | 32 | 32 | 32 | 32 | 32 | 32 | 192 |
+| step256 | 32 | 32 | 32 | 30 | 32 | 32 | 190 |
+| step512 | 32 | 32 | 32 | 0 | 32 | 0 | 128 |
+| step1000 | 3 | 9 | 32 | 0 | 11 | 0 | 55 |
+| step8000 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| step36000 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| step72000 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- **First failures.** The output projections fail first: two attention-output matrices at step256. By step512, all 32 attention-output and all 32 MLP-down matrices fail.
+- **Then Q, K and MLP up.** A majority of each fails at step1000.
+- **V last.** V still passes everywhere at step1000 and fails everywhere at step8000.
+- **First majority-failing checkpoint, by type:**
+  - step512: attention output, MLP down;
+  - step1000: Q, K, MLP up;
+  - step8000: V.
+- **From step8000 on,** no matrix passes gate (a).
+- **Step1000 count.** 137 of 192 matrices fail gate (a). That would exceed H7's required 97, but 2.8B is not counted, so this has no bearing on H7.
+- **Order.** The output projections lead, Q and K follow by step1000, and V is last. This is the order seen in Pythia-1B and 1.4B (A10.4).
+- **Initialization.** 2.8B is not among the models that the Pythia README names as using a different initialization (A9.10.4, which names 6.9B and 12B). These are observations only: one model cannot separate size from initialization.
+
+### A12.4 Best-case fit
+
+At every trained checkpoint after step0, by gate (a) under the A3.2 best-case σ:
+
+| Checkpoint | Passing best-case (a) | Median optimal σ/σ̂ | Median retained bulk fraction (min) |
+|---|---|---|---|
+| step128 | 192 | 1.000 | 1.000 (0.997) |
+| step256 | 192 | 1.000 | 1.000 (0.988) |
+| step512 | 147 | 0.998 | 0.998 (0.957) |
+| step1000 | 127 | 0.993 | 0.992 (0.824) |
+| step8000 | 0 | 0.920 | 0.876 (0.605) |
+| step36000 | 0 | 0.846 | 0.816 (0.571) |
+| step72000 | 0 | 0.855 | 0.815 (0.501) |
+
+- **step72000**, the only H6 checkpoint with a verified file, has all 192 matrices failing best-case (a). The smallest best-case KS is 3.91 times its threshold, and the median is 6.77.
+- No optimum lies at the boundary of the search at any checkpoint, under the A11.0 definition (σ/σ̂ ≤ 0.251303) or at the upper end.
+- **Scaling at step72000 (A9.7 (vi)).** The median bulk KS over its threshold is 13.5–26.6 by type, and the absolute median bulk KS is 0.042–0.086. That is the range of the counted 1B–12B models (A10.4).
+
+### A12.5 Restart cosines (A9.11.2)
+
+The median sketch cosine with step0 over the restart set (128 matrices) falls at every step:
+
+| Checkpoint | Median cosine |
+|---|---|
+| step512 | 0.998 |
+| step1000 | 0.993 |
+| step36000 | 0.350 |
+| step72000 | 0.249 |
+
+- No checkpoint is a restart. The step-0 reference is the sketch of the sharded step-0 files (`ext_sketch_2.8b_step0.npz`).
+- The embed_in cosine is reported descriptively: 0.988, 0.954, 0.321 and 0.241.
+
+### A12.6 What this does not change
+
+H6 stays supported and H7 stays failed (A10). 2.8B counts as not meeting either, under A9.3 and A9.10.3, whatever these records show.
