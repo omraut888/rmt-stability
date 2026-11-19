@@ -156,3 +156,51 @@ def test_a13_cells_take_the_more_failing_label():
     assert d["cells"][(a11.SHAPES[0], "p50")] == "intermediate"
     assert d["cells"][(a11.SHAPES[1], "p90")] == "mostly fail"
     assert d["cells"][(a11.SHAPES[2], "p10")] == "mostly pass"
+
+
+# ---------- A11.1 secondary (best-case comparison) ----------
+
+EXT = ROOT / "results" / "extension"
+
+
+@pytest.mark.parametrize("shape", a11.SHAPES)
+def test_trained_best_rows_are_the_trained_rows(shape):
+    rows = a11.trained_best_rows(shape, committed=EXT)
+    assert [(r[0], r[1]) for r in rows] == a11.trained_rows(shape, committed=EXT)
+    assert all(r[3] == (r[2] <= 1) for r in rows)  # pass flag agrees with best_ks / threshold
+
+
+def _fake_cells(folder, obs_frac):
+    # 36 cells of 4 matrices; best_ks / threshold = 0.5, 1.5, 0.8, 2.0; TW99 count = obs_frac[family] * r
+    for c in a11.cells():
+        m, _ = a11.mn(c["shape"])
+        r = int(round(a11.RM_TABLE[c["shape"]][c["level"]] * m))
+        mats = [dict(best_ks=v, pass_a_best=v <= 1, r_tw99=int(round(obs_frac[c["family"]] * r)), planted_r=r)
+                for v in (0.5, 1.5, 0.8, 2.0)]
+        (folder / f"a11_control_cell{c['index']:02d}.json").write_text(
+            json.dumps(dict(cell=c, rank=r, thresholds=dict(ks_q99=1.0), matrices=mats)))
+
+
+def test_control_secondary_on_fake_cells(tmp_path, monkeypatch):
+    cells_dir, out, empty = tmp_path / "cells", tmp_path / "out", tmp_path / "empty"
+    for d in (cells_dir, out, empty):
+        d.mkdir()
+    _fake_cells(cells_dir, dict(S1=0.5, S2=0.75))
+    monkeypatch.setattr(a11.outputs, "COMMITTED_DIR", empty)
+    res = a11.control_secondary(cells_dir, out, committed=EXT)
+    cell = res["cells"]["768x768/p10/S1"]
+    assert cell["pass_a_best"]["k"] == 2 and cell["pass_a_best"]["label"] == "intermediate"
+    assert cell["best_ks_over_threshold"]["median"] == pytest.approx(1.15)
+    lo, hi = res["planted_vs_observed"]["per_cell_median_range"]["S2"]
+    assert 0.7 < lo <= hi < 0.8
+    assert "(S1)" in res["planted_vs_observed"]["caveat"] and "more signal rank" in res["planted_vs_observed"]["caveat"]
+    # bands are those of control-summary: same sizes and r/m ranges
+    summ = json.loads((EXT / "a11_control_summary.json").read_text())["trained"]
+    for s in a11.SHAPES:
+        for lv in a11.RM_LEVELS:
+            t = res["trained"][s][lv]
+            assert (t["n"], t["rm_range"]) == (summ[s][lv]["n"], summ[s][lv]["rm_range"])
+            assert t["trained_median_over_control_median"]["S1"] == pytest.approx(
+                t["best_ks_over_threshold"]["median"] / 1.15)
+    with pytest.raises(SystemExit, match="refusing"):
+        a11.control_secondary(cells_dir, out, committed=EXT)

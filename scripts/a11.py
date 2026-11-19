@@ -17,6 +17,10 @@ Subcommands (outputs to --out-dir, default $RMT_OUTPUT_DIR, else $RMT_ROOT/outpu
       family, the A13 decision (if S1 and S2 disagree, the more conservative family decides,
       overall and cell by cell), and the trained matrices of each shape in the matching r/m band.
       Output: a11_control_summary.json.
+  control-secondary --in-dir D
+      The secondary statistic: best-case (a) per cell next to the trained matrices of the same shape
+      and r/m band (best-case KS / threshold), with the planted-versus-observed rank caveat. Does not
+      decide the claim. Output: a11_control_secondary.json (refuses to overwrite).
   ecdf --model {160m,1b,12b}
       A11.2 signed ECDF - MP curves for the representative matrix of each type.
       Output: a11_ecdf_<model>.json.
@@ -273,6 +277,92 @@ def summarize_control(in_dir, out, committed=None):
     return res
 
 
+# ---------- A11.1 secondary: best-case (a), controls next to trained matrices ----------
+
+def trained_best_rows(shape, committed=None):
+    """trained_rows plus best-case (a): (r/m, pass_a, best_ks / threshold, pass_a_best, sigma_ratio, key).
+
+    Same matrices in the same order as trained_rows; 160M best-case values come from
+    results/stage1/summary_best_mp_fit.json, the others from the extension records."""
+    committed = Path(committed or COMMITTED)
+    m, _ = mn(shape)
+    sq = shape.split("x")[0] == shape.split("x")[1]
+    out = []
+    for model in SHAPE_SOURCE[shape]:
+        for rev in ("step72000", "step143000"):
+            if model == "160m":
+                tr = json.loads((ROOT / "results" / "stage1" / f"summary_trajectory_{model}.json").read_text())["summary"]
+                bf = json.loads((ROOT / "results" / "stage1" / "summary_best_mp_fit.json").read_text())["models"][model]["matrices"]
+                for t, v in tr.items():
+                    if (not t.startswith("mlp")) == sq:
+                        for i, r in enumerate(v[rev]["r_tw99"]["per_layer"]):
+                            b = bf[f"{rev}/{t}/{i}"]
+                            assert b["shape"] == shape
+                            out.append((r / m, b["pass_a"], b["best_ks"] / b["ks_threshold"], b["pass_a_best"],
+                                        b["sigma_ratio"], f"{model}/{rev}/{t}/{i}"))
+            else:
+                rec = json.loads((committed / f"ext_{model}_{rev}.json").read_text())
+                out += [(c["r_tw99"] / m, c["pass_a"], c["best_ks"] / c["ks_threshold"], c["pass_a_best"],
+                         c["sigma_ratio"], f"{model}/{rev}/{k}") for k, c in rec["matrices"].items() if c["shape"] == shape]
+    return out
+
+
+def _q(v):
+    return dict(zip(("min", "p10", "median", "p90", "max"), np.percentile(v, [0, 10, 50, 90, 100]).tolist()))
+
+
+def control_secondary(in_dir, out, committed=None):
+    """Best-case (a) of each control cell next to the trained matrices of the same shape and r/m band.
+
+    Bands are those of control-summary (tertiles of observed r/m, same sort). Descriptive only:
+    best-case (a) does not decide the A11.1 claim, which is read from a11_control_summary.json."""
+    p = out / "a11_control_secondary.json"
+    outputs.refuse_existing(out, [p.name])
+    import hashlib
+    res = dict(amendment="A11.1 (secondary statistic)", code_commit=_commit(),
+               code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               note="Best-case (a) is secondary under A11.1 and does not decide the claim. The decided outcome "
+                    "is in a11_control_summary.json (A13 decision).",
+               bands="tertiles of observed r/m (TW99 count at sigma_hat), as in a11_control_summary.json 'trained'",
+               cells={}, trained={}, planted_vs_observed={})
+    ratio_med = {f: [] for f in FAMILIES}
+    for c in cells():
+        d = json.loads((Path(in_dir) / f"a11_control_cell{c['index']:02d}.json").read_text())
+        mats, thr = d["matrices"], d["thresholds"]["ks_q99"]
+        k = sum(x["pass_a_best"] for x in mats)
+        obs = np.array([x["r_tw99"] / x["planted_r"] for x in mats])
+        ratio_med[c["family"]].append(float(np.median(obs)))
+        res["cells"][f"{c['shape']}/{c['level']}/{c['family']}"] = dict(
+            index=c["index"], rank=d["rank"], pass_a_best=dict(k=k, n=len(mats), wilson=wilson(k, len(mats)),
+                                                               label=label(k, len(mats))),
+            best_ks_over_threshold=_q([x["best_ks"] / thr for x in mats]),
+            observed_over_planted_rank=_q(obs))
+    for s in SHAPES:
+        rows = trained_best_rows(s, committed)
+        order = sorted(range(len(rows)), key=lambda i: (rows[i][0], rows[i][1]))  # = sorted(trained_rows(s))
+        rows = [rows[i] for i in order]
+        res["trained"][s] = {}
+        for lv, b in zip(RM_LEVELS, np.array_split(np.arange(len(rows)), 3)):
+            band = [rows[i] for i in b]
+            ctrl = {f: res["cells"][f"{s}/{lv}/{f}"]["best_ks_over_threshold"] for f in FAMILIES}
+            tr = [r[2] for r in band]
+            res["trained"][s][lv] = dict(
+                n=len(band), rm_range=[band[0][0], band[-1][0]], pass_a_best=int(sum(r[3] for r in band)),
+                best_ks_over_threshold=_q(tr),
+                trained_median_over_control_median={f: float(np.median(tr) / ctrl[f]["median"]) for f in FAMILIES},
+                trained_min_below_control_max={f: bool(min(tr) < ctrl[f]["max"]) for f in FAMILIES},
+                passing_best_case=[r[5] for r in band if r[3]])
+    lo = {f: min(v) for f, v in ratio_med.items()}
+    hi = {f: max(v) for f, v in ratio_med.items()}
+    res["planted_vs_observed"] = dict(
+        per_cell_median_range={f: [lo[f], hi[f]] for f in FAMILIES},
+        caveat=(f"The controls' TW99 counts are {lo['S1']:.2f}-{hi['S1']:.2f} (S1) and {lo['S2']:.2f}-{hi['S2']:.2f} "
+                "(S2) of the planted r/m (range of per-cell medians), while trained matrices are banded by observed "
+                "counts, so a trained matrix in a band likely carries more signal rank than the control in that band."))
+    p.write_text(json.dumps(res, indent=1))
+    return res
+
+
 # ---------- S2 x_hat ----------
 
 def xhat_over_xc(s, m, n):
@@ -496,6 +586,9 @@ def main(argv=None):
     q = sub.add_parser("control-summary")
     q.add_argument("--in-dir", required=True)
     outputs.add_out_dir(q)
+    q = sub.add_parser("control-secondary")
+    q.add_argument("--in-dir", required=True)
+    outputs.add_out_dir(q)
     q = sub.add_parser("ff-thresholds")
     q.add_argument("--shape", required=True, choices=list(FF_SHAPES))
     outputs.add_out_dir(q)
@@ -515,6 +608,8 @@ def main(argv=None):
         run_cell(a.cell, out)
     elif a.cmd == "control-summary":
         print(json.dumps(summarize_control(a.in_dir, out)["outcome"]))
+    elif a.cmd == "control-secondary":
+        print(control_secondary(a.in_dir, out)["planted_vs_observed"]["caveat"])
     elif a.cmd == "ff-thresholds":
         run_ff_thresholds(a.shape, out)
     else:
