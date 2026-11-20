@@ -13,9 +13,11 @@ No weights are read.
                     value (violet), the iid floor (grey).
                     (b) real weights, Pythia-70M/160M/410M, step72000 vs step143000:
                     the same ratio per matrix against the union-subspace rho_hat. The
-                    synthetic observed mean from (a) is repeated as a thin amber line
-                    for scale only: it is for one shape, and no rho-null is run on real
-                    weights (A4.6 (i), A2.3 (iii)).
+                    synthetic observed mean from (a) is repeated as a thin amber line,
+                    labelled in the panel as scale only and not a null for these weights:
+                    it is for one shape, and no rho-null is run on real weights
+                    (A4.6 (i), A2.3 (iii)). rho_hat is the correlation between the two
+                    checkpoints' residuals after projecting out their top-r subspaces.
   trap_by_type.pdf  appendix: panel (b), one panel per matrix type.
 """
 import matplotlib.pyplot as plt
@@ -42,7 +44,7 @@ def real():
 
 def draw_real(ax, recs, syn, types=None):
     x, obs, _, _ = syn
-    ax.plot(x, obs.mean(0), color=S.AMBER, lw=0.8, zorder=2, label="synthetic, noise only")
+    ax.plot(x, obs.mean(0), color=S.AMBER, lw=0.8, zorder=2, label="synthetic curve from (a): scale only,\nnot a null for these weights")
     for m in S.MODELS:
         pts = [r for r in recs[m] if types is None or r["type"] in types]
         st = S.MODEL_STYLE[m]
@@ -77,7 +79,7 @@ def main():
     S.panel_label(a, "(a)", x=-0.2, y=1.04)
 
     draw_real(b, recs, syn)
-    b.set_xlabel(r"estimated noise correlation $\hat\rho$")
+    b.set_xlabel(r"correlation of projected residuals $\hat\rho$")
     b.legend(loc="upper left", handletextpad=0.3)
     b.set_ylim(a.get_ylim()[0], None)
     S.panel_label(b, "(b)", x=-0.2, y=1.04)
