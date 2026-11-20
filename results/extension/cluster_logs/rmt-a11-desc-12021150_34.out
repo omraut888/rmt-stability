@@ -1,0 +1,18 @@
+commit c2ba73db608d961b7885a49c6285a2696f334687
+host c3148 job 12023868 array task 34 threads 16
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-20T17:39:48-0500
+a11 control-desc | output /projects/aiskunks/raut.om/rmt-stability/outputs | threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'} | host c3148
+cell 34 5120x20480 p90 S1 rep 0 | identity ok | sup 0.0470 (best 0.0103) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 1 | identity ok | sup 0.0428 (best 0.0095) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 2 | identity ok | sup 0.0488 (best 0.0112) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 3 | identity ok | sup 0.0460 (best 0.0104) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 4 | identity ok | sup 0.0456 (best 0.0099) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 5 | identity ok | sup 0.0465 (best 0.0106) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 6 | identity ok | sup 0.0479 (best 0.0109) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 7 | identity ok | sup 0.0464 (best 0.0104) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 8 | identity ok | sup 0.0461 (best 0.0101) | ff pass FFFFF
+cell 34 5120x20480 p90 S1 rep 9 | identity ok | sup 0.0464 (best 0.0102) | ff pass FFFFF
+identity ok 10/10; representative rep 5; ff passes {'0.5': 0, '0.6': 0, '0.7': 0, '0.8': 0, '0.9': 0}; wrote /projects/aiskunks/raut.om/rmt-stability/outputs/a11_control_desc_cell34.json
+end 2026-11-20T17:58:43-0500 exit 0
