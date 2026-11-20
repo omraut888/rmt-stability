@@ -1,0 +1,1495 @@
+{
+ "note": "Misses of the null coverages by side (below / above the band), recounted from the stored per-comparison `side` values and checked against each record's summary. The six spikes of one (seed, rho) share a matrix pair, so the 90 comparisons are dependent; `clusters_with_a_miss` counts the (seed, rho) pairs with any miss.",
+ "coverage": {
+  "gaussian_w0": {
+   "source": "results/synthetic/synthetic_validation_rho.json",
+   "total": 90,
+   "hits": 84,
+   "below": 4,
+   "above": 2,
+   "per_spike": [
+    {
+     "below": 2,
+     "above": 0
+    },
+    {
+     "below": 2,
+     "above": 0
+    },
+    {
+     "below": 0,
+     "above": 1
+    },
+    {
+     "below": 0,
+     "above": 1
+    },
+    {
+     "below": 0,
+     "above": 0
+    },
+    {
+     "below": 0,
+     "above": 0
+    }
+   ],
+   "per_rho": {
+    "0.0": {
+     "below": 2,
+     "above": 0
+    },
+    "0.3": {
+     "below": 0,
+     "above": 2
+    },
+    "0.5": {
+     "below": 0,
+     "above": 0
+    },
+    "0.8": {
+     "below": 1,
+     "above": 0
+    },
+    "0.95": {
+     "below": 1,
+     "above": 0
+    }
+   },
+   "clusters": 15,
+   "clusters_with_a_miss": 6
+  },
+  "gaussian_w2": {
+   "source": "results/synthetic/synthetic_validation_rho_w2.json",
+   "total": 90,
+   "hits": 82,
+   "below": 3,
+   "above": 5,
+   "per_spike": [
+    {
+     "below": 1,
+     "above": 0
+    },
+    {
+     "below": 2,
+     "above": 1
+    },
+    {
+     "below": 0,
+     "above": 2
+    },
+    {
+     "below": 0,
+     "above": 1
+    },
+    {
+     "below": 0,
+     "above": 0
+    },
+    {
+     "below": 0,
+     "above": 1
+    }
+   ],
+   "per_rho": {
+    "0.0": {
+     "below": 1,
+     "above": 1
+    },
+    "0.3": {
+     "below": 0,
+     "above": 4
+    },
+    "0.5": {
+     "below": 0,
+     "above": 0
+    },
+    "0.8": {
+     "below": 1,
+     "above": 0
+    },
+    "0.95": {
+     "below": 1,
+     "above": 0
+    }
+   },
+   "clusters": 15,
+   "clusters_with_a_miss": 6
+  },
+  "parametric": {
+   "gauss": {
+    "source": "results/synthetic/validate_heavy_tail.json",
+    "total": 90,
+    "hits": 84,
+    "below": 4,
+    "above": 2,
+    "per_spike": [
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 2,
+      "above": 0
+     },
+     "0.3": {
+      "below": 0,
+      "above": 2
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 1,
+      "above": 0
+     },
+     "0.95": {
+      "below": 1,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 6
+   },
+   "t5": {
+    "source": "results/synthetic/validate_heavy_tail.json",
+    "total": 90,
+    "hits": 80,
+    "below": 9,
+    "above": 1,
+    "per_spike": [
+     {
+      "below": 1,
+      "above": 1
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 3,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 2,
+      "above": 0
+     },
+     "0.3": {
+      "below": 6,
+      "above": 0
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 0,
+      "above": 1
+     },
+     "0.95": {
+      "below": 1,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 4
+   },
+   "t3": {
+    "source": "results/synthetic/validate_heavy_tail.json",
+    "total": 90,
+    "hits": 8,
+    "below": 63,
+    "above": 19,
+    "per_spike": [
+     {
+      "below": 9,
+      "above": 1
+     },
+     {
+      "below": 11,
+      "above": 3
+     },
+     {
+      "below": 9,
+      "above": 6
+     },
+     {
+      "below": 9,
+      "above": 6
+     },
+     {
+      "below": 13,
+      "above": 2
+     },
+     {
+      "below": 12,
+      "above": 1
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 15,
+      "above": 3
+     },
+     "0.3": {
+      "below": 16,
+      "above": 0
+     },
+     "0.5": {
+      "below": 14,
+      "above": 2
+     },
+     "0.8": {
+      "below": 13,
+      "above": 4
+     },
+     "0.95": {
+      "below": 5,
+      "above": 10
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   },
+   "powerlaw": {
+    "source": "results/synthetic/validate_heavy_tail.json",
+    "total": 90,
+    "hits": 2,
+    "below": 77,
+    "above": 11,
+    "per_spike": [
+     {
+      "below": 13,
+      "above": 1
+     },
+     {
+      "below": 14,
+      "above": 0
+     },
+     {
+      "below": 14,
+      "above": 1
+     },
+     {
+      "below": 12,
+      "above": 3
+     },
+     {
+      "below": 12,
+      "above": 3
+     },
+     {
+      "below": 12,
+      "above": 3
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 18,
+      "above": 0
+     },
+     "0.3": {
+      "below": 18,
+      "above": 0
+     },
+     "0.5": {
+      "below": 18,
+      "above": 0
+     },
+     "0.8": {
+      "below": 18,
+      "above": 0
+     },
+     "0.95": {
+      "below": 5,
+      "above": 11
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   },
+   "gauss_sq": {
+    "source": "results/synthetic/validate_heavy_tail.json",
+    "total": 90,
+    "hits": 83,
+    "below": 3,
+    "above": 4,
+    "per_spike": [
+     {
+      "below": 1,
+      "above": 1
+     },
+     {
+      "below": 1,
+      "above": 1
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 2,
+      "above": 0
+     },
+     "0.3": {
+      "below": 0,
+      "above": 1
+     },
+     "0.5": {
+      "below": 0,
+      "above": 1
+     },
+     "0.8": {
+      "below": 0,
+      "above": 1
+     },
+     "0.95": {
+      "below": 1,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 7
+   },
+   "t3_sq": {
+    "source": "results/synthetic/validate_heavy_tail.json",
+    "total": 90,
+    "hits": 26,
+    "below": 47,
+    "above": 17,
+    "per_spike": [
+     {
+      "below": 11,
+      "above": 1
+     },
+     {
+      "below": 14,
+      "above": 1
+     },
+     {
+      "below": 13,
+      "above": 1
+     },
+     {
+      "below": 7,
+      "above": 5
+     },
+     {
+      "below": 2,
+      "above": 5
+     },
+     {
+      "below": 0,
+      "above": 4
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 11,
+      "above": 1
+     },
+     "0.3": {
+      "below": 12,
+      "above": 1
+     },
+     "0.5": {
+      "below": 10,
+      "above": 4
+     },
+     "0.8": {
+      "below": 10,
+      "above": 1
+     },
+     "0.95": {
+      "below": 4,
+      "above": 10
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   }
+  },
+  "resampled_pa_rank": {
+   "gauss": {
+    "source": "results/synthetic/validate_resampled_null.json",
+    "total": 90,
+    "hits": 86,
+    "below": 3,
+    "above": 1,
+    "per_spike": [
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 1,
+      "above": 0
+     },
+     "0.3": {
+      "below": 0,
+      "above": 1
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 1,
+      "above": 0
+     },
+     "0.95": {
+      "below": 1,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 4
+   },
+   "t5": {
+    "source": "results/synthetic/validate_resampled_null.json",
+    "total": 90,
+    "hits": 79,
+    "below": 11,
+    "above": 0,
+    "per_spike": [
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 3,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 2,
+      "above": 0
+     },
+     "0.3": {
+      "below": 7,
+      "above": 0
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 0,
+      "above": 0
+     },
+     "0.95": {
+      "below": 2,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 5
+   },
+   "t3": {
+    "source": "results/synthetic/validate_resampled_null.json",
+    "total": 90,
+    "hits": 49,
+    "below": 27,
+    "above": 14,
+    "per_spike": [
+     {
+      "below": 6,
+      "above": 1
+     },
+     {
+      "below": 7,
+      "above": 4
+     },
+     {
+      "below": 2,
+      "above": 5
+     },
+     {
+      "below": 3,
+      "above": 1
+     },
+     {
+      "below": 3,
+      "above": 3
+     },
+     {
+      "below": 6,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 6,
+      "above": 4
+     },
+     "0.3": {
+      "below": 6,
+      "above": 1
+     },
+     "0.5": {
+      "below": 6,
+      "above": 4
+     },
+     "0.8": {
+      "below": 5,
+      "above": 3
+     },
+     "0.95": {
+      "below": 4,
+      "above": 2
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   },
+   "powerlaw": {
+    "source": "results/synthetic/validate_resampled_null.json",
+    "total": 90,
+    "hits": 19,
+    "below": 58,
+    "above": 13,
+    "per_spike": [
+     {
+      "below": 13,
+      "above": 1
+     },
+     {
+      "below": 14,
+      "above": 0
+     },
+     {
+      "below": 14,
+      "above": 1
+     },
+     {
+      "below": 12,
+      "above": 3
+     },
+     {
+      "below": 4,
+      "above": 3
+     },
+     {
+      "below": 1,
+      "above": 5
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 12,
+      "above": 0
+     },
+     "0.3": {
+      "below": 15,
+      "above": 0
+     },
+     "0.5": {
+      "below": 13,
+      "above": 2
+     },
+     "0.8": {
+      "below": 13,
+      "above": 0
+     },
+     "0.95": {
+      "below": 5,
+      "above": 11
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   },
+   "gauss_sq": {
+    "source": "results/synthetic/validate_resampled_null.json",
+    "total": 90,
+    "hits": 83,
+    "below": 5,
+    "above": 2,
+    "per_spike": [
+     {
+      "below": 2,
+      "above": 1
+     },
+     {
+      "below": 2,
+      "above": 1
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 2,
+      "above": 0
+     },
+     "0.3": {
+      "below": 2,
+      "above": 0
+     },
+     "0.5": {
+      "below": 0,
+      "above": 1
+     },
+     "0.8": {
+      "below": 0,
+      "above": 0
+     },
+     "0.95": {
+      "below": 1,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 7
+   },
+   "t3_sq": {
+    "source": "results/synthetic/validate_resampled_null.json",
+    "total": 90,
+    "hits": 64,
+    "below": 22,
+    "above": 4,
+    "per_spike": [
+     {
+      "below": 8,
+      "above": 0
+     },
+     {
+      "below": 3,
+      "above": 1
+     },
+     {
+      "below": 4,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 2
+     },
+     {
+      "below": 5,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 5,
+      "above": 1
+     },
+     "0.3": {
+      "below": 6,
+      "above": 1
+     },
+     "0.5": {
+      "below": 3,
+      "above": 0
+     },
+     "0.8": {
+      "below": 6,
+      "above": 1
+     },
+     "0.95": {
+      "below": 2,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 14
+   }
+  },
+  "resampled_true_rank": {
+   "gauss": {
+    "source": "results/synthetic/validate_resampled_null_fixed_r.json",
+    "total": 90,
+    "hits": 84,
+    "below": 5,
+    "above": 1,
+    "per_spike": [
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 3,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 1,
+      "above": 0
+     },
+     "0.3": {
+      "below": 0,
+      "above": 1
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 2,
+      "above": 0
+     },
+     "0.95": {
+      "below": 2,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 6
+   },
+   "t5": {
+    "source": "results/synthetic/validate_resampled_null_fixed_r.json",
+    "total": 90,
+    "hits": 80,
+    "below": 10,
+    "above": 0,
+    "per_spike": [
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 3,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 3,
+      "above": 0
+     },
+     "0.3": {
+      "below": 6,
+      "above": 0
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 0,
+      "above": 0
+     },
+     "0.95": {
+      "below": 1,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 4
+   },
+   "t3": {
+    "source": "results/synthetic/validate_resampled_null_fixed_r.json",
+    "total": 90,
+    "hits": 31,
+    "below": 37,
+    "above": 22,
+    "per_spike": [
+     {
+      "below": 10,
+      "above": 1
+     },
+     {
+      "below": 11,
+      "above": 3
+     },
+     {
+      "below": 9,
+      "above": 6
+     },
+     {
+      "below": 3,
+      "above": 6
+     },
+     {
+      "below": 1,
+      "above": 4
+     },
+     {
+      "below": 3,
+      "above": 2
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 8,
+      "above": 4
+     },
+     "0.3": {
+      "below": 9,
+      "above": 0
+     },
+     "0.5": {
+      "below": 8,
+      "above": 4
+     },
+     "0.8": {
+      "below": 8,
+      "above": 4
+     },
+     "0.95": {
+      "below": 4,
+      "above": 10
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   },
+   "powerlaw": {
+    "source": "results/synthetic/validate_resampled_null_fixed_r.json",
+    "total": 90,
+    "hits": 39,
+    "below": 22,
+    "above": 29,
+    "per_spike": [
+     {
+      "below": 12,
+      "above": 1
+     },
+     {
+      "below": 3,
+      "above": 11
+     },
+     {
+      "below": 1,
+      "above": 6
+     },
+     {
+      "below": 2,
+      "above": 3
+     },
+     {
+      "below": 1,
+      "above": 3
+     },
+     {
+      "below": 3,
+      "above": 5
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 6,
+      "above": 3
+     },
+     "0.3": {
+      "below": 5,
+      "above": 3
+     },
+     "0.5": {
+      "below": 4,
+      "above": 5
+     },
+     "0.8": {
+      "below": 7,
+      "above": 3
+     },
+     "0.95": {
+      "below": 0,
+      "above": 15
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   },
+   "gauss_sq": {
+    "source": "results/synthetic/validate_resampled_null_fixed_r.json",
+    "total": 90,
+    "hits": 83,
+    "below": 5,
+    "above": 2,
+    "per_spike": [
+     {
+      "below": 2,
+      "above": 1
+     },
+     {
+      "below": 2,
+      "above": 1
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 2,
+      "above": 0
+     },
+     "0.3": {
+      "below": 1,
+      "above": 0
+     },
+     "0.5": {
+      "below": 0,
+      "above": 1
+     },
+     "0.8": {
+      "below": 0,
+      "above": 0
+     },
+     "0.95": {
+      "below": 2,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 6
+   },
+   "t3_sq": {
+    "source": "results/synthetic/validate_resampled_null_fixed_r.json",
+    "total": 90,
+    "hits": 34,
+    "below": 38,
+    "above": 18,
+    "per_spike": [
+     {
+      "below": 11,
+      "above": 1
+     },
+     {
+      "below": 14,
+      "above": 1
+     },
+     {
+      "below": 10,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 6
+     },
+     {
+      "below": 3,
+      "above": 5
+     },
+     {
+      "below": 0,
+      "above": 4
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 9,
+      "above": 1
+     },
+     "0.3": {
+      "below": 8,
+      "above": 1
+     },
+     "0.5": {
+      "below": 9,
+      "above": 4
+     },
+     "0.8": {
+      "below": 9,
+      "above": 2
+     },
+     "0.95": {
+      "below": 3,
+      "above": 10
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 15
+   }
+  },
+  "criterion_c_160m": {
+   "Q": {
+    "source": "results/stage1/stage1_gate_and_regime.json",
+    "total": 90,
+    "hits": 82,
+    "below": 3,
+    "above": 5,
+    "per_spike": [
+     {
+      "below": 0,
+      "above": 2
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 2
+     },
+     {
+      "below": 1,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 2,
+      "above": 1
+     },
+     "0.3": {
+      "below": 1,
+      "above": 0
+     },
+     "0.5": {
+      "below": 0,
+      "above": 2
+     },
+     "0.8": {
+      "below": 0,
+      "above": 1
+     },
+     "0.95": {
+      "below": 0,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 7
+   },
+   "K": {
+    "source": "results/stage1/stage1_gate_and_regime.json",
+    "total": 90,
+    "hits": 87,
+    "below": 1,
+    "above": 2,
+    "per_spike": [
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 0,
+      "above": 0
+     },
+     "0.3": {
+      "below": 0,
+      "above": 0
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 1,
+      "above": 1
+     },
+     "0.95": {
+      "below": 0,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 2
+   },
+   "V": {
+    "source": "results/stage1/stage1_gate_and_regime.json",
+    "total": 90,
+    "hits": 86,
+    "below": 0,
+    "above": 4,
+    "per_spike": [
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 2
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 0,
+      "above": 3
+     },
+     "0.3": {
+      "below": 0,
+      "above": 1
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 0,
+      "above": 0
+     },
+     "0.95": {
+      "below": 0,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 4
+   },
+   "attention.dense": {
+    "source": "results/stage1/stage1_gate_and_regime.json",
+    "total": 90,
+    "hits": 83,
+    "below": 3,
+    "above": 4,
+    "per_spike": [
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 2,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 1
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 1,
+      "above": 0
+     },
+     "0.3": {
+      "below": 0,
+      "above": 1
+     },
+     "0.5": {
+      "below": 1,
+      "above": 2
+     },
+     "0.8": {
+      "below": 1,
+      "above": 1
+     },
+     "0.95": {
+      "below": 0,
+      "above": 0
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 6
+   },
+   "mlp.dense_h_to_4h": {
+    "source": "results/stage1/stage1_gate_and_regime.json",
+    "total": 90,
+    "hits": 80,
+    "below": 6,
+    "above": 4,
+    "per_spike": [
+     {
+      "below": 1,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 1
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 3,
+      "above": 1
+     },
+     {
+      "below": 1,
+      "above": 2
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 1,
+      "above": 0
+     },
+     "0.3": {
+      "below": 1,
+      "above": 1
+     },
+     "0.5": {
+      "below": 2,
+      "above": 2
+     },
+     "0.8": {
+      "below": 1,
+      "above": 0
+     },
+     "0.95": {
+      "below": 1,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 8
+   },
+   "mlp.dense_4h_to_h": {
+    "source": "results/stage1/stage1_gate_and_regime.json",
+    "total": 90,
+    "hits": 79,
+    "below": 6,
+    "above": 5,
+    "per_spike": [
+     {
+      "below": 0,
+      "above": 2
+     },
+     {
+      "below": 1,
+      "above": 1
+     },
+     {
+      "below": 2,
+      "above": 0
+     },
+     {
+      "below": 0,
+      "above": 0
+     },
+     {
+      "below": 1,
+      "above": 2
+     },
+     {
+      "below": 2,
+      "above": 0
+     }
+    ],
+    "per_rho": {
+     "0.0": {
+      "below": 3,
+      "above": 1
+     },
+     "0.3": {
+      "below": 0,
+      "above": 2
+     },
+     "0.5": {
+      "below": 0,
+      "above": 0
+     },
+     "0.8": {
+      "below": 2,
+      "above": 1
+     },
+     "0.95": {
+      "below": 1,
+      "above": 1
+     }
+    },
+    "clusters": 15,
+    "clusters_with_a_miss": 7
+   }
+  }
+ }
+}
