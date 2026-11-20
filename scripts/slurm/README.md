@@ -411,3 +411,10 @@ All four jobs run `scripts/a11.py`; none downloads weights. Order (A11.4), each 
    to start without the committed x_hat files. Summarize with `a11.py control-summary --in-dir <folder of cell files>`.
 3. `a11_ff_thresholds.sbatch` (8 shapes); commit `results/extension/a11_ff_thresholds_*.json`.
 4. `a11_post.sbatch` (6 tasks: ecdf 1b, 12b; ff-real 1b, 1.4b, 6.9b, 12b); 160m ecdf and ff-real run on the Mac.
+
+### Amendment 15 (descriptive): curves and fixed-fraction statistic on re-simulated controls
+
+`a11_control_desc.sbatch` (12 tasks, cells 24-35, the 5120 shapes; `%6`) runs `a11.py control-desc`. The 768 and 2048
+cells (0-23) run on the Mac (`for c in $(seq 0 23); do python scripts/a11.py control-desc --cell $c --out-dir results/extension; done`).
+Each task re-simulates replicates 0-9 of its cell from the committed seeds and checks them against the committed cell record
+before computing anything (A15.1). Commit `results/extension/a11_control_desc_cell*.json` with the logs.

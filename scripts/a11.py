@@ -21,6 +21,10 @@ Subcommands (outputs to --out-dir, default $RMT_OUTPUT_DIR, else $RMT_ROOT/outpu
       The secondary statistic: best-case (a) per cell next to the trained matrices of the same shape
       and r/m band (best-case KS / threshold), with the planted-versus-observed rank caveat. Does not
       decide the claim. Output: a11_control_secondary.json (refuses to overwrite).
+  control-desc --cell i [--reps 10]      (A15; cells 0-23 on the Mac, 24-35 on Explorer)
+      Re-simulates replicates 0..9 of an A11.1 cell from its seeds, checks each against the committed
+      cell record, then computes ECDF - MP curves (sigma_hat, best-case sigma) and the A11.3 statistic.
+      Output: a11_control_desc_cell<ii>.json (refuses to overwrite; resumable from .partial.json).
   ecdf --model {160m,1b,12b}
       A11.2 signed ECDF - MP curves for the representative matrix of each type.
       Output: a11_ecdf_<model>.json.
@@ -567,6 +571,91 @@ def run_ff_real(model, out, src_dir, committed=None):
     print(res["pass_counts"], f"wrote {p}")
 
 
+# ---------- A15: ECDF curves and fixed-fraction statistic on re-simulated controls ----------
+
+DESC_REPS = 10  # A15.1: the first 10 replicates of each cell
+DESC_RTOL = 1e-6  # A15.1 identity check: relative tolerance on KS values and sigma ratio
+DESC_EXACT = ("n_bulk", "r_tw99", "r_at_best", "pass_a", "pass_a_best", "pass_b")
+DESC_CLOSE = ("bulk_ks", "best_ks", "sigma_ratio")
+
+
+def curve_summary(c):
+    """A15.2 per-matrix summary of an ecdf_curves() result (bulk curve), locations in units of lambda_plus."""
+    x, b = np.asarray(c["x"]), np.asarray(c["bulk"])
+    ip, im = int(np.nanargmax(b)), int(np.nanargmin(b))
+    return dict(max_pos=float(b[ip]), max_pos_at=float(x[ip] / c["lambda_plus"]), max_neg=float(b[im]),
+                max_neg_at=float(x[im] / c["lambda_plus"]), sup=float(np.nanmax(np.abs(b))),
+                excluded_fraction=c["excluded_fraction"], sigma_ratio=c["sigma_ratio"])
+
+
+def identity_mismatches(rec, committed_rec, rtol=DESC_RTOL):
+    """A15.1: fields where a re-simulated replicate disagrees with its committed A11.1 record."""
+    bad = [k for k in DESC_EXACT if rec[k] != committed_rec[k]]
+    bad += [k for k in DESC_CLOSE if abs(rec[k] - committed_rec[k]) > rtol * abs(committed_rec[k])]
+    return bad
+
+
+def run_control_desc(index, out, reps=DESC_REPS, committed=None, log=print):
+    """A15: re-simulate replicates 0..reps-1 of an A11.1 cell, check them against the committed record,
+    then compute ECDF - MP curves (sigma_hat and best-case sigma) and the A11.3 statistic."""
+    committed = Path(committed or COMMITTED)
+    cell = cells()[index]
+    shape = cell["shape"]
+    m, n = mn(shape)
+    beta = m / n
+    src = committed / f"a11_control_cell{index:02d}.json"
+    if not src.exists():
+        raise SystemExit(f"no committed {src.name}: A15 re-simulates committed A11.1 cells only")
+    ref = json.loads(src.read_text())
+    ffp = committed / f"a11_ff_thresholds_{shape}.json"
+    if not ffp.exists():
+        raise SystemExit(f"no committed {ffp.name}")
+    ffth = json.loads(ffp.read_text())["thresholds"]
+    th = ref["thresholds"]
+    r = ref["rank"]
+    xh = load_xhat(shape, committed) if cell["family"] == "S2" else None
+    name = f"a11_control_desc_cell{index:02d}"
+    final, partial = out / f"{name}.json", out / f"{name}.partial.json"
+    outputs.refuse_existing(out, [final.name])
+    done = json.loads(partial.read_text())["replicates"] if partial.exists() else []
+    t0 = time.time()
+    for j in range(len(done), reps):
+        rng = rng_for(index, j)
+        x = strengths(cell["family"], r, beta, rng, xh)
+        rec, s = matrix_record(control_matrix(m, n, x, rng), th)
+        bad = identity_mismatches(rec, ref["matrices"][j])
+        row = dict(rep=j, identity_ok=not bad, mismatched=bad, bulk_ks=rec["bulk_ks"], best_ks=rec["best_ks"])
+        if not bad:
+            hat, best = ecdf_curves(s, m, n, 1.0), ecdf_curves(s, m, n, rec["sigma_ratio"])
+            row.update(sigma_hat=curve_summary(hat), best_case=curve_summary(best), curves=dict(sigma_hat=hat, best_case=best))
+            row["ff"] = {}
+            for f in FF_FRACTIONS:
+                ks, ratio = ff_ks(s, m, n, f)
+                t = ffth[str(f)]["q99"]
+                row["ff"][str(f)] = dict(ks=ks, sigma_ratio=ratio, threshold=t, passes=bool(ks <= t))
+        done.append(row)
+        partial.write_text(json.dumps(dict(cell=cell, replicates=done)))
+        log(f"cell {index:02d} {shape} {cell['level']} {cell['family']} rep {j} | identity "
+            f"{'ok' if not bad else 'MISMATCH ' + ','.join(bad)}"
+            + ("" if bad else f" | sup {row['sigma_hat']['sup']:.4f} (best {row['best_case']['sup']:.4f}) | ff pass "
+               + "".join("P" if row["ff"][str(f)]["passes"] else "F" for f in FF_FRACTIONS)))
+    ok = [d for d in done if d["identity_ok"]]
+    rep = sorted(ok, key=lambda d: d["bulk_ks"])[len(ok) // 2]["rep"] if ok else None  # median bulk KS, as A11.2
+    for d in done:  # full curves kept for the representative replicate only
+        if d["rep"] != rep:
+            d.pop("curves", None)
+    res = dict(amendment="A15", cell=cell, m=m, n=n, rank=r, reps=reps, seed=f"SeedSequence([{SEED_TAG}, {index}, rep])",
+               n_identity_ok=len(ok), representative_rep=rep,
+               ff_pass_counts={str(f): sum(d["ff"][str(f)]["passes"] for d in ok) for f in FF_FRACTIONS},
+               code_commit=_commit(), host=socket.gethostname(), threads=thread_settings(),
+               finished=datetime.now().isoformat(timespec="seconds"), runtime_s=round(time.time() - t0, 1),
+               replicates=done)
+    final.write_text(json.dumps(res))
+    partial.unlink(missing_ok=True)
+    log(f"identity ok {len(ok)}/{reps}; representative rep {rep}; ff passes {res['ff_pass_counts']}; wrote {final}")
+    return res
+
+
 def _commit():
     import os
     return os.environ.get("RMT_COMMIT")
@@ -589,6 +678,10 @@ def main(argv=None):
     q = sub.add_parser("control-secondary")
     q.add_argument("--in-dir", required=True)
     outputs.add_out_dir(q)
+    q = sub.add_parser("control-desc")
+    q.add_argument("--cell", type=int, required=True, choices=range(36))
+    q.add_argument("--reps", type=int, default=DESC_REPS)
+    outputs.add_out_dir(q)
     q = sub.add_parser("ff-thresholds")
     q.add_argument("--shape", required=True, choices=list(FF_SHAPES))
     outputs.add_out_dir(q)
@@ -610,6 +703,8 @@ def main(argv=None):
         print(json.dumps(summarize_control(a.in_dir, out)["outcome"]))
     elif a.cmd == "control-secondary":
         print(control_secondary(a.in_dir, out)["planted_vs_observed"]["caveat"])
+    elif a.cmd == "control-desc":
+        run_control_desc(a.cell, out, reps=a.reps)
     elif a.cmd == "ff-thresholds":
         run_ff_thresholds(a.shape, out)
     else:

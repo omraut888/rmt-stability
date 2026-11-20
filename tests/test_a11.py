@@ -204,3 +204,51 @@ def test_control_secondary_on_fake_cells(tmp_path, monkeypatch):
                 t["best_ks_over_threshold"]["median"] / 1.15)
     with pytest.raises(SystemExit, match="refusing"):
         a11.control_secondary(cells_dir, out, committed=EXT)
+
+
+# ---------- A15: re-simulated controls (structure only; no values are inspected) ----------
+
+def _quiet(*a, **k):
+    pass
+
+
+def test_curve_summary_locations_and_signs():
+    c = dict(x=[0.0, 1.0, 2.0, 3.0, 4.0], bulk=[0.0, 0.03, -0.01, -0.02, 0.0], lambda_plus=4.0,
+             excluded_fraction=0.1, sigma_ratio=1.0)
+    s = a11.curve_summary(c)
+    assert (s["max_pos"], s["max_pos_at"], s["max_neg"], s["max_neg_at"], s["sup"]) == (0.03, 0.25, -0.02, 0.75, 0.03)
+
+
+def test_identity_mismatches():
+    rec = dict(n_bulk=700, r_tw99=30, r_at_best=40, pass_a=False, pass_a_best=True, pass_b=True,
+               bulk_ks=0.02, best_ks=0.004, sigma_ratio=0.95)
+    assert a11.identity_mismatches(rec, dict(rec)) == []
+    assert a11.identity_mismatches(rec, {**rec, "bulk_ks": 0.02 * (1 + 1e-7)}) == []
+    assert a11.identity_mismatches(rec, {**rec, "bulk_ks": 0.021, "r_tw99": 31}) == ["r_tw99", "bulk_ks"]
+
+
+def test_control_desc_structure_and_refusal(tmp_path, monkeypatch):
+    monkeypatch.setattr(a11.outputs, "COMMITTED_DIR", tmp_path / "none")
+    res = a11.run_control_desc(0, tmp_path, reps=1, committed=EXT, log=_quiet)
+    row = res["replicates"][0]
+    assert res["n_identity_ok"] == 1 and res["representative_rep"] == 0 and row["identity_ok"]
+    assert set(row["curves"]) == {"sigma_hat", "best_case"}
+    assert set(row["ff"]) == {str(f) for f in a11.FF_FRACTIONS}
+    assert set(row["sigma_hat"]) == {"max_pos", "max_pos_at", "max_neg", "max_neg_at", "sup", "excluded_fraction", "sigma_ratio"}
+    assert not (tmp_path / "a11_control_desc_cell00.partial.json").exists()
+    with pytest.raises(SystemExit, match="refusing"):
+        a11.run_control_desc(0, tmp_path, reps=1, committed=EXT, log=_quiet)
+
+
+def test_control_desc_rejects_a_replicate_that_differs_from_its_record(tmp_path, monkeypatch):
+    fake = tmp_path / "committed"
+    fake.mkdir()
+    d = json.loads((EXT / "a11_control_cell00.json").read_text())
+    d["matrices"][0]["bulk_ks"] *= 1.01
+    (fake / "a11_control_cell00.json").write_text(json.dumps(d))
+    (fake / "a11_ff_thresholds_768x768.json").write_text((EXT / "a11_ff_thresholds_768x768.json").read_text())
+    monkeypatch.setattr(a11.outputs, "COMMITTED_DIR", tmp_path / "none")
+    res = a11.run_control_desc(0, tmp_path, reps=1, committed=fake, log=_quiet)
+    row = res["replicates"][0]
+    assert not row["identity_ok"] and row["mismatched"] == ["bulk_ks"] and "ff" not in row and "curves" not in row
+    assert res["n_identity_ok"] == 0 and res["representative_rep"] is None

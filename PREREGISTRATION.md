@@ -1594,3 +1594,57 @@ These locations need no change, because they already refer to the calibrated or 
 ### A14.6 What this does not change
 
 H1 to H3 stay withdrawn, H5 stays failed, H6 stays supported and H7 stays failed (A10). The 2.8B record (A12) is unchanged. Gate (a) was a pre-registered condition for using the persistence null, and the trained weights still fail it; A11.1 changes what that failure can be taken to mean, not whether it occurred.
+
+## Amendment 15 — November 20, 2026
+
+Everything above this line, including Amendments 1 to 14, is unchanged. This amendment declares two descriptive analyses on the A11.1 control matrices before either is computed. They decide nothing. They change no rule, threshold, count, hypothesis or verdict, including the A11.1 decision (outcome 2, A14.1).
+
+**Purpose.** A14.3 and A14.4 note that neither the ECDF curves (A11.2) nor the fixed-fraction statistic (A11.3) was computed on control matrices. Without them, the paper's ECDF figure cannot show whether rank-matched Gaussian matrices depart from MP in the same way as trained weights. This amendment lets that figure compare trained matrices with rank-matched controls.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 14 (committed at `c833c91`).
+- One development run, before this amendment was committed. While the code was being tested, cell 1 (768 × 768, p10, S2), replicates 0 and 1, was computed and its printed output was seen:
+  - both replicates passed the identity check;
+  - the largest absolute ECDF − MP difference at σ̂ was 0.0405 and 0.0480;
+  - replicate 0 failed the fixed-fraction statistic at all five f, and replicate 1 passed at f = 0.5 and 0.6 and failed at 0.7, 0.8 and 0.9.
+
+  The output file was deleted. These two replicates are recomputed in the declared run and reported with the others.
+- The unit tests run the code on cell 0, replicate 0, and check only the structure of the output, not its values. No other ECDF curve or fixed-fraction statistic had been computed on any control matrix.
+
+### A15.1 Matrices
+
+- **Which matrices.** For each of the 36 A11.1 cells, the first 10 replicates (j = 0, …, 9) of that cell. That is 360 matrices in all, covering both families (S1 and S2) in every shape and r/m level.
+- **How they are made.** Each matrix is re-simulated from its committed seed, `np.random.SeedSequence([11, c, j])`, with the A11.1 code. S2 strengths are resampled from the committed x̂ files.
+- **Identity check.** Before any new statistic is used, the re-simulated matrix's gate-(a) bulk KS, best-case KS, optimal σ/σ̂, bulk size and TW99 count must agree with its committed record (`a11_control_cell<c>.json`). Integers and pass flags must match exactly, and the KS values and σ/σ̂ to a relative 10⁻⁶. A replicate that fails the check is reported and not used.
+
+### A15.2 Analyses
+
+1. **Signed ECDF − MP curves (as A11.2).**
+   - For each matrix: the ECDF of the gate-(a) bulk (values ≤ τ₉₉) minus the MP law, at σ̂ and at that matrix's best-case σ (A3.2), with the A11.2 code.
+   - **Per matrix, recorded:**
+     - the largest positive and largest negative difference, and their locations as multiples of λ₊;
+     - the largest absolute difference;
+     - the excluded fraction r/m.
+   - **Per cell:** the full curves of one representative replicate, the one with the median bulk KS of the 10, chosen as in A11.2.
+2. **Fixed-retained-fraction statistic (as A11.3).**
+   - For each matrix and f ∈ {0.5, 0.6, 0.7, 0.8, 0.9}: the A11.3 statistic, minimized over σ/σ̂ on the A3.2 grid.
+   - Compared with the committed A11.3 thresholds of that shape (`a11_ff_thresholds_<shape>.json`).
+   - Pass counts per cell and f.
+
+### A15.3 Reporting
+
+- Both analyses are descriptive and decide nothing. The A11.1 outcome stays 2 whatever they show.
+- In the paper, these control curves may be shown next to the trained curves of the same shape and r/m band.
+- The rank-matching caveat of A14.2 applies to every such comparison. Planted ranks were set from observed counts, and the controls' TW99 counts are 0.43–0.56 (S1) and 0.64–0.87 (S2) of the planted r/m.
+- Ten replicates per cell describe typical curves. They do not estimate pass rates, which A11.1 already gives from 100 replicates.
+- Every result is reported, whatever it is.
+
+### A15.4 Implementation and order
+
+- **Code.** `scripts/a11.py control-desc --cell c` writes `a11_control_desc_cell<c>.json`.
+  - The 768 and 2048 cells (0–23) run on the Mac.
+  - The 5120 cells (24–35) run on Explorer, with `scripts/slurm/a11_control_desc.sbatch`.
+- **Order.**
+  1. This amendment is committed, with the code and its tests.
+  2. The runs follow.
+  3. The records and logs are verified and committed before the paper uses them.
