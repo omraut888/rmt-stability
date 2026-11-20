@@ -1448,3 +1448,149 @@ If S1 and S2 disagree, the claim is scoped by the family whose controls fail mor
   - outcome 2 (the claim is narrowed).
 - **Cell by cell.** For an intermediate outcome, the label that scopes the claim in each cell is the more failing of the two families' labels. From least to most failing: "mostly pass", "intermediate", "mostly fail".
 - **Implementation.** The code is `scripts/a11.py`, function `decide`, called by `control-summary`.
+
+## Amendment 14 — November 20, 2026
+
+Everything above this line, including Amendments 1 to 13, is unchanged. This amendment records the outcomes of the three analyses declared in Amendment 11, as A10 recorded H6 and H7. It changes no rule, threshold, count or hypothesis.
+
+Only the A11.1 decision is a pre-declared outcome. The secondary best-case comparison (A11.1), the ECDF curves (A11.2) and the fixed-fraction statistic (A11.3) are descriptive and decide nothing. No earlier verdict changes: H1 to H3 stay withdrawn, H5 stays failed, H6 stays supported and H7 stays failed (A10, A12).
+
+**What had been read when this was written.**
+- Everything listed in Amendment 13.
+- The 36 A11.1 control records (`results/extension/a11_control_cell{00..35}.json`, commit `e412b99`) with the logs of Explorer job 11914306 (`cb42dbb`), computed with code commit `b24d9bb`, whose analysis code is that of `ff317fd`.
+- `a11_control_summary.json` (`062c4cd`), written by `a11.py control-summary` with the A13 decision.
+- `a11_control_secondary.json` (`052d30a`), written by `a11.py control-secondary`.
+- The eight A11.3 threshold files (`a11_ff_thresholds_<shape>.json`, `87f147a`) with the logs of Explorer job 11914307 (`5b128a8`), code commit `b24d9bb`.
+- The A11.2 records `a11_ecdf_{160m,1b,12b}.json` and the A11.3 records `a11_ff_{160m,1b,1.4b,6.9b,12b}.json` (`5ba2a32`, `538b563`, `65738e8`, `175ff07`), with the logs of Explorer job 11983248 (`196b7aa`), all computed with code commit `052d30a`. The 160M records were computed on the Mac from the cached Stage 1 weights.
+- Every record was checked before commit:
+  - its cell, shape, rank, seed, thresholds and code commit, and every pass flag against its statistic;
+  - each log's task, its exit status and, for the control, every logged replicate value against the record;
+  - 51 control replicates re-simulated from their seeds, which matched every count and flag exactly, with relative differences in the statistics of at most 5 × 10⁻¹²;
+  - for A11.2, the representative matrices and first failures against the committed records, and the curve maxima against the recorded bulk and best-case KS; for A11.3, the pass counts against the flags, and 16 160M statistics recomputed from the cached weights.
+
+  No problem was found.
+
+### A14.1 A11.1 outcome: outcome 2, the claim is narrowed
+
+Gate (a) at σ̂ is the primary statistic. **All 3,600 control matrices fail it.** Every one of the 36 cells passes 0 of 100 (Wilson 95% interval 0.00 to 0.04), so every cell is "mostly fail":
+
+| Shape | Rank r at p10, p50, p90 | S1: passing (a) | S2: passing (a) |
+|---|---|---|---|
+| 768 × 768 | 61, 100, 167 | 0, 0, 0 of 100 | 0, 0, 0 of 100 |
+| 768 × 3072 | 44, 81, 98 | 0, 0, 0 | 0, 0, 0 |
+| 2048 × 2048 | 86, 209, 272 | 0, 0, 0 | 0, 0, 0 |
+| 2048 × 8192 | 84, 223, 270 | 0, 0, 0 | 0, 0, 0 |
+| 5120 × 5120 | 338, 532, 717 | 0, 0, 0 | 0, 0, 0 |
+| 5120 × 20480 | 456, 625, 758 | 0, 0, 0 | 0, 0, 0 |
+
+- **S1:** outcome 2. All six shapes are "mostly fail" at the 50th-percentile r/m, against the four of six required.
+- **S2:** outcome 2, for the same reason.
+- **Decision (A13).** S1 and S2 agree, so the tie-break is not needed. Every cell's scoping label is "mostly fail". **The A11.1 outcome is 2.**
+- **The claim this fixes.** Gate (a) cannot distinguish a non-MP background from high signal rank. The paper's claim is narrowed to "inconsistent with a low-rank spiked MP reference", and no claim is made about the background (A11.1).
+- **Margins.** The controls do not fail narrowly. The median bulk KS over threshold per cell is 2.12 to 42.52, and the smallest single value among the 3,600 is 1.28.
+- **Trained matrices.** All 1,056 trained matrices of these shapes at step72000 and step143000 fail gate (a), in every band.
+- **Other gates.** The controls pass gate (b) in 96 to 100 of 100 per cell. No best-case optimum lies at the A11.0 boundary in any control.
+
+### A14.2 Secondary: best-case (a), controls next to trained matrices
+
+Best-case (a) is reported under the A11.1 labels, but it does not decide the claim. The trained matrices of each shape are banded by tertiles of their observed r/m, as in `a11_control_summary.json`. The values are best-case KS divided by the gate-(a) threshold.
+
+| Shape, band | Trained: median (min) | Trained passing | S1: passing, label, median | S2: passing, label, median |
+|---|---|---|---|---|
+| 768², p10 | 3.78 (2.55) | 0 of 32 | 100, mostly pass, 0.44 | 100, mostly pass, 0.38 |
+| 768², p50 | 4.27 (3.80) | 0 of 32 | 100, mostly pass, 0.59 | 100, mostly pass, 0.41 |
+| 768², p90 | 4.55 (3.44) | 0 of 32 | 73, intermediate, 0.90 | 100, mostly pass, 0.53 |
+| 768 × 3072, p10 | 3.66 (2.28) | 0 of 16 | 100, mostly pass, 0.61 | 92, mostly pass, 0.90 |
+| 768 × 3072, p50 | 4.25 (2.64) | 0 of 16 | 80, mostly pass, 0.91 | 0, mostly fail, 1.37 |
+| 768 × 3072, p90 | 4.67 (2.76) | 0 of 16 | 50, intermediate, 1.00 | 0, mostly fail, 1.58 |
+| 2048², p10 | 5.58 (0.95) | 2 of 107 | 100, mostly pass, 0.45 | 100, mostly pass, 0.39 |
+| 2048², p50 | 7.69 (4.83) | 0 of 107 | 96, mostly pass, 0.81 | 100, mostly pass, 0.57 |
+| 2048², p90 | 8.58 (6.15) | 0 of 106 | 47, intermediate, 1.01 | 90, mostly pass, 0.81 |
+| 2048 × 8192, p10 | 4.88 (3.24) | 0 of 54 | 74, intermediate, 0.92 | 0, mostly fail, 1.55 |
+| 2048 × 8192, p50 | 4.97 (3.55) | 0 of 53 | 0, mostly fail, 2.01 | 0, mostly fail, 3.45 |
+| 2048 × 8192, p90 | 6.12 (4.14) | 0 of 53 | 0, mostly fail, 2.39 | 0, mostly fail, 3.98 |
+| 5120², p10 | 11.25 (8.25) | 0 of 96 | 39, intermediate, 1.03 | 100, mostly pass, 0.67 |
+| 5120², p50 | 12.50 (9.15) | 0 of 96 | 0, mostly fail, 1.59 | 76, intermediate, 0.89 |
+| 5120², p90 | 12.72 (11.24) | 0 of 96 | 0, mostly fail, 2.23 | 1, mostly fail, 1.38 |
+| 5120 × 20480, p10 | 10.80 (8.35) | 0 of 48 | 0, mostly fail, 3.91 | 0, mostly fail, 6.90 |
+| 5120 × 20480, p50 | 10.03 (8.30) | 0 of 48 | 0, mostly fail, 5.09 | 0, mostly fail, 9.05 |
+| 5120 × 20480, p90 | 10.66 (10.13) | 0 of 48 | 0, mostly fail, 6.00 | 0, mostly fail, 10.51 |
+
+- **Labels.** Under best-case (a), S1 has 6 cells "mostly pass", 5 "intermediate" and 7 "mostly fail". S2 has 8, 1 and 9.
+- **Medians.** The trained median is above both control medians in every band. The smallest ratios of trained to control median are against S2: 1.01 to 1.56 at 5120 × 20480, and 1.44 and 1.54 at 2048 × 8192 p50 and p90.
+- **Overlap.** The smallest trained value is below the largest S2 control value in four bands: 2048 × 8192 p50 and p90, and 5120 × 20480 p50 and p90. It is below no S1 control maximum in any band.
+- **Trained matrices passing best-case (a).** Two, both Pythia-1B attention.dense layer 15, at step72000 and step143000 (A10.1).
+- **Rank-matching caveat.** The controls' TW99 counts are 0.43–0.56 (S1) and 0.64–0.87 (S2) of the planted r/m, as the range of per-cell medians. The trained matrices are banded by observed counts, and the planted ranks were set from observed counts. A trained matrix in a band therefore likely carries more signal rank than the control in that band. This comparison cannot separate the two.
+
+### A14.3 A11.2: signed ECDF − MP curves (descriptive)
+
+The representative matrices (median bulk KS at step143000) and their first failing checkpoints are:
+
+| Model | Q | K | V | attn. output | MLP up | MLP down |
+|---|---|---|---|---|---|---|
+| 160M | layer 6, step1000 | 7, step1000 | 5, step1000 | 4, step1000 | 6, step8000 | 8, step1000 |
+| 1B | 9, step1000 | 9, step1000 | 13, step8000 | 5, step512 | 9, step1000 | 6, step512 |
+| 12B | 31, step8000 | 5, step8000 | 14, step8000 | 2, step512 | 11, step8000 | 32, step512 |
+
+The curves compare the ECDF of the gate-(a) bulk (values ≤ τ₉₉) with the MP law. Their largest absolute values agree with the recorded bulk and best-case KS to within the curves' 400-point grid. Locations are given as multiples of λ₊.
+
+- **step0.** All 18 curves stay within ±0.005 at both scales, and the best-case σ/σ̂ is 0.998 to 1.001.
+- **step143000, at σ̂.** In all 18, the bulk ECDF lies above MP at small λ and slightly below it near the upper edge:
+  - largest positive difference +0.046 to +0.124, at 0.05 to 0.32 λ₊;
+  - largest negative difference −0.006 to −0.024, at 0.77 to 0.94 λ₊;
+  - excluded fraction r/m 0.084 to 0.188.
+
+  Relative to MP at σ̂, the retained bulk has more mass at small λ and less near λ₊.
+- **step143000, at the best-case σ.** The search lowers σ (σ/σ̂ 0.31 to 0.94) and excludes more values (r/m 0.130 to 0.576). The two differences become nearly equal in size and opposite in sign, ±0.017 to ±0.047, positive at 0.03 to 0.33 λ₊ and negative at 0.66 to 0.84 λ₊.
+- **First failing checkpoint, at σ̂.** In 17 of 18, the pattern is the same as at step143000 but smaller: the largest positive difference is +0.002 to +0.100, at 0.16 to 0.52 λ₊. The exception is 160M V layer 5 at step1000, whose largest difference is negative (−0.010 at 0.77 λ₊). The excluded fraction is 0.003 to 0.132.
+- **Scope.** These curves are of trained matrices only. No ECDF of a control matrix was computed, so A11.2 does not show whether the A11.1 controls fail gate (a) with the same pattern.
+
+### A14.4 A11.3: fixed-retained-fraction statistic (descriptive)
+
+No matrix passes at any retained fraction. Matrices passing, of all step72000 and step143000 matrices:
+
+| Model | Matrices | f = 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | Smallest KS / threshold (matrix, f) |
+|---|---|---|---|---|---|---|---|
+| 160M | 144 | 0 | 0 | 0 | 0 | 0 | 1.55 (attn. output 11, step72000, f = 0.6) |
+| 1B | 192 | 0 | 0 | 0 | 0 | 0 | 1.29 (attn. output 15, step143000, f = 0.9) |
+| 1.4B | 288 | 0 | 0 | 0 | 0 | 0 | 2.10 (attn. output 20, step72000, f = 0.5) |
+| 6.9B | 384 | 0 | 0 | 0 | 0 | 0 | 3.73 (V 2, step143000, f = 0.5) |
+| 12B | 432 | 0 | 0 | 0 | 0 | 0 | 5.22 (V 2, step72000, f = 0.5) |
+
+- **Per type.** Every per-type count is 0, in every model and at every f.
+- **Size of the departure.** The median KS over threshold rises with f in every model: from 8.5 to 15.9 (160M), 12.4 to 28.7 (1B), 11.7 to 28.6 (1.4B), 11.5 to 51.3 (6.9B) and 13.3 to 66.6 (12B), at f = 0.5 and 0.9.
+- **What fixing the membership shows.** A rank-defined bulk does not restore a fit, at the best σ on the A3.2 grid. It excludes from 10% of the spectrum, near the median TW99 fraction of the trained matrices, to 50%, about twice the largest.
+- **Scope.** The thresholds come from Gaussian matrices with six spikes, as for gate (a). The statistic was not computed on the A11.1 controls. A11.3 therefore does not show whether a Gaussian background with high signal rank would pass it, and it cannot qualify the A11.1 decision.
+
+### A14.5 What A11.4 requires restating in the paper
+
+A11.4 requires the paper's claim about the regime failure to be restated according to A11.1 before the revised paper is posted. Under outcome 2, statements that the trained weights depart from an MP or MP-like *background* or *bulk* must be narrowed to "inconsistent with a low-rank spiked MP reference", with no claim about the background. The locations, in the current paper (`b24d9bb`):
+
+1. **Abstract** (`main.tex`, lines 64–66): "Trained transformer weights fall outside that reference. All 504 late-training matrix–checkpoints … fail a bulk-fit gate even after optimizing the noise scale." It must name the reference as low-rank spiked MP and state the A11.1 result.
+2. **Introduction**, paragraph 5 (`introduction.tex`, line 58): "the bulk departs from the MP reference early in training".
+3. **Introduction**, contribution 3 (`introduction.tex`, line 96): "We document failure of the MP-like bulk reference across seeds, model sizes and two families".
+4. **Results**, the heading of §5.2 (`results.tex`, line 76): "Trained weights of Pythia-70M to 410M leave the random-matrix regime early". Rank-matched Gaussian matrices are random matrices that also fail.
+5. **Results**, §5.2, best-case paragraph (`results.tex`, line 103): "does not recover an MP-like bulk".
+6. **Results**, Figure 5 caption (`results.tex`, line 155): "Most matrices leave the MP bulk by step 1000".
+7. **Results**, scaling paragraph (`results.tex`, line 241): "rather than a larger departure from MP".
+8. **Results**, end of §5.4 (`results.tex`, lines 318–320): "the failure of the MP-like bulk assumption is therefore not specific to one training run or one model family".
+9. **Discussion**, paragraph 1 (`discussion.tex`, lines 4–12): the regime finding. It must say that gate (a) cannot distinguish a non-MP background from high signal rank (A11.1).
+10. **Discussion**, paragraph 4 (`discussion.tex`, lines 40–46): "A non-MP spectrum can arise from structured noise or heavy tails". It presupposes a non-MP spectrum, and it omits high signal rank in a Gaussian background, which A11.1 shows is sufficient to fail gate (a).
+11. **Limitations**, paragraph 2 (`limitations.tex`, lines 11–21): "which tilts the gate toward failure; the best-case scale search addresses only part of this". A11.1 has now tested this directly: rank-matched Gaussian controls fail gate (a) in every cell.
+
+In addition, A11.4 ("every result is reported") requires:
+
+12. **A report of A11.1 to A11.3** in Results, with the control described in Method; no section of the paper reports them yet.
+13. **The amendment listing:** the appendix table (`appendix.tex`, after line 40) and Code and Data Availability (`main.tex`, lines 100–105, "Amendments 1–13").
+
+These locations need no change, because they already refer to the calibrated or reference regime and not to the background:
+- the teaser caption;
+- `results.tex` lines 118 and 307 ("the reference regime");
+- the Discussion's onset paragraph;
+- `validation.tex` lines 141–144 ("point to the structure of the trained matrices"), which is consistent with high signal rank;
+- the related-work statements on non-MP deformation models (`related_work.tex`, lines 62–66);
+- the H6 rationale in Method (`method.tex`, lines 438–441), which states the pre-registered hypothesis as it was written.
+
+### A14.6 What this does not change
+
+H1 to H3 stay withdrawn, H5 stays failed, H6 stays supported and H7 stays failed (A10). The 2.8B record (A12) is unchanged. Gate (a) was a pre-registered condition for using the persistence null, and the trained weights still fail it; A11.1 changes what that failure can be taken to mean, not whether it occurred.
