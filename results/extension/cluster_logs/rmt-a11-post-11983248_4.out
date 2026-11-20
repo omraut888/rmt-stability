@@ -1,0 +1,8 @@
+commit 052d30aad3a4fa216777925d2729c3dadc43623c
+host d1027 job 11983253 array task 4 threads 4
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-18T20:37:53-0500
+a11 ff-real | output /projects/aiskunks/raut.om/rmt-stability/outputs | threads {'OMP_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4'} | host d1027
+{'0.5': {'Q': 0, 'K': 0, 'V': 0, 'attention.dense': 0, 'mlp.dense_h_to_4h': 0, 'mlp.dense_4h_to_h': 0}, '0.6': {'Q': 0, 'K': 0, 'V': 0, 'attention.dense': 0, 'mlp.dense_h_to_4h': 0, 'mlp.dense_4h_to_h': 0}, '0.7': {'Q': 0, 'K': 0, 'V': 0, 'attention.dense': 0, 'mlp.dense_h_to_4h': 0, 'mlp.dense_4h_to_h': 0}, '0.8': {'Q': 0, 'K': 0, 'V': 0, 'attention.dense': 0, 'mlp.dense_h_to_4h': 0, 'mlp.dense_4h_to_h': 0}, '0.9': {'Q': 0, 'K': 0, 'V': 0, 'attention.dense': 0, 'mlp.dense_h_to_4h': 0, 'mlp.dense_4h_to_h': 0}} wrote /projects/aiskunks/raut.om/rmt-stability/outputs/a11_ff_6.9b.json
+end 2026-11-18T20:40:33-0500 exit 0
