@@ -1,0 +1,12 @@
+a11 control-desc | output results/extension | threads {'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None, 'MKL_NUM_THREADS': None} | host Oms-MacBook-Air.local
+cell 11 768x3072 p90 S2 rep 0 | identity ok | sup 0.0541 (best 0.0162) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 1 | identity ok | sup 0.0588 (best 0.0160) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 2 | identity ok | sup 0.0588 (best 0.0161) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 3 | identity ok | sup 0.0626 (best 0.0174) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 4 | identity ok | sup 0.0547 (best 0.0149) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 5 | identity ok | sup 0.0551 (best 0.0152) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 6 | identity ok | sup 0.0594 (best 0.0167) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 7 | identity ok | sup 0.0561 (best 0.0160) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 8 | identity ok | sup 0.0563 (best 0.0158) | ff pass FFFFF
+cell 11 768x3072 p90 S2 rep 9 | identity ok | sup 0.0629 (best 0.0163) | ff pass FFFFF
+identity ok 10/10; representative rep 2; ff passes {'0.5': 0, '0.6': 0, '0.7': 0, '0.8': 0, '0.9': 0}; wrote results/extension/a11_control_desc_cell11.json
