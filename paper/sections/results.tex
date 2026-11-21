@@ -79,7 +79,7 @@ spectrum (as little as 37\%), so these minima are reached after excluding a medi
 values.}
 
 The departure from the reference regime appears early in
-training (Figure~\ref{fig:trajectory}) and repeats across seeds
+training (Figure~\ref{fig:trajectory}, Appendix~\ref{app:pertype}) and repeats across seeds
 (Section~\ref{sec:res-replication}, Figure~\ref{fig:replication}). Across the
 three Pythia sizes and ten seeds, a majority of matrices
 already fails gate (a) by step 1000, about 0.7\% of
@@ -113,18 +113,6 @@ not hold for these trained weights.
   410M and 1296 for 1B to 12B\reviewme{ (Pythia-2.8B, which failed its step-0 check, is omitted)}. Two fall below 1, both Pythia-1B
   attention output in layer 15 (0.98 and 0.95).}
   \label{fig:gate}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
-  \caption{\reviewme{Most matrices fail gate (a) by step 1000 (0.7\% of training)
-  and all by step 8000 (5.6\%).} Median and interquartile range of
-  bulk KS over threshold across matrices, by training step, for the
-  main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
-  Onset in Pythia-1B to 12B, including steps 128--512, is in
-  Section~\ref{sec:res-onset}.}
-  \label{fig:trajectory}
 \end{figure}
 
 \begin{figure}[t]

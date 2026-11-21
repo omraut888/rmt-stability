@@ -673,6 +673,18 @@ across shapes as effect sizes.
 
 \begin{figure}[ht]
   \centering
+  \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
+  \caption{\reviewme{Most matrices fail gate (a) by step 1000 (0.7\% of training)
+  and all by step 8000 (5.6\%).} Median and interquartile range of
+  bulk KS over threshold across matrices, by training step, for the
+  main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
+  Onset in Pythia-1B to 12B, including steps 128--512, is in
+  Section~\ref{sec:res-onset}.}
+  \label{fig:trajectory}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
   \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
   \caption{\reviewme{Every matrix type fails gate (a)}; V lags by one
   checkpoint at every size, and MLP up at 410M.
