@@ -370,7 +370,8 @@ distributions to establish where its calibration holds
 design with overlap window $w = 0$. Coverage is 84/90 for
 Gaussian noise. Under Student-$t$ noise with five degrees of
 freedom it is 80/90, marginal: its Wilson interval
-$[0.807, 0.939]$ excludes 95\%, and nine of its ten misses fall
+$[0.807, 0.939]$ excludes 95\%\reviewme{ (an interval that treats the dependent comparisons as
+independent; Appendix~\ref{app:coverage})}, and nine of its ten misses fall
 below the band. Coverage falls to 8/90 under Student-$t$ noise
 with three degrees of freedom and to 2/90 for a power-law
 bulk. For square matrices it is 83/90 under Gaussian noise
@@ -380,7 +381,8 @@ The matched-noise check on Pythia-160M residuals, run with
 window $w = 2$ as in the regime gate, gives a narrower result.
 Four matrix types pass criterion (c), with coverage between
 82/90 and 87/90, and both MLP types narrowly fail, at 80/90
-and 79/90. \reviewme{Noise resampled independently from the residuals' entries thus keeps
+and 79/90\reviewme{ (6 misses below the band and 4 above, and 6 and 5;
+Table~\ref{tab:coverage-tails} gives the synthetic conditions)}. \reviewme{Noise resampled independently from the residuals' entries thus keeps
 the null mostly calibrated, so the entry distribution alone does not break calibration. This
 does not identify what makes gates (a) and (b) fail: the rank-matched control shows that high
 signal rank in a Gaussian background is enough to fail gate (a)
