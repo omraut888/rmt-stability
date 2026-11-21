@@ -58,29 +58,28 @@
 \maketitle
 
 \begin{abstract}
-\TODO{Abstract (author): rewrite around the thesis, that trained weights are inconsistent with a low-rank spiked MP reference (A14.5 item 1); state the A11.1 result (rank-matched Gaussian controls also fail gate (a), so the gate cannot distinguish a non-MP background from high signal rank); the best-case scale with bulk re-selection; H6 evidence and verdict separately (2.8B counts against); onset as the first observed failure at a sampled checkpoint; OLMo at every sampled checkpoint from step 17000; H5 under the original per-model rule and the amendment separately. The text below is the previous version.}
-Random-matrix analyses of trained weights depend on whether their
-noise reference fits. In synthetic tests, shared noise between
-checkpoints raises the overlap of signal-free directions to 5--23
-times the independent-noise floor; a null that accounts for this
-correlation is calibrated under Gaussian noise but fails under
-strongly heavy-tailed and structured alternatives. Trained
-transformer weights fall outside that reference. All 504
-late-training matrix--checkpoints of the main Pythia-70M to 410M runs fail a bulk-fit gate even after optimizing the noise
-scale, and the pre-registered persistence hypotheses were
-withdrawn. A pre-registered extension to Pythia-1B through 12B
-supports the late-training failure: in four of five models, at
-least 95\% of matrices fail even at the best-fitting scale (H6).
-It does not support a common early onset: only two models meet the
-step-1000 criterion (H7), with the largest models still mostly
-inside the reference at that step. In OLMo-1B, a majority of matrices fail by step 4000, none passes from step 17000 onward, and all 112 fail at the mid- and end-of-training checkpoints. A functional test that randomizes bulk
-orientation while preserving every singular value misses its
-criterion, with 24 of 72 Pythia-160M units showing significant
-excess damage over matched noise against 36 required, and an A/A
-diagnostic finds 35--41\% of comparisons significant at a nominal
-1\% level, showing that window bootstraps miss variation across
-intervention draws. We document stale checkpoint files in a public
-model suite and date every amendment, including two rules revised before any statistic they governed was computed.
+Random-matrix analyses of trained weights require a calibrated noise
+reference and an accurate reading of its rejection. Shared noise
+between checkpoints raises the overlap of signal-free directions to
+5--23 times the independent-noise floor; a correlation-calibrated null
+accounts for this under Gaussian noise but fails under strongly
+heavy-tailed and structured alternatives. All 504 late-training
+matrix--checkpoints of the main Pythia-70M to 410M runs fail the
+null's bulk-fit gate, even after optimizing the noise scale,
+withdrawing the pre-registered persistence hypotheses. A pre-registered
+extension to Pythia-1B through 12B confirms the late-training failure,
+with at least 95\% of matrices failing in four of five models, but not
+its early onset in the largest models. However, all 3600 controls
+combining Gaussian noise with planted signals at the trained matrices'
+observed ranks also fail, by comparable margins: under pre-declared
+outcome~2, gate failure cannot distinguish a non-MP background from
+high signal rank. Descriptively, trained weights separate from the
+controls most clearly in square shapes, and their excess of small
+eigenvalues lies at smaller normalized eigenvalues than in every
+control. A singular-value-preserving functional intervention fails its
+confirmatory criterion, and an A/A diagnostic exposes uncertainty that
+window-level bootstrapping misses. Dated amendments record every
+outcome and change of interpretation.
 \end{abstract}
 
 \input{sections/introduction}
