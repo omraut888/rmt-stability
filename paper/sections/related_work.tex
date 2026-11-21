@@ -57,17 +57,6 @@ ratios reach about 119, although without a calibrated
 null those ratios cannot be split into noise and
 structure.
 
-\citet{staats2024small} show that removing small
-singular values can increase perplexity.
-H5 asks whether bulk orientation matters when every
-singular value is retained, using equal-norm,
-subspace-matched noise as the primary baseline.
-Our single-matrix tests do not meet the confirmatory
-criterion for excess damage from bulk randomization;
-attention output remains an exploratory exception,
-rather than evidence that bulk orientation is
-generally unimportant.
-
 \reviewme{Eigenvector overlaps between correlated random matrices have exact asymptotic descriptions.
 \citet{bun2018overlaps} derive the overlaps between eigenvectors of two large matrices
 correlated through a shared true matrix, \citet{pacco2023spiked} extend this to correlated
@@ -88,19 +77,3 @@ Our results identify limits of the Gaussian,
 MP-based persistence null for trained base weights.
 They do not rule out deformation models that
 explicitly accommodate a non-MP background spectrum.
-
-As motivation, financial applications of RMT separate
-noise from apparent correlation structure
-\citep{laloux1999noise,plerou1999universal}, develop
-rotationally invariant estimators
-\citep{bun2016rotational,bun2017cleaning}, and provide a broader
-framework for noise-aware inference
-\citep{potters2020first}.
-
-Reports of outlier activation features and massive
-activations motivate testing localization in a bulk
-singular vector rather than rejecting a matrix
-because its top vectors are localized, although
-those activation studies do not directly establish
-weight-vector localization
-\citep{dettmers2022llmint8,sun2024massive}.
