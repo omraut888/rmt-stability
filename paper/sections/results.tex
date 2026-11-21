@@ -364,8 +364,6 @@ into contributions from shared noise and learned structure.
 \label{sec:val-domain}
 \label{sec:validation-domain}
 
-
-
 We test the Gaussian null under different noise
 distributions to establish where its calibration holds
 (Figure~\ref{fig:coverage}, Appendix~\ref{app:calibration-alt}). Each condition uses the 90-comparison
@@ -397,24 +395,9 @@ coverage at or below 81/90 was committed only after the
 Stage~1b results had been seen, so it was not fixed in advance
 of those results.
 
-\subsection{H5: bulk orientation does not meet the functional criterion}
+\subsection{H5 and the A/A diagnostic}
 \label{sec:res-h5}
 \label{sec:results-h5}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{h5_effects.pdf}
-  \caption{Bulk randomization is no more damaging than subspace-matched noise
-  in most units of every type except attention output, where it is more damaging
-  in all 12 units; the K and MLP-down medians are slightly higher under bulk
-  randomization although most of their units go the other way.
-  Pythia-160M at step 143000, full bulk: relative perplexity
-  increase per unit (arithmetic mean and range over three draws) under bulk
-  randomization, subspace-matched noise and isotropic noise, by
-  matrix type. Descriptive; no significance is shown. The largest
-  values under bulk randomization are the layer-0 MLP units.}
-  \label{fig:h5}
-\end{figure}
 
 H5 does not meet the pre-registered decision rule. At 160M,
 the step-0 sanity check passes: 30 of 72 units show a
@@ -443,30 +426,6 @@ compared with 114.5\% for subspace-matched noise. Across types,
 these effects do not show a consistent excess cost from
 changing bulk orientation.
 
-\begin{table}[t]
-    \centering
-    \small
-    \caption{Bulk randomization and matched noise produce
-    broadly similar damage, with variation across matrix
-    types. Values are median relative perplexity increases
-    over layers for Pythia-160M at step 143000, averaged over
-    three draws in log-perplexity (a geometric mean).}
-    \label{tab:h5-effects}
-    \begin{tabular}{lrrr}
-        \toprule
-        Matrix type & Bulk randomization
-        & Subspace-matched noise & Isotropic noise \\
-        \midrule
-        Q                & 3.2\%  & 4.0\%   & 4.5\%   \\
-        K                & 16.8\% & 15.3\%  & 16.0\%  \\
-        V                & 47.6\% & 56.4\%  & 57.8\%  \\
-        Attention output & 9.4\%  & 7.1\%   & 8.2\%   \\
-        MLP up           & 63.9\% & 114.5\% & 141.3\% \\
-        MLP down         & 68.6\% & 66.2\%  & 70.4\%  \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
 The draw-level reanalysis also does not show a general excess
 cost from bulk randomization. Treating the three random draws
 as replicates gives a median $t$ statistic of $-1.21$, in the
@@ -492,20 +451,8 @@ clearly matters far beyond matched noise; because they were
 not singled out in advance and the MLP-up median points the
 other way, we report them descriptively.
 
-\subsection{The A/A diagnostic}
+\paragraph{The A/A diagnostic.}
 \label{sec:res-aa}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.5\linewidth]{aa_rates.pdf}
-  \caption{The window-level bootstrap is strongly anticonservative: comparing
-  two draws of the same intervention gives 35--41\% significant
-  comparisons at $p \leq 0.01$, against about 1\% expected. Fraction
-  significant per model and checkpoint, by family (intervention and
-  draw pair) and pooled; the dashed line marks the 0.05 rule of
-  Amendment~5.}
-  \label{fig:aa}
-\end{figure}
 
 We test the bootstrap by comparing two random draws of the
 same intervention. For each unit and checkpoint, we compare

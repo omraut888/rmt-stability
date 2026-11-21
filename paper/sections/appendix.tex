@@ -343,8 +343,63 @@ declared after the H5 outcome was known but before they
 were run, so neither could change the pre-registered
 outcome.
 
+\subsection{H5 effect sizes}
+\label{app:h5-effects}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{h5_effects.pdf}
+  \caption{Bulk randomization is no more damaging than subspace-matched noise
+  in most units of every type except attention output, where it is more damaging
+  in all 12 units; the K and MLP-down medians are slightly higher under bulk
+  randomization although most of their units go the other way.
+  Pythia-160M at step 143000, full bulk: relative perplexity
+  increase per unit (arithmetic mean and range over three draws) under bulk
+  randomization, subspace-matched noise and isotropic noise, by
+  matrix type. Descriptive; no significance is shown. The largest
+  values under bulk randomization are the layer-0 MLP units.}
+  \label{fig:h5}
+\end{figure}
+
+\begin{table}[ht]
+    \centering
+    \small
+    \caption{Bulk randomization and matched noise produce
+    broadly similar damage, with variation across matrix
+    types. Values are median relative perplexity increases
+    over layers for Pythia-160M at step 143000, averaged over
+    three draws in log-perplexity (a geometric mean).}
+    \label{tab:h5-effects}
+    \begin{tabular}{lrrr}
+        \toprule
+        Matrix type & Bulk randomization
+        & Subspace-matched noise & Isotropic noise \\
+        \midrule
+        Q                & 3.2\%  & 4.0\%   & 4.5\%   \\
+        K                & 16.8\% & 15.3\%  & 16.0\%  \\
+        V                & 47.6\% & 56.4\%  & 57.8\%  \\
+        Attention output & 9.4\%  & 7.1\%   & 8.2\%   \\
+        MLP up           & 63.9\% & 114.5\% & 141.3\% \\
+        MLP down         & 68.6\% & 66.2\%  & 70.4\%  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
 \subsection{A/A diagnostic}
 \label{app:aa}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.5\linewidth]{aa_rates.pdf}
+  \caption{The window-level bootstrap is strongly anticonservative: comparing
+  two draws of the same intervention gives 35--41\% significant
+  comparisons at $p \leq 0.01$, against about 1\% expected. Fraction
+  significant per model and checkpoint, by family (intervention and
+  draw pair) and pooled; the dashed line marks the 0.05 rule of
+  Amendment~5.}
+  \label{fig:aa}
+\end{figure}
+
 For each model, checkpoint and unit, the A/A diagnostic compares
 every ordered pair of the three draws (six pairs) within each of
 the three interventions, giving 18 comparisons per unit. Each
