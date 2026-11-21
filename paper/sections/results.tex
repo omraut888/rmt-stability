@@ -41,12 +41,13 @@ withdrawn (Table~\ref{tab:verdicts}).
 
 The step-0 checks largely pass, showing that the analysis
 recognizes the random weights at initialization. In the
-main Pythia runs, 34 of 36 matrices pass at 70M, 71 of 72
-at 160M, and 142 of 144 at 410M. The five failures among
+main Pythia runs, \reviewme{247 of 252 matrices have no value above $\tau_{99}$: 34 of 36 at
+70M, 71 of 72 at 160M, and 142 of 144 at 410M.} The five failures among
 252 matrices are consistent with chance under the nominal
 99\% threshold ($p \approx 0.11$), although 70M's two
 failures are at the edge of chance on their own
-($p = 0.050$). Each failing matrix still has a
+($p \approx 0.050$)\reviewme{; both $p$-values are approximations, binomial under
+independence across matrices and with the asymptotic Tracy--Widom threshold}. Each failing matrix still has a
 full-spectrum KS distance below 0.02, with just one value
 above $\tau_{99}$.
 
@@ -99,14 +100,14 @@ not hold for these trained weights.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{gate_stats.pdf}
-  \caption{Step-0 matrices fit the bulk reference (251 of 252 pass both
-  gates); almost no trained matrix does, even at the best-fitting noise scale\reviewme{, with the bulk re-selected at that scale}.
+  \caption{Step-0 matrices fit the bulk reference (\reviewme{251 of 252 pass both
+  gates (a) and (b)}); almost no trained matrix does, even at the best-fitting noise scale\reviewme{, with the bulk re-selected at that scale}.
   (a) Bulk KS for gate (a) against bulk-vector IPR for gate (b), each divided
   by its shape's threshold, at step 0 and step 143000 for Pythia-70M,
   160M and 410M; values below 1 pass. (b) Best-case KS over threshold
   against KS at the median-based $\hat{\sigma}$ for the trained
   matrix--checkpoints at steps 72000 and 143000: 504 for Pythia-70M to
-  410M and 1296 for 1B to 12B. Two fall below 1, both Pythia-1B
+  410M and 1296 for 1B to 12B\reviewme{ (Pythia-2.8B, which failed its step-0 check, is omitted)}. Two fall below 1, both Pythia-1B
   attention output in layer 15 (0.98 and 0.95).}
   \label{fig:gate}
 \end{figure}
