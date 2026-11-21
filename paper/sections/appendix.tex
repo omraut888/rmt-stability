@@ -540,7 +540,11 @@ and 0.996 respectively, whereas the checkpoint just before
 each restart has drifted far from it (median cosine about 0.19
 and 0.16). A third party raised the issue publicly, and we
 verified it independently. We report these final checkpoints
-separately from uninterrupted runs.
+separately from uninterrupted runs. Excluding these two final checkpoints, none of the 1152
+410M matrices from the main run and the seven unrestarted
+PolyPythia seeds passes gate (a) at step 143000.
+Including them adds 34 passing matrices, all from seed 4's
+restarted checkpoint.
 
 The OLMo checks identify both a redundant checkpoint and
 repeated initialization matrices. The \texttt{main} and

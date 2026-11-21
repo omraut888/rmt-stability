@@ -149,31 +149,16 @@ together, excluding the two restarted final checkpoints
 discussed below. Figure~\ref{fig:replication} (Appendix~\ref{app:pertype}) shows this
 transition across sizes and seeds.
 
-Two final checkpoints need separate treatment because they
-follow mid-training restarts from their own initial weights.
-These are PolyPythia 410M seeds 3 and 4. A public discussion
-flagged the restarts, which we verified independently by
-comparing the weights with their initialization and with
-the preceding checkpoints (Appendix~\ref{app:integrity}).
-Excluding these two final checkpoints, none of the 1152
-410M matrices from the main run and the seven unrestarted
-PolyPythia seeds passes gate (a) at step 143000.
-Including them adds 34 passing matrices, all from seed 4's
-restarted checkpoint. We report these checkpoints separately
-because they do not represent the same uninterrupted
-training trajectory as the other runs.
-
+The final checkpoints of PolyPythia 410M seeds 3 and 4 follow
+mid-training restarts from their own initial weights and are
+reported separately (Appendix~\ref{app:integrity}).
 % Source: results/exploratory/gate_a_passes.json (identity, KS, IPR, thresholds);
 % results/exploratory/integrity_polypythia.json (410m/seed6, attention.dense/18: cosine, norm).
-Only one non-restarted trained matrix passes gate (a) from
-step 8000 onward: the attention output projection in layer
-18 of the 410M seed-6 model at step 72000, with KS 0.0062
-against a threshold of 0.00714. It fails the bulk-IPR
-gate (b), so it does not pass the combined gate. The
-matrix itself is far from its initialization (cosine 0.029
-with its step-0 weights; norm 31.8 against 2.7 at step 0),
-and we found no restart in this run at the checkpoints
-checked (steps 0, 72000 and 143000).
+From step 8000 onward, the only non-restarted trained matrix
+passing gate (a) is the layer-18 attention output projection of
+the 410M seed-6 model at step 72000 (KS 0.0062 against a
+threshold of 0.00714), which fails the bulk-IPR gate (b) and is
+far from its initialization (Appendix~\ref{app:integrity}).
 
 OLMo-1B shows the same departure from the reference regime
 in a second model family. At step 0, all 112 matrices pass
