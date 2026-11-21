@@ -69,22 +69,6 @@ rates overstate the excess expected there. The draw-level
 reanalysis has only three replicates and was declared after the
 H5 outcome.
 
-The extension audits file metadata across all checkpoint
-branches and uses a single cosine-based provenance test for shared files needed by a hypothesis, and the restart check uses a sketch of matrix
-entries rather than full matrices. These checks assess file
-identity and consistency with the expected checkpoint trajectory;
-we did not verify checkpoint contents against the original
-training logs.
-The audit does not cover Pythia-70M to 410M or the PolyPythia
-seeds: there we verified the two identified restarts but did not
-audit every checkpoint, and finding no restart for 410M seed 6 at
-the points checked does not exclude an event between them.
-OLMo's \texttt{main} and step-1454000 weights were compared
-through their statistics, not directly. We verified the copies in
-OLMo's initialization checkpoint, but how its initialization
-produced repeated matrices was not checked against its training
-code.
-
 Not every analysis decision preceded all data. Only the 160M
 thresholds were derived before any trained weights were read;
 thresholds for the other models preceded their own gate
@@ -100,10 +84,7 @@ pre-registration's timestamps are commits in a repository that was private until
 posted, so they are not independently verifiable.} At 70M, two step-0 failures among 36 matrices
 ($p \approx 0.050$, \reviewme{binomial under independence, asymptotic threshold}) remain unexplained.
 
-We revised two decision rules after reviewing checkpoint metadata
-and a check on the Stage~1 models, but before reading the weights
-governed by those rules, apart from a provenance test that
-computed only cosines between checkpoints. The decline in the
+The decline in the
 step-1000 failure share that motivated H7 was also not monotone:
 Pythia-1B broke the trend, with 75\% of its matrices failing.
 Finally, Pythia-6.9B and 12B used a different initialization

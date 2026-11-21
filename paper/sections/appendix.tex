@@ -655,6 +655,22 @@ Two format checks, on Pythia-1B at step 36000 and Pythia-2.8B at
 step 72000, computed every gate statistic from both published file
 formats and found them identical.
 
+\paragraph{Limits of these checks.} The extension audits file metadata across all checkpoint
+branches and uses a single cosine-based provenance test for shared files needed by a hypothesis, and the restart check uses a sketch of matrix
+entries rather than full matrices. These checks assess file
+identity and consistency with the expected checkpoint trajectory;
+we did not verify checkpoint contents against the original
+training logs.
+The audit does not cover Pythia-70M to 410M or the PolyPythia
+seeds: there we verified the two identified restarts but did not
+audit every checkpoint, and finding no restart for 410M seed 6 at
+the points checked does not exclude an event between them.
+OLMo's \texttt{main} and step-1454000 weights were compared
+through their statistics, not directly. We verified the copies in
+OLMo's initialization checkpoint, but how its initialization
+produced repeated matrices was not checked against its training
+code.
+
 \section{Per-type and supplementary figures}
 \label{app:pertype}
 
