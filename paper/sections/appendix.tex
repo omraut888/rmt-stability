@@ -157,7 +157,78 @@ noise condition, with Wilson 95\% intervals.
   is 4.}
 \end{table}
 
-\section{A/A diagnostic: details}
+\section{H5 and the A/A diagnostic: details}
+\label{app:h5}
+
+\subsection{H5 method}
+\label{app:h5-method}
+
+We compare bulk randomization with two noise interventions,
+changing one matrix in one layer at a time (a unit). For
+$W=USV^\top$, we define the bulk as indices $r+1,\ldots,m$,
+where $r$ is the count above $\tau_{99}$. Bulk randomization
+replaces the bulk left and right singular vectors with
+Haar-random orthonormal bases in the complements of the
+top-$r$ subspaces, keeping all singular values and the
+top-$r$ singular pairs. The primary baseline adds
+subspace-matched noise,
+\begin{equation}
+    E=P_{U^\perp}GP_{V^\perp},
+    \qquad
+    \|E\|_F=\|W'-W\|_F,
+    \label{eq:h5-subspace-noise}
+\end{equation}
+where $G$ has independent Gaussian entries, the projectors
+remove the top-$r$ left and right subspaces, and $W'$ is
+the bulk-randomized matrix from the same draw. The secondary
+baseline adds isotropic noise with the same Frobenius norm.
+We use three random draws per condition and record their
+seeds. Here, $r$ defines the intervention boundary; it is
+not an established signal--noise split.
+
+We use subspace-matched noise as the primary baseline
+because equal Frobenius norms do not guarantee equal
+effects on activations. If activations concentrate outside
+the top-$r$ input directions, bulk randomization can perturb
+the output more than isotropic noise of the same norm, by a
+factor of up to $d_{\mathrm{in}}/(d_{\mathrm{in}}-r)$, even
+without functional information in the bulk orientation.
+Restricting the primary noise baseline to the same subspace
+controls for this geometric advantage.
+
+We measure each intervention's effect on 200 non-overlapping
+windows of 512 tokens from the WikiText-103 test
+set~\citep{merity2016pointer}. For each window $w$ and
+intervention $X$, $\Delta_X(w)$ is the change in the window's
+mean token negative log-likelihood relative to the unmodified
+model, averaged over the three draws; the corresponding
+relative perplexity increase is $\exp(\overline{\Delta}_X)-1$.
+The test statistic is
+\begin{equation}
+    D(w)=\Delta_{\mathrm{bulk}}(w)
+         -\Delta_{\mathrm{subspace}}(w).
+    \label{eq:h5-difference}
+\end{equation}
+Positive values mean that bulk randomization causes more
+damage than subspace-matched noise. The confirmatory test
+uses the full bulk (100\% dose) at step 143000, with a
+one-sided paired bootstrap over windows (10000 resamples).
+A secondary per-type dose-response (all layers of one matrix
+type at once, at doses of 10\%, 25\%, 50\% and 100\%) was
+registered but is not reported: it was run only for 70M at
+step 143000, whose trained results are withheld, and not for
+160M (Appendix~\ref{app:amendments}).
+
+We add an A/A diagnostic and a draw-level reanalysis to
+check the statistical procedure. The A/A diagnostic
+compares two random draws of the same intervention, while
+the reanalysis treats the three draws as replicates rather
+than relying only on variation across windows. Both were
+declared after the H5 outcome was known but before they
+were run, so neither could change the pre-registered
+outcome.
+
+\subsection{A/A diagnostic}
 \label{app:aa}
 For each model, checkpoint and unit, the A/A diagnostic compares
 every ordered pair of the three draws (six pairs) within each of
