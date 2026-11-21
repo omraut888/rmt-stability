@@ -454,7 +454,7 @@ for 160M at step 143000.
 \section{Amendments summary}
 \label{app:amendments}
 
-Table~\ref{tab:amendments} summarizes the thirteen amendments to the
+Table~\ref{tab:amendments} summarizes the sixteen amendments to the
 pre-registration. The pre-registration was committed before any
 real-model weights were read. Each amendment is appended to
 \texttt{PREREGISTRATION.md} without editing earlier text, is
@@ -466,7 +466,7 @@ October 27.
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{Thirteen dated amendments record each change to the analysis or
+  \caption{Sixteen dated amendments record each change to the analysis or
   its reporting, with what had been read before each was written; git commit timestamps give the
   chronology.}
   \label{tab:amendments}
@@ -491,6 +491,9 @@ October 27.
     A11 & Nov 14 & Referee reports; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & Rank-matched Gaussian control and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
     A12 & Nov 16 & Pythia-2.8B exploratory records from verified files: sharded step-0 files pass the step-0 check; 137/192 fail (a) at step 1000; 192/192 fail best-case (a) at step 72000 & Descriptive record only; no verdict changed & \texttt{3f018c7} \\
     A13 & Nov 16 & S2 strengths all above the BBP threshold (no sub-threshold spikes) & A11.1 tie-break revised before any control matrix: the family whose controls fail more decides & \texttt{ff317fd} \\
+    A14 & Nov 20 & A11.1: all 3600 controls fail gate (a) (outcome 2); A11.2, A11.3 descriptive & Claim narrowed to ``inconsistent with a low-rank spiked MP reference''; no verdict changed & \texttt{c833c91} \\
+    A15 & Nov 20 & A14; one development run of two control replicates & ECDF curves and fixed-fraction statistic on re-simulated controls declared (descriptive) & \texttt{c2ba73d} \\
+    A16 & Nov 20 & The 36 A15 records (360 replicates, all passing the identity check) & Results recorded (descriptive); no rule or verdict changed & \texttt{0fb1408} \\
     \bottomrule
   \end{tabular}
 \end{table}
