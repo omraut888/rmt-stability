@@ -423,39 +423,15 @@ into contributions from shared noise and learned structure.
 \label{sec:val-domain}
 \label{sec:validation-domain}
 
-We test the Gaussian null under different noise
-distributions to establish where its calibration holds
-(Figure~\ref{fig:coverage}, Appendix~\ref{app:calibration-alt}). Each condition uses the 90-comparison
-design with overlap window $w = 0$. Coverage is 84/90 for
-Gaussian noise. Under Student-$t$ noise with five degrees of
-freedom it is 80/90, marginal: its Wilson interval
-$[0.807, 0.939]$ excludes 95\%\reviewme{ (an interval that treats the dependent comparisons as
-independent; Appendix~\ref{app:coverage})}, and nine of its ten misses fall
-below the band. Coverage falls to 8/90 under Student-$t$ noise
-with three degrees of freedom and to 2/90 for a power-law
-bulk. For square matrices it is 83/90 under Gaussian noise
-and 26/90 under Student-$t_3$ noise.
-
-The matched-noise check on Pythia-160M residuals, run with
-window $w = 2$ as in the regime gate, gives a narrower result.
-Four matrix types pass criterion (c), with coverage between
-82/90 and 87/90, and both MLP types narrowly fail, at 80/90
-and 79/90\reviewme{ (6 misses below the band and 4 above, and 6 and 5;
-Table~\ref{tab:coverage-tails} gives the synthetic conditions)}. \reviewme{Noise resampled independently from the residuals' entries thus keeps
-the null mostly calibrated, so the entry distribution alone does not break calibration. This
-does not identify what makes gates (a) and (b) fail: the rank-matched control shows that high
-signal rank in a Gaussian background is enough to fail gate (a)
-(Section~\ref{sec:res-control}).}
-
-These checks define a scope condition for the spiked-model
-null. Under heavy-tailed and power-law noise, noise outliers
-dominate the top directions, taking the comparison outside
-the model's calibration domain. The regime gate handles this
-by excluding unsupported comparisons; it is not a defect of
-the null within its validated domain. The fallback trigger of
-coverage at or below 81/90 was committed only after the
-Stage~1b results had been seen, so it was not fixed in advance
-of those results.
+\reviewme{The Gaussian null stays calibrated only under Gaussian-like noise
+(Figure~\ref{fig:coverage}, Appendix~\ref{app:calibration-alt}). With the 90-comparison design and
+overlap window $w = 0$, coverage is 84/90 for Gaussian noise, a marginal 80/90 under Student-$t$
+noise with five degrees of freedom, 8/90 with three degrees of freedom and 2/90 for a power-law
+bulk, where noise outliers dominate the top directions. On Pythia-160M residuals, with $w = 2$ as
+in the regime gate, four matrix types pass criterion (c) (82/90 to 87/90) and both MLP types
+narrowly fail (80/90 and 79/90), so the residuals' entry distribution alone does not break
+calibration. The fallback trigger of coverage at or below 81/90 was committed only after the
+Stage~1b results had been seen, so it was not fixed in advance of those results.}
 
 \subsection{H5 and the A/A diagnostic}
 \label{sec:res-h5}

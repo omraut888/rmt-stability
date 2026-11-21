@@ -173,6 +173,19 @@ $Z = U\,\mathrm{diag}(i^{-\alpha})\,V^\top$ with $\alpha = 0.25$, $i = 1, \ldots
 Haar-random, rescaled to the same mean squared entry as the Gaussian noise. The power-law bulk
 has no planted structure beyond its spectrum, which does not follow MP.}
 
+\reviewme{Under Student-$t$ noise with five degrees of freedom, the Wilson interval of the 80/90
+coverage, $[0.807, 0.939]$, excludes 95\% (an interval that treats the dependent comparisons as
+independent; Appendix~\ref{app:coverage}), and nine of its ten misses fall below the band. For
+square matrices, coverage is 83/90 under Gaussian noise and 26/90 under Student-$t_3$ noise. The
+two MLP types that narrowly fail criterion (c) on Pythia-160M residuals have 6 misses below the
+band and 4 above, and 6 and 5 (Table~\ref{tab:coverage-tails} gives the synthetic conditions).
+That noise resampled from the residuals' entries keeps the null mostly calibrated does not
+identify what makes gates (a) and (b) fail: the rank-matched control shows that high signal rank
+in a Gaussian background is enough to fail gate (a) (Section~\ref{sec:res-control}). Outside
+Gaussian-like noise the comparison leaves the null's calibration domain; the regime gate handles
+this by excluding unsupported comparisons, which is not a defect of the null within its
+validated domain.}
+
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{coverage.pdf}
