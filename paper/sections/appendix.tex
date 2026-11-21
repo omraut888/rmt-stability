@@ -728,6 +728,32 @@ threshold over $f$ (1.29 to 33.23 across bands) exceeds the largest control valu
 (0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
 and each trained curve is one representative matrix.}
 
+
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
+  \caption{\reviewme{Most matrices fail gate (a) by step 1000 (0.7\% of training)
+  and all by step 8000 (5.6\%).} Median and interquartile range of
+  bulk KS over threshold across matrices, by training step, for the
+  main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
+  Onset in Pythia-1B to 12B, including steps 128--512, is in
+  Section~\ref{sec:res-onset}.}
+  \label{fig:trajectory}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{replication.pdf}
+  \caption{The failure replicates across seeds and in a second model family.
+  (a--c) Fraction of matrices passing gate (a) by training step for
+  Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
+  are marked and excluded. (d) OLMo-1B bulk KS over threshold for
+  its 112 matrices at each checkpoint: all pass at step 0 and none
+  at the trained checkpoints.}
+  \label{fig:replication}
+\end{figure}
+
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{h6_h7_outcome.pdf}
@@ -775,35 +801,11 @@ and each trained curve is one representative matrix.}
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
-  \caption{\reviewme{Most matrices fail gate (a) by step 1000 (0.7\% of training)
-  and all by step 8000 (5.6\%).} Median and interquartile range of
-  bulk KS over threshold across matrices, by training step, for the
-  main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
-  Onset in Pythia-1B to 12B, including steps 128--512, is in
-  Section~\ref{sec:res-onset}.}
-  \label{fig:trajectory}
-\end{figure}
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\linewidth]{replication.pdf}
-  \caption{The failure replicates across seeds and in a second model family.
-  (a--c) Fraction of matrices passing gate (a) by training step for
-  Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
-  are marked and excluded. (d) OLMo-1B bulk KS over threshold for
-  its 112 matrices at each checkpoint: all pass at step 0 and none
-  at the trained checkpoints.}
-  \label{fig:replication}
-\end{figure}
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
-  \caption{\reviewme{Every matrix type fails gate (a)}; V lags by one
-  checkpoint at every size, and MLP up at 410M.
-  Figure~\ref{fig:trajectory} by matrix type.}
-  \label{fig:trajectory-type}
+  \includegraphics[width=\linewidth]{olmo_early_by_type.pdf}
+  \caption{\reviewme{In OLMo, every matrix fails gate (a) at every sampled checkpoint from step 17000; the
+  MLP down projections fail first.} Fraction of matrices passing gate (a) per matrix type over the
+  first 62B training tokens (steps 1000 to 30000), with step 0 shown for reference.}
+  \label{fig:olmo-early}
 \end{figure}
 
 \begin{figure}[ht]
@@ -817,15 +819,6 @@ and each trained curve is one representative matrix.}
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=\linewidth]{olmo_early_by_type.pdf}
-  \caption{\reviewme{In OLMo, every matrix fails gate (a) at every sampled checkpoint from step 17000; the
-  MLP down projections fail first.} Fraction of matrices passing gate (a) per matrix type over the
-  first 62B training tokens (steps 1000 to 30000), with step 0 shown for reference.}
-  \label{fig:olmo-early}
-\end{figure}
-
-\begin{figure}[ht]
-  \centering
   \includegraphics[width=0.62\linewidth]{restart_cosine.pdf}
   \caption{\reviewme{Similarity to initialization falls from each plotted checkpoint to the next in
   the main runs shown (Pythia-70M to 410M at steps 1000 to 143000, and 1B, 1.4B, 6.9B and 12B at
@@ -835,6 +828,15 @@ and each trained curve is one representative matrix.}
   above 0.9, which is why the first restart rule would have flagged ordinary warmup
   (Amendment~9.11).}
   \label{fig:restart-cosine}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
+  \caption{\reviewme{Every matrix type fails gate (a)}; V lags by one
+  checkpoint at every size, and MLP up at 410M.
+  Figure~\ref{fig:trajectory} by matrix type.}
+  \label{fig:trajectory-type}
 \end{figure}
 
 \section{Practitioner protocol}
