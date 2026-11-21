@@ -211,10 +211,13 @@ We also give the MP fit a best-case check by allowing the
 noise scale to vary. For gate (a), we minimize the
 bulk KS distance over $\sigma/\hat{\sigma}\in[0.25,2]$,
 using 401 logarithmically spaced values plus the value 1,
-then refining the search with 201 evenly spaced values between the two grid points neighboring the coarse minimum. This deliberately favors the noise
-model: it checks whether a matrix could pass with a scale
-chosen to improve the fit, rather than only with the
-median-based estimate.
+then refining the search with 201 evenly spaced values between the two grid points neighboring the coarse minimum. \reviewme{At each candidate scale, the bulk is re-selected as the values at
+or below $\tau_{99}$ at that scale, so a smaller $\sigma$ moves more values out of the bulk.
+The search therefore changes both the scale and which values the fit is asked to match. At
+its optimum, the retained bulk is a median of 77\% of the spectrum in Pythia-70M to 410M and
+83\% in 1B to 12B, and as little as 37\% and 38\%. It checks whether a matrix could pass
+with a scale chosen to improve the fit, rather than only with the median-based estimate; it is
+not a fit at a fixed bulk.}
 
 \subsection{The rank-matched control}
 \label{sec:method-control}

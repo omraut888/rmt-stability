@@ -61,8 +61,8 @@ matrices (for example, 17 of 72 at 160M at step 143000),
 so the failure lies mainly in the shape of the bulk
 spectrum rather than only in its vectors.
 
-Allowing the noise scale to take its best-fitting value
-does not recover an MP-like bulk. After minimizing KS
+\reviewme{Allowing the noise scale to take its best-fitting value, with the bulk
+re-selected at each scale, does not restore a fit to gate (a).} After minimizing KS
 over the scale search described in
 Section~\ref{sec:regime-gate}, none of the 504 trained
 matrix--checkpoint observations passes gate (a). The
@@ -73,9 +73,9 @@ first grid step of the lower edge of the search
 (at or below the first grid point,
 $\sigma/\hat{\sigma} \approx 0.2513$; Amendment~11), so their minimized KS
 may be an upper bound; even these remain 3.3 to 8.5 times their
-thresholds. The mismatch therefore
-cannot be explained by the median-based noise estimate
-choosing the wrong scale.
+thresholds. \reviewme{At the optimum, the retained bulk is a median of 77\% of the
+spectrum (as little as 37\%), so these minima are reached by excluding a quarter of the
+values on average.}
 
 The departure from the reference regime appears early in
 training (Figure~\ref{fig:trajectory}) and repeats across seeds
@@ -100,7 +100,7 @@ not hold for these trained weights.
   \centering
   \includegraphics[width=\linewidth]{gate_stats.pdf}
   \caption{Step-0 matrices fit the bulk reference (251 of 252 pass both
-  gates); almost no trained matrix does, even at the best-fitting noise scale.
+  gates); almost no trained matrix does, even at the best-fitting noise scale\reviewme{, with the bulk re-selected at that scale}.
   (a) Bulk KS for gate (a) against bulk-vector IPR for gate (b), each divided
   by its shape's threshold, at step 0 and step 143000 for Pythia-70M,
   160M and 410M; values below 1 pass. (b) Best-case KS over threshold
