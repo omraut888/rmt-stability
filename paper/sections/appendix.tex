@@ -196,7 +196,8 @@ Table~\ref{tab:coverage-all} gives the coverage of every null under every
 noise condition, with Wilson 95\% intervals, and Table~\ref{tab:coverage-tails} splits the misses
 by side. \reviewme{The Wilson intervals treat the 90 comparisons as independent, which they are
 not: the six spikes of one (seed, $\rho$) pair share a matrix pair, and the seeds and $\rho$
-values share a design. The intervals are therefore only indicative and probably too narrow.}
+values share a design. Because they treat dependent comparisons as independent, the
+intervals understate the uncertainty.}
 
 \begin{table}[ht]
   \centering
