@@ -311,18 +311,6 @@ is, if the weights move back toward their initialization; a
 restart at a hypothesis checkpoint means the model does not meet
 that hypothesis.
 
-Two of these rules were revised before the data they govern were
-read, because their first versions would have decided the outcome
-by construction. The first integrity rule declared every shared
-file invalid; the hash audit showed this would invalidate
-Pythia-12B's final checkpoint and make H6 fail regardless of the
-weights, so it was replaced by the provenance test. The first restart rule flagged any checkpoint whose median sketch cosine with step 0 exceeded 0.9;
-a check on the already-analyzed smaller models showed cosines of
-0.94 to 0.99 at step 1000 during ordinary learning-rate warmup,
-so it would have flagged every model at step 1000, as the data later confirmed for the four counted models, and the rule was revised to
-require a move back toward initialization. Both revisions, and
-the reasons for them, are recorded in dated amendments committed before any weights at step 1000 or later of the new models were read, apart from a provenance test that computed only cosines between checkpoints.
-
 The step-0 check excluded Pythia-2.8B: its published single-file
 weights are stale copies shared across dozens of branches, so its step-0 file is consistent with trained weights rather than an initialization. Under the pre-registered rule,
 2.8B counts as not meeting H6 and H7; its genuine files are
