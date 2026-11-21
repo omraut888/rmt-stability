@@ -1648,3 +1648,101 @@ Everything above this line, including Amendments 1 to 14, is unchanged. This ame
   1. This amendment is committed, with the code and its tests.
   2. The runs follow.
   3. The records and logs are verified and committed before the paper uses them.
+
+## Amendment 16 — November 20, 2026
+
+Everything above this line, including Amendments 1 to 15, is unchanged. This amendment records the results of the two descriptive analyses declared in Amendment 15. Like A15, it decides nothing. It changes no rule, threshold, count, hypothesis or verdict, including the A11.1 decision (outcome 2, A14.1).
+
+**What had been read when this was written.**
+- Everything listed in Amendment 15 (committed at `c2ba73d`).
+- The 36 A15 records `a11_control_desc_cell00.json` to `a11_control_desc_cell35.json` and their logs, committed at `c795b6b` (cells 0–23, Mac) and `2883be5` (cells 24–35, Explorer job 12021150), all from code `c2ba73d`.
+- Cells 0, 1 and 13, re-computed on the Mac with the same code into a scratch folder (not committed), and compared with their records (A16.1).
+- To place the trained matrices next to the controls, these committed records were re-read:
+  - the A11.2 curves `a11_ecdf_{160m,1b,12b}.json` and the A11.3 statistics `a11_ff_{160m,1b,1.4b,12b}.json` (the models with A11.1 shapes; `a11_ff_6.9b.json` was not used);
+  - the r/m bands in `a11_control_summary.json` (`062c4cd`), and, to assign each trained matrix of A16.4 to its band, its TW99 count from `results/stage1/summary_trajectory_160m.json` and `ext_{1b,1.4b,12b}_step{72000,143000}.json`, through `a11.trained_best_rows`.
+- The two figures built from these records by `scripts/figures/ecdf.py` (`d08bb76`): `ecdf_trained_vs_control.pdf` (σ̂) and `ecdf_trained_vs_control_best.pdf` (best-case σ).
+- No other record was computed or read for this amendment.
+
+### A16.1 Identity check
+
+- All 360 replicates passed the A15.1 identity check (240 of 240 on the Mac, 120 of 120 on Explorer). No replicate was dropped.
+- Cells 0, 1 and 13 were run a second time on the Mac. Every value matched its record exactly.
+- The development-run values disclosed in A15 (cell 1, replicates 0 and 1) were recomputed in the declared run and match: largest absolute difference at σ̂ 0.0405 and 0.0480; fixed-fraction results FFFFF and PPFFF.
+
+### A16.2 Signed ECDF − MP at σ̂ (A15.2, item 1)
+
+Controls: medians per cell over 10 replicates. Trained: the 18 A11.2 representative matrices at step143000, each placed in the r/m band that contains its observed r/m (as in Figure 1).
+
+- **Positive excess.**
+  - Controls: largest positive difference 0.015–0.093, located at 0.30–0.63 λ₊ (0.25–0.68 λ₊ over single replicates).
+  - Trained: 0.046–0.124, located at 0.05–0.32 λ₊.
+  - Location by shape, trained vs controls (single replicates):
+
+    | shape | trained | controls |
+    |---|---|---|
+    | 768 × 768 | 0.05–0.08 | 0.25–0.51 |
+    | 768 × 3072 | 0.19–0.20 | 0.50–0.68 |
+    | 2048 × 2048 | 0.07–0.10 | 0.31–0.60 |
+    | 2048 × 8192 | 0.26–0.31 | 0.51–0.66 |
+    | 5120 × 5120 | 0.16–0.17 | 0.34–0.47 |
+    | 5120 × 20480 | 0.27–0.32 | 0.53–0.61 |
+
+    In every shape, the trained location is below the lowest control location.
+- **Negative difference.**
+  - Controls: −0.000 to −0.009 over single replicates. In 142 of 360 replicates it is smaller than 0.001 in magnitude. In the other 218 it lies at 0.87–1.00 λ₊, except for one 768 × 3072 replicate, at 0.12 λ₊.
+  - Trained: −0.006 to −0.024, at 0.77–0.94 λ₊. The 12B values (−0.006 to −0.011) overlap the controls' range.
+- **Excluded fraction.** Control medians are 0.022–0.139. The trained representatives are at 0.084–0.188. In all 18 panels, the trained value exceeds both control medians of its panel. This is the A14.2 rank-matching gap seen within the bulk: the controls exclude fewer values than the trained matrices whose bands they represent.
+
+**A quantity not declared in A15.** The following ratio was not declared in A15. It is computed here from two quantities that A15.2 does record, the largest positive difference at σ̂ and the excluded fraction r/m, and, like the rest of this amendment, it decides nothing. The ratio of the first to the second is 0.56–0.76 for controls (single replicates) and 0.54–0.96 for the trained representatives (15 of 18 at 0.54–0.69; the other three are Pythia-160M attention output, MLP up and MLP down, at 0.86–0.96). The size of the positive excess at σ̂ therefore follows mostly from how much of the spectrum lies above τ₉₉. Its location is the clearer difference between trained and control matrices.
+
+### A16.3 Signed ECDF − MP at best-case σ (A15.2, item 1)
+
+- **Controls.** Largest absolute difference 0.001–0.018 (cell medians). The curves are balanced: medians of the largest positive difference are 0.001–0.018, and of the largest negative difference −0.001 to −0.018.
+- **Trained.** 0.017–0.047, balanced as reported in A14.3.
+- **Same panel.**
+  - In 17 of 18 panels, the trained value exceeds the largest value in either control family (the maximum over the 20 replicates of the panel's S1 and S2 cells). The control maxima below are this per-panel maximum.
+  - The exception is Pythia-12B mlp.dense_h_to_4h layer 11 (5120 × 20480, p90): 0.0178, against S2 maximum 0.0188 (S1 maximum 0.0112).
+  - Square shapes: control maximum ≤ 0.0094, trained ≥ 0.0169.
+  - MLP shapes: control maxima 0.0122–0.0188, trained 0.0178–0.0474.
+- **Grid note.** The curves and the KS statistics are evaluated on different 400-point grids. The largest absolute curve difference therefore differs from the recorded KS. Over the 360 control replicates, the relative median and maximum differences are:
+  - 0.4% and 3.9% at σ̂;
+  - 2.2% and 31% at best-case σ, where values are small.
+
+  Comparisons in this amendment and in Figure 1 use curve values only.
+
+### A16.4 Fixed-retained-fraction statistic (A15.2, item 2)
+
+- **Pass counts.**
+  - Controls, out of 360: 115 at f = 0.5, 57 at 0.6, 10 at 0.7, and 0 at 0.8 and 0.9.
+  - Trained: 0 of 1,056 matrices in the A11.1 shapes, at every f (A14.4).
+- **Pass counts per band, f = 0.5, 0.6, 0.7, 0.8, 0.9.** Controls are out of 10 replicates. Trained counts are 0 at every f in every band.
+
+  | shape | band | trained n | S1 | S2 |
+  |---|---|---|---|---|
+  | 768 × 768 | p10 | 32 | 10 10 7 0 0 | 9 8 0 0 0 |
+  | | p50 | 32 | 9 6 0 0 0 | 10 4 0 0 0 |
+  | | p90 | 32 | 8 0 0 0 0 | 1 0 0 0 0 |
+  | 768 × 3072 | p10 | 16 | 10 8 2 0 0 | 9 4 0 0 0 |
+  | | p50 | 16 | 6 0 0 0 0 | 3 0 0 0 0 |
+  | | p90 | 16 | 2 0 0 0 0 | 0 0 0 0 0 |
+  | 2048 × 2048 | p10 | 107 | 10 10 1 0 0 | 9 7 0 0 0 |
+  | | p50 | 107 | 9 0 0 0 0 | 4 0 0 0 0 |
+  | | p90 | 106 | 1 0 0 0 0 | 1 0 0 0 0 |
+  | 2048 × 8192 | p10 | 54 | 3 0 0 0 0 | 1 0 0 0 0 |
+  | | p50, p90 | 53, 53 | all 0 | all 0 |
+  | 5120 × 5120 | all | 96 each | all 0 | all 0 |
+  | 5120 × 20480 | all | 48 each | all 0 | all 0 |
+
+  17 of the 36 control cells pass at no f: all 12 cells of the 5120 shapes, the four cells of 2048 × 8192 p50 and p90, and 768 × 3072 p90 S2.
+- **KS / threshold, smallest over f, per matrix.**
+  - Trained: per-band minima 1.29–33.23.
+  - Controls: per-band maxima 0.88–6.52.
+  - In every band, no trained matrix is at or below the largest control value of that band and family.
+
+### A16.5 Reporting and caveats
+
+- Both analyses are descriptive. The A11.1 outcome stays 2.
+- The A14.2 rank-matching caveat applies to every comparison above. The controls' TW99 counts are 0.43–0.56 (S1) and 0.64–0.87 (S2) of the planted r/m. In every Figure 1 panel, the trained matrix excludes more of its spectrum than the controls do (A16.2).
+- Ten replicates per cell describe typical behaviour and do not estimate pass rates (A15.3). Each trained curve is one representative matrix (A11.2).
+- The fixed-fraction statistic fails in all control cells of the 5120 shapes and of 2048 × 8192 p50 and p90. In those shapes, trained failures at every f (A14.4) are therefore not specific to trained weights. In the other shapes, some controls pass at f ≤ 0.7, and no trained matrix does.
+- **Paper use.** Figure 1 (`ecdf_trained_vs_control.pdf`) shows the σ̂ curves. The appendix figure `ecdf_trained_vs_control_best.pdf` shows the best-case curves. Each is built from the records above by `scripts/figures/ecdf.py`, and each caption states the rank-matching caveat.
