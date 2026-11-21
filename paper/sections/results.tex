@@ -489,38 +489,3 @@ than an exact correction.
 The general lesson is that random intervention draws must be
 treated as units of replication. Resampling evaluation windows
 alone cannot account for uncertainty across those draws.
-
-\subsection{Amendments and checkpoint integrity}
-\label{sec:res-transparency}
-\label{sec:res-integrity}
-
-We record changes to the analysis and its reporting in thirteen dated amendments (October 26 to November 16); the ninth was extended on November 7, 9 and 13. Each records what had
-been read before it was written, with git timestamps providing
-the chronology. Appendix~\ref{app:amendments} summarizes the
-amendment history and Appendix~\ref{app:integrity} gives the
-checkpoint checks.
-
-Two PolyPythia runs restart from their own initial weights:
-410M seed 3 between steps 75000 and 76000, and seed 4 between
-steps 122000 and 123000. Immediately after each restart, the
-median cosine similarity to the run's initialization is 0.975
-and 0.996 respectively, whereas the checkpoint just before
-each restart has drifted far from it (median cosine about 0.19
-and 0.16). A third party raised the issue publicly, and we
-verified it independently. We report these final checkpoints
-separately from uninterrupted runs.
-
-The OLMo checks identify both a redundant checkpoint and
-repeated initialization matrices. The \texttt{main} and
-step-1454000 checkpoints are different files whose statistics
-agree to within a relative difference of $4 \times 10^{-7}$.
-At step 0, only 99 of 112 matrices are distinct up to scaling;
-no such copies occur in the trained checkpoints. We verified
-that the copies are present in the initialization checkpoint
-itself and are not introduced by our loader.
-
-For the extension, a hash audit of every published weight file
-across all branches found stale single-file weights in
-Pythia-2.8B, consistent with its failed step-0 check, and shared
-files at Pythia-12B's final checkpoint, which a provenance test
-assigned to that checkpoint (Appendix~\ref{app:integrity}).
