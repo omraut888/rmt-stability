@@ -1,18 +1,15 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\TODO{Thesis paragraph (author), replacing the paragraph below: the regime finding restated as ``inconsistent with a low-rank spiked MP reference'' (A14.5 item 9); gate (a) cannot distinguish a non-MP background from high signal rank (A11.1, outcome 2); what the reference can and cannot support.}
-
-
-The regime finding limits how an MP-based noise reference can
-be used to interpret trained transformer weights. Across every
-model tested, trained weights leave the calibrated regime, and in Pythia-70M to 1.4B they do so by step 1000, and in 6.9B and 12B by step 8000
-(Section~\ref{sec:results-regime}). MP bulk fits, BBP overlap
-predictions and Tracy--Widom thresholds therefore cannot be
-assumed to support calibrated inference on these weights.
-Claims built on that reference need a domain check first. The
-bulk-fit and localization gates provide a relatively
-inexpensive screen before running the simulation-based null.
+The rank-matched controls change what the gate failures establish.
+All 3600 controls fail gate (a) despite their Gaussian backgrounds,
+some by margins as large as those of the trained weights. The trained
+results therefore establish incompatibility with the calibrated
+low-rank spiked MP reference, and leave the background's distribution
+unresolved, because sufficiently high signal rank produces the same
+rejection. Under pre-declared outcome~2, we narrow the claim
+accordingly. The gate remains a check on whether the persistence null
+is supported, but its failure cannot identify which assumption breaks.
 
 \reviewme{H7 fails because only two of the five larger Pythia models cross the majority-failure threshold by step 1000; 2.8B counts as not meeting H7 under the step-0 rule.} The two that do not,
 Pythia-6.9B and 12B, are also the two that used a different
@@ -42,16 +39,23 @@ matrices' ECDF excess in Figure~\ref{fig:ecdf} follows how much of the spectrum 
 $\tau_{99}$, and its location, not its size, is what separates them from the rank-matched
 controls (Section~\ref{sec:res-what-fails}).}
 
-\TODO{Thesis paragraph (author), replacing the paragraph below: A14.5 item 10, which notes that it presupposes a non-MP spectrum and omits high signal rank in a Gaussian background, which A11.1 shows is enough to fail gate (a).}
-
-Failure of the noise model does not mean that the weights are
-all signal. A non-MP spectrum can arise from structured noise
-or heavy tails, and our synthetic checks show that noise alone
-can produce many values above $\tau_{99}$. The count $r$
-remains an operational boundary for the analysis, not an
-estimate of how many directions contain learned information.
-Rejecting one noise reference does not identify what replaces
-it.
+The remaining empirical question concerns the features that
+distinguish trained spectra from these controls. Under the best-case
+scale and the fixed-fraction check, every trained matrix lies above
+the controls of its band in at least the median comparison, and the
+separation is clearest in square shapes;\TODO{Record check (A14.1): under the best-case scale the
+trained \emph{median} is above both control medians in every band, but not every trained matrix
+is: at $5120\times20480$ p50 and p90 the smallest trained value (8.30, 10.13) is below the S2
+median (9.05, 10.51). Under the fixed-fraction check every trained matrix exceeds the largest
+control value of its band (A16.4). Author to revise the wording.} the trained excess of small
+eigenvalues also peaks at smaller normalized eigenvalues than in every
+control. These observations motivate a targeted comparison of
+spectral shape. Their interpretation depends on the strength families
+examined and on using the observed outlier count as a proxy for
+signal rank, which likely understates the trained matrices' rank. A
+stronger account of the background will require controls whose
+detected outlier counts, not only planted ranks, match the trained
+matrices.
 
 Shared checkpoint noise also changes what apparent directional
 stability can establish. With \reviewme{residual correlations $\hat{\rho}$} of
