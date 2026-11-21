@@ -83,7 +83,10 @@ training (Figure~\ref{fig:trajectory}) and repeats across seeds
 (Section~\ref{sec:res-replication}, Figure~\ref{fig:replication}). Across the
 three Pythia sizes and ten seeds, a majority of matrices
 already fails gate (a) by step 1000, about 0.7\% of
-training. From step 8000, about 5.6\% of training, all
+training. \reviewme{Pythia-70M to 410M have no checkpoints between steps 0 and 1000, so step 1000
+is the first sampled checkpoint at which these failures can be observed; the extension to
+Pythia-1B to 12B adds steps 128, 256 and 512 (Section~\ref{sec:method-extension}). Onset in
+this paper always means the first observed failure at a sampled checkpoint.} From step 8000, about 5.6\% of training, all
 but one of 9792 matrix--checkpoint observations fail
 gate (a), with the restarted final checkpoints reported
 separately. The single observation passing (a) fails the
@@ -240,7 +243,7 @@ or one model family.}
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{onset.pdf}
-  \caption{\reviewme{In Pythia-1B to 12B the output projections fail gate (a) first, and in Pythia-6.9B and 12B nearly all other matrices still pass it at step 1000.} Fraction of
+  \caption{\reviewme{In Pythia-1B to 12B the output projections are the first to fail gate (a) at a sampled checkpoint, and in Pythia-6.9B and 12B nearly all other matrices still pass it at step 1000.} Fraction of
   matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
   vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
   410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
@@ -257,13 +260,21 @@ checkpoint is a restart: the median cosine with step 0 is
 0.986 to 0.999, but it fell from step 512 in every model. Under the original restart rule, each of the four counted models would have counted as a restart at step 1000, and H7 would have failed with zero of five;
 the revision did not decide the outcome.
 
-In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices to leave the regime (Figure~\ref{fig:onset}): their first failures appear at step 256 in 1B and 1.4B and at step 512 in 6.9B and 12B, and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
+\reviewme{In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices observed to fail gate (a) (Figure~\ref{fig:onset}): their first failures at a sampled checkpoint are at step 256 in 1B and 1.4B and at step 512 in 6.9B and 12B,} and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
 Pythia-1B and 1.4B, query and key matrices follow by step 1000.
 In 6.9B and 12B, every query, key, value and MLP up matrix but
-one still passes at step 1000, and all but one fail by step 8000. These two models also used a different initialization
+one still passes at step 1000, and all but one fail by step 8000. \reviewme{In every Pythia model, the
+output projections are also initialized with a smaller standard deviation than the query, key,
+value and MLP up matrices, under the initialization configured for Pythia. That is consistent
+with their failing first, for example if updates of similar size are larger relative to a
+smaller initial scale, but no record here tests it, and gate (a) normalizes by $\hat\sigma$, so
+the initial scale does not enter the statistic itself.} \TODO{Source for the initialization
+statement: the Pythia training configs and GPT-NeoX v1.0 (rmt-notes/init\_verification.md);
+no committed results file records it, so no ratio is quoted. Add a record or a citation, or
+cut.} These two models also used a different initialization
 from the smaller ones, so this comparison cannot separate the
-effect of model size from that of initialization on when the
-departure begins.
+effect of model size from that of initialization on \reviewme{the checkpoint at which the first
+failure is observed}.
 
 The early OLMo checkpoints show the same leading role for the
 output projections (Figure~\ref{fig:olmo-early}). The MLP down

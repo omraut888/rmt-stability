@@ -233,8 +233,7 @@ at larger scales. We analyze nine checkpoints per model, adding
 steps 128, 256 and 512 to the six of
 Section~\ref{sec:models}. We also add the 31 published OLMo
 checkpoints in the first 2\% of its training (steps 1000 to
-30000) to track when its weights begin to leave the reference
-regime. Amendment~9 pre-registers the extension before any of
+30000) to track \reviewme{at which sampled checkpoints its matrices first fail gate (a)}. Amendment~9 pre-registers the extension before any of
 the added weights were read.
 
 Two confirmatory hypotheses test the regime finding at these
@@ -246,7 +245,7 @@ MP-like bulk or recover the fit when the noise scale is
 adjusted; in the main runs of the smaller models, the closest trained matrix was within a factor of 1.09 of its threshold under the best-case scale. H7 predicts that more
 than half of each model's matrices fail gate (a), at the
 median-based $\hat{\sigma}$, at step 1000. It could fail if larger
-models leave the regime later; in the smaller models, the share
+models \reviewme{first fail at later checkpoints}; in the smaller models, the share
 failing at step 1000 already fell with size. Each hypothesis
 requires at least four of the five models to meet its criterion.
 
