@@ -416,10 +416,6 @@ With 100 null trials, its mean overlaps are 0.0345 and 0.1387
 at $\rho = 0.8$ and $\rho = 0.95$. Across all 15 runs, the
 observed overlap never exceeds the null's 97.5th percentile.
 
-Claims that small singular directions are stable must
-therefore clear a $\rho$-calibrated null, rather than merely
-exceed the independent-noise floor.
-
 \paragraph{On real checkpoints.}
 \label{sec:res-trap}
 \label{sec:res-real-trap}
@@ -442,15 +438,6 @@ correlated, with Spearman correlations of 0.44, 0.70 and
 0.74 for 70M, 160M and 410M. Median ratios by matrix type
 are about 4 to 8 for attention projections and 16 to 96 for
 MLP projections (Figure~\ref{fig:trap-type}).
-
-Shared noise can produce large ratios without any persistent
-signal. In our synthetic noise-only case
-($768 \times 3072$, Gaussian noise), correlations of
-$\rho = 0.8$ and $\rho = 0.95$, both within the \reviewme{range of $\hat{\rho}$}, produce overlaps about 5 and 23 times the floor. A
-naive test based only on exceeding the floor would therefore
-label the bottom directions ``stable'' in every matrix, even
-though shared noise alone can produce the same qualitative
-result.
 
 The median MLP ratios exceed the synthetic noise-only curve, but
 this does not establish additional structure. That curve,
