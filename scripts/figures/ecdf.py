@@ -9,7 +9,7 @@ No weights are read.
   ecdf_trained_vs_control.pdf       (new Figure 1) rows Pythia-160M, 1B, 12B (shapes 768, 2048, 5120); one
                                     panel per matrix type. The bulk ECDF - MP at sigma_hat of the trained
                                     representative matrix at step143000 (ink), against the representative S1 and
-                                    S2 controls (violet, filled and open) of the same shape and the r/m band
+                                    S2 controls (violet, solid and dashed) of the same shape and the r/m band
                                     that contains the trained matrix's observed r/m.
   ecdf_trained_vs_control_best.pdf  the same at each matrix's best-case sigma (appendix).
   ecdf_trained_onset.pdf            trained only: step0, first failing checkpoint and step143000 at sigma_hat
