@@ -124,6 +124,10 @@ rounding). It exits non-zero on any failed script, unscripted figure or mismatch
 `tests/test_reproduce_paper.py` runs the same checks. Regenerated PDFs differ from the committed ones only
 in their embedded timestamps.
 
+The initialization ratios quoted in Section 4.4 come from configuration, not weights:
+`python scripts/init_scales.py --force` rewrites `results/extension/init_scales.json` from the Pythia
+configs and GPT-NeoX v1.0 sources vendored in `configs/pythia_init/` (provenance in its `SOURCES.md`).
+
 **7. The PDF**
 
 ```bash
