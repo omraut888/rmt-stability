@@ -110,13 +110,19 @@ python scripts/h5_aa_diagnostic.py
 python scripts/h5_draw_level.py
 ```
 
-**6. Figures and tables** (from the tracked JSONs alone; no weights are read)
+**6. Figures, tables and headline numbers** (from the tracked JSONs alone; no weights are read)
 
 ```bash
-for f in scripts/figures/*.py; do
-    [ "$(basename "$f")" = style.py ] || python "$f"
-done
+python scripts/reproduce_paper.py              # regenerate every figure and table, then check the numbers
+python scripts/reproduce_paper.py --check-only # check the numbers only
 ```
+
+`reproduce_paper.py` runs every figure and table script in `scripts/figures/` (listed in `FIGURE_SCRIPTS`),
+checks that every figure the paper includes has a script, and recomputes each headline number quoted in the
+paper from its results file (the `CHECKS` manifest: the number as printed, the file it comes from, and its
+rounding). It exits non-zero on any failed script, unscripted figure or mismatched number.
+`tests/test_reproduce_paper.py` runs the same checks. Regenerated PDFs differ from the committed ones only
+in their embedded timestamps.
 
 **7. The PDF**
 

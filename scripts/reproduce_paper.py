@@ -1,0 +1,351 @@
+"""Reproduce the paper's figures and tables from tracked results, and check its headline numbers.
+
+    python scripts/reproduce_paper.py              # regenerate every figure and table, then check numbers
+    python scripts/reproduce_paper.py --check-only # check numbers only (no figure is rewritten)
+
+1. Runs every figure and table script in scripts/figures/ (FIGURE_SCRIPTS), each of which reads only
+   committed files under results/ and writes into paper/figures/ or paper/tables/.
+2. Checks each headline number quoted in the paper (CHECKS) against the results file it comes from:
+   the value is recomputed from the file and rounded as the paper prints it.
+3. Exits non-zero if any script fails, any figure included by the paper has no script here, or any
+   number does not match.
+
+No weights are read and nothing under results/ is written.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from math import comb
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "results"
+FIG_DIR = ROOT / "scripts" / "figures"
+PAPER = ROOT / "paper"
+
+# script -> the files it writes (paper/figures/*.pdf, or paper/tables/*.tex)
+FIGURE_SCRIPTS = {
+    "ecdf.py": ["ecdf_trained_vs_control.pdf", "ecdf_trained_vs_control_best.pdf", "ecdf_trained_onset.pdf"],
+    "trap.py": ["trap.pdf", "trap_by_type.pdf"],
+    "gate_stats.py": ["gate_stats.pdf"],
+    "regime_trajectory.py": ["regime_trajectory.pdf", "regime_trajectory_by_type.pdf"],
+    "replication.py": ["replication.pdf"],
+    "onset.py": ["onset.pdf"],
+    "h6_h7_outcome.py": ["h6_h7_outcome.pdf"],
+    "scaling.py": ["scaling.pdf"],
+    "coverage.py": ["coverage.pdf"],
+    "h5_effects.py": ["h5_effects.pdf"],
+    "aa_rates.py": ["aa_rates.pdf"],
+    "olmo_early_by_type.py": ["olmo_early_by_type.pdf"],
+    "restart_cosine.py": ["restart_cosine.pdf"],
+    "a11_control.py": ["a11_control.pdf"],
+    "aa_families_table.py": ["aa_families.tex"],
+}
+
+
+def load(rel):
+    return json.loads((RES / rel).read_text())
+
+
+# ---------------------------------------------------------------- computations from the records
+
+def _stage1_trained_best():
+    b = load("stage1/summary_best_mp_fit.json")["models"]
+    return {m: [x for k, x in v["matrices"].items() if k.split("/")[0] in ("step72000", "step143000")]
+            for m, v in b.items()}
+
+
+def _ext_trained(models=("1b", "1.4b", "6.9b", "12b")):
+    out = []
+    for m in models:
+        for st in ("72000", "143000"):
+            out += list(load(f"extension/ext_{m}_step{st}.json")["matrices"].values())
+    return out
+
+
+def _m(x):
+    return int(x["shape"].split("x")[0])
+
+
+def retained(which, stat):
+    rows = sum(_stage1_trained_best().values(), []) if which == "stage1" else _ext_trained()
+    f = [x["n_bulk"] / _m(x) for x in rows]
+    return float(np.median(f) if stat == "median" else np.min(f))
+
+
+def best_ratio_median(model):
+    rows = _stage1_trained_best()[model]
+    return float(np.median([x["best_ks"] / x["ks_threshold"] for x in rows]))
+
+
+def stage1_best_passes():
+    return sum(x["pass_a_best"] for x in sum(_stage1_trained_best().values(), []))
+
+
+def stage1_trained_count():
+    return len(sum(_stage1_trained_best().values(), []))
+
+
+def step0_counts():
+    """(no value above tau99, passing (a) and (b)) over the 252 main-run step-0 matrices."""
+    r0 = ab = 0
+    for m in ("70m", "160m", "410m"):
+        for v in load(f"stage1/summary_trajectory_{m}.json")["summary"].values():
+            r0 += sum(x == 0 for x in v["step0"]["r_tw99"]["per_layer"])
+            ab += v["step0"]["pass_ab"]
+    return r0, ab
+
+
+def binom_tail(n, k, p=0.01):
+    return 1 - sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k))
+
+
+def h67(h, model, key):
+    return load("extension/h6_h7.json")["models"][model][h][key]
+
+
+def h5(model, field):
+    return load(f"h5/analysis_{model}.json")["verdict"]["inputs"][model][field]
+
+
+def aa_range(field):
+    v = [r["pooled"][field] for r in load("h5/aa_diagnostic.json")["results"].values()]
+    return min(v), max(v)
+
+
+def control_pass_a():
+    c = load("extension/a11_control_summary.json")["cells"].values()
+    return sum(x["pass_a"]["k"] for x in c), sum(x["pass_a"]["n"] for x in c)
+
+
+def _desc_cells():
+    return [load(f"extension/a11_control_desc_cell{i:02d}.json") for i in range(36)]
+
+
+def control_ff_passes(f):
+    return sum(c["ff_pass_counts"][f] for c in _desc_cells())
+
+
+def control_cells_no_ff():
+    return sum(all(v == 0 for v in c["ff_pass_counts"].values()) for c in _desc_cells())
+
+
+def control_identity_ok():
+    return sum(c["n_identity_ok"] for c in _desc_cells())
+
+
+def _trained_curve_summaries(scale):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import a11  # noqa: E402
+    out = []
+    for m in ("160m", "1b", "12b"):
+        for v in load(f"extension/a11_ecdf_{m}.json")["matrices"].values():
+            out.append(a11.curve_summary(v["curves"]["step143000"][scale]))
+    return out
+
+
+def trained_curve(scale, key, stat):
+    v = [s[key] for s in _trained_curve_summaries(scale)]
+    return float(min(v) if stat == "min" else max(v))
+
+
+def trap_real(stat):
+    d = load("exploratory/trap_exact_floor.json")["real"]
+    return d[stat]
+
+
+def trap_synth(rho, key):
+    runs = load("synthetic/synthetic_validation_rho_w2.json")["runs"]
+    return float(np.mean([runs[s][rho][key] for s in runs]))
+
+
+def rho_hat(stat):
+    t = load("exploratory/trap_real_data.json")["models"]
+    v = [x["rho_hat"] for m in t for x in t[m]["matrices"].values()]
+    return min(v) if stat == "min" else max(v)
+
+
+def coverage(family, cond, field):
+    return load("synthetic/coverage_tails.json")["coverage"][family][cond][field]
+
+
+def olmo_pass_from(step_prefix):
+    d = load("extension/summary_olmo_early.json")
+    revs = d["checkpoints"][[c.split("-")[0] for c in d["checkpoints"]].index(step_prefix):]
+    return sum(d["pass_counts"][r]["all"]["pass_a"] for r in revs)
+
+
+def thresholds(key, stat):
+    vals = []
+    for f in ("regime_thresholds.json", "regime_thresholds_70m_410m.json", "regime_thresholds_olmo_1b.json",
+              "regime_thresholds_pythia_large.json"):
+        d = load(f"synthetic/{f}")
+        for k, v in _iter_threshold_entries(d):
+            if k == key:
+                vals.append(v)
+    return min(vals) if stat == "min" else max(vals)
+
+
+def _iter_threshold_entries(d):
+    """(stat name, value) for every per-shape threshold in a regime_thresholds file."""
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if k in ("ks_q99", "ipr_q99") and isinstance(v, (int, float)):
+                yield k, float(v)
+            else:
+                yield from _iter_threshold_entries(v)
+    elif isinstance(d, list):
+        for v in d:
+            yield from _iter_threshold_entries(v)
+
+
+def step0_cosine(model, rev="step1000"):
+    return load(f"extension/ext_{model}_{rev}.json")["step0_cosine"]["median"]
+
+
+# ---------------------------------------------------------------- the manifest
+# (paper text, value as printed, function, rounding: number of decimals or None for exact integers)
+
+CHECKS = [
+    ("Stage 1 trained matrix-checkpoints (best case)", 504, stage1_trained_count, None),
+    ("Stage 1 best-case passes", 0, stage1_best_passes, None),
+    ("best-case KS / threshold median, 70M", 3.4, lambda: best_ratio_median("70m"), 1),
+    ("best-case KS / threshold median, 160M", 4.3, lambda: best_ratio_median("160m"), 1),
+    ("best-case KS / threshold median, 410M", 4.5, lambda: best_ratio_median("410m"), 1),
+    ("retained bulk at optimum, median, 70M-410M (77%)", 0.77, lambda: retained("stage1", "median"), 2),
+    ("retained bulk at optimum, median, 1B-12B (83%)", 0.83, lambda: retained("ext", "median"), 2),
+    ("retained bulk at optimum, minimum, 70M-410M (37%)", 0.37, lambda: retained("stage1", "min"), 2),
+    ("retained bulk at optimum, minimum, 1B-12B (38%)", 0.38, lambda: retained("ext", "min"), 2),
+    ("step-0 matrices with no value above tau99", 247, lambda: step0_counts()[0], None),
+    ("step-0 matrices passing (a) and (b)", 251, lambda: step0_counts()[1], None),
+    ("step-0 binomial p, 5 of 252", 0.11, lambda: binom_tail(252, 5), 2),
+    ("step-0 binomial p, 2 of 36 (70M)", 0.050, lambda: binom_tail(36, 2), 3),
+    ("H6 1B failing", 95, lambda: h67("H6", "1b", "n_fail"), None),
+    ("H6 1.4B failing", 144, lambda: h67("H6", "1.4b", "n_fail"), None),
+    ("H6 6.9B failing", 192, lambda: h67("H6", "6.9b", "n_fail"), None),
+    ("H6 12B failing", 216, lambda: h67("H6", "12b", "n_fail"), None),
+    ("H6 12B required", 206, lambda: h67("H6", "12b", "required"), None),
+    ("H7 1B failing", 72, lambda: h67("H7", "1b", "n_fail"), None),
+    ("H7 1.4B failing", 104, lambda: h67("H7", "1.4b", "n_fail"), None),
+    ("H7 6.9B failing", 65, lambda: h67("H7", "6.9b", "n_fail"), None),
+    ("H7 6.9B required", 97, lambda: h67("H7", "6.9b", "required"), None),
+    ("H7 12B failing", 72, lambda: h67("H7", "12b", "n_fail"), None),
+    ("H7 12B required", 109, lambda: h67("H7", "12b", "required"), None),
+    ("H6 models meeting", 4, lambda: load("extension/h6_h7.json")["H6"]["n_meeting"], None),
+    ("H7 models meeting", 2, lambda: load("extension/h6_h7.json")["H7"]["n_meeting"], None),
+    ("H5 160M significant units at step 143000", 24, lambda: h5("160m", "step143000_n_significant"), None),
+    ("H5 160M step-0 significant units", 30, lambda: h5("160m", "step0_n_significant"), None),
+    ("H5 70M step-0 significant units", 20,
+     lambda: load("h5/analysis_160m.json")["verdict"]["inputs"]["70m"]["step0_n_significant"], None),
+    ("H5 draw-level median t, 160M", -1.21,
+     lambda: load("h5/draw_level.json")["results"]["160m/step143000"]["D"]["t_median"], 2),
+    ("A/A unadjusted rate, lowest (35%)", 0.35, lambda: aa_range("frac_p01")[0], 2),
+    ("A/A unadjusted rate, highest (41%)", 0.41, lambda: aa_range("frac_p01")[1], 2),
+    ("A11.1 controls passing gate (a)", 0, lambda: control_pass_a()[0], None),
+    ("A11.1 control matrices", 3600, lambda: control_pass_a()[1], None),
+    ("A15 replicates passing the identity check", 360, control_identity_ok, None),
+    ("A15 control passes at f = 0.5", 115, lambda: control_ff_passes("0.5"), None),
+    ("A15 control passes at f = 0.6", 57, lambda: control_ff_passes("0.6"), None),
+    ("A15 control passes at f = 0.7", 10, lambda: control_ff_passes("0.7"), None),
+    ("A15 control cells passing at no f", 17, control_cells_no_ff, None),
+    ("trained ECDF excess at sigma_hat, smallest", 0.046, lambda: trained_curve("sigma_hat", "max_pos", "min"), 3),
+    ("trained ECDF excess at sigma_hat, largest", 0.124, lambda: trained_curve("sigma_hat", "max_pos", "max"), 3),
+    ("trained ECDF excess location, lowest (x lambda+)", 0.05,
+     lambda: trained_curve("sigma_hat", "max_pos_at", "min"), 2),
+    ("trained ECDF excess location, highest (x lambda+)", 0.32,
+     lambda: trained_curve("sigma_hat", "max_pos_at", "max"), 2),
+    ("trained excluded fraction, smallest", 0.084, lambda: trained_curve("sigma_hat", "excluded_fraction", "min"), 3),
+    ("trained excluded fraction, largest", 0.188, lambda: trained_curve("sigma_hat", "excluded_fraction", "max"), 3),
+    ("trained best-case largest |difference|, smallest", 0.017, lambda: trained_curve("best_case", "sup", "min"), 3),
+    ("trained best-case largest |difference|, largest", 0.047, lambda: trained_curve("best_case", "sup", "max"), 3),
+    ("real trap ratio, smallest", 1.97, lambda: trap_real("min"), 2),
+    ("real trap ratio, largest (about 119)", 119, lambda: trap_real("max"), 0),
+    ("rho_hat, smallest", 0.64, lambda: rho_hat("min"), 2),
+    ("rho_hat, largest", 0.98, lambda: rho_hat("max"), 2),
+    ("synthetic bottom overlap at rho = 0.8", 0.0332, lambda: trap_synth("0.8", "bottom_obs"), 4),
+    ("synthetic bottom overlap at rho = 0.95", 0.1452, lambda: trap_synth("0.95", "bottom_obs"), 4),
+    ("synthetic null mean at rho = 0.8", 0.0345, lambda: trap_synth("0.8", "bottom_null_mean"), 4),
+    ("synthetic null mean at rho = 0.95", 0.1387, lambda: trap_synth("0.95", "bottom_null_mean"), 4),
+    ("Gaussian null coverage, w = 0", 84, lambda: coverage("parametric", "gauss", "hits"), None),
+    ("Gaussian null coverage, w = 2", 82,
+     lambda: load("synthetic/coverage_tails.json")["coverage"]["gaussian_w2"]["hits"], None),
+    ("t5 coverage", 80, lambda: coverage("parametric", "t5", "hits"), None),
+    ("t5 misses below the band", 9, lambda: coverage("parametric", "t5", "below"), None),
+    ("t3 coverage", 8, lambda: coverage("parametric", "t3", "hits"), None),
+    ("power-law coverage", 2, lambda: coverage("parametric", "powerlaw", "hits"), None),
+    ("criterion (c) MLP up", 80, lambda: coverage("criterion_c_160m", "mlp.dense_h_to_4h", "hits"), None),
+    ("criterion (c) MLP down", 79, lambda: coverage("criterion_c_160m", "mlp.dense_4h_to_h", "hits"), None),
+    ("OLMo matrices passing (a) from step 17000", 0, lambda: olmo_pass_from("step17000"), None),
+    ("KS threshold, smallest", 0.00150, lambda: thresholds("ks_q99", "min"), 5),
+    ("KS threshold, largest", 0.01412, lambda: thresholds("ks_q99", "max"), 5),
+    ("IPR threshold, smallest", 3.149, lambda: thresholds("ipr_q99", "min"), 3),
+    ("IPR threshold, largest", 3.697, lambda: thresholds("ipr_q99", "max"), 3),
+    ("step-1000 cosine with step 0, 1B", 0.986, lambda: step0_cosine("1b"), 3),
+    ("step-1000 cosine with step 0, 1.4B", 0.990, lambda: step0_cosine("1.4b"), 3),
+    ("step-1000 cosine with step 0, 12B", 0.999, lambda: step0_cosine("12b"), 3),
+]
+
+
+def run_checks(checks=CHECKS):
+    """[(name, printed, computed, ok)] for every check."""
+    out = []
+    for name, printed, fn, nd in checks:
+        try:
+            v = fn()
+            ok = (int(v) == printed and float(v) == int(v)) if nd is None else round(float(v), nd) == round(printed, nd)
+        except Exception as e:  # a missing file or key is a failure, not a crash
+            v, ok = f"error: {e!r}", False
+        out.append((name, printed, v, ok))
+    return out
+
+
+def paper_figures():
+    """Every figure file \\includegraphics'd by the paper."""
+    names = set()
+    for f in [PAPER / "main.tex", *sorted((PAPER / "sections").glob("*.tex"))]:
+        names |= set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", f.read_text()))
+    return sorted(n if n.endswith(".pdf") else n + ".pdf" for n in names)
+
+
+def unscripted_figures():
+    produced = {o for outs in FIGURE_SCRIPTS.values() for o in outs}
+    return [f for f in paper_figures() if f not in produced]
+
+
+def run_figures():
+    failed = []
+    for script in FIGURE_SCRIPTS:
+        r = subprocess.run([sys.executable, script], cwd=FIG_DIR, capture_output=True, text=True)
+        print(f"{'ok  ' if r.returncode == 0 else 'FAIL'} {script}")
+        if r.returncode != 0:
+            failed.append(script)
+            print(r.stderr[-2000:])
+    return failed
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check-only", action="store_true", help="check numbers without regenerating figures")
+    a = ap.parse_args(argv)
+    bad = 0
+    missing = unscripted_figures()
+    for f in missing:
+        print(f"FAIL figure in the paper with no script here: {f}")
+    bad += len(missing)
+    if not a.check_only:
+        bad += len(run_figures())
+    for name, printed, v, ok in run_checks():
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: paper {printed}, records {v}")
+        bad += not ok
+    print(f"{len(CHECKS)} numbers checked; {bad} problem(s)")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
