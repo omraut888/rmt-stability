@@ -11,9 +11,12 @@ matrix.
 
 For pure noise, the normalized squared singular values follow
 the Marchenko--Pastur (MP) distribution in the large-matrix
-limit~\citep{marchenko1967distribution}, with the upper edge
-$\lambda_+$ of Equation~\eqref{eq:mp-edges}. This marks where
-the noise spectrum ends; finite-size fluctuations around the
+limit~\citep{marchenko1967distribution}, with edges
+\begin{equation}
+    \lambda_{\pm} = (1 \pm \sqrt{\beta})^2.
+    \label{eq:mp-edges}
+\end{equation}
+The upper edge $\lambda_+$ marks where the noise spectrum ends; finite-size fluctuations around the
 edge are handled by the threshold $\tau_{99}$
 (Section~\ref{sec:spectral-statistics}).
 

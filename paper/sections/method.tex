@@ -65,19 +65,9 @@ when signal occupies much of the spectrum, which motivates the
 best-case analysis in Section~\ref{sec:regime-gate}.
 
 We compare the normalized squared singular values
-$\lambda_i = s_i^2/(n\hat{\sigma}^2)$ with the MP
-distribution for the matrix's aspect
-ratio~\citep{marchenko1967distribution}. Under
-Equation~\eqref{eq:noise-model} with $X=0$ and normalization
-by the true $\sigma$, their empirical distribution
-converges to MP as $m,n \to \infty$ with $m/n \to \beta$,
-with edges
-\begin{equation}
-    \lambda_{\pm} = (1 \pm \sqrt{\beta})^2.
-    \label{eq:mp-edges}
-\end{equation}
-In the analysis, we substitute $\hat{\sigma}$ for the
-unknown $\sigma$.
+$\lambda_i = s_i^2/(n\hat{\sigma}^2)$ with the MP law for the
+matrix's aspect ratio (Section~\ref{sec:background}),
+substituting $\hat{\sigma}$ for the unknown $\sigma$.
 
 We use a 99\% Tracy--Widom threshold, denoted $\tau_{99}$,\footnote{Following
 \citet{johnstone2001distribution}, $\tau_{99} = \bigl(\mu_{m,n} + s_{m,n}\, q_{0.99}\bigr)/n$
@@ -85,10 +75,7 @@ with $\mu_{m,n} = (\sqrt{n-1}+\sqrt{m})^2$,
 $s_{m,n} = (\sqrt{n-1}+\sqrt{m})\bigl(1/\sqrt{n-1}+1/\sqrt{m}\bigr)^{1/3}$, and
 $q_{0.99} = 2.0234$, the 99\% quantile of the real Tracy--Widom distribution.}
 to allow for finite-size fluctuations above the upper MP
-edge~\citep{johnstone2001distribution}. This uses the
-asymptotic Gaussian calibration; outside that setting,
-we treat it as a heuristic finite-size margin rather
-than a guaranteed 99\% cutoff. We define
+edge~\citep{johnstone2001distribution}. We define
 \begin{equation}
     r = \#\{i : \lambda_i > \tau_{99}\}.
     \label{eq:tw-rank}
