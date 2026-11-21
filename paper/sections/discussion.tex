@@ -37,7 +37,10 @@ of the increase comes from thresholds shrinking as matrices grow.
 When comparing spectral statistics across models of different
 sizes, reporting the raw statistic alongside its threshold makes
 clear whether the discrepancy itself has grown, and ratios should
-not be read as effect sizes.
+not be read as effect sizes. \reviewme{The same caution applies within the bulk: the size of the trained
+matrices' ECDF excess in Figure~\ref{fig:ecdf} follows how much of the spectrum lies above
+$\tau_{99}$, and its location, not its size, is what separates them from the rank-matched
+controls (Section~\ref{sec:res-what-fails}).}
 
 \TODO{Thesis paragraph (author), replacing the paragraph below: A14.5 item 10, which notes that it presupposes a non-MP spectrum and omits high signal rank in a Gaussian background, which A11.1 shows is enough to fail gate (a).}
 
@@ -86,40 +89,29 @@ intervention replication.
 
 \begin{tcolorbox}[title={Practitioner protocol}, colback=white, colframe=black!60,
   fonttitle=\bfseries, left=4pt, right=4pt, top=3pt, bottom=3pt]
-For practical use, we recommend the following sequence:
-\begin{enumerate}
-    \item Run the step-0 instrument check before interpreting
-    trained weights.
-    \item Check bulk fit and bulk-vector localization with
-    gates (a) and (b).
-    \item If those pass, check matched-noise calibration under
-    criterion (c) before interpreting a $\rho$-calibrated
-    persistence null.
-    \item For random interventions, use at least three
-    independent draws, match perturbation norm and subspace,
-    and use a draw-level test.
-\end{enumerate}
-Three draws are a starting point, not a guarantee of adequate
-precision or power.
+\reviewme{\begin{enumerate}
+    \item Check that the instrument recognizes the initialization (step-0 check).
+    \item Check bulk fit and bulk-vector localization (gates (a) and (b)) before using a
+    spiked-MP null; before reading a failure as a non-MP background, run a rank-matched control.
+    \item If the gates pass, check matched-noise calibration (criterion (c)) before
+    interpreting a $\rho$-calibrated persistence null.
+    \item For random interventions, use several independent draws, match norm and subspace, and
+    test across draws; three draws are a starting point, not a guarantee of power.
+\end{enumerate}}
 \end{tcolorbox}
 
-Pre-registration made the failed assumptions and the negative
-functional result binding parts of the paper. The gate failure
-required withdrawal of H1--H3 under a rule fixed before
-Stage~1. \reviewme{For H5, 160M fell short under the per-model criterion as registered;
-an amendment written after the outcome then restricted the decision to 70M and 160M, which made
-that shortfall decisive on its own.} Later amendments were also informed by earlier
-stages of the analysis. Recording that chronology makes clear
-which decisions were fixed in advance and which findings remain
-exploratory.
-
-The extension produced one confirmatory success and one failure:
-H6 was supported and H7 was not. Two rules were revised before the weights they govern were read (apart from a provenance test that computed only cosines between checkpoints), because their first versions
-would have decided the outcome by construction. The first
-integrity rule would have invalidated Pythia-12B's final
-checkpoint and made H6 fail whatever the weights showed; its replacement did not make H6 true but made it testable, since 12B's checkpoint then had to pass a provenance test fixed before any file in the test was read. The first restart rule would have flagged ordinary warmup as a restart in each of the four counted models; under either version, H7
-fails. The dated amendments record why each rule changed and what
-had been seen at the time. This is where pre-registration mattered
-most: it let us repair rules that would have made the tests
-uninformative, while committing in advance to report whatever
-the repaired rules produced.
+\reviewme{Pre-registration made the failed assumptions and the negative results binding parts of the
+paper. The gate failure required withdrawal of H1--H3 under a rule fixed before Stage~1. For
+H5, 160M fell short under the per-model criterion as registered; an amendment written after
+the outcome then restricted the decision to 70M and 160M, which made that shortfall decisive on
+its own. In the extension, H6 was supported and H7 was not. Two rules were revised before the
+weights they govern were read, apart from a provenance test that computed only cosines, because
+their first versions would have decided the outcome by construction
+(Table~\ref{tab:rules}): the first integrity rule would have invalidated Pythia-12B's final
+checkpoint and made H6 fail whatever the weights showed, and the first restart rule would have
+flagged ordinary warmup as a restart in each of the four models with valid step-0 checks, under
+which H7 fails as well. The replacement integrity rule did not make H6 true but made it
+testable, since 12B's checkpoint then had to pass a provenance test fixed before any file in it
+was read. Later amendments, including the rank-matched control, were informed by earlier
+results and by referee reports; the dated record of what had been read at each point is what
+separates the decisions fixed in advance from the findings that remain exploratory.}
