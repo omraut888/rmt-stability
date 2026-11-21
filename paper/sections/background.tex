@@ -85,17 +85,24 @@ has no planted structure beyond its spectrum, which does not follow MP.}
 
 \reviewme{\paragraph{Assumptions.} Comparisons of this kind need a valid noise reference, and its three
 parts rest on different assumptions.
-(i)~\emph{MP law.} For a noise-only matrix with iid entries of zero mean and common variance,
-the empirical distribution of the normalized squared singular values converges to MP as
-$m, n \to \infty$ with $m/n \to \beta$~\citep{marchenko1967distribution}. It describes the bulk
-only and says nothing about single extreme values.
-(ii)~\emph{Edge.} The Tracy--Widom law for the largest value, which sets $\tau_{99}$, was
-established for Gaussian noise~\citep{johnstone2001distribution}; outside that setting we treat
-$\tau_{99}$ as a heuristic finite-size margin.
-(iii)~\emph{Spikes.} The BBP threshold, the outlier map \eqref{eq:bbp-map} and the overlap
-\eqref{eq:bbp-overlap} are asymptotic results for a fixed, finite number of spikes in Gaussian
-noise~\citep{baik2005phase,benaych2012singular}. With many spikes, or noise of another
-distribution, they are approximations.
+(i)~\emph{MP law.} \citet{marchenko1967distribution} derived the limiting eigenvalue
+distribution of matrices of this kind. For a noise-only matrix with independent entries of zero
+mean and common variance (under the conditions stated there), it gives the MP law for the
+normalized squared singular values as $m, n \to \infty$ with $m/n \to \beta$. It describes the
+bulk only and says nothing about single extreme values.
+(ii)~\emph{Edge.} \citet{johnstone2001distribution} showed that, for a matrix whose entries are
+independent standard Gaussian variables, the largest squared singular value, centered and
+scaled, converges to the Tracy--Widom law of order 1 as both dimensions grow at a fixed ratio.
+$\tau_{99}$ uses that limit; outside Gaussian noise we treat it as a heuristic finite-size
+margin.
+(iii)~\emph{Spikes.} \citet{baik2005phase} established the phase transition of the largest
+eigenvalue for complex Gaussian sample covariance matrices whose covariance differs from the
+identity in finitely many eigenvalues. \citet{benaych2012singular} proved almost-sure limits of
+the extreme singular values, and of projections of the singular vectors, for finite, low-rank
+perturbations of large rectangular random matrices, with a phase transition at a critical
+threshold; the outlier map \eqref{eq:bbp-map} and the overlap \eqref{eq:bbp-overlap} are their
+formulas for Gaussian noise. With many spikes, or noise of another distribution, they are
+approximations.
 Section~\ref{sec:validation-domain} shows that the Gaussian parametric null stays calibrated
 only under Gaussian-like noise. If trained weights violate the reference, the null's overlap
 bands cannot be assumed valid. The regime gate (Section~\ref{sec:regime-gate}) checks the
