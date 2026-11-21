@@ -353,6 +353,13 @@ and 1.4B (Amendment~12).
   \label{fig:trap}
 \end{figure}
 
+\reviewme{The persistence test is a proposal: a $\rho$-calibrated null for comparing singular
+directions across checkpoints, validated component by component on synthetic data (the
+instrument, the $\hat\rho$ estimate, the null bands and their coverage; Appendix~\ref{app:calibration}),
+but not end to end with every parameter estimated, and never run as a confirmatory test on trained
+weights, because they fail its reference. This subsection reports why such a null is needed, what
+it does on synthetic data, and where its calibration holds.}
+
 We compare two noisy copies whose bottom singular directions
 contain no signal, with their noise correlated at $\rho$. Each
 copy is a $768 \times 3072$ matrix with six planted spikes
@@ -476,39 +483,12 @@ shortfall alone decides that H5 fails. Because the per-unit test is anticonserva
 (Section~\ref{sec:res-aa}), the counts of significant units are not reliable estimates of the
 number of real effects.}
 
-The descriptive effect sizes show broadly similar damage from
-bulk randomization and matched noise, with differences across
-matrix types (Table~\ref{tab:h5-effects},
-Figure~\ref{fig:h5}). The largest type-level difference is for
-MLP up, where bulk randomization raises perplexity by 63.9\%,
-compared with 114.5\% for subspace-matched noise. Across types,
-these effects do not show a consistent excess cost from
-changing bulk orientation.
-
-The draw-level reanalysis also does not show a general excess
-cost from bulk randomization. Treating the three random draws
-as replicates gives a median $t$ statistic of $-1.21$, in the
-direction of less damage from bulk randomization than from
-subspace-matched noise, rather than the positive difference
-predicted by H5. This reanalysis was declared after the
-outcome and does not change the confirmatory decision.
-
-Attention output is an exploratory exception to the overall
-pattern. Nine of its twelve units have positive differences in
-all three draws; across all twelve units, the median increase
-is 9.4\% under bulk randomization versus 7.1\% under
-subspace-matched noise (Table~\ref{tab:h5-effects}).
-This is not a confirmatory result, but it identifies a
-candidate for a dedicated, pre-registered follow-up.
-
-The type medians also hide extreme sensitivity in the first
-MLP layer. Bulk randomization of a layer-0 MLP matrix raises
-perplexity to as much as 446 times its unmodified value,
-whereas subspace-matched noise of the same size raises it at
-most about 9.5 times. \reviewme{In these two units, the two interventions differ
-strikingly. Because the units were not singled out in advance and the MLP-up median points the
-other way, we report this as a difference between two interventions, not as evidence that
-bulk orientation matters.}
+\reviewme{Descriptively, bulk randomization and subspace-matched noise do broadly similar damage,
+with no consistent excess cost from changing bulk orientation across matrix types, and a
+draw-level reanalysis, declared after the outcome, points the other way (median $t = -1.21$).
+Attention output is an exploratory exception, with positive differences in all three draws in 9
+of its 12 units, and two layer-0 MLP units show a striking difference between the two
+interventions. Appendix~\ref{app:h5-effects} gives these results.}
 
 \paragraph{The A/A diagnostic.}
 \label{sec:res-aa}
