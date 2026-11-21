@@ -85,11 +85,15 @@ $\tau_{99}$ uses that limit; outside Gaussian noise we treat it as a heuristic f
 margin.
 (iii)~\emph{Spikes.} \citet{baik2005phase} established the phase transition of the largest
 eigenvalue for complex Gaussian sample covariance matrices whose covariance differs from the
-identity in finitely many eigenvalues. \citet{benaych2012singular} proved almost-sure limits of
-the extreme singular values, and of projections of the singular vectors, for finite, low-rank
-perturbations of large rectangular random matrices, with a phase transition at a critical
-threshold; the outlier map \eqref{eq:bbp-map} and the overlap \eqref{eq:bbp-overlap} are their
-formulas for Gaussian noise. With many spikes, or noise of another distribution, they are
+identity in finitely many eigenvalues. \citet{benaych2012singular} proved almost-sure limits of the extreme
+singular values, and of projections of the singular vectors, for a fixed number of low-rank
+perturbations $\sum_i \theta_i u_i v_i^{*}$ of a large rectangular random matrix, with a
+phase transition at a critical threshold. They take the perturbation vectors to be random and
+independent of the noise, either with i.i.d.\ entries or orthonormalized from such vectors,
+or the noise to have a bi-unitarily invariant distribution with a fixed perturbation; in their
+words, the perturbation is ``chosen independently from $X_n$ in a somehow `isotropic way'\,''.
+The outlier map \eqref{eq:bbp-map} and the overlap \eqref{eq:bbp-overlap} are the explicit
+formulas of their example of Gaussian noise, a special case of that setting. With many spikes, or noise of another distribution, they are
 approximations.
 Section~\ref{sec:validation-domain} shows that the Gaussian parametric null stays calibrated
 only under Gaussian-like noise. If trained weights violate the reference, the null's overlap
