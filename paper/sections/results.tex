@@ -25,7 +25,7 @@ withdrawn (Table~\ref{tab:verdicts}).
     H4 (exploratory): optimal shrinkage \citep{gavish2017optimal,nadakuditi2014optshrink} beats hard rank truncation at matched rank, on perplexity
       & Dropped & Dropped before any trained weights were read & A1.6 \\
     H5: randomizing the bulk raises loss more than subspace-matched noise, per unit
-      & Fails & \reviewme{160M: 24 of 72 units, 36 needed (per-model criterion as registered); 70M withheld (step-0 check failed); decided on 70M and 160M after A5.5, written after the outcome} & A4.5, A5.1, A5.2, A5.5 \\
+      & Fails & \reviewme{160M: 24 of 72 units, 36 needed (per-model criterion as registered); 70M withheld (step-0 check failed); pending under the registered rule until 410M's Nov 22 deadline, failing then; A5 made it immediate} & A4.5, A5.1, A5.2, A5.5 \\
     H6: at least 95\% of trained matrices fail gate (a) under the best-case noise scale at steps
     72000 and 143000, per model (Pythia-1B to 12B)
       & \reviewme{Supported: 4 of 5, the minimum required} & \reviewme{All 4 models with valid step-0 checks meet the criterion: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216; 2.8B counts as not meeting it (step-0 check failed)} & A9.3, A9.5, A10.1 \\
@@ -472,14 +472,14 @@ one. At step 143000, bulk randomization causes significantly
 more damage than subspace-matched noise in 24 of 72 units,
 below the 36 required. At 70M, the step-0 check fails, with
 20 of 36 units showing a significant positive difference, so
-we withhold its trained result. \reviewme{Under the per-model criterion as registered, 160M
-therefore does not meet H5, and 70M cannot be counted as meeting it. The registered kill rule
-needs two of the three sizes, so H5 could then pass only if 70M's step-0 failure were traced
-to a pipeline bug and the check rerun and passed (Amendment~5.2). The analysis record, which
-treats the withheld 70M result as not evaluated, codes the verdict under the registered rule
-as pending. Separately, an amendment written after the outcome demoted 410M to a descriptive
-replication and restricted the decision to 70M and 160M (Amendment~5.5), under which 160M's
-shortfall alone decides that H5 fails. Because the per-unit test is anticonservative
+we withhold its trained result. \reviewme{Under the rule as registered (Amendment~4.5), H5
+needs two of the three sizes, and if 410M has not been evaluated by November 22, 2026, it is
+decided on 70M and 160M, both of which must meet the criterion. When the outcome was known,
+410M had not been evaluated, so the verdict under the registered rule was pending, as the
+analysis record codes it. With 70M's trained result withheld and 160M short of the criterion,
+H5 fails under the registered rule on that date. Amendment~5 made that decision immediate: it
+demoted 410M to a descriptive replication and decided H5 on 70M and 160M alone (Amendments~5.2
+and~5.5). Because the per-unit test is anticonservative
 (Section~\ref{sec:res-aa}), the counts of significant units are not reliable estimates of the
 number of real effects.}
 
