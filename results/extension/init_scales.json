@@ -1,0 +1,448 @@
+{
+ "note": "Initialization std per matrix type, from the Pythia configs and GPT-NeoX v1.0 alone (metadata only; no weights read). output_to_other_ratio is the std of attention.dense and mlp.dense_4h_to_h over that of Q, K, V and mlp.dense_h_to_4h. Pythia-6.9B and 12B set no init method, so the GPT-NeoX defaults apply (Pythia README erratum, issue #135).",
+ "recorded": "2026-11-21T13:21:18+00:00",
+ "sources": {
+  "configs/pythia_init/gpt-neox-v1.0/init_functions.py": "9d120f1cc7a1bac791863f81b37ee2e4d2c8f52e6bc486138d2006957bd11c61",
+  "configs/pythia_init/gpt-neox-v1.0/neox_args.py": "078e3ff0508047e759789484051b11d391f00a233629d2387f8a10c01f669523",
+  "configs/pythia_init/gpt-neox-v1.0/transformer.py": "550c33db34d46042d66a81c3b89c6c6afe2ba1c167e9ea80ca240286137a7adf",
+  "configs/pythia_init/pythia/pythia-1.4b.yml": "825cafe45af505e949ba485eb1d08eb90e90893210ab4cc745f0c426ec8c1370",
+  "configs/pythia_init/pythia/pythia-12b.yml": "bac012070f553a9659ff1980d82ad773824a51388635345baf2e38c0f2df6e1d",
+  "configs/pythia_init/pythia/pythia-160m.yml": "c6db6d26dccc7040089191600bc75cbce21313b55007adcb6dda277f80d712f3",
+  "configs/pythia_init/pythia/pythia-1b.yml": "da8bf3cbde81745d853ef269f732d97d6908cc02fa9d0b72a7700e144bb94eb3",
+  "configs/pythia_init/pythia/pythia-2.8b.yml": "e197ca42cd71eb27474810b6e929635b14d574a0042b483846420378fb721ead",
+  "configs/pythia_init/pythia/pythia-410m.yml": "ca164a903f2328bb77ffa4cf8e6932d44c25af0af0b12526a81b560e616ada82",
+  "configs/pythia_init/pythia/pythia-6.9b.yml": "cccc57339db1167eb0c0d140e4d7f255592db17e2f22ad6337652e91f2a76a22",
+  "configs/pythia_init/pythia/pythia-70m.yml": "0e0275b9be689b2cc063b5609937708a3e5fac8d3a27e8dbc7f308ebda5d0aac"
+ },
+ "provenance": "configs/pythia_init/SOURCES.md",
+ "models": {
+  "70m": {
+   "settings": {
+    "num_layers": 6,
+    "hidden_size": 512,
+    "init_method": "small_init",
+    "output_layer_init_method": "wang_init",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method_std"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02795084971874737
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02795084971874737
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02795084971874737
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.014731391274719738
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02795084971874737
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.014731391274719738
+    }
+   },
+   "output_std": 0.014731391274719738,
+   "other_std": 0.02795084971874737,
+   "output_to_other_ratio": 0.5270462766947298
+  },
+  "160m": {
+   "settings": {
+    "num_layers": 12,
+    "hidden_size": 768,
+    "init_method": "small_init",
+    "output_layer_init_method": "wang_init",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method_std"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02282177322938192
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02282177322938192
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02282177322938192
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.006014065304058602
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.02282177322938192
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.006014065304058602
+    }
+   },
+   "output_std": 0.006014065304058602,
+   "other_std": 0.02282177322938192,
+   "output_to_other_ratio": 0.26352313834736496
+  },
+  "410m": {
+   "settings": {
+    "num_layers": 24,
+    "hidden_size": 1024,
+    "init_method": "small_init",
+    "output_layer_init_method": "wang_init",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method_std"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.01976423537605237
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.01976423537605237
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.01976423537605237
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.0026041666666666665
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.01976423537605237
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.0026041666666666665
+    }
+   },
+   "output_std": 0.0026041666666666665,
+   "other_std": 0.01976423537605237,
+   "output_to_other_ratio": 0.13176156917368245
+  },
+  "1b": {
+   "settings": {
+    "num_layers": 16,
+    "hidden_size": 2048,
+    "init_method": "small_init",
+    "output_layer_init_method": "wang_init",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method_std"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.002762135864009951
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.002762135864009951
+    }
+   },
+   "output_std": 0.002762135864009951,
+   "other_std": 0.013975424859373685,
+   "output_to_other_ratio": 0.1976423537605237
+  },
+  "1.4b": {
+   "settings": {
+    "num_layers": 24,
+    "hidden_size": 2048,
+    "init_method": "small_init",
+    "output_layer_init_method": "wang_init",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method_std"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.0018414239093399673
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.013975424859373685
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.0018414239093399673
+    }
+   },
+   "output_std": 0.0018414239093399673,
+   "other_std": 0.013975424859373685,
+   "output_to_other_ratio": 0.13176156917368245
+  },
+  "2.8b": {
+   "settings": {
+    "num_layers": 32,
+    "hidden_size": 2560,
+    "init_method": "small_init",
+    "output_layer_init_method": "wang_init",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method_std"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.0125
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.0125
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.0125
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.0012352647110032732
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "small_init",
+     "std": 0.0125
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "wang_init",
+     "std": 0.0012352647110032732
+    }
+   },
+   "output_std": 0.0012352647110032732,
+   "other_std": 0.0125,
+   "output_to_other_ratio": 0.09882117688026185
+  },
+  "6.9b": {
+   "settings": {
+    "num_layers": 32,
+    "hidden_size": 4096,
+    "init_method": "normal",
+    "output_layer_init_method": "scaled_normal",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method",
+    "init_method_std",
+    "output_layer_init_method"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "scaled_normal",
+     "std": 0.0025
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "scaled_normal",
+     "std": 0.0025
+    }
+   },
+   "output_std": 0.0025,
+   "other_std": 0.02,
+   "output_to_other_ratio": 0.125
+  },
+  "12b": {
+   "settings": {
+    "num_layers": 36,
+    "hidden_size": 5120,
+    "init_method": "normal",
+    "output_layer_init_method": "scaled_normal",
+    "init_method_std": 0.02
+   },
+   "from_neox_default": [
+    "init_method",
+    "init_method_std",
+    "output_layer_init_method"
+   ],
+   "per_type": {
+    "Q": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "K": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "V": {
+     "module": "query_key_value",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "attention.dense": {
+     "module": "dense",
+     "method_arg": "output_layer_init_method",
+     "method": "scaled_normal",
+     "std": 0.0023570226039551587
+    },
+    "mlp.dense_h_to_4h": {
+     "module": "dense_h_to_4h",
+     "method_arg": "init_method",
+     "method": "normal",
+     "std": 0.02
+    },
+    "mlp.dense_4h_to_h": {
+     "module": "dense_4h_to_h",
+     "method_arg": "output_layer_init_method",
+     "method": "scaled_normal",
+     "std": 0.0023570226039551587
+    }
+   },
+   "output_std": 0.0023570226039551587,
+   "other_std": 0.02,
+   "output_to_other_ratio": 0.11785113019775793
+  }
+ }
+}
