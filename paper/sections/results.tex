@@ -139,21 +139,9 @@ not hold for these trained weights.
   \label{fig:replication}
 \end{figure}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{h6_h7_outcome.pdf}
-  \caption{H6 is supported and H7 is not. (a) Fraction of matrices
-  failing gate (a) at both step 72000 and step 143000 under the best-case noise scale, for
-  Pythia-1B to 12B; the bar marks the required 95\%. (b) Fraction failing gate (a) at step
-  1000; the bar marks the required majority. Filled markers: criterion holds; open markers:
-  not met. Pythia-2.8B counts as not meeting either hypothesis because it failed its step-0
-  check. Each criterion must hold in four of five models.}
-  \label{fig:h6h7-outcome}
-\end{figure}
-
 \paragraph{Pythia-1B to 12B (H6).}
 \label{sec:res-h6}
-H6 is supported (Figure~\ref{fig:h6h7-outcome}a). In each of Pythia-1B,
+H6 is supported (Figure~\ref{fig:h6h7-outcome}a, Appendix~\ref{app:pertype}). In each of Pythia-1B,
 1.4B, 6.9B and 12B, at least 95\% of matrices fail gate (a) at
 both step 72000 and step 143000 even under the best-case noise
 scale: 95 of 96, 144 of 144, 192 of 192 and 216 of 216, against
@@ -355,7 +343,7 @@ background and signal unresolved.
   \label{fig:onset}
 \end{figure}
 
-H7 fails (Figure~\ref{fig:h6h7-outcome}b). At step 1000, more than
+H7 fails (Figure~\ref{fig:h6h7-outcome}b, Appendix~\ref{app:pertype}). At step 1000, more than
 half of the matrices fail gate (a) in Pythia-1B (72 of 96) and
 1.4B (104 of 144), but not in 6.9B (65 of 192, 32 short of the
 required 97) or 12B (72 of 216, 37 short of 109), so the
