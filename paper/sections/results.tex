@@ -35,44 +35,6 @@ withdrawn (Table~\ref{tab:verdicts}).
   \end{tabular}
 \end{table}
 
-\subsection{The correlated-noise trap on real checkpoints}
-\label{sec:res-trap}
-\label{sec:res-real-trap}
-
-We report the real-checkpoint overlaps descriptively,
-because no calibrated null is available for these
-out-of-regime weights. We compare steps 72000 and 143000
-using the bottom 40 singular directions of each Pythia
-matrix, measuring their windowed overlap ($w=2$) against
-the independent-noise floor $4.925/m$ (the mean window size over the bottom 40 directions, truncated at the end of the spectrum, divided by $m$). All 252 matrices
-lie above that floor, with observed-to-floor ratios
-ranging from 1.97 to about 119 (Figure~\ref{fig:trap}b).
-
-The estimated noise correlation is high and increases with
-model size. Across matrices, $\hat{\rho}$ ranges from 0.64
-to 0.98. The overlap ratio and $\hat{\rho}$ are positively
-correlated, with Spearman correlations of 0.44, 0.70 and
-0.74 for 70M, 160M and 410M. Median ratios by matrix type
-are about 4 to 8 for attention projections and 16 to 96 for
-MLP projections (Figure~\ref{fig:trap-type}).
-
-Shared noise can produce large ratios without any persistent
-signal. In our synthetic noise-only case
-($768 \times 3072$, Gaussian noise), correlations of
-$\rho = 0.8$ and $\rho = 0.95$, both within the observed
-range, produce overlaps about 5 and 23 times the floor. A
-naive test based only on exceeding the floor would therefore
-label the bottom directions ``stable'' in every matrix, even
-though shared noise alone can produce the same qualitative
-result.
-
-The median MLP ratios exceed the synthetic noise-only curve, but
-this does not establish additional structure. That curve,
-computed at one shape under Gaussian noise, is not a
-calibrated null for these trained weights, and no such null
-was run. We therefore cannot separate the observed overlap
-into contributions from shared noise and learned structure.
-
 \subsection{Trained weights of Pythia-70M to 410M leave the random-matrix regime early}
 \label{sec:res-regime}
 \label{sec:results-regime}
@@ -318,6 +280,88 @@ same shapes.
 In the models tested, the failure of the MP-like bulk
 assumption is therefore not specific to one training run
 or one model family.
+
+\subsection{The correlated-noise trap and the persistence test}
+\label{sec:val-trap}
+\label{sec:synthetic-trap}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{trap.pdf}
+  \caption{Correlated noise alone makes signal-free directions look stable,
+  and real checkpoints sit in that regime. (a) Synthetic
+  $768 \times 3072$ matrices: windowed overlap ($w = 2$) of the
+  bottom 40 directions relative to the independent-noise floor, as
+  the noise correlation $\rho$ grows. The observed overlap (three
+  seeds) tracks the $\rho$-calibrated null (mean and 97.5th
+  percentile), reaching 5.2 times the floor at $\rho = 0.8$ and 23 times at $\rho = 0.95$. (b) All 252 Pythia matrices, step 72000
+  against step 143000: observed-to-floor ratio against the
+  estimated $\hat{\rho}$. The synthetic curve is shown for scale
+  only; it is not a calibrated null for these weights.}
+  \label{fig:trap}
+\end{figure}
+
+We compare two noisy copies whose bottom singular directions
+contain no signal, with their noise correlated at $\rho$. Each
+copy is a $768 \times 3072$ matrix with six planted spikes
+($x = 3$, 2, 1.5, 1.2, 1.0 and 0.85) in its top directions;
+we measure the windowed overlap ($w = 2$) of the bottom 40
+directions against the independent-noise floor
+$4.925/m \approx 0.0064$ (the mean window size over the bottom 40 directions, truncated at the end of the spectrum, divided by $m$). This isolates whether shared noise
+alone can make those directions appear stable across copies.
+
+Bottom-direction overlap rises well above the floor as $\rho$
+increases (Figure~\ref{fig:trap}a). Averaged over three seeds,
+the overlap is 0.0332 at $\rho = 0.8$ and 0.1452 at
+$\rho = 0.95$, about 5.2 and 23 times the floor, despite the
+absence of signal in those directions.
+
+The correlation-calibrated null accounts for this increase.
+With 100 null trials, its mean overlaps are 0.0345 and 0.1387
+at $\rho = 0.8$ and $\rho = 0.95$. Across all 15 runs, the
+observed overlap never exceeds the null's 97.5th percentile.
+
+Claims that small singular directions are stable must
+therefore clear a $\rho$-calibrated null, rather than merely
+exceed the independent-noise floor.
+
+\paragraph{On real checkpoints.}
+\label{sec:res-trap}
+\label{sec:res-real-trap}
+
+We report the real-checkpoint overlaps descriptively,
+because no calibrated null is available for these
+out-of-regime weights. We compare steps 72000 and 143000
+using the bottom 40 singular directions of each Pythia
+matrix, measuring their windowed overlap ($w=2$) against
+the independent-noise floor $4.925/m$ (the mean window size over the bottom 40 directions, truncated at the end of the spectrum, divided by $m$). All 252 matrices
+lie above that floor, with observed-to-floor ratios
+ranging from 1.97 to about 119 (Figure~\ref{fig:trap}b).
+
+The estimated noise correlation is high and increases with
+model size. Across matrices, $\hat{\rho}$ ranges from 0.64
+to 0.98. The overlap ratio and $\hat{\rho}$ are positively
+correlated, with Spearman correlations of 0.44, 0.70 and
+0.74 for 70M, 160M and 410M. Median ratios by matrix type
+are about 4 to 8 for attention projections and 16 to 96 for
+MLP projections (Figure~\ref{fig:trap-type}).
+
+Shared noise can produce large ratios without any persistent
+signal. In our synthetic noise-only case
+($768 \times 3072$, Gaussian noise), correlations of
+$\rho = 0.8$ and $\rho = 0.95$, both within the observed
+range, produce overlaps about 5 and 23 times the floor. A
+naive test based only on exceeding the floor would therefore
+label the bottom directions ``stable'' in every matrix, even
+though shared noise alone can produce the same qualitative
+result.
+
+The median MLP ratios exceed the synthetic noise-only curve, but
+this does not establish additional structure. That curve,
+computed at one shape under Gaussian noise, is not a
+calibrated null for these trained weights, and no such null
+was run. We therefore cannot separate the observed overlap
+into contributions from shared noise and learned structure.
 
 \subsection{H5: bulk orientation does not meet the functional criterion}
 \label{sec:res-h5}
