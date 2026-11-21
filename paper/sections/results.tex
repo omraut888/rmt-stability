@@ -229,7 +229,49 @@ or one model family.}
 \subsection{What fails}
 \label{sec:res-what-fails}
 
-\TODO{Phase 3 draft: Figure~\ref{fig:ecdf}, descriptive (A11.2, A15, A16), with the A14.2 rank-matching caveat.}
+\reviewme{Figure~\ref{fig:ecdf} shows where the trained matrices depart from the reference, and
+whether rank-matched Gaussian matrices depart in the same way. For each matrix type of
+Pythia-160M, 1B and 12B, it plots the signed difference between the ECDF of the gate-(a) bulk and
+the MP law at $\hat\sigma$, for the representative trained matrix (the layer with the median bulk
+KS at step 143000) and for the representative S1 and S2 controls of the same shape and $r/m$ band.
+These comparisons are descriptive (Amendments~11, 15 and~16) and use curve values, which are
+evaluated on a different grid from the recorded KS.
+
+At step 0, all 18 trained curves stay within $\pm0.005$. At step 143000, every trained curve lies
+above MP at small $\lambda$ and slightly below it near $\lambda_+$: the largest positive
+difference is 0.046 to 0.124, at 0.05 to $0.32\,\lambda_+$, and the largest negative difference
+$-0.006$ to $-0.024$, at 0.77 to $0.94\,\lambda_+$. The controls, which also fail gate (a), have
+the same sign pattern, with a largest positive difference of 0.015 to 0.093 (cell medians). Two
+features differ. First, the trained excess peaks at smaller $\lambda$ than every control, in every
+shape: in each shape, the range of trained locations lies below the lowest of the control
+locations, which span 0.25 to $0.68\,\lambda_+$ over single replicates. Second, the size of the
+excess follows the excluded fraction $r/m$. The ratio of the largest positive difference to $r/m$
+is 0.56 to 0.76 for controls and 0.54 to 0.96 for the trained matrices (a quantity not declared
+in Amendment~15, computed from two recorded ones), and the trained matrices exclude more of
+their spectrum (0.084 to 0.188) than the controls of their panel (cell medians 0.022 to 0.139),
+in all 18 panels. That gap is the rank-matching caveat of Amendment~14.2 seen within the bulk:
+the controls' TW99 counts are only 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted
+$r/m$, so a trained matrix likely carries more signal rank than the controls of its band, and
+the comparison cannot separate the two.
+
+At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the positive and negative
+differences become nearly equal in size: $\pm0.017$ to $\pm0.047$ for the trained matrices,
+against largest absolute differences of 0.001 to 0.018 for the controls (cell medians). In 17 of
+18 panels, the trained value exceeds the largest control value of either family. The exception is
+the Pythia-12B MLP up projection in layer 11 ($5120\times20480$, 90th-percentile band), at 0.0178
+against an S2 maximum of 0.0188. In the square shapes, the control maxima are at most 0.0094 and
+the trained values at least 0.0169; in the MLP shapes, the control maxima are 0.0122 to 0.0188,
+against trained values of 0.0178 to 0.0474.
+
+With the bulk fixed by rank instead of by $\tau_{99}$, no trained matrix of these shapes passes
+at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the 360 control replicates, 115 pass
+at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells, every
+cell of the $5120$ shapes and of $2048\times8192$ at the 50th and 90th percentiles, and one
+$768\times3072$ cell, no control replicate passes at any $f$; in those shapes, failure at every
+$f$ is not specific to trained weights. In every band, the smallest trained ratio of KS to
+threshold over $f$ (1.29 to 33.23 across bands) exceeds the largest control value of that band
+(0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
+and each trained curve is one representative matrix.}
 
 \subsection{The rank-matched control}
 \label{sec:res-control}

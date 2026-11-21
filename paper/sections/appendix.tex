@@ -602,6 +602,27 @@ across shapes as effect sizes.
 
 \begin{figure}[ht]
   \centering
+  \includegraphics[width=\linewidth]{ecdf_trained_vs_control_best.pdf}
+  \caption{\reviewme{At the best-case noise scale, the trained curves become balanced but stay larger
+  than the controls' in 17 of 18 panels. Figure~\ref{fig:ecdf} at each matrix's best-case
+  $\sigma$, with the bulk re-selected at that scale. The same rank-matching caveat applies
+  (Amendment~14.2).}}
+  \label{fig:ecdf-best}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{ecdf_trained_onset.pdf}
+  \caption{\reviewme{The departure has the same shape at the first failing checkpoint, only smaller.
+  Signed ECDF $-$ MP at $\hat\sigma$ of the trained matrices of Figure~\ref{fig:ecdf} at step 0,
+  at their first failing sampled checkpoint (printed in each panel) and at step 143000. In 17 of 18
+  the first failure has the step-143000 pattern; the exception is Pythia-160M V layer 5 at step
+  1000, whose largest difference is negative (Amendment~14.3).}}
+  \label{fig:ecdf-onset}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
   \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
   \caption{\reviewme{Every matrix type fails gate (a)}; V lags by one
   checkpoint at every size, and MLP up at 410M.
