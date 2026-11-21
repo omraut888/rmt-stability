@@ -40,24 +40,66 @@ strong signals. For example, $x = 3$ gives $\lambda \approx
 Equation~\eqref{eq:bbp-map} recovers an estimate $\hat{x}$ from
 an observed outlier.
 
-Checkpoints from the same training run share noise, which
-complicates comparisons between their singular directions.
-With independent noise, the windowed overlap between noise
-directions (Section~\ref{sec:persistence-test}) sits near the
-floor $(2w+1)/m$, slightly less for directions whose window is truncated at the end of the spectrum. Shared noise can raise this overlap even when
-no signal is present. This is the correlated-noise trap:
-exceeding the independent-noise floor does not by itself
-establish persistence of learned structure.
+\reviewme{\paragraph{Cross-checkpoint overlap.} For two checkpoints $a$ and $b$ of one matrix, with left
+singular vectors $u_i^{(a)}$ and $u_j^{(b)}$ in decreasing order of singular value, the squared
+overlaps are $O_{ij} = \langle u_i^{(a)}, u_j^{(b)}\rangle^2$, and the windowed overlap of
+direction $i$ is
+\begin{equation}
+    \omega_i(w) = \sum_{j=\max(1,\,i-w)}^{\min(m,\,i+w)} O_{ij}.
+    \label{eq:windowed-overlap}
+\end{equation}
+Only the left vectors, in the smaller dimension $m$, are compared; the right vectors enter only
+through the residuals used for $\hat\rho$ (Appendix~\ref{app:persistence}). A top direction is
+compared on its own $\omega_i(w)$; the bottom directions are summarized by the mean of
+$\omega_i(w)$ over the 40 smallest. The window is truncated at the ends of the spectrum, so
+with independent noise, for which $\mathbb{E}\,O_{ij} = 1/m$, the floor of the bottom mean is
+not $(2w+1)/m$ but the mean truncated window size over $m$: $4.925/m$ for $w = 2$. When the two
+checkpoints have different outlier counts $r_a \neq r_b$, both use $r = \max(r_a, r_b)$, and a
+direction whose observed value lies inside the MP bulk, where the BBP map cannot be inverted,
+is planted in the null with $\hat{x} = 0$, that is, with no signal.
 
-Comparisons of this kind therefore need a valid noise
-reference. Every quantity above assumes iid noise with a
-finite fourth moment and an MP-like bulk, and
-Section~\ref{sec:validation-domain} shows that the Gaussian
-parametric null stays calibrated only under such noise. If
-trained weights violate that reference, the null's overlap
-bands cannot be assumed valid. The regime gate
-(Section~\ref{sec:regime-gate}) checks those assumptions before
-any persistence result is interpreted.
+\paragraph{The correlated-noise trap.} Two checkpoints of one training run are not independent:
+under the reference model, they share part of their noise. Shared noise can raise $\omega_i(w)$
+far above the independent-noise floor even when no signal is present. This is the
+correlated-noise trap: exceeding the floor does not by itself establish persistence of learned
+structure.
+
+\paragraph{Null quantiles, sensitivity runs and bootstrap $p$-values.} The persistence null
+simulates 100 pairs of copies with the planted strengths and noise correlated at $\hat\rho$. A
+top direction's 95\% band runs from the 2.5th to the 97.5th percentile of its 100 simulated
+$\omega_i$ (linear interpolation between order statistics); the bottom mean is compared with
+the 97.5th percentile of its simulated values. The registered sensitivity runs repeat the
+comparison at $\hat\rho \pm 0.01$ and at $r \pm 2$. Changing $r$ changes which directions are
+removed before $\hat\rho$ is estimated and how many top directions are compared: too large an
+$r$ biases $\hat\rho$ downward (Appendix~\ref{app:persistence}), and too small an $r$ leaves
+weak spikes in the residuals. For H5, the one-sided $p$-value of a unit is $(1 + \#\{b :
+\overline{D}^{*}_b \le 0\})/(B+1)$, where $\overline{D}^{*}_b$ is the mean of $D(w)$ over the
+$b$-th of $B = 10000$ resamples of the 200 evaluation windows, with the same resampled windows
+for every intervention.
+
+\paragraph{Noise conditions.} The synthetic checks use Gaussian noise, Student-$t$ noise with
+5 or 3 degrees of freedom scaled to unit variance, and a power-law bulk
+$Z = U\,\mathrm{diag}(i^{-\alpha})\,V^\top$ with $\alpha = 0.25$, $i = 1, \ldots, m$, and $U, V$
+Haar-random, rescaled to the same mean squared entry as the Gaussian noise. The power-law bulk
+has no planted structure beyond its spectrum, which does not follow MP.}
+
+\reviewme{\paragraph{Assumptions.} Comparisons of this kind need a valid noise reference, and its three
+parts rest on different assumptions.
+(i)~\emph{MP law.} For a noise-only matrix with iid entries of zero mean and common variance,
+the empirical distribution of the normalized squared singular values converges to MP as
+$m, n \to \infty$ with $m/n \to \beta$~\citep{marchenko1967distribution}. It describes the bulk
+only and says nothing about single extreme values.
+(ii)~\emph{Edge.} The Tracy--Widom law for the largest value, which sets $\tau_{99}$, was
+established for Gaussian noise~\citep{johnstone2001distribution}; outside that setting we treat
+$\tau_{99}$ as a heuristic finite-size margin.
+(iii)~\emph{Spikes.} The BBP threshold, the outlier map \eqref{eq:bbp-map} and the overlap
+\eqref{eq:bbp-overlap} are asymptotic results for a fixed, finite number of spikes in Gaussian
+noise~\citep{baik2005phase,benaych2012singular}. With many spikes, or noise of another
+distribution, they are approximations.
+Section~\ref{sec:validation-domain} shows that the Gaussian parametric null stays calibrated
+only under Gaussian-like noise. If trained weights violate the reference, the null's overlap
+bands cannot be assumed valid. The regime gate (Section~\ref{sec:regime-gate}) checks the
+reference before any persistence result is interpreted.}
 
 The pre-registration writes the noise as $(\sigma/\sqrt{n})Z$,
 whereas this paper uses $\sigma Z$, so the pre-registration's
