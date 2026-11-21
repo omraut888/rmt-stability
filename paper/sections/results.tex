@@ -203,24 +203,9 @@ the controls' TW99 counts are only 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of th
 $r/m$, so a trained matrix likely carries more signal rank than the controls of its band, and
 the comparison cannot separate the two.
 
-At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the positive and negative
-differences become nearly equal in size: $\pm0.017$ to $\pm0.047$ for the trained matrices,
-against largest absolute differences of 0.001 to 0.018 for the controls (cell medians). In 17 of
-18 panels, the trained value exceeds the largest control value of either family. The exception is
-the Pythia-12B MLP up projection in layer 11 ($5120\times20480$, 90th-percentile band), at 0.0178
-against an S2 maximum of 0.0188. In the square shapes, the control maxima are at most 0.0094 and
-the trained values at least 0.0169; in the MLP shapes, the control maxima are 0.0122 to 0.0188,
-against trained values of 0.0178 to 0.0474.
-
-With the bulk fixed by rank instead of by $\tau_{99}$, no trained matrix of these shapes passes
-at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the 360 control replicates, 115 pass
-at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells, every
-cell of the $5120$ shapes and of $2048\times8192$ at the 50th and 90th percentiles, and one
-$768\times3072$ cell, no control replicate passes at any $f$; in those shapes, failure at every
-$f$ is not specific to trained weights. In every band, the smallest trained ratio of KS to
-threshold over $f$ (1.29 to 33.23 across bands) exceeds the largest control value of that band
-(0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
-and each trained curve is one representative matrix.}
+Appendix~\ref{app:pertype} gives the same comparison at the best-case $\sigma$
+(Figure~\ref{fig:ecdf-best}) and with the bulk fixed by rank;
+Section~\ref{sec:res-rank-matched} summarizes both.}
 
 \subsection{A rank-matched control narrows the interpretation}
 \label{sec:res-rank-matched}
@@ -268,12 +253,19 @@ two overlap in four bands.\TODO{Record check (A14.1 best-case table): two traine
 at $2048^2$ p10 (2 of 107, Pythia-1B attention output, layer 15), so ``no trained matrix does''
 does not hold; and at $5120^2$ most controls do not pass (S1: 39, 0, 0 of 100; S2: 100, 76, 1).
 Author to revise.} Under the fixed-fraction check, some
-controls pass at retained fractions up to 0.7 in the $768$- and
-$2048$-wide shapes and none at the $5120$ shapes, while no trained
-matrix passes at any fraction; in every band, every trained matrix
-exceeds the largest control value. In Figure~\ref{fig:ecdf}, the excess of
+controls pass at retained fractions up to 0.7\reviewme{ (115 of 360 replicates at $f = 0.5$, 57
+at 0.6 and 10 at 0.7)} in the $768$- and
+$2048$-wide shapes and none at the $5120$ shapes\reviewme{ (in 17 of the 36 cells, including every
+$5120$ cell, no replicate passes at any $f$)}, while no trained
+matrix passes at any fraction\reviewme{ (0 of 1056)}; in every band, every trained matrix
+exceeds the largest control value\reviewme{ (smallest trained KS-to-threshold ratio over $f$ of 1.29
+to 33.23 across bands, against largest control values of 0.88 to 6.52)}. In Figure~\ref{fig:ecdf}, the excess of
 small eigenvalues in the trained bulk peaks at smaller normalized
-eigenvalues than in every control tested, in every shape.
+eigenvalues than in every control tested, in every shape. \reviewme{At each matrix's best-case
+scale (Figure~\ref{fig:ecdf-best}), the trained matrix's largest absolute ECDF difference exceeds
+every control value of its panel in 17 of 18 panels; in the square shapes the control maxima are
+at most 0.0094 and the trained values at least 0.0169, while in the MLP shapes the control maxima
+are 0.0122 to 0.0188 against trained values of 0.0178 to 0.0474.}
 
 These comparisons depend on how rank is matched. The trained outlier
 count is an observed statistic that depends on the estimated noise

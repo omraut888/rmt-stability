@@ -709,6 +709,25 @@ the tighter thresholds of larger matrix shapes rather than a
 \reviewme{larger KS distance from MP}, and ratios should not be compared
 across shapes as effect sizes.
 
+\reviewme{At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the positive and negative
+differences become nearly equal in size: $\pm0.017$ to $\pm0.047$ for the trained matrices,
+against largest absolute differences of 0.001 to 0.018 for the controls (cell medians). In 17 of
+18 panels, the trained value exceeds the largest control value of either family. The exception is
+the Pythia-12B MLP up projection in layer 11 ($5120\times20480$, 90th-percentile band), at 0.0178
+against an S2 maximum of 0.0188. In the square shapes, the control maxima are at most 0.0094 and
+the trained values at least 0.0169; in the MLP shapes, the control maxima are 0.0122 to 0.0188,
+against trained values of 0.0178 to 0.0474.
+
+With the bulk fixed by rank instead of by $\tau_{99}$, no trained matrix of these shapes passes
+at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the 360 control replicates, 115 pass
+at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells, every
+cell of the $5120$ shapes and of $2048\times8192$ at the 50th and 90th percentiles, and one
+$768\times3072$ cell, no control replicate passes at any $f$; in those shapes, failure at every
+$f$ is not specific to trained weights. In every band, the smallest trained ratio of KS to
+threshold over $f$ (1.29 to 33.23 across bands) exceeds the largest control value of that band
+(0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
+and each trained curve is one representative matrix.}
+
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{h6_h7_outcome.pdf}
