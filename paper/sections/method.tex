@@ -37,7 +37,7 @@ $m \leq n$, and define the aspect ratio as $\beta = m/n$.
 This puts every matrix in the orientation assumed by the
 random-matrix formulas below.
 
-\subsection{Spectral statistics}
+\subsection{The reference and the gates}
 \label{sec:spectral-statistics}
 
 We use a signal-plus-noise model as the starting point for
@@ -129,7 +129,7 @@ because localization in a top singular vector alone
 does not establish that the bulk fails the noise model.
 
 
-\subsection{The regime gate}
+\paragraph{The regime gate.}
 \label{sec:regime-gate}
 
 We check whether a matrix fits the noise-plus-signal model
@@ -211,54 +211,12 @@ model: it checks whether a matrix could pass with a scale
 chosen to improve the fit, rather than only with the
 median-based estimate.
 
-\subsection{The calibrated persistence test}
-\label{sec:persistence-test}
+\subsection{The rank-matched control}
+\label{sec:method-control}
 
-We compare singular directions between checkpoints against
-what correlated noise alone would produce. A naive
-independent-noise floor can make directions look persistent
-simply because the checkpoints share noise from the same
-training run. Our test instead uses a parametric null that
-accounts for the estimated noise correlation and signal
-strengths.
+\TODO{Phase 3 draft: the rank-matched Gaussian control (A11.1: shapes, r/m levels from the trained matrices' TW99 counts, S1 and S2 families, 100 replicates per cell, decision labels and outcomes), A13's conservative tie-break, and the descriptive A15 re-simulation (10 replicates per cell; ECDF curves and fixed-fraction statistic).}
 
-Appendix~\ref{app:persistence} gives the procedure
-(Algorithm~\ref{alg:persistence}) and its details.
-
-On real trained weights, this test was never run as a
-confirmatory test because the regime gate in
-Section~\ref{sec:regime-gate} failed first.
-
-\subsection{H5: does the model depend on its bulk orientation?}
-\label{sec:h5}
-
-H5 tests whether the model depends on the orientation of
-its bulk singular vectors. It needs no spiked-model null,
-noise-correlation estimate or cross-checkpoint comparison,
-so it remains testable after the regime gate fails. The
-intervention keeps every singular value and changes only
-the bulk directions, unlike removing singular values
-altogether~\citep{staats2024small}.
-
-Appendix~\ref{app:h5} defines the interventions, the test statistic and the
-diagnostics.
-
-We apply the Benjamini--Hochberg procedure at $q=0.01$
-across units within each model~\citep{benjamini1995controlling}.
-A model meets H5 if at least half its units show a
-significant positive difference: 18 of 36 for 70M, 36 of 72
-for 160M, and 72 of 144 for 410M. As registered, H5 requires
-at least two of the three sizes to meet this criterion, and if
-410M had not been evaluated by November 22, 2026, H5 would be
-decided on 70M and 160M alone, with both required to meet it.
-After the outcome, a later amendment
-(Section~\ref{sec:results-h5}) demoted 410M to a descriptive
-replication, which made the decision on 70M and 160M
-unconditional. Before a model's trained result is interpreted,
-its step-0 sanity check must pass: a majority of units must
-show no significant positive difference at initialization.
-
-\subsection{Extension to larger models and earlier checkpoints}
+\subsection{Extension design}
 \label{sec:method-extension}
 
 We extend the analysis to five larger Pythia models (1B, 1.4B,
@@ -338,3 +296,50 @@ analyzed separately as an exploratory replication. We also report,
 as exploratory, the onset of failure at every checkpoint, the
 best-case fit at every trained checkpoint, the early OLMo
 checkpoints, and scaling across model sizes.
+
+\subsection{The calibrated persistence test}
+\label{sec:persistence-test}
+
+We compare singular directions between checkpoints against
+what correlated noise alone would produce. A naive
+independent-noise floor can make directions look persistent
+simply because the checkpoints share noise from the same
+training run. Our test instead uses a parametric null that
+accounts for the estimated noise correlation and signal
+strengths.
+
+Appendix~\ref{app:persistence} gives the procedure
+(Algorithm~\ref{alg:persistence}) and its details.
+
+On real trained weights, this test was never run as a
+confirmatory test because the regime gate in
+Section~\ref{sec:regime-gate} failed first.
+
+\subsection{H5: does the model depend on its bulk orientation?}
+\label{sec:h5}
+
+H5 tests whether the model depends on the orientation of
+its bulk singular vectors. It needs no spiked-model null,
+noise-correlation estimate or cross-checkpoint comparison,
+so it remains testable after the regime gate fails. The
+intervention keeps every singular value and changes only
+the bulk directions, unlike removing singular values
+altogether~\citep{staats2024small}.
+
+Appendix~\ref{app:h5} defines the interventions, the test statistic and the
+diagnostics.
+
+We apply the Benjamini--Hochberg procedure at $q=0.01$
+across units within each model~\citep{benjamini1995controlling}.
+A model meets H5 if at least half its units show a
+significant positive difference: 18 of 36 for 70M, 36 of 72
+for 160M, and 72 of 144 for 410M. As registered, H5 requires
+at least two of the three sizes to meet this criterion, and if
+410M had not been evaluated by November 22, 2026, H5 would be
+decided on 70M and 160M alone, with both required to meet it.
+After the outcome, a later amendment
+(Section~\ref{sec:results-h5}) demoted 410M to a descriptive
+replication, which made the decision on 70M and 160M
+unconditional. Before a model's trained result is interpreted,
+its step-0 sanity check must pass: a majority of units must
+show no significant positive difference at initialization.
