@@ -324,6 +324,13 @@ registered but is not reported: it was run only for 70M at
 step 143000, whose trained results are withheld, and not for
 160M (Appendix~\ref{app:amendments}).
 
+Before a model's trained result is interpreted,
+its step-0 sanity check must pass: a majority of units must
+show no significant positive difference at initialization. \reviewme{The check rests on the
+expectation that, at initialization, randomizing a random bulk orientation should do no more
+damage than matched noise. It is a sanity check rather than a calibrated test; its failure at
+70M we can explain only partly (Section~\ref{sec:res-aa}).}
+
 We add an A/A diagnostic and a draw-level reanalysis to
 check the statistical procedure. The A/A diagnostic
 compares two random draws of the same intervention, while
