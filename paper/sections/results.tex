@@ -50,8 +50,8 @@ failures are at the edge of chance on their own
 full-spectrum KS distance below 0.02, with just one value
 above $\tau_{99}$.
 
-The trained weights fail the MP bulk-fit criterion across
-every size and matrix type (Figure~\ref{fig:gate}). At steps
+\reviewme{The trained weights fail gate (a), the bulk-fit criterion, across
+every size and matrix type} (Figure~\ref{fig:gate}). At steps
 72000 and 143000, gate (a) fails for all 504
 matrix--checkpoint observations in the main Pythia runs.
 At each checkpoint, none of the 252 matrices passes (a)
@@ -114,8 +114,8 @@ not hold for these trained weights.
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
-  \caption{Most matrices leave the MP bulk by step 1000 (0.7\% of training)
-  and all by step 8000 (5.6\%). Median and interquartile range of
+  \caption{\reviewme{Most matrices fail gate (a) by step 1000 (0.7\% of training)
+  and all by step 8000 (5.6\%).} Median and interquartile range of
   bulk KS over threshold across matrices, by training step, for the
   main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
   Onset in Pythia-1B to 12B, including steps 128--512, is in
@@ -217,9 +217,9 @@ roughly 18 to 19.5 times the corresponding threshold,
 a median KS of about 0.07--0.08, similar to Pythia-1B at the
 same shapes.
 
-In the models tested, the failure of the MP-like bulk
-assumption is therefore not specific to one training run
-or one model family.
+\reviewme{In the models tested, the failure of gate (a), and so the inconsistency with a low-rank
+spiked MP reference, is therefore not specific to one training run
+or one model family.}
 
 \subsection{What fails}
 \label{sec:res-what-fails}
@@ -238,7 +238,7 @@ or one model family.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{onset.pdf}
-  \caption{In Pythia-1B to 12B the output projections leave the regime first, and in Pythia-6.9B and 12B nearly all other matrices remain inside it at step 1000. Fraction of
+  \caption{\reviewme{In Pythia-1B to 12B the output projections fail gate (a) first, and in Pythia-6.9B and 12B nearly all other matrices still pass it at step 1000.} Fraction of
   matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
   vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
   410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown

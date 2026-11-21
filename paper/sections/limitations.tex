@@ -15,10 +15,13 @@ Gaussian noise plus six planted spikes, using 1000 simulations
 per shape. Trained matrices have far more outliers than six
 (median $r$ by type of 45 to 146 at step 143000 in
 Pythia-70M to 410M, and 163 to 708 in 1B to 12B), which tilts the gate
-toward failure; the best-case scale search addresses only part
-of this. Failure rejects compatibility with that calibrated
-reference; it does not identify the source of the departure or
-establish a heavy-tailed alternative.
+toward failure. \reviewme{The rank-matched control tested this directly
+(Section~\ref{sec:res-control}): Gaussian matrices with planted ranks set from the trained
+matrices' outlier counts fail gate (a) in every cell, 0 of 3600 (Amendment~14). Gate (a)
+therefore cannot distinguish a non-MP background from high signal rank. Its failure on
+trained weights shows that they are inconsistent with a low-rank spiked MP reference; it does
+not identify the source of the departure, say whether the background is MP, or establish a
+heavy-tailed alternative.}
 
 The best-case noise-scale search is bounded and numerical. Ten
 optima in Stage~1 and three in the extension lie within the first

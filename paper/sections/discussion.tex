@@ -1,6 +1,9 @@
 \section{Discussion}
 \label{sec:discussion}
 
+\TODO{Thesis paragraph (author), replacing the paragraph below: the regime finding restated as ``inconsistent with a low-rank spiked MP reference'' (A14.5 item 9); gate (a) cannot distinguish a non-MP background from high signal rank (A11.1, outcome 2); what the reference can and cannot support.}
+
+
 The regime finding limits how an MP-based noise reference can
 be used to interpret trained transformer weights. Across every
 model tested, trained weights leave the calibrated regime, and in Pythia-70M to 1.4B they do so by step 1000, and in 6.9B and 12B by step 8000
@@ -36,6 +39,8 @@ When comparing spectral statistics across models of different
 sizes, reporting the raw statistic alongside its threshold makes
 clear whether the discrepancy itself has grown, and ratios should
 not be read as effect sizes.
+
+\TODO{Thesis paragraph (author), replacing the paragraph below: A14.5 item 10, which notes that it presupposes a non-MP spectrum and omits high signal rank in a Gaussian background, which A11.1 shows is enough to fail gate (a).}
 
 Failure of the noise model does not mean that the weights are
 all signal. A non-MP spectrum can arise from structured noise
