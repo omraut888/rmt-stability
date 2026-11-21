@@ -302,7 +302,7 @@ checkpoint is a restart: the median cosine with step 0 is
 0.986 to 0.999, but it fell from step 512 in every model. Under the original restart rule, each of the four counted models would have counted as a restart at step 1000, and H7 would have failed with zero of five;
 the revision did not decide the outcome.
 
-\reviewme{In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices observed to fail gate (a) (Figure~\ref{fig:onset}): their first failures at a sampled checkpoint are at step 256 in 1B and 1.4B and at step 512 in 6.9B and 12B,} and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
+\reviewme{In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices observed to fail gate (a) (Figure~\ref{fig:onset}): in 1B and 1.4B the first is a single attention-output matrix at step 256, and MLP down first fails at step 512; in 6.9B and 12B both first fail at step 512,} and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
 Pythia-1B and 1.4B, query and key matrices follow by step 1000.
 In 6.9B and 12B, every query, key, value and MLP up matrix but
 one still passes at step 1000, and all but one fail by step 8000. \reviewme{In every Pythia model, the output projections are also initialized with a smaller
