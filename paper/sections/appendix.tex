@@ -801,3 +801,18 @@ across shapes as effect sizes.
   \label{fig:restart-cosine}
 \end{figure}
 
+\section{Practitioner protocol}
+\label{app:protocol}
+
+\begin{tcolorbox}[title={Practitioner protocol}, colback=white, colframe=black!60,
+  fonttitle=\bfseries, left=4pt, right=4pt, top=3pt, bottom=3pt]
+\reviewme{\begin{enumerate}
+    \item Check that the instrument recognizes the initialization (step-0 check).
+    \item Check bulk fit and bulk-vector localization (gates (a) and (b)) before using a
+    spiked-MP null; before reading a failure as a non-MP background, run a rank-matched control.
+    \item If the gates pass, check matched-noise calibration (criterion (c)) before
+    interpreting a $\rho$-calibrated persistence null.
+    \item For random interventions, use several independent draws, match norm and subspace, and
+    test across draws; three draws are a starting point, not a guarantee of power.
+\end{enumerate}}
+\end{tcolorbox}
