@@ -380,10 +380,11 @@ The matched-noise check on Pythia-160M residuals, run with
 window $w = 2$ as in the regime gate, gives a narrower result.
 Four matrix types pass criterion (c), with coverage between
 82/90 and 87/90, and both MLP types narrowly fail, at 80/90
-and 79/90. Because the entry distribution alone mostly
-preserves calibration, the failures of gates (a) and (b)
-point to the structure of the trained matrices rather than to
-their entry distribution.
+and 79/90. \reviewme{Noise resampled independently from the residuals' entries thus keeps
+the null mostly calibrated, so the entry distribution alone does not break calibration. This
+does not identify what makes gates (a) and (b) fail: the rank-matched control shows that high
+signal rank in a Gaussian background is enough to fail gate (a)
+(Section~\ref{sec:res-control}).}
 
 These checks define a scope condition for the spiked-model
 null. Under heavy-tailed and power-law noise, noise outliers
