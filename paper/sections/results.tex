@@ -80,7 +80,7 @@ values.}
 
 The departure from the reference regime appears early in
 training (Figure~\ref{fig:trajectory}, Appendix~\ref{app:pertype}) and repeats across seeds
-(Section~\ref{sec:res-replication}, Figure~\ref{fig:replication}). Across the
+(Section~\ref{sec:res-replication}; Figure~\ref{fig:replication}, Appendix~\ref{app:pertype}). Across the
 three Pythia sizes and ten seeds, a majority of matrices
 already fails gate (a) by step 1000, about 0.7\% of
 training. \reviewme{Pythia-70M to 410M have no checkpoints between steps 0 and 1000, so step 1000
@@ -115,18 +115,6 @@ not hold for these trained weights.
   \label{fig:gate}
 \end{figure}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{replication.pdf}
-  \caption{The failure replicates across seeds and in a second model family.
-  (a--c) Fraction of matrices passing gate (a) by training step for
-  Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
-  are marked and excluded. (d) OLMo-1B bulk KS over threshold for
-  its 112 matrices at each checkpoint: all pass at step 0 and none
-  at the trained checkpoints.}
-  \label{fig:replication}
-\end{figure}
-
 \paragraph{Pythia-1B to 12B (H6).}
 \label{sec:res-h6}
 H6 is supported (Figure~\ref{fig:h6h7-outcome}a, Appendix~\ref{app:pertype}). In each of Pythia-1B,
@@ -158,7 +146,7 @@ model sizes with ten seeds each. Almost every matrix passes
 gates (a) and (b) at initialization, but most fail gate (a)
 by step 1000. From step 8000 onward, none passes (a) and (b)
 together, excluding the two restarted final checkpoints
-discussed below. Figure~\ref{fig:replication} shows this
+discussed below. Figure~\ref{fig:replication} (Appendix~\ref{app:pertype}) shows this
 transition across sizes and seeds.
 
 Two final checkpoints need separate treatment because they

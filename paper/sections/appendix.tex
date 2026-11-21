@@ -751,6 +751,18 @@ across shapes as effect sizes.
 
 \begin{figure}[ht]
   \centering
+  \includegraphics[width=\linewidth]{replication.pdf}
+  \caption{The failure replicates across seeds and in a second model family.
+  (a--c) Fraction of matrices passing gate (a) by training step for
+  Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
+  are marked and excluded. (d) OLMo-1B bulk KS over threshold for
+  its 112 matrices at each checkpoint: all pass at step 0 and none
+  at the trained checkpoints.}
+  \label{fig:replication}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
   \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
   \caption{\reviewme{Every matrix type fails gate (a)}; V lags by one
   checkpoint at every size, and MLP up at 410M.
