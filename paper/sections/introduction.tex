@@ -19,114 +19,74 @@
   \label{fig:ecdf}
 \end{figure}
 
-\TODO{Introduction (author): rewrite with the new narrative (shared noise fools naive tests; a calibrated null needs the low-rank spiked reference; the reference does not fit trained weights, with the rank-matched control's narrowing; consequences), 3--4 contributions instead of six, and the ECDF figure (Figure 1) in place of the teaser. A14.5 items 2--3, the best-case wording (plan item 2), H5 (6a), H6 (8), OLMo (12) and onset (13) apply here. The text below is the previous version.}
+Random-matrix methods interpret neural-network weights by comparing
+their spectra with a noise reference: an MP-like bulk provides a
+baseline, and departures from it can indicate learned structure
+\citep{martin2021implicit,thamm2022random,staats2024small}. Making
+that comparison requires both a calibrated reference and care about
+what its rejection establishes. We study both through checkpoint
+comparisons, synthetic controls and functional interventions.
 
-Random-matrix theory provides a reference for interpreting
-neural-network weights: an MP-like spectral bulk is treated as
-noise, while departures from it are read as possible learned
-structure
-\citep{martin2021implicit,thamm2022random,staats2024small}.
-That interpretation depends on the reference model fitting the
-weights being studied. We report a study in which
-pre-registered checks rejected that assumption, requiring us to
-withdraw the original persistence hypotheses. The paper follows
-those decisions, including the results that went against the
-initial plan (Figure~\ref{fig:ecdf}).
+We initially asked whether learned singular directions persist across
+training beyond what shared noise would produce. Financial
+applications of random-matrix theory motivate the broader problem of
+separating apparent structure from noise
+\citep{laloux1999noise,plerou1999universal}. For training checkpoints,
+the complication is that the two matrices inherit noise from the same
+run: in our synthetic tests, shared noise alone raises the overlap
+between signal-free directions to 5--23 times the independent-noise
+floor.
 
-We set out to ask whether learned singular directions persist
-across training beyond what noise alone would produce. The
-motivation comes partly from financial applications of RMT,
-where separating apparent structure from noise matters for
-interpreting correlations
-\citep{laloux1999noise,plerou1999universal}. Here, the question
-is whether a direction observed at one checkpoint remains
-aligned at another after accounting for the noise shared by
-both.
+We construct a correlation-calibrated persistence null and map where
+it works. It is calibrated in the Gaussian reference setting but fails
+under strongly heavy-tailed and structured alternatives. The trained
+weights also fail the regime gate required before the null can be
+used: in the main Pythia-70M to 410M runs, all 504 late-training
+matrix--checkpoint observations fail the bulk-fit criterion, even
+after optimizing the noise scale, and the pre-registered rule
+withdraws the original persistence hypotheses. A pre-registered
+extension to Pythia-1B through 12B confirms that this late-training
+failure persists at scale, with at least 95\% of matrices failing in
+four of five models (H6), but not that it begins as early in the
+largest models (H7).
 
-The first obstacle is that shared noise itself looks
-persistent. In synthetic matrices, correlated noise raises
-bottom-direction overlap far above the independent-noise floor,
-despite those directions containing no signal. We build a
-correlation-calibrated null that accounts for this effect, then
-test its calibration under different noise distributions. It
-works in the Gaussian reference setting but fails under
-strongly heavy-tailed and structured alternatives.
+A rank-matched control then narrows what these failures mean. Gaussian
+noise with planted signals at the trained matrices' observed ranks,
+run through the unchanged pipeline, fails the same gate in all 3600
+cases, sometimes by margins as large as the trained weights'. Under
+pre-declared outcome~2, gate failure establishes that the calibrated
+low-rank reference is inadequate for these weights, while leaving open
+whether their background departs from MP. Further comparisons, which
+the binary gate cannot capture, separate trained weights from the
+controls most clearly in square shapes, and place the trained excess
+of small eigenvalues at smaller normalized eigenvalues than every
+control tested.
 
-The trained weights then fail the regime checks needed to
-justify that null. Across Pythia-70M to 410M and ten seeds, the bulk
-departs from the MP reference early in training, and OLMo's mid- and end-of-training checkpoints fail the same checks. In the main Pythia
-runs, even choosing the noise scale to minimize the discrepancy
-does not restore the fit. Under the pre-registered rule, these
-failures withdraw the confirmatory persistence hypotheses
-H1--H3; they do not establish that learned directions are
-unstable.
-
-We then pre-register an extension to ask whether the late-training
-failure persists at larger scales and whether it appears as early
-as it did in the main Pythia-70M to 410M runs. Four of five Pythia sizes from 1B
-to 12B meet the late-training criterion, supporting H6, while only
-two meet the step-1000 criterion, so H7 fails. The early OLMo
-checkpoints also show that the failure develops over time: a
-majority of matrices fail by step 4000, and none passes from step
-17000 onward.
-
-Because the gate fails, we also ask a separate functional question that does not
-require the spiked-model null: does the model depend on the
-bulk's orientation when every singular value is preserved? H5
-compares bulk randomization with equal-norm, subspace-matched
-noise. It does not meet its pre-registered criterion. A
-subsequent diagnostic also exposes excess significance from
-resampling evaluation windows without accounting for variation
-across intervention draws.
-
-The paper makes six contributions:
+The paper makes four contributions:
 \begin{enumerate}
-    \item We demonstrate the correlated-noise trap: in
-    synthetic data, noise alone raises bottom-direction overlap
-    to 5--23 times the independent-noise floor, and real checkpoints show descriptive ratios up to about 119
-    (Sections~\ref{sec:synthetic-trap}
-    and~\ref{sec:res-real-trap}).
-
-    \item We establish the calibration domain of the Gaussian
-    persistence null and show that residual resampling does not
-    rescue it under the tested heavy-tailed alternatives
-    (Section~\ref{sec:validation-domain}).
-
-    \item We document failure of the MP-like bulk reference across
-    seeds, model sizes and two families, including under best-case
-    noise-scale fits: no trained matrix passes in the main Pythia-70M to 410M runs at steps 72000 and 143000 (0 of 504 matrix--checkpoints), and
-    1294 of 1296 fail in Pythia-1B to 12B. The pre-registered
-    extension supports this late-training failure up to 12B but does
-    not support a common early onset
-    (Sections~\ref{sec:results-regime}, \ref{sec:res-replication}
-    and~\ref{sec:res-h6h7}).
-
-    \item We test bulk orientation while preserving singular
-    values and report the negative confirmatory outcome: bulk
-    randomization exceeds matched noise in 24 of 72 units,
-    against 36 required (Section~\ref{sec:res-h5}).
-
-    \item We identify a calibration problem in the window-level
-    bootstrap: an A/A diagnostic finds 35--41\% of
-    same-intervention comparisons significant at
-    $p \leq 0.01$, against about 1\% expected
-    (Section~\ref{sec:res-aa}).
-
-    \item We document the amendment chronology and the integrity of
-    the checkpoints we read: mid-training restarts in two PolyPythia
-    runs, repeated initialization matrices in OLMo, and, from a hash
-    audit across all branches, stale files in Pythia-2.8B and shared
-    files in Pythia-12B resolved by a provenance test
-    (Section~\ref{sec:res-integrity}, Appendix~\ref{app:integrity}).
+\item We demonstrate the correlated-noise trap and map the calibration
+domain of a correlation-calibrated persistence null
+(Sections~\ref{sec:res-trap} and~\ref{sec:validation-domain}).
+\item We show that trained transformer weights, across Pythia-70M to
+12B and OLMo-1B, are inconsistent with the low-rank spiked MP
+reference such analyses assume, including two pre-registered tests at
+larger scale (Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
+\item We show with a rank-matched control that this rejection cannot
+distinguish a non-MP background from high signal rank, and describe
+where trained spectra nonetheless differ from such controls
+(Section~\ref{sec:res-rank-matched}).
+\item We report a functional test that preserves every singular value
+while randomizing bulk orientation, which fails its confirmatory
+criterion, and an A/A diagnostic showing that window-level
+bootstrapping misses variation across intervention draws
+(Section~\ref{sec:res-h5}).
 \end{enumerate}
 
-Our empirical scope is Pythia-70M, 160M and 410M across ten
-seeds each~\citep{biderman2023pythia,vanderwal2025polypythias},
-the main runs of Pythia-1B, 1.4B, 6.9B and
-12B~\citep{biderman2023pythia}, OLMo-1B-0724~\citep{groeneveld2024olmo},
-and the synthetic conditions reported here. Pythia-2.8B counts as not meeting the confirmatory criteria because it failed its step-0 check, which is consistent with its stale published files (Section~\ref{sec:res-integrity}). Functional tests perturb single
-matrices and measure perplexity on 200 WikiText-103
-windows~\citep{merity2016pointer} of 512 tokens. We make no
-claim that these findings establish the behavior of models
-beyond 12B, other architectures, other tasks or joint
-interventions.
+We report the study through its dated amendments and pre-declared
+decision rules, including withdrawn hypotheses, a failed prediction
+and the narrowed claim, and we document integrity problems in the
+public checkpoints we read. Our spectral analyses cover Pythia models
+up to 12B parameters and OLMo-1B, with Pythia-2.8B excluded from the
+confirmatory tests after its step-0 check failed; the functional
+evidence comes from single-matrix interventions evaluated on
+WikiText-103.
