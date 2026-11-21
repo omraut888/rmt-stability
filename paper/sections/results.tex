@@ -35,7 +35,7 @@ withdrawn (Table~\ref{tab:verdicts}).
   \end{tabular}
 \end{table}
 
-\subsection{Trained weights of Pythia-70M to 410M leave the random-matrix regime early}
+\subsection{The gate failure across sizes, seeds and families}
 \label{sec:res-regime}
 \label{sec:results-regime}
 
@@ -135,20 +135,6 @@ not hold for these trained weights.
   \label{fig:replication}
 \end{figure}
 
-\subsection{Regime failure at larger scales and its onset}
-\label{sec:res-h6h7}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{onset.pdf}
-  \caption{In Pythia-1B to 12B the output projections leave the regime first, and in Pythia-6.9B and 12B nearly all other matrices remain inside it at step 1000. Fraction of
-  matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
-  vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
-  410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
-  in that range.}
-  \label{fig:onset}
-\end{figure}
-
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{h6_h7_outcome.pdf}
@@ -161,6 +147,8 @@ not hold for these trained weights.
   \label{fig:h6h7-outcome}
 \end{figure}
 
+\paragraph{Pythia-1B to 12B (H6).}
+\label{sec:res-h6}
 H6 is supported (Figure~\ref{fig:h6h7-outcome}a). In each of Pythia-1B,
 1.4B, 6.9B and 12B, at least 95\% of matrices fail gate (a) at
 both step 72000 and step 143000 even under the best-case noise
@@ -177,59 +165,11 @@ attention output projection of Pythia-1B, whose best-case KS is
 0.98 times its threshold at step 72000 and 0.95 times at step
 143000. No checkpoint is a restart, and every counted checkpoint was read from files unique to it, except Pythia-1B at step 0, read from a file it shares with step 1 and accepted as genuine, and Pythia-12B at step 143000, whose files the provenance test assigned to it, with a distance more than 400 times smaller than at any other branch carrying the same files.
 
-H7 fails (Figure~\ref{fig:h6h7-outcome}b). At step 1000, more than
-half of the matrices fail gate (a) in Pythia-1B (72 of 96) and
-1.4B (104 of 144), but not in 6.9B (65 of 192, 32 short of the
-required 97) or 12B (72 of 216, 37 short of 109), so the
-criterion holds in only two of five models. No step-1000
-checkpoint is a restart: the median cosine with step 0 is
-0.986 to 0.999, but it fell from step 512 in every model. Under the original restart rule, each of the four counted models would have counted as a restart at step 1000, and H7 would have failed with zero of five;
-the revision did not decide the outcome.
-
-In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices to leave the regime (Figure~\ref{fig:onset}): their first failures appear at step 256 in 1B and 1.4B and at step 512 in 6.9B and 12B, and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
-Pythia-1B and 1.4B, query and key matrices follow by step 1000.
-In 6.9B and 12B, every query, key, value and MLP up matrix but
-one still passes at step 1000, and all but one fail by step 8000. These two models also used a different initialization
-from the smaller ones, so this comparison cannot separate the
-effect of model size from that of initialization on when the
-departure begins.
-
-The ratio of bulk KS to its threshold grows with model size
-(Figure~\ref{fig:scaling}a): at step 143000 its median by type
-ranges from 5 to 14 in Pythia-70M to 410M and from 30 to 52 in
-12B. The absolute bulk KS does not grow (Figure~\ref{fig:scaling}b):
-its median by type is 0.04 to 0.09 across Pythia-1B to 12B, lower overall than in the smaller models. The larger ratios therefore reflect
-the tighter thresholds of larger matrix shapes rather than a
-larger departure from MP, and ratios should not be compared
+The ratio of bulk KS to its threshold grows with model size, but the bulk KS itself does not
+(Figure~\ref{fig:scaling}, Appendix~\ref{app:pertype}); ratios should not be compared
 across shapes as effect sizes.
 
-The early OLMo checkpoints show the same leading role for the
-output projections (Figure~\ref{fig:olmo-early}). The MLP down
-projections fail first, all 16 by step 1000, followed by the
-attention output and gate projections at step 3000. A majority
-of all 112 matrices fails by step 4000, about 0.3\% of OLMo's
-training, and from step 17000 onward none passes. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
-are the last to cross.
-
-Pythia-2.8B, analyzed only as an exploratory replication from its
-verified files, shows the same pattern: its sharded step-0 files
-pass the step-0 check, all 192 matrices fail gate (a) at step 72000
-even under the best-case noise scale, and at step 1000 137 of 192
-already fail, with the output projections first, as in Pythia-1B
-and 1.4B (Amendment~12).
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{scaling.pdf}
-  \caption{The ratio of bulk KS to its threshold grows with model size, but the bulk
-  KS itself does not. (a) Median and interquartile range over all matrices of each model at
-  step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the regime
-  gate. (b) The same for the absolute bulk KS, with the gate (a) thresholds of square
-  ($h \times h$) and MLP ($h \times 4h$) shapes drawn as step lines.}
-  \label{fig:scaling}
-\end{figure}
-
-\subsection{Replication across seeds and in OLMo}
+\paragraph{Replication across seeds and in OLMo.}
 \label{sec:res-replication}
 
 The same pattern repeats across the 30 Pythia runs: three
@@ -280,6 +220,63 @@ same shapes.
 In the models tested, the failure of the MP-like bulk
 assumption is therefore not specific to one training run
 or one model family.
+
+\subsection{What fails}
+\label{sec:res-what-fails}
+
+\TODO{Phase 3 draft: Figure~\ref{fig:ecdf}, descriptive (A11.2, A15, A16), with the A14.2 rank-matching caveat.}
+
+\subsection{The rank-matched control}
+\label{sec:res-control}
+
+\TODO{Author's prose (reserved): the A11.1 rank-matched control (outcome 2) and the square-versus-MLP best-case comparison with its rank-matching caveat (A14.1, A14.2), with the control figure \texttt{a11\_control.pdf}.}
+
+\subsection{Onset}
+\label{sec:res-h6h7}
+\label{sec:res-onset}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{onset.pdf}
+  \caption{In Pythia-1B to 12B the output projections leave the regime first, and in Pythia-6.9B and 12B nearly all other matrices remain inside it at step 1000. Fraction of
+  matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
+  vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
+  410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
+  in that range.}
+  \label{fig:onset}
+\end{figure}
+
+H7 fails (Figure~\ref{fig:h6h7-outcome}b). At step 1000, more than
+half of the matrices fail gate (a) in Pythia-1B (72 of 96) and
+1.4B (104 of 144), but not in 6.9B (65 of 192, 32 short of the
+required 97) or 12B (72 of 216, 37 short of 109), so the
+criterion holds in only two of five models. No step-1000
+checkpoint is a restart: the median cosine with step 0 is
+0.986 to 0.999, but it fell from step 512 in every model. Under the original restart rule, each of the four counted models would have counted as a restart at step 1000, and H7 would have failed with zero of five;
+the revision did not decide the outcome.
+
+In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices to leave the regime (Figure~\ref{fig:onset}): their first failures appear at step 256 in 1B and 1.4B and at step 512 in 6.9B and 12B, and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
+Pythia-1B and 1.4B, query and key matrices follow by step 1000.
+In 6.9B and 12B, every query, key, value and MLP up matrix but
+one still passes at step 1000, and all but one fail by step 8000. These two models also used a different initialization
+from the smaller ones, so this comparison cannot separate the
+effect of model size from that of initialization on when the
+departure begins.
+
+The early OLMo checkpoints show the same leading role for the
+output projections (Figure~\ref{fig:olmo-early}). The MLP down
+projections fail first, all 16 by step 1000, followed by the
+attention output and gate projections at step 3000. A majority
+of all 112 matrices fails by step 4000, about 0.3\% of OLMo's
+training, and from step 17000 onward none passes. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
+are the last to cross.
+
+Pythia-2.8B, analyzed only as an exploratory replication from its
+verified files, shows the same pattern: its sharded step-0 files
+pass the step-0 check, all 192 matrices fail gate (a) at step 72000
+even under the best-case noise scale, and at step 1000 137 of 192
+already fail, with the output projections first, as in Pythia-1B
+and 1.4B (Amendment~12).
 
 \subsection{The correlated-noise trap and the persistence test}
 \label{sec:val-trap}
