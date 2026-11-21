@@ -285,15 +285,14 @@ and 1.4B (Amendment~12).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{trap.pdf}
-  \caption{Correlated noise alone makes signal-free directions look stable,
-  and real checkpoints sit in that regime. (a) Synthetic
+  \caption{Correlated noise alone makes signal-free directions look stable. (a) Synthetic
   $768 \times 3072$ matrices: windowed overlap ($w = 2$) of the
   bottom 40 directions relative to the independent-noise floor, as
   the noise correlation $\rho$ grows. The observed overlap (three
   seeds) tracks the $\rho$-calibrated null (mean and 97.5th
   percentile), reaching 5.2 times the floor at $\rho = 0.8$ and 23 times at $\rho = 0.95$. (b) All 252 Pythia matrices, step 72000
-  against step 143000: observed-to-floor ratio against the
-  estimated $\hat{\rho}$. The synthetic curve is shown for scale
+  against step 143000: observed-to-floor ratio against \reviewme{$\hat{\rho}$, the correlation between the two
+  checkpoints' projected residuals}. The synthetic curve is shown for scale
   only; it is not a calibrated null for these weights.}
   \label{fig:trap}
 \end{figure}
@@ -335,8 +334,10 @@ the independent-noise floor $4.925/m$ (the mean window size over the bottom 40 d
 lie above that floor, with observed-to-floor ratios
 ranging from 1.97 to about 119 (Figure~\ref{fig:trap}b).
 
-The estimated noise correlation is high and increases with
-model size. Across matrices, $\hat{\rho}$ ranges from 0.64
+\reviewme{The correlation $\hat{\rho}$ between the two checkpoints' projected residuals
+(Appendix~\ref{app:persistence}) is high and increases with model size. Because these weights
+fail the reference, $\hat{\rho}$ measures how similar the residuals are, not a correlation of
+noise.} Across matrices, $\hat{\rho}$ ranges from 0.64
 to 0.98. The overlap ratio and $\hat{\rho}$ are positively
 correlated, with Spearman correlations of 0.44, 0.70 and
 0.74 for 70M, 160M and 410M. Median ratios by matrix type
@@ -346,8 +347,7 @@ MLP projections (Figure~\ref{fig:trap-type}).
 Shared noise can produce large ratios without any persistent
 signal. In our synthetic noise-only case
 ($768 \times 3072$, Gaussian noise), correlations of
-$\rho = 0.8$ and $\rho = 0.95$, both within the observed
-range, produce overlaps about 5 and 23 times the floor. A
+$\rho = 0.8$ and $\rho = 0.95$, both within the \reviewme{range of $\hat{\rho}$}, produce overlaps about 5 and 23 times the floor. A
 naive test based only on exceeding the floor would therefore
 label the bottom directions ``stable'' in every matrix, even
 though shared noise alone can produce the same qualitative
