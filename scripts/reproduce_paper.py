@@ -212,6 +212,13 @@ def step0_cosine(model, rev="step1000"):
 # ---------------------------------------------------------------- the manifest
 # (paper text, value as printed, function, rounding: number of decimals or None for exact integers)
 
+INIT_MODELS = ("70m", "160m", "410m", "1b", "1.4b", "2.8b", "6.9b", "12b")
+
+
+def init_ratio(model):
+    return load("extension/init_scales.json")["models"][model]["output_to_other_ratio"]
+
+
 CHECKS = [
     ("Stage 1 trained matrix-checkpoints (best case)", 504, stage1_trained_count, None),
     ("Stage 1 best-case passes", 0, stage1_best_passes, None),
@@ -289,6 +296,12 @@ CHECKS = [
     ("step-1000 cosine with step 0, 1B", 0.986, lambda: step0_cosine("1b"), 3),
     ("step-1000 cosine with step 0, 1.4B", 0.990, lambda: step0_cosine("1.4b"), 3),
     ("step-1000 cosine with step 0, 12B", 0.999, lambda: step0_cosine("12b"), 3),
+    ("init std ratio, output to other, 1B", 0.198, lambda: init_ratio("1b"), 3),
+    ("init std ratio, output to other, 1.4B", 0.132, lambda: init_ratio("1.4b"), 3),
+    ("init std ratio, output to other, 6.9B", 0.125, lambda: init_ratio("6.9b"), 3),
+    ("init std ratio, output to other, 12B", 0.118, lambda: init_ratio("12b"), 3),
+    ("init std ratio, output to other, smallest of 8", 0.099, lambda: min(init_ratio(m) for m in INIT_MODELS), 3),
+    ("init std ratio, output to other, largest of 8", 0.527, lambda: max(init_ratio(m) for m in INIT_MODELS), 3),
 ]
 
 

@@ -305,15 +305,13 @@ the revision did not decide the outcome.
 \reviewme{In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices observed to fail gate (a) (Figure~\ref{fig:onset}): their first failures at a sampled checkpoint are at step 256 in 1B and 1.4B and at step 512 in 6.9B and 12B,} and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
 Pythia-1B and 1.4B, query and key matrices follow by step 1000.
 In 6.9B and 12B, every query, key, value and MLP up matrix but
-one still passes at step 1000, and all but one fail by step 8000. \reviewme{In every Pythia model, the
-output projections are also initialized with a smaller standard deviation than the query, key,
-value and MLP up matrices, under the initialization configured for Pythia. That is consistent
-with their failing first, for example if updates of similar size are larger relative to a
-smaller initial scale, but no record here tests it, and gate (a) normalizes by $\hat\sigma$, so
-the initial scale does not enter the statistic itself.} \TODO{Source for the initialization
-statement: the Pythia training configs and GPT-NeoX v1.0 (rmt-notes/init\_verification.md);
-no committed results file records it, so no ratio is quoted. Add a record or a citation, or
-cut.} These two models also used a different initialization
+one still passes at step 1000, and all but one fail by step 8000. \reviewme{In every Pythia model, the output projections are also initialized with a smaller
+standard deviation than the query, key, value and MLP up matrices, under the initialization
+configured for Pythia: the ratio of the two is 0.198 in 1B, 0.132 in 1.4B, 0.125 in 6.9B and
+0.118 in 12B, and 0.099 to 0.527 across all eight Pythia sizes (from the training configurations
+and GPT-NeoX v1.0, not the weights; \texttt{results/extension/init\_scales.json}). No record here
+tests whether this is why they fail first, and gate (a) normalizes by $\hat\sigma$, so the
+initial scale does not enter the statistic itself.} These two models also used a different initialization
 from the smaller ones, so this comparison cannot separate the
 effect of model size from that of initialization on \reviewme{the checkpoint at which the first
 failure is observed}.
