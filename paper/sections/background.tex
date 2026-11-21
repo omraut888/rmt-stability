@@ -67,24 +67,9 @@ far above the independent-noise floor even when no signal is present. This is th
 correlated-noise trap: exceeding the floor does not by itself establish persistence of learned
 structure.
 
-\paragraph{Null quantiles, sensitivity runs and bootstrap $p$-values.} The persistence null
-simulates 100 pairs of copies with the planted strengths and noise correlated at $\hat\rho$. A
-top direction's 95\% band runs from the 2.5th to the 97.5th percentile of its 100 simulated
-$\omega_i$ (linear interpolation between order statistics); the bottom mean is compared with
-the 97.5th percentile of its simulated values. The registered sensitivity runs repeat the
-comparison at $\hat\rho \pm 0.01$ and at $r \pm 2$. Changing $r$ changes which directions are
-removed before $\hat\rho$ is estimated and how many top directions are compared: too large an
-$r$ biases $\hat\rho$ downward (Appendix~\ref{app:persistence}), and too small an $r$ leaves
-weak spikes in the residuals. For H5, the one-sided $p$-value of a unit is $(1 + \#\{b :
-\overline{D}^{*}_b \le 0\})/(B+1)$, where $\overline{D}^{*}_b$ is the mean of $D(w)$ over the
-$b$-th of $B = 10000$ resamples of the 200 evaluation windows, with the same resampled windows
-for every intervention.
-
-\paragraph{Noise conditions.} The synthetic checks use Gaussian noise, Student-$t$ noise with
-5 or 3 degrees of freedom scaled to unit variance, and a power-law bulk
-$Z = U\,\mathrm{diag}(i^{-\alpha})\,V^\top$ with $\alpha = 0.25$, $i = 1, \ldots, m$, and $U, V$
-Haar-random, rescaled to the same mean squared entry as the Gaussian noise. The power-law bulk
-has no planted structure beyond its spectrum, which does not follow MP.}
+Appendix~\ref{app:persistence} gives the null's quantiles and sensitivity runs,
+Appendix~\ref{app:calibration-alt} the noise conditions of the synthetic checks, and
+Appendix~\ref{app:h5-method} the bootstrap $p$-value of H5.}
 
 \reviewme{\paragraph{Assumptions.} Comparisons of this kind need a valid noise reference, and its three
 parts rest on different assumptions.
