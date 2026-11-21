@@ -212,6 +212,17 @@ def step0_cosine(model, rev="step1000"):
 # ---------------------------------------------------------------- the manifest
 # (paper text, value as printed, function, rounding: number of decimals or None for exact integers)
 
+def control_cell_median_ratio(agg):
+    """min or max over the 36 cells of the per-cell median bulk KS over threshold at sigma_hat."""
+    meds = []
+    for i in range(36):
+        d = load(f"extension/a11_control_cell{i:02d}.json")
+        t = d["thresholds"]["ks_q99"]
+        v = sorted(x["bulk_ks"] / t for x in d["matrices"])
+        meds.append((v[49] + v[50]) / 2)
+    return agg(meds)
+
+
 INIT_MODELS = ("70m", "160m", "410m", "1b", "1.4b", "2.8b", "6.9b", "12b")
 
 
@@ -299,6 +310,8 @@ CHECKS = [
     ("2.8B step-1000 matrices failing (a), verified files", 137,
      lambda: (lambda c: c["n"] - c["pass_a"])(load("extension/ext_2.8b_step1000.json")["pass_counts"]["all"]), None),
     ("H7 matrices needed, 2.8B", 97, lambda: load("extension/h6_h7.json")["models"]["2.8b"]["H7"]["required"], None),
+    ("A11 control per-cell median KS / threshold, smallest", 2.1, lambda: control_cell_median_ratio(min), 1),
+    ("A11 control per-cell median KS / threshold, largest", 42.5, lambda: control_cell_median_ratio(max), 1),
     ("init std ratio, output to other, 1B", 0.198, lambda: init_ratio("1b"), 3),
     ("init std ratio, output to other, 1.4B", 0.132, lambda: init_ratio("1.4b"), 3),
     ("init std ratio, output to other, 6.9B", 0.125, lambda: init_ratio("6.9b"), 3),

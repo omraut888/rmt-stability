@@ -273,10 +273,72 @@ threshold over $f$ (1.29 to 33.23 across bands) exceeds the largest control valu
 (0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
 and each trained curve is one representative matrix.}
 
-\subsection{The rank-matched control}
+\subsection{A rank-matched control narrows the interpretation}
+\label{sec:res-rank-matched}
 \label{sec:res-control}
 
-\TODO{Author's prose (reserved): the A11.1 rank-matched control (outcome 2) and the square-versus-MLP best-case comparison with its rank-matching caveat (A14.1, A14.2), with the control figure \texttt{a11\_control.pdf}.}
+We test whether high signal rank alone can reproduce the trained
+matrices' gate failures. Each control matrix combines Gaussian noise
+with a planted signal whose rank matches the 10th, 50th or 90th
+percentile of the trained matrices' observed outlier fraction for its
+shape, at six shapes from $768 \times 768$ to $5120 \times 20480$. Two
+families set the signal strengths: one spreads them across the BBP
+threshold, the other resamples the strengths inverted from trained
+outliers. We generate 100 matrices per cell and run them through the
+unchanged analysis pipeline (Section~\ref{sec:method-control}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{a11_control.pdf}
+  \caption{\reviewme{All 3600 rank-matched Gaussian controls fail gate (a) at the median-based
+  $\hat\sigma$.} KS over the gate-(a) threshold per shape and $r/m$ band (p10, p50, p90) at
+  (a) $\hat\sigma$ and (b) the best-case noise scale: the trained matrices of that shape in the
+  band (median and 10th--90th percentile) and the S1 and S2 controls of the matching cell (median
+  and 10th--90th percentile over 100 matrices); values above the line fail. \reviewme{The controls'
+  planted ranks come from the trained matrices' observed outlier counts, but their own TW99 counts
+  are 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of the planted $r/m$, so a trained matrix likely
+  carries more signal rank than the controls of its band (Amendment~14.2).}}
+  \label{fig:a11-control}
+\end{figure}
+
+All 3600 controls fail gate (a), in both strength families. This is
+pre-declared outcome~2 (Amendments~11 and~14): the gate rejects the
+low-rank spiked MP reference but cannot determine whether a failure
+comes from a non-MP background or from a signal rank high enough to
+reshape the bulk. The controls also fail by large margins, with
+median bulk KS of 2.1 to 42.5 times the threshold per cell
+(Figure~\ref{fig:a11-control}), so the KS-to-threshold ratios of the trained
+weights provide no evidence that their background departs from MP.
+
+Further comparisons, declared as descriptive, show where trained
+matrices and controls differ. Under the best-case noise scale, the
+median trained matrix lies above the median control in every shape
+and rank band; in square shapes most controls pass while no trained
+matrix does, whereas in MLP shapes many controls also fail and the
+two overlap in four bands.\TODO{Record check (A14.1 best-case table): two trained matrices pass
+at $2048^2$ p10 (2 of 107, Pythia-1B attention output, layer 15), so ``no trained matrix does''
+does not hold; and at $5120^2$ most controls do not pass (S1: 39, 0, 0 of 100; S2: 100, 76, 1).
+Author to revise.} Under the fixed-fraction check, some
+controls pass at retained fractions up to 0.7 in the $768$- and
+$2048$-wide shapes and none at the $5120$ shapes, while no trained
+matrix passes at any fraction; in every band, every trained matrix
+exceeds the largest control value. In Figure~\ref{fig:ecdf}, the excess of
+small eigenvalues in the trained bulk peaks at smaller normalized
+eigenvalues than in every control tested, in every shape.
+
+These comparisons depend on how rank is matched. The trained outlier
+count is an observed statistic that depends on the estimated noise
+scale and $\tau_{99}$, and reading it as signal rank already relies on
+the reference being tested. Planted components need not all appear as
+outliers: the controls' detected counts were 0.43 to 0.56 (first
+family) and 0.64 to 0.87 (second family) of their planted ranks, and
+in every panel of Figure~\ref{fig:ecdf} the trained matrix excludes more
+of its spectrum than its controls. A trained matrix therefore likely
+carries more signal rank than the controls of its band, which tilts
+each comparison toward the controls passing. The controls establish
+that high-rank signal on a Gaussian background can reproduce the gate
+failure, and leave the trained matrices' decomposition into
+background and signal unresolved.
 
 \subsection{Onset}
 \label{sec:res-h6h7}
