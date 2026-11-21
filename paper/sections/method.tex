@@ -360,4 +360,7 @@ After the outcome, a later amendment
 replication, which made the decision on 70M and 160M
 unconditional. Before a model's trained result is interpreted,
 its step-0 sanity check must pass: a majority of units must
-show no significant positive difference at initialization.
+show no significant positive difference at initialization. \reviewme{The check rests on the
+expectation that, at initialization, randomizing a random bulk orientation should do no more
+damage than matched noise. It is a sanity check rather than a calibrated test; its failure at
+70M we can explain only partly (Section~\ref{sec:res-aa}).}

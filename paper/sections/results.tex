@@ -409,16 +409,16 @@ one. At step 143000, bulk randomization causes significantly
 more damage than subspace-matched noise in 24 of 72 units,
 below the 36 required. At 70M, the step-0 check fails, with
 20 of 36 units showing a significant positive difference, so
-we withhold its trained result. Under the decision rule as
-applied (Section~\ref{sec:h5}), which requires both 70M and
-160M to meet the criterion, 160M's result alone means that H5
-fails. The registered rule alone would have left the outcome
-pending until 410M was evaluated or until November 22, 2026; an amendment written after
-the outcome demoted 410M to a descriptive replication and
-restricted the decision to 70M and 160M. Because the per-unit test is anticonservative
-(Section~\ref{sec:res-aa}), these counts overstate the number of
-real effects, which makes the negative outcome more secure,
-not less.
+we withhold its trained result. \reviewme{Under the per-model criterion as registered, 160M
+therefore does not meet H5, and 70M cannot be counted as meeting it. The registered kill rule
+needs two of the three sizes, so H5 could then pass only if 70M's step-0 failure were traced
+to a pipeline bug and the check rerun and passed (Amendment~5.2). The analysis record, which
+treats the withheld 70M result as not evaluated, codes the verdict under the registered rule
+as pending. Separately, an amendment written after the outcome demoted 410M to a descriptive
+replication and restricted the decision to 70M and 160M (Amendment~5.5), under which 160M's
+shortfall alone decides that H5 fails. Because the per-unit test is anticonservative
+(Section~\ref{sec:res-aa}), the counts of significant units are not reliable estimates of the
+number of real effects.}
 
 The descriptive effect sizes show broadly similar damage from
 bulk randomization and matched noise, with differences across
@@ -449,10 +449,10 @@ The type medians also hide extreme sensitivity in the first
 MLP layer. Bulk randomization of a layer-0 MLP matrix raises
 perplexity to as much as 446 times its unmodified value,
 whereas subspace-matched noise of the same size raises it at
-most about 9.5 times. In these two units, bulk orientation
-clearly matters far beyond matched noise; because they were
-not singled out in advance and the MLP-up median points the
-other way, we report them descriptively.
+most about 9.5 times. \reviewme{In these two units, the two interventions differ
+strikingly. Because the units were not singled out in advance and the MLP-up median points the
+other way, we report this as a difference between two interventions, not as evidence that
+bulk orientation matters.}
 
 \paragraph{The A/A diagnostic.}
 \label{sec:res-aa}
@@ -484,10 +484,9 @@ explanation, but does not prove it.
 The A/A rates do not directly estimate the false-positive rate
 of the primary H5 test. Each A/A comparison uses single draws,
 which carry more variation than the three-draw means used in
-the primary analysis. The diagnostic therefore overstates the
-primary test's excess significance; it establishes the
-direction and rough size of the calibration problem, rather
-than an exact correction.
+the primary analysis. \reviewme{The diagnostic shows that the window bootstrap misses
+variation between intervention draws; it does not estimate the primary test's false-positive
+rate.}
 
 The general lesson is that random intervention draws must be
 treated as units of replication. Resampling evaluation windows
