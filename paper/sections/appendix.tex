@@ -463,7 +463,12 @@ intervention, the unadjusted rates are 0.366, 0.421 and 0.440
 (bulk randomization, subspace-matched noise and isotropic noise) for 70M
 at step 0; 0.324, 0.370 and 0.361 for 70M at step 143000; 0.414,
 0.410 and 0.419 for 160M at step 0; and 0.356, 0.363 and 0.333
-for 160M at step 143000.
+for 160M at step 143000. After Benjamini--Hochberg correction,
+33--40\% remain significant. Because each pair is tested in
+both directions and at most one direction can be significant,
+these rates correspond to roughly 70--83\% of draw pairs
+differing significantly at $p \leq 0.01$ in one direction or
+the other.
 
 \begin{table}[ht]
   \centering

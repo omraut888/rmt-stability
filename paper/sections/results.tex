@@ -517,36 +517,17 @@ interventions. Appendix~\ref{app:h5-effects} gives these results.}
 \label{sec:res-aa}
 
 We test the bootstrap by comparing two random draws of the
-same intervention. For each unit and checkpoint, we compare
-every ordered pair of the three draws, for each of the three
-interventions, using the same one-sided paired bootstrap as
-the primary test. Because both draws in a pair come from the
-same procedure, a calibrated test should rarely identify a
-difference. Instead, across all four model--checkpoint
-combinations, 35--41\% of comparisons are significant at
-$p \leq 0.01$, against about 1\% expected
-(Figure~\ref{fig:aa}). After Benjamini--Hochberg correction,
-33--40\% remain significant. Because each pair is tested in
-both directions and at most one direction can be significant,
-these rates correspond to roughly 70--83\% of draw pairs
-differing significantly at $p \leq 0.01$ in one direction or
-the other.
-
-The result points to variation that the per-window bootstrap
-does not capture. It treats the intervention draws as fixed
-and resamples evaluation windows, ignoring how much the result
-changes across random draws. This provides a statistical
-explanation for 70M's failed step-0 sanity check without
-requiring a code bug. The diagnostic is consistent with that
-explanation, but does not prove it.
-
-The A/A rates do not directly estimate the false-positive rate
-of the primary H5 test. Each A/A comparison uses single draws,
-which carry more variation than the three-draw means used in
-the primary analysis. \reviewme{The diagnostic shows that the window bootstrap misses
-variation between intervention draws; it does not estimate the primary test's false-positive
-rate.}
-
-The general lesson is that random intervention draws must be
-treated as units of replication. Resampling evaluation windows
-alone cannot account for uncertainty across those draws.
+same intervention with the same one-sided paired bootstrap as the
+primary test. A calibrated test should rarely find a difference;
+instead, across all four model--checkpoint combinations, 35--41\%
+of comparisons are significant at $p \leq 0.01$, against about 1\%
+expected (Figure~\ref{fig:aa}). The per-window bootstrap treats the
+intervention draws as fixed and resamples evaluation windows, so
+it misses variation between random draws; this offers a
+statistical explanation, though not a proof, for 70M's failed
+step-0 check without requiring a code bug. Because each A/A
+comparison uses single draws, which vary more than the three-draw
+means of the primary analysis, the rates do not estimate the
+primary test's false-positive rate (Appendix~\ref{app:aa}). Random
+intervention draws must therefore be treated as units of
+replication.
