@@ -1,3 +1,76 @@
+\section{Persistence test: details}
+\label{app:persistence}
+
+The procedure starts with the SVD and noise estimate for
+each checkpoint, then uses $\tau_{99}$ to obtain the
+outlier count $r$. We estimate the signal strengths
+$\hat{x}$ by inverting the BBP outlier map, which relates
+a population spike to its observed singular
+value~\citep{baik2005phase,benaych2012singular}. We then
+estimate the residual noise correlation $\hat{\rho}$,
+calculate windowed overlaps between directions, and
+compare them with simulated overlaps from the calibrated
+null, which plants each copy's estimated signal strengths along
+shared random directions in both copies, so that the
+directions themselves do not change between copies. Algorithm~\ref{alg:persistence} lists
+the steps.
+
+We estimate $\hat{\rho}$ using union-subspace residuals
+because removing each checkpoint's own top directions
+biased the estimate downward. In synthetic checks,
+own-subspace removal produced biases of
+$-0.0007$ to $-0.0020$, reaching $-0.0047$ when signal
+directions rotated between copies and $-0.0129$ when
+$r$ was over-selected. Removing the union of both copies'
+top singular subspaces reduced the bias under rotation
+to between $-0.0005$ and $-0.0011$. With $r$ over-selected,
+the union estimate is still biased by up to $-0.0032$,
+which motivates the $\hat{\rho} \pm 0.01$ sensitivity runs. Using the same
+projection for both copies avoids comparing residuals
+formed by separately fitted subspaces.
+
+We use windowed overlap to allow nearby singular directions
+to exchange order between checkpoints. Rather than compare
+only directions with the same index, we sum squared
+inner products over neighboring indices within $w=2$,
+truncated at the ends of the spectrum. The null uses
+exactly the same window as the observed statistic, so the
+comparison includes the same allowance for swaps on both
+sides. The choice $w=2$ passed its pre-registered Gaussian
+coverage check at exactly 82 of 90 comparisons, with a
+Wilson interval of $[0.834,0.954]$~\citep{wilson1927probable}.
+This and all other coverage checks supplied the null with
+the true signal strengths and rank; the BBP inversion was
+validated separately (for example, $\hat{x} = 2.986$ for
+$x = 3$), but the null was not calibrated jointly with
+estimated $\hat{x}$ and a $\tau_{99}$-based $r$.
+
+For top directions, an observed overlap below the null band indicates more
+change than shared noise explains. Because about 2.5\% of
+comparisons fall on each side of a 95\% band by chance,
+individual out-of-band results are not interpreted;
+instead, the fraction of top directions below the band in each
+model is tested against 2.5\% with a one-sided binomial test
+($\alpha = 0.01$), and a significant excess of top directions
+above the band would trigger a recheck of the null, not an
+interpretation. H3 made no directional prediction: it asked
+whether bottom-direction overlaps exceed the null's 97.5th
+percentile.
+
+\begin{algorithm}[ht]
+  \caption{Calibrated persistence test}
+  \label{alg:persistence}
+  \begin{algorithmic}[1]
+    \State Compute the SVD of each checkpoint matrix and estimate its noise scale $\hat\sigma$ (Eq.~\eqref{eq:sigma-estimate}).
+    \State Count the normalized squared singular values above $\tau_{99}$ to obtain $r$ for each checkpoint (Eq.~\eqref{eq:tw-rank}).
+    \State Estimate the signal strength $\hat x$ of each outlier by inverting the BBP outlier map.
+    \State Remove the union of both checkpoints' top-$r$ left and right singular subspaces from both matrices, with $r$ the larger of the two counts, and estimate $\hat\rho$ from the residuals.
+    \State Compute the observed windowed overlaps with $w=2$.
+    \State Simulate 100 null trials: plant the estimated signal strengths along shared random directions in both copies, add noise correlated at $\hat\rho$, and compute the same windowed overlap in each trial to obtain the null bands.
+    \State Repeat the comparison with $\hat\rho \pm 0.01$ and with $r \pm 2$.
+  \end{algorithmic}
+\end{algorithm}
+
 \section{Amendments summary}
 \label{app:amendments}
 
