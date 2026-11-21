@@ -56,7 +56,7 @@ Run the steps in order; each script writes its outputs under `results/`. Model c
 python -m pytest -q
 ```
 
-**2. Synthetic validation** (Section 4)
+**2. Synthetic validation** (Section 4.5, Appendix B)
 
 ```bash
 python scripts/validate_synthetic.py
@@ -69,7 +69,7 @@ python scripts/validate_resampled_null.py             # about 2.5 h
 python scripts/rho_bias_experiments.py
 ```
 
-**3. Stage 1: regime gates and trajectories** (Section 5.2)
+**3. Stage 1: regime gates and trajectories** (Section 4.1)
 
 ```bash
 python scripts/derive_regime_thresholds.py            # 160M shapes
@@ -83,7 +83,7 @@ python scripts/regime_trajectory.py --model 160m      # likewise 70m, 410m; up t
 python scripts/robustness_best_mp_fit.py
 ```
 
-**4. Exploratory analyses** (Sections 5.1, 5.3, 5.6). PolyPythia and OLMo checkpoints are streamed: each is downloaded after a free-disk check, analyzed and deleted before the next.
+**4. Exploratory analyses** (Sections 4.1 and 4.5, Appendix E). PolyPythia and OLMo checkpoints are streamed: each is downloaded after a free-disk check, analyzed and deleted before the next.
 
 ```bash
 python scripts/trap_real_data.py                      # about 5 min
@@ -98,7 +98,7 @@ python scripts/olmo_checkpoint_hashes.py
 python scripts/olmo_tensor_hashes.py --statistic-matches --scaled-copies
 ```
 
-**5. H5** (Sections 5.4 and 5.5). Evaluations ran on Apple MPS (`--device` overrides the default). A 160M checkpoint takes several hours (about 37 s per evaluation); `run_h5.py` is resumable.
+**5. H5** (Section 4.6, Appendix C). Evaluations ran on Apple MPS (`--device` overrides the default). A 160M checkpoint takes several hours (about 37 s per evaluation); `run_h5.py` is resumable.
 
 ```bash
 python scripts/run_h5.py --model 70m --checkpoint step0
