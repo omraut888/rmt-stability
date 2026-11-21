@@ -195,6 +195,41 @@ supporting the use of 100 trials.
   \src{results/synthetic/regime_thresholds_pythia_large.json}.}
 \end{table}
 
+\subsection{Calibration under alternative noise}
+\label{app:calibration-alt}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{coverage.pdf}
+  \caption{The Gaussian null stays calibrated only under MP-like noise.
+  (a) Coverage of the null's 95\% band (of 90 comparisons, with
+  Wilson 95\% intervals) for each noise condition, for the Gaussian
+  null and the resampled null, with rank fixed at 6 or chosen by
+  parallel analysis (Appendix~\ref{app:coverage}). (b) Criterion (c)
+  on Pythia-160M residual noise ($w = 2$): four matrix types pass, and
+  both MLP types narrowly fail the 82/90 mark.}
+  \label{fig:coverage}
+\end{figure}
+
+The heavier-tailed conditions also produce apparent spikes
+without any planted signal. Pure Student-$t_3$ noise produces
+an average of 11.3 values above $\tau_{99}$ (7.4 for square
+matrices), and the power-law bulk produces 39, compared with
+none for Gaussian noise. In these cases the top directions
+can be noise outliers rather than estimates of planted signal
+directions.
+
+A null built from the matrix's own noise does not restore
+calibration. With noise taken from the matrix's own residuals
+and the rank fixed at its true value, coverage is only 31/90
+under Student-$t_3$ noise and 39/90 for the power-law bulk.
+The failure therefore goes beyond the choice of noise
+distribution or rank: in these regimes the relation between
+planted spikes and observed top directions that the null
+assumes no longer holds.
+Appendix~\ref{app:coverage} gives all coverages, including those with
+parallel-analysis rank~\citep{horn1965rationale}.
+
 \subsection{All null coverages}
 \label{app:coverage}
 

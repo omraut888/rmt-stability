@@ -363,6 +363,43 @@ calibrated null for these trained weights, and no such null
 was run. We therefore cannot separate the observed overlap
 into contributions from shared noise and learned structure.
 
+\paragraph{The calibration domain.}
+\label{sec:val-domain}
+\label{sec:validation-domain}
+
+
+
+We test the Gaussian null under different noise
+distributions to establish where its calibration holds
+(Figure~\ref{fig:coverage}, Appendix~\ref{app:calibration-alt}). Each condition uses the 90-comparison
+design with overlap window $w = 0$. Coverage is 84/90 for
+Gaussian noise. Under Student-$t$ noise with five degrees of
+freedom it is 80/90, marginal: its Wilson interval
+$[0.807, 0.939]$ excludes 95\%, and nine of its ten misses fall
+below the band. Coverage falls to 8/90 under Student-$t$ noise
+with three degrees of freedom and to 2/90 for a power-law
+bulk. For square matrices it is 83/90 under Gaussian noise
+and 26/90 under Student-$t_3$ noise.
+
+The matched-noise check on Pythia-160M residuals, run with
+window $w = 2$ as in the regime gate, gives a narrower result.
+Four matrix types pass criterion (c), with coverage between
+82/90 and 87/90, and both MLP types narrowly fail, at 80/90
+and 79/90. Because the entry distribution alone mostly
+preserves calibration, the failures of gates (a) and (b)
+point to the structure of the trained matrices rather than to
+their entry distribution.
+
+These checks define a scope condition for the spiked-model
+null. Under heavy-tailed and power-law noise, noise outliers
+dominate the top directions, taking the comparison outside
+the model's calibration domain. The regime gate handles this
+by excluding unsupported comparisons; it is not a defect of
+the null within its validated domain. The fallback trigger of
+coverage at or below 81/90 was committed only after the
+Stage~1b results had been seen, so it was not fixed in advance
+of those results.
+
 \subsection{H5: bulk orientation does not meet the functional criterion}
 \label{sec:res-h5}
 \label{sec:results-h5}
