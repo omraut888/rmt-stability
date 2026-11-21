@@ -4,22 +4,9 @@
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{teaser.pdf}
-  \caption{Shared noise fools naive stability tests, trained weights leave
-  the regime that a calibrated test needs, and bulk orientation
-  does not meet the pre-registered criterion for mattering beyond
-  matched noise at the single-matrix level. (a) Synthetic: the
-  overlap of signal-free bottom directions, relative to the
-  independent-noise floor, rises with the noise correlation
-  $\rho$, and the $\rho$-calibrated null tracks it
-  (Section~\ref{sec:synthetic-trap}). (b) Median bulk KS divided
-  by its regime-gate threshold for Pythia-70M, 160M and 410M;
-  values above 1 fail, and all three cross the gate early in
-  training (Section~\ref{sec:results-regime}). (c) Pythia-160M:
-  median perplexity increase by matrix type under bulk
-  randomization and under subspace-matched noise of equal norm
-  (Section~\ref{sec:res-h5}).}
-  \label{fig:teaser}
+  \includegraphics[width=\linewidth]{ecdf_trained_vs_control.pdf}
+  \caption{\TODO{Figure 1 caption (Phase 3, Results 4.2): signed bulk ECDF $-$ MP at $\hat\sigma$, trained representative matrices at step 143000 against rank-matched controls S1 and S2 of the same shape and r/m band.}}
+  \label{fig:ecdf}
 \end{figure}
 
 Random-matrix theory provides a reference for interpreting
@@ -32,7 +19,7 @@ weights being studied. We report a study in which
 pre-registered checks rejected that assumption, requiring us to
 withdraw the original persistence hypotheses. The paper follows
 those decisions, including the results that went against the
-initial plan (Figure~\ref{fig:teaser}).
+initial plan (Figure~\ref{fig:ecdf}).
 
 We set out to ask whether learned singular directions persist
 across training beyond what noise alone would produce. The
