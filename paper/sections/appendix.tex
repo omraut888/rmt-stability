@@ -621,8 +621,8 @@ across shapes as effect sizes.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{olmo_early_by_type.pdf}
-  \caption{OLMo's matrices leave the regime within its first 17000 steps, the MLP
-  down projections first. Fraction of matrices passing gate (a) per matrix type over the
+  \caption{\reviewme{In OLMo, every matrix fails gate (a) at every sampled checkpoint from step 17000; the
+  MLP down projections fail first.} Fraction of matrices passing gate (a) per matrix type over the
   first 62B training tokens (steps 1000 to 30000), with step 0 shown for reference.}
   \label{fig:olmo-early}
 \end{figure}

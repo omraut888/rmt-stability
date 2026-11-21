@@ -270,7 +270,8 @@ output projections (Figure~\ref{fig:olmo-early}). The MLP down
 projections fail first, all 16 by step 1000, followed by the
 attention output and gate projections at step 3000. A majority
 of all 112 matrices fails by step 4000, about 0.3\% of OLMo's
-training, and from step 17000 onward none passes. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
+training, and \reviewme{none passes at any sampled checkpoint from step 17000 (through step 30000, and at
+steps 727000 and 1454000)}. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
 are the last to cross.
 
 Pythia-2.8B, analyzed only as an exploratory replication from its
