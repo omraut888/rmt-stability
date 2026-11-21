@@ -12,7 +12,7 @@ withdrawn (Table~\ref{tab:verdicts}).
   \label{tab:verdicts}
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
     \toprule
-    Hypothesis & Status & Reason & Amendment \\
+    Hypothesis & Verdict & Evidence & Amendment \\
     \midrule
     H1: among outlier directions, the stability residual predicts the perplexity cost of ablating
     that rank-1 component beyond what $\log\sigma_i$ alone predicts
@@ -25,12 +25,12 @@ withdrawn (Table~\ref{tab:verdicts}).
     H4 (exploratory): optimal shrinkage \citep{gavish2017optimal,nadakuditi2014optshrink} beats hard rank truncation at matched rank, on perplexity
       & Dropped & Dropped before any trained weights were read & A1.6 \\
     H5: randomizing the bulk raises loss more than subspace-matched noise, per unit
-      & Not met; fails & 24 of 72 units at 160M, against 36; 70M step-0 check failed & A5.1, A5.2 \\
+      & Fails & \reviewme{160M: 24 of 72 units, 36 needed (per-model criterion as registered); 70M withheld (step-0 check failed); decided on 70M and 160M after A5.5, written after the outcome} & A4.5, A5.1, A5.2, A5.5 \\
     H6: at least 95\% of trained matrices fail gate (a) under the best-case noise scale at steps
     72000 and 143000, per model (Pythia-1B to 12B)
-      & Supported & 4 of 5 models: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216; 2.8B not counted & A9.5, A10.1 \\
+      & \reviewme{Supported: 4 of 5, the minimum required} & \reviewme{All 4 models with valid step-0 checks meet the criterion: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216; 2.8B counts as not meeting it (step-0 check failed)} & A9.3, A9.5, A10.1 \\
     H7: more than half of matrices fail gate (a) at step 1000, per model (Pythia-1B to 12B)
-      & Not met; fails & 2 of 5 models: 6.9B 65/192 (needs 97), 12B 72/216 (needs 109); 2.8B not counted & A9.6, A10.2 \\
+      & \reviewme{Fails: 2 of 5, against 4 required} & \reviewme{1B 72/96 and 1.4B 104/144 meet it; 6.9B 65/192 (needs 97) and 12B 72/216 (needs 109) do not; 2.8B counts as not meeting it} & A9.3, A9.6, A10.2 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -153,9 +153,10 @@ H6 is supported (Figure~\ref{fig:h6h7-outcome}a). In each of Pythia-1B,
 1.4B, 6.9B and 12B, at least 95\% of matrices fail gate (a) at
 both step 72000 and step 143000 even under the best-case noise
 scale: 95 of 96, 144 of 144, 192 of 192 and 216 of 216, against
-required counts of 92, 137, 183 and 206. Pythia-2.8B counts as
-not meeting H6 because it failed its step-0 check, so the
-criterion holds in exactly the four of five models required. No shape needed the fallback. Three Pythia-12B attention-output
+required counts of 92, 137, 183 and 206. \reviewme{The evidence is therefore that all four models with
+valid step-0 checks meet the criterion. Pythia-2.8B failed its step-0 check and so counts
+against H6, as a model not meeting it (Amendment~9.3). The verdict is four of five, exactly
+the minimum required.} No shape needed the fallback. Three Pythia-12B attention-output
 optima lie within the first grid step of the lower edge of the
 search (Amendment~11); counting the two affected matrices as
 undecided leaves 214 of 216 failing, still above the 206

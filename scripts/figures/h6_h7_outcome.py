@@ -5,7 +5,7 @@ Reads results/extension/h6_h7.json (scripts/h6_h7.py; A10.1, A10.2). No weights 
   h6_h7_outcome.pdf  two panels, (a) H6 and (b) H7. One row per model (1B to 12B). The fraction of the
                      model's matrices that fail is a dot, filled where the criterion holds and
                      open where it does not; the required count is a vertical bar; the counts are
-                     written beside each row. 2.8B has no dot and is labelled "not counted" (A9.3, A9.10.3).
+                     written beside each row. 2.8B has no dot and is labelled "step 0 failed" (A9.3, A9.10.3).
 """
 import matplotlib.pyplot as plt
 
@@ -26,7 +26,7 @@ def main():
             y = len(MODELS) - 1 - i
             ax.plot([r["required"] / n] * 2, [y - 0.28, y + 0.28], color=S.INK, lw=1.0, zorder=2)
             if r["n_fail"] is None:
-                ax.text(0.02, y, "not counted", va="center", ha="left", fontsize=6.5, color=S.GREY_DARK)
+                ax.text(0.02, y, "step 0 failed", va="center", ha="left", fontsize=6.5, color=S.GREY_DARK)
                 text = f"needs {r['required']}"
             else:
                 st = S.ALL_STYLE[m]
