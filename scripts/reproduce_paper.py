@@ -312,6 +312,12 @@ CHECKS = [
     ("H7 matrices needed, 2.8B", 97, lambda: load("extension/h6_h7.json")["models"]["2.8b"]["H7"]["required"], None),
     ("A11 control per-cell median KS / threshold, smallest", 2.1, lambda: control_cell_median_ratio(min), 1),
     ("A11 control per-cell median KS / threshold, largest", 42.5, lambda: control_cell_median_ratio(max), 1),
+    ("best-case passing trained matrices, 768 and 2048 squares", 2,
+     lambda: sum(load("extension/a11_control_secondary.json")["trained"][sh][lv]["pass_a_best"]
+                 for sh in ("768x768", "2048x2048") for lv in ("p10", "p50", "p90")), None),
+    ("trained matrices, 768 and 2048 squares", 416,
+     lambda: sum(load("extension/a11_control_secondary.json")["trained"][sh][lv]["n"]
+                 for sh in ("768x768", "2048x2048") for lv in ("p10", "p50", "p90")), None),
     ("init std ratio, output to other, 1B", 0.198, lambda: init_ratio("1b"), 3),
     ("init std ratio, output to other, 1.4B", 0.132, lambda: init_ratio("1.4b"), 3),
     ("init std ratio, output to other, 6.9B", 0.125, lambda: init_ratio("6.9b"), 3),
