@@ -16,7 +16,7 @@ that measures these departures across two model
 families, 30 Pythia runs from 70M to 410M and four larger
 Pythia models up to 12B. Bulk-fit failure appears in both families, early in
 training in Pythia, and in the main Pythia runs it holds even for attention output
-under the best-fitting noise scale (Table~\ref{tab:positioning}).
+under the best-fitting noise scale.
 
 \citet{lu2024alphapruning} use heavy-tail spectral
 metrics to allocate layerwise sparsity in AlphaPruning,
@@ -80,29 +80,3 @@ because its top vectors are localized, although
 those activation studies do not directly establish
 weight-vector localization
 \citep{dettmers2022llmint8,sun2024massive}.
-
-\begin{table}[t]
-  \centering
-  \scriptsize
-  \caption{Prior spectral diagnostics measure the shape or stability of weight spectra without checking
-  that their reference holds for the weights they analyze. ``Reference'' is what an observation is
-  compared against; ``domain checked'' is whether the reference's validity for trained weights is
-  tested before it is used.}
-  \label{tab:positioning}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
-    \toprule
-    Work & What is measured & Checkpoints & Reference or null & Domain checked \\
-    \midrule
-    \citet{martin2021implicit} & Shape of the weight ESD & Final pretrained models; small models during training & MP and heavy-tailed RMT classes & No \\
-    \citet{thamm2022random} & Singular-value and singular-vector statistics & Trained networks & RMT universality (Porter--Thomas) & Agreement is the finding \\
-    \citet{staats2024small} & Departures from MP; removal of small singular values & Pretrained and fine-tuned; one trajectory (appendix) & MP edges with estimated $\sigma$; random-vector bands & Visual MP match at initialization \\
-    AlphaPruning \citep{lu2024alphapruning} & Heavy-tail ESD shape per layer & Pretrained & HT-SR power-law fit & No \\
-    FARMS \citep{hu2025farms} & Heavy-tail ESD shape of fixed-aspect submatrices & Pretrained & HT-SR power-law fit & Aspect-ratio bias only \\
-    \citet{yunis2024spectral} & Singular values and vectors during optimization & Training trajectories & No spectral null (random-label, random-mask controls) & --- \\
-    \citet{yu2026pretraining} & Cosine of leading singular vectors & 2 (pretrained, fine-tuned) & No null (random-label control) & --- \\
-    \citet{zhang2026stability} & Trace-normalized singular spectrum & Pre-training trajectory & None & --- \\
-    \midrule
-    This work & Bulk fit, bulk-vector IPR, directional persistence, bulk-orientation function & 6 per run, 30 Pythia runs; 9 each, Pythia-1B to 12B; 35 OLMo revisions & Spiked MP model; $\rho$-calibrated null; matched noise & Yes: step-0 check, gates (a) and (b), criterion (c); file-hash audit \\
-    \bottomrule
-  \end{tabular}
-\end{table}
