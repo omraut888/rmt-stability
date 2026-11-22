@@ -11,19 +11,22 @@ rejection. Under pre-declared outcome~2, we narrow the claim
 accordingly. The gate remains a check on whether the persistence null
 is supported, but its failure cannot identify which assumption breaks.
 
-\reviewme{H7 fails because only two of the five larger Pythia models cross the majority-failure threshold by step 1000; 2.8B counts as not meeting H7 under the step-0 rule.} The two that do not,
+\reviewme{H7 fails because only two of the five larger Pythia models, against four required, have a
+majority of matrices failing gate (a) at step 1000; 2.8B counts as not meeting H7 under the step-0
+rule.} The two that do not,
 Pythia-6.9B and 12B, are also the two that used a different
 initialization, and at step 1000 their weights remain closer to
 it (median cosine 0.999, against 0.986 and 0.990 in 1B and 1.4B).
-\reviewme{In these two models the first failures are observed at later sampled
-checkpoints. Model size and the different initialization could both contribute, and our
-checkpoints cannot separate them.}
+\reviewme{In 6.9B and 12B we first observe failures at a later analyzed checkpoint (step 512) than
+in 1B and 1.4B (step 256). These models differ in both size and initialization, and we did not vary
+the two independently.}
 Pythia-2.8B, which shares the smaller models' initialization,
 crosses by step 1000 like 1B and 1.4B (Amendment~12); this is
 consistent with, but cannot establish, a role for initialization
-in \reviewme{the later first failures of 6.9B and 12B}; it is a single model of
-intermediate size. \reviewme{We can report the first sampled checkpoint at which each
-model crosses the gate, but not isolate the effect of size on the rate of spectral change.}
+in \reviewme{the first observed failures at step 512 in 6.9B and 12B}; it is a single model of
+intermediate size. \reviewme{We can report the first analyzed checkpoint at which each model
+meets the majority-failure criterion, but not the effect of model size on how fast its spectrum
+changes.}
 
 A ratio to a calibrated threshold measures how far a statistic
 lies beyond a decision boundary, not how large the underlying
@@ -34,10 +37,10 @@ of the increase comes from thresholds shrinking as matrices grow.
 When comparing spectral statistics across models of different
 sizes, reporting the raw statistic alongside its threshold makes
 clear whether the discrepancy itself has grown, and ratios should
-not be read as effect sizes. \reviewme{The same caution applies within the bulk: the size of the trained
-matrices' ECDF excess in Figure~\ref{fig:ecdf} follows how much of the spectrum lies above
-$\tau_{99}$, and its location, not its size, is what separates them from the rank-matched
-controls (Section~\ref{sec:res-what-fails}).}
+not be read as effect sizes. \reviewme{The same caution applies within the bulk: in Figure~\ref{fig:ecdf}, peak location
+separated the trained curves from the controls we compared within each shape, and the observed
+outlier fractions differed too, so the comparison does not isolate the location shift
+(Section~\ref{sec:res-what-fails}).}
 
 The remaining empirical question concerns the features that
 distinguish trained spectra from these controls. Under the best-case
@@ -57,7 +60,7 @@ detected outlier counts, not only planted ranks, match the trained
 matrices.
 
 Shared checkpoint noise also changes what apparent directional
-stability can establish. With \reviewme{residual correlations $\hat{\rho}$} of
+stability can establish. With \reviewme{projected-residual correlations $\hat{\rho}$} of
 0.64--0.98 (Section~\ref{sec:res-real-trap}), exceeding the iid
 overlap floor cannot distinguish learned persistence from
 retained noise. This matters when relating small-direction
@@ -81,8 +84,8 @@ calibrated evidence about the intervention procedure}
 proof that orientation is irrelevant. Attention output's
 consistent directional difference and the extreme sensitivity
 of layer-0 MLP matrices are leads for a pre-registered
-follow-up, \reviewme{the latter a large difference between the two interventions in two layer-0
-units that were not singled out in advance}.
+follow-up, \reviewme{the latter a substantial difference between the two interventions in two layer-0
+MLP units that we found after looking at the results (Appendix~\ref{app:h5-effects})}.
 
 The A/A diagnostic (Section~\ref{sec:res-aa}) shows why
 intervention draws must be treated as units of replication.
@@ -95,18 +98,18 @@ intervention replication.
 
 \reviewme{Appendix~\ref{app:protocol} condenses these lessons into a four-step protocol for practitioners.}
 
-\reviewme{Pre-registration made the failed assumptions and the negative results binding parts of the
-paper. The gate failure required withdrawal of H1--H3 under a rule fixed before Stage~1. For
+\reviewme{Pre-registration fixed in advance the rule that withdrew H1--H3 when the gate failed. For
 H5, the registered 160M analysis flagged 24 of 72 units, short of 36; the registered rule left the
 verdict pending until 410M was evaluated or November 22, 2026, and an amendment written after the
-outcome made it immediate by restricting the decision to 70M and 160M. In the extension, H6 was supported and H7 was not. Two rules were revised before the
-weights they govern were read, apart from a provenance test that computed only cosines, because
-their first versions would have decided the outcome by construction
-(Table~\ref{tab:rules}): the first integrity rule would have invalidated Pythia-12B's final
-checkpoint and made H6 fail whatever the weights showed, and the first restart rule would have
-flagged ordinary warmup as a restart in each of the four models with valid step-0 checks, under
-which H7 fails as well. The replacement integrity rule did not make H6 true but made it
-testable, since 12B's checkpoint then had to pass a provenance test fixed before any file in it
-was read. Later amendments, including the rank-matched control, were informed by earlier
+outcome made it immediate by restricting the decision to 70M and 160M. In the extension, H6 was supported and H7 was not. Two extension rules were revised before the
+data they govern were analyzed (Table~\ref{tab:rules}). The first integrity rule, which declared
+every shared file invalid, would have invalidated Pythia-12B's final checkpoint, and H6 would have
+failed with at most three of five rather than met with four; it was replaced by a provenance test,
+whose criteria were fixed before any file in it was read, when only the step-0 checks, the format
+check and Hugging Face metadata of the new models had been read. The first restart rule would have
+flagged ordinary warmup as a restart at step 1000 in each of the four models with valid step-0
+checks, so H7 would have failed with zero of five rather than two; it was revised after the
+cosine-only provenance test on 12B's final checkpoint and a step-0 cosine check of the Stage-1
+models, but before any gate, regime or step-0 cosine statistic of the new models was computed. Later amendments, including the rank-matched control, were informed by earlier
 results and by referee reports; the dated record of what had been read at each point is what
 separates the decisions fixed in advance from the findings that remain exploratory.}
