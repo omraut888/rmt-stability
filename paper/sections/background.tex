@@ -96,10 +96,11 @@ independent of the noise, either with i.i.d.\ entries or orthonormalized from su
 or the noise to have a bi-unitarily invariant distribution with a fixed perturbation; in their
 words, the perturbation is ``chosen independently from $X_n$ in a somehow `isotropic way'\,''.
 The outlier map \eqref{eq:bbp-map} and the overlap \eqref{eq:bbp-overlap} are the explicit
-formulas of their example of Gaussian noise, a special case of that setting. With many spikes, or noise of another distribution, they are
-approximations.
-Section~\ref{sec:validation-domain} shows that the Gaussian parametric null stays calibrated
-only under Gaussian-like noise. If trained weights violate the reference, the null's overlap
+formulas of their example of Gaussian noise, a special case of that setting. With many spikes, or noise of another distribution, they are approximations whose accuracy here
+is not established. Section~\ref{sec:validation-domain} shows that the Gaussian parametric null
+keeps its calibration under Gaussian noise, is marginal under Student-$t$ noise with five degrees
+of freedom, and fails under Student-$t$ noise with three degrees of freedom and a power-law bulk;
+outside these tested settings its calibration is not established. If trained weights violate the reference, the null's overlap
 bands cannot be assumed valid. The regime gate (Section~\ref{sec:regime-gate}) checks the
 reference before any persistence result is interpreted.}
 
