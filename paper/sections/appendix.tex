@@ -361,10 +361,12 @@ The test statistic is
 Positive values mean that bulk randomization causes more
 damage than subspace-matched noise. The confirmatory test
 uses the full bulk (100\% dose) at step 143000, with a
-one-sided paired bootstrap over windows (10000 resamples). \reviewme{The one-sided $p$-value of a unit is $(1 + \#\{b :
-\overline{D}^{*}_b \le 0\})/(B+1)$, where $\overline{D}^{*}_b$ is the mean of $D(w)$ over the
-$b$-th of $B = 10000$ resamples of the 200 evaluation windows, with the same resampled windows
-for every intervention.}
+one-sided paired bootstrap over windows (10000 resamples). \reviewme{The registered nominal one-sided $p$-value of a unit is
+$(1 + \#\{b : \overline{D}^{*}_b \le 0\})/(B+1)$, where $\overline{D}^{*}_b$ is the mean of $D(w)$
+over the $b$-th of $B = 10000$ resamples of the 200 non-overlapping evaluation windows, with the
+same resampled windows for every intervention. It is a bootstrap tail fraction over windows with
+the three draws held fixed, since $D(w)$ uses the draw-averaged changes, and it is not calibrated
+for new intervention draws (Appendix~\ref{app:aa}).}
 A secondary per-type dose-response (all layers of one matrix
 type at once, at doses of 10\%, 25\%, 50\% and 100\%) was
 registered but is not reported: it was run only for 70M at
@@ -375,8 +377,10 @@ Before a model's trained result is interpreted,
 its step-0 sanity check must pass: a majority of units must
 show no significant positive difference at initialization. \reviewme{The check rests on the
 expectation that, at initialization, randomizing a random bulk orientation should do no more
-damage than matched noise. It is a sanity check rather than a calibrated test; its failure at
-70M we can explain only partly (Section~\ref{sec:res-aa}).}
+damage than matched noise; the two interventions can perturb activations differently despite
+matched norm and subspace, so it is a plausibility check rather than a calibrated test. The A/A
+diagnostic identifies one plausible contributor to its failure at 70M
+(Section~\ref{sec:res-aa}), without showing how much of that failure it explains.}
 
 We add an A/A diagnostic and a draw-level reanalysis to
 check the statistical procedure. The A/A diagnostic
@@ -458,8 +462,8 @@ The type medians also hide extreme sensitivity in the first
 MLP layer. Bulk randomization of a layer-0 MLP matrix raises
 perplexity to as much as 446 times its unmodified value,
 whereas subspace-matched noise of the same size raises it at
-most about 9.5 times. \reviewme{In these two units, the two interventions differ
-strikingly. Because the units were not singled out in advance and the MLP-up median points the
+most about 9.5 times. \reviewme{In these two units, the layer-0 MLP up and MLP
+down projections, the two interventions differ substantially. Because the units were not singled out in advance and the MLP-up median points the
 other way, we report this as a difference between two interventions, not as evidence that
 bulk orientation matters.}
 
