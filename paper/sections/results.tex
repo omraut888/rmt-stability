@@ -380,10 +380,11 @@ and 1.4B (Amendment~12).
 \end{figure}
 
 \reviewme{The persistence test is a proposal: a $\rho$-calibrated null for comparing singular
-directions across checkpoints, validated component by component on synthetic data (the
-instrument, the $\hat\rho$ estimate, the null bands and their coverage; Appendix~\ref{app:calibration}),
-but not end to end with every parameter estimated, and never run as a confirmatory test on trained
-weights, because they fail its reference. This subsection reports why such a null is needed, what
+directions across checkpoints. We checked its pieces in simulations (the instrument, the
+$\hat\rho$ estimate, the null bands and their coverage; Appendix~\ref{app:calibration}); its full
+plug-in calibration, with every parameter estimated, remains untested, and it was never run as a
+confirmatory test on trained weights, because they fail its reference and H1--H3 were
+withdrawn. This subsection reports why such a null is needed, what
 it does on synthetic data, and where its calibration holds.}
 
 We compare two noisy copies whose bottom singular directions
@@ -420,7 +421,8 @@ lie above that floor, with observed-to-floor ratios
 ranging from 1.97 to about 119 (Figure~\ref{fig:trap}b).
 
 \reviewme{The correlation $\hat{\rho}$ between the two checkpoints' projected residuals
-(Appendix~\ref{app:persistence}) is high and increases with model size. Because these weights
+(Appendix~\ref{app:persistence}) is high, and its median rises from 70M to 160M to 410M in every
+matrix type. Because these weights
 fail the reference, $\hat{\rho}$ measures how similar the residuals are, not a correlation of
 noise.} Across matrices, $\hat{\rho}$ ranges from 0.64
 to 0.98. The overlap ratio and $\hat{\rho}$ are positively
@@ -440,14 +442,14 @@ into contributions from shared noise and learned structure.
 \label{sec:val-domain}
 \label{sec:validation-domain}
 
-\reviewme{The Gaussian null stays calibrated only under Gaussian-like noise
-(Figure~\ref{fig:coverage}, Appendix~\ref{app:calibration-alt}). With the 90-comparison design and
-overlap window $w = 0$, coverage is 84/90 for Gaussian noise, a marginal 80/90 under Student-$t$
-noise with five degrees of freedom, 8/90 with three degrees of freedom and 2/90 for a power-law
-bulk, where noise outliers dominate the top directions. On Pythia-160M residuals, with $w = 2$ as
-in the regime gate, four matrix types pass criterion (c) (82/90 to 87/90) and both MLP types
-narrowly fail (80/90 and 79/90), so the residuals' entry distribution alone does not break
-calibration. The fallback trigger of coverage at or below 81/90 was committed only after the
+\reviewme{In a diagnostic run with the 90-comparison design and overlap window $w = 0$
+(Figure~\ref{fig:coverage}, Appendix~\ref{app:calibration-alt}), the Gaussian null covers 84/90
+comparisons under Gaussian noise, 80/90 under Student-$t$ noise with five degrees of freedom,
+8/90 with three degrees of freedom and 2/90 for a power-law bulk, where noise outliers dominate
+the top directions. Criterion (c) of the regime gate, run on Pythia-160M residuals with $w = 2$ and
+requiring 82/90, is met by four matrix types (82/90 to 87/90) and narrowly missed by both MLP types
+(80/90 and 79/90): with the residual entries resampled independently, the null meets the
+criterion for four of six types. The fallback trigger of coverage at or below 81/90 was committed only after the
 Stage~1b results had been seen, so it was not fixed in advance of those results.}
 
 \subsection{H5 and the A/A diagnostic}
