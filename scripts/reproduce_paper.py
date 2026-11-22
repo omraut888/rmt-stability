@@ -245,6 +245,8 @@ CHECKS = [
     ("step-0 matrices passing (a) and (b)", 251, lambda: step0_counts()[1], None),
     ("step-0 binomial p, 5 of 252", 0.11, lambda: binom_tail(252, 5), 2),
     ("step-0 binomial p, 2 of 36 (70M)", 0.050, lambda: binom_tail(36, 2), 3),
+    ("step-0 binomial p, 5 of 252, exact", 0.1105, lambda: binom_tail(252, 5), 4),
+    ("step-0 binomial p, 2 of 36 (70M), exact", 0.0503, lambda: binom_tail(36, 2), 4),
     ("H6 1B failing", 95, lambda: h67("H6", "1b", "n_fail"), None),
     ("H6 1.4B failing", 144, lambda: h67("H6", "1.4b", "n_fail"), None),
     ("H6 6.9B failing", 192, lambda: h67("H6", "6.9b", "n_fail"), None),

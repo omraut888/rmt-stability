@@ -34,9 +34,9 @@ withdrawn (Table~\ref{tab:verdicts}).
       & \reviewme{Fails under A5; registered rule: pending until 410M is evaluated or Nov 22, 2026, then fails if 410M is unevaluated} & \reviewme{Registered 160M analysis: 24 of 72 units flagged, 36 required; 70M withheld (step-0 check failed). A5, written after the outcome, made the verdict immediate by restricting the decision to 70M and 160M. Flags are not calibrated across intervention draws (A/A diagnostic)} & A4.5, A5.1, A5.2, A5.5 \\
     H6: at least 95\% of trained matrices fail gate (a) under the best-case noise scale at steps
     72000 and 143000, per model (Pythia-1B to 12B)
-      & \reviewme{Supported under the operative rule: 4 of 5, the minimum required. Original integrity rule: 12B's final checkpoint invalid, at most 3 of 5, fails} & \reviewme{All 4 models with valid step-0 checks meet the criterion: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216; 2.8B counts as not meeting it (step-0 check failed)} & A9.3, A9.5, A9.10.2, A10.1 \\
+      & \reviewme{Supported under the operative rule: 4 of 5, the minimum required. Original integrity rule: 12B's final checkpoint invalid, at most 3 of 5, fails} & \reviewme{Matrices failing gate (a) at both steps 72000 and 143000 under the best-case scale: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216, so all four models with valid step-0 checks meet the criterion; 2.8B is assigned as not meeting it under the step-0 rule} & A9.3, A9.5, A9.10.2, A10.1 \\
     H7: more than half of matrices fail gate (a) at step 1000, per model (Pythia-1B to 12B)
-      & \reviewme{Fails: 2 of 5 under the operative restart rule, 0 of 5 under the original; 4 required} & \reviewme{1B 72/96 and 1.4B 104/144 meet it; 6.9B 65/192 (needs 97) and 12B 72/216 (needs 109) do not; 2.8B counts as not meeting it} & A9.3, A9.6, A9.11, A10.2 \\
+      & \reviewme{Fails: criterion met in 2 of 5 models under the operative restart rule, 0 of 5 under the original; 4 required} & \reviewme{Matrices failing gate (a) at step 1000: 1B 72/96 and 1.4B 104/144 meet it; 6.9B 65/192 (needs 97) and 12B 72/216 (needs 109) do not; 2.8B is assigned as not meeting it under the step-0 rule} & A9.3, A9.6, A9.11, A10.2 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -47,18 +47,21 @@ withdrawn (Table~\ref{tab:verdicts}).
 
 The step-0 checks largely pass, showing that the analysis
 recognizes the random weights at initialization. In the
-main Pythia runs, \reviewme{247 of 252 matrices have no value above $\tau_{99}$: 34 of 36 at
+main Pythia runs, \reviewme{in the edge-count check at initialization, 247 of 252 matrices have no value above
+$\tau_{99}$: 34 of 36 at
 70M, 71 of 72 at 160M, and 142 of 144 at 410M.} The five failures among
 252 matrices are consistent with chance under the nominal
 99\% threshold ($p \approx 0.11$), although 70M's two
 failures are at the edge of chance on their own
-($p \approx 0.050$)\reviewme{; both $p$-values are approximations, binomial under
-independence across matrices and with the asymptotic Tracy--Widom threshold}. Each failing matrix still has a
+($p \approx 0.050$)\reviewme{; these are binomial tail probabilities of at least 5
+exceedances in 252 matrices and at least 2 in 36 (0.1105 and 0.0503) at a rate of 1\% per matrix,
+which assumes independence across matrices and the asymptotic Tracy--Widom threshold at the
+estimated scale, so we treat them as descriptive}. Each failing matrix still has a
 full-spectrum KS distance below 0.02, with just one value
 above $\tau_{99}$.
 
-\reviewme{The trained weights fail gate (a), the bulk-fit criterion, across
-every size and matrix type} (Figure~\ref{fig:gate}). At steps
+\reviewme{In the main Pythia-70M to 410M runs, the trained matrices
+of every type fail gate (a), the bulk-fit criterion} (Figure~\ref{fig:gate}). At steps
 72000 and 143000, gate (a) fails for all 504
 matrix--checkpoint observations in the main Pythia runs.
 At each checkpoint, none of the 252 matrices passes (a)
@@ -68,8 +71,8 @@ matrices (for example, 17 of 72 at 160M at step 143000),
 so the failure lies mainly in the shape of the bulk
 spectrum rather than only in its vectors.
 
-\reviewme{Allowing the noise scale to take its best-fitting value, with the bulk
-re-selected at each scale, does not restore a fit to gate (a).} After minimizing KS
+\reviewme{Choosing the best-fitting noise scale in the search, with the bulk
+re-selected at each scale, does not make any trained observation pass gate (a).} After minimizing KS
 over the scale search described in
 Section~\ref{sec:regime-gate}, none of the 504 trained
 matrix--checkpoint observations passes gate (a). The
@@ -89,8 +92,8 @@ training (Figure~\ref{fig:trajectory}, Appendix~\ref{app:pertype}) and repeats a
 (Section~\ref{sec:res-replication}; Figure~\ref{fig:replication}, Appendix~\ref{app:pertype}). Across the
 three Pythia sizes and ten seeds, a majority of matrices
 already fails gate (a) by step 1000, about 0.7\% of
-training. \reviewme{Pythia-70M to 410M have no checkpoints between steps 0 and 1000, so step 1000
-is the first sampled checkpoint at which these failures can be observed; the extension to
+training. \reviewme{We analyzed no checkpoints between steps 0 and 1000 for the Pythia-70M to 410M
+runs, so step 1000 is the first analyzed checkpoint at which these failures can be observed; the extension to
 Pythia-1B to 12B adds steps 128, 256 and 512 (Section~\ref{sec:method-extension}). Onset in
 this paper always means the first observed failure at a sampled checkpoint.} From step 8000, about 5.6\% of training, all
 but one of 9792 matrix--checkpoint observations fail
@@ -116,7 +119,8 @@ not hold for these trained weights.
   160M and 410M; values below 1 pass. (b) Best-case KS over threshold
   against KS at the median-based $\hat{\sigma}$ for the trained
   matrix--checkpoints at steps 72000 and 143000: 504 for Pythia-70M to
-  410M and 1296 for 1B to 12B\reviewme{ (Pythia-2.8B, which failed its step-0 check, is omitted)}. Two fall below 1, both Pythia-1B
+  410M and 1296 for 1B to 12B\reviewme{ (Pythia-2.8B, which failed its step-0 check, is omitted from this panel; it counts as
+  not meeting H6 and H7)}. Two fall below 1, both Pythia-1B
   attention output in layer 15 (0.98 and 0.95).}
   \label{fig:gate}
 \end{figure}
@@ -179,9 +183,7 @@ roughly 18 to 19.5 times the corresponding threshold,
 a median KS of about 0.07--0.08, similar to Pythia-1B at the
 same shapes.
 
-\reviewme{In the models tested, the failure of gate (a), and so the inconsistency with a low-rank
-spiked MP reference, is therefore not specific to one training run
-or one model family.}
+\reviewme{We observed gate-(a) failures across the 30 Pythia runs and in OLMo-1B.}
 
 \subsection{What fails}
 \label{sec:res-what-fails}
