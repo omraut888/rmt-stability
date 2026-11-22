@@ -204,7 +204,7 @@ independently at $w = 2$, four meet the 82/90 of criterion (c); the two MLP type
 miss it have 6 misses below the band and 4 above, and 6 and 5 (Table~\ref{tab:coverage-tails}
 gives the synthetic conditions). Resampling the entries probes only their marginal distribution,
 not the dependence structure of the original matrices, and meeting criterion (c) does not identify
-what makes gates (a) and (b) fail: the rank-matched control shows that high planted rank in a
+what makes gates (a) and (b) fail: the Gaussian controls with planted ranks set by trained outlier counts show that high planted rank in a
 Gaussian background is enough to fail gate (a) (Section~\ref{sec:res-control}).}
 
 \begin{figure}[ht]
@@ -560,7 +560,7 @@ October 27.
     A9.10 & Nov 9 & Step-0 checks (2.8B fails); LFS hash audit: stale 2.8B files, shared 12B step-143000 shards & File-integrity rule with provenance test, revised before data; 2.8B exploratory only & \texttt{d36ae6d} \\
     A9.11 & Nov 13 & Stage 1 cosine check: restart rule flags warmup; OLMo hash audit clean & Restart rule revised before any statistic it governs was computed & \texttt{5ba20b0} \\
     A10 & Nov 14 & H6 supported (4 of 5; 2.8B counts as not meeting it); H7 fails (2 of 5) & Outcomes recorded; no rule changed & \texttt{61679ae} \\
-    A11 & Nov 14 & Referee reports; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & Rank-matched Gaussian control and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
+    A11 & Nov 14 & Referee reports; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & \reviewme{Gaussian controls with planted ranks set by trained outlier counts} and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
     A12 & Nov 16 & Pythia-2.8B exploratory records from verified files: sharded step-0 files pass the step-0 check; 137/192 fail (a) at step 1000; 192/192 fail best-case (a) at step 72000 & Descriptive record only; no verdict changed & \texttt{3f018c7} \\
     A13 & Nov 16 & S2 strengths all above the BBP threshold (no sub-threshold spikes) & A11.1 tie-break revised before any control matrix: the family whose controls fail more decides & \texttt{ff317fd} \\
     A14 & Nov 20 & A11.1: all 3600 controls fail gate (a) (outcome 2); A11.2, A11.3 descriptive & Claim narrowed to ``inconsistent with a low-rank spiked MP reference''; no verdict changed & \texttt{c833c91} \\
@@ -885,7 +885,7 @@ and each trained curve is one representative matrix.}
     \item Calibrate the bulk-fit and bulk-vector gates (a) and (b) by simulation for each shape,
     scale estimate and signal rank under the proposed null before using a spiked-MP null. A failed
     bulk-fit gate leaves the background unidentified; before reading it as a non-MP background,
-    run a rank-matched control.
+    run Gaussian controls with planted ranks set by trained outlier counts.
     \item If the gates pass, run the full plug-in calibration of the persistence null, including
     the selection step and the intended family of hypotheses, not only matched-noise calibration
     (criterion (c)).

@@ -15,7 +15,7 @@ Gaussian noise plus six planted spikes, using 1000 simulations
 per shape. Trained matrices have far more outliers than six
 (median $r$ by type of 45 to 146 at step 143000 in
 Pythia-70M to 410M, and 163 to 708 in 1B to 12B), which tilts the gate
-toward failure. \reviewme{The rank-matched control tested this directly
+toward failure. \reviewme{The Gaussian controls with planted ranks set by trained outlier counts tested this directly
 (Section~\ref{sec:res-control}): all 3600 Gaussian matrices with planted ranks set from the trained
 matrices' outlier counts fail gate (a) (Amendment~14). In the tested Gaussian ensembles, high
 planted rank is therefore sufficient to fail gate (a), so the gate cannot distinguish a non-MP
@@ -81,8 +81,8 @@ after the H5 outcome; and the decisive restriction of H5 to 70M
 and 160M, like the record that its dose-response was not run,
 was written after the outcome. These decisions are recorded in
 the amendment history and should not be read as prospective
-confirmation. \reviewme{The rank-matched control (Amendment~11) was declared after the gate outcomes and after
-two referee reports, but before any control matrix was simulated; its descriptive analyses
+confirmation. \reviewme{The Gaussian controls with planted ranks set by trained outlier counts (Amendment~11) were declared after the gate outcomes and after
+two referee reports, but before any control matrix was simulated; their descriptive analyses
 (Amendment~15) were declared after the control's outcome (Amendment~14) but before they were
 computed. The
 pre-registration's timestamps are commits in a repository that was private until the paper was

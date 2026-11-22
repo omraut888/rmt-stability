@@ -53,7 +53,7 @@ failure persists at scale, with at least 95\% of matrices failing in
 four of five models (H6), but not that it begins as early in the
 largest models (H7).
 
-A rank-matched control then narrows what these failures mean. Gaussian
+\reviewme{Gaussian controls with planted ranks set by trained outlier counts then narrow what these failures mean.} Gaussian
 noise with planted signals at the trained matrices' observed ranks,
 run through the unchanged pipeline, fails the same gate in all 3600
 cases, sometimes by margins as large as the trained weights'. Under
@@ -74,7 +74,7 @@ domain of a correlation-calibrated persistence null
 12B and OLMo-1B, are inconsistent with the low-rank spiked MP
 reference such analyses assume, including two pre-registered tests at
 larger scale (Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
-\item We show with a rank-matched control that this rejection cannot
+\item We show \reviewme{with Gaussian controls with planted ranks set by trained outlier counts} that this rejection cannot
 distinguish a non-MP background from high signal rank, and describe
 where trained spectra nonetheless differ from such controls
 (Section~\ref{sec:res-rank-matched}).
