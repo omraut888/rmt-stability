@@ -128,6 +128,12 @@ The initialization ratios quoted in Section 4.4 come from configuration, not wei
 `python scripts/init_scales.py --force` rewrites `results/extension/init_scales.json` from the Pythia
 configs and GPT-NeoX v1.0 sources vendored in `configs/pythia_init/` (provenance in its `SOURCES.md`).
 
+**A17 (declared, not yet run): detected-rank-matched controls.** `scripts/a17.py` implements Amendment 17:
+`sweep` and `confirm` per control cell (cells 0–23 on a Mac, the twelve 5120 cells with
+`scripts/slurm/a17_control.sbatch`), `trained` per model (160M locally, 1B, 1.4B and 12B with
+`scripts/slurm/a17_trained.sbatch`, from the extension's `ext_<m>_<step>_full.json`), and `summary`.
+`python scripts/a17.py targets` checks the A17.2 targets against the committed records.
+
 **7. The PDF**
 
 ```bash

@@ -39,6 +39,11 @@ results/extension/step0_check_*_full.json
 !results/extension/h6_h7.json
 !results/extension/summary_extension.json
 !results/extension/init_scales.json
+!results/extension/a17_sweep_cell*.json
+!results/extension/a17_control_cell*.json
+!results/extension/a17_trained_*.json
+!results/extension/a17_summary.json
+results/extension/*.partial.json
 !results/extension/summary_olmo_early.json
 !results/extension/a11_*.json
 results/extension/*_full.json
