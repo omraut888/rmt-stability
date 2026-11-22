@@ -39,8 +39,8 @@ exactly the same window as the observed statistic, so the
 comparison includes the same allowance for swaps on both
 sides. The choice $w=2$ passed its pre-registered Gaussian
 coverage check at exactly 82 of 90 comparisons, with a
-Wilson interval of $[0.834,0.954]$~\citep{wilson1927probable}\reviewme{, computed as if the 90
-comparisons were independent (Appendix~\ref{app:coverage}); its eight misses are 3 below the
+Wilson interval of $[0.834,0.954]$~\citep{wilson1927probable}\reviewme{, a reference calculation that treats the 90
+comparisons as independent (Appendix~\ref{app:coverage}); its eight misses are 3 below the
 band and 5 above}.
 This and all other coverage checks supplied the null with
 the true signal strengths and rank; the BBP inversion was
@@ -75,13 +75,11 @@ percentile.
 \end{algorithm}
 
 \reviewme{\paragraph{Null quantiles and sensitivity runs.} The persistence null
-simulates 100 pairs of copies with the planted strengths and noise correlated at $\hat\rho$. A
-top direction's 95\% band runs from the 2.5th to the 97.5th percentile of its 100 simulated
-$\omega_i$ (linear interpolation between order statistics); the bottom mean is compared with
-the 97.5th percentile of its simulated values. The registered sensitivity runs repeat the
+simulates 100 pairs of copies with the planted strengths and noise correlated at $\hat\rho$. A top direction's pointwise 95\% band runs from the 2.5th to the 97.5th percentile of its 100
+simulated $\omega_i$ (linear interpolation between order statistics); the bottom mean is compared,
+one-sided, with the 97.5th percentile of its simulated values. The registered sensitivity runs repeat the
 comparison at $\hat\rho \pm 0.01$ and at $r \pm 2$. Changing $r$ changes which directions are
-removed before $\hat\rho$ is estimated and how many top directions are compared: too large an
-$r$ biases $\hat\rho$ downward, and too small an $r$ leaves
+removed before $\hat\rho$ is estimated and how many top directions are compared: too large an $r$ biased $\hat\rho$ downward in the tested recovery scenarios, and too small an $r$ leaves
 weak spikes in the residuals.}
 
 \section{Calibration domain}
