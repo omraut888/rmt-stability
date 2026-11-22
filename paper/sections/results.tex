@@ -474,12 +474,16 @@ restricting the decision to 70M and 160M (Amendments~5.2 and~5.5). The A/A diagn
 across intervention draws, so the 24 flags cannot be read as calibrated evidence about the
 intervention procedure.}
 
-\reviewme{Descriptively, bulk randomization and subspace-matched noise do broadly similar damage,
-with no consistent excess cost from changing bulk orientation across matrix types, and a
-draw-level reanalysis, declared after the outcome, points the other way (median $t = -1.21$).
-Attention output is an exploratory exception, with positive differences in all three draws in 9
-of its 12 units, and two layer-0 MLP units show a striking difference between the two
-interventions. Appendix~\ref{app:h5-effects} gives these results.}
+\reviewme{Descriptively, at 160M step 143000, bulk randomization and subspace-matched noise do
+broadly similar damage, with no consistent excess cost from changing bulk orientation across
+matrix types. A draw-level reanalysis, declared after the outcome, computes for each unit a $t$
+statistic over its three per-draw differences; its median, $-1.21$, describes direction in this
+reanalysis and establishes neither a reverse effect nor equivalence. Attention output is an
+exploratory exception: 9 of its 12 units have positive differences in all three draws, with a
+median increase of 9.4\% under bulk randomization against 7.1\% under subspace-matched noise. In
+two layer-0 MLP units, bulk randomization raises perplexity to as much as 446 times its unmodified
+value, against at most about 9.5 times for subspace-matched noise. Appendix~\ref{app:h5-effects}
+gives these results.}
 
 \paragraph{The A/A diagnostic.}
 \label{sec:res-aa}
