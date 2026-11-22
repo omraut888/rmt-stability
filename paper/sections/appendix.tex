@@ -725,11 +725,12 @@ ranges from 5 to 14 in Pythia-70M to 410M and from 30 to 52 in
 12B. The absolute bulk KS does not grow (Figure~\ref{fig:scaling}b):
 its median by type is 0.04 to 0.09 across Pythia-1B to 12B, lower overall than in the smaller models. The larger ratios therefore reflect
 the tighter thresholds of larger matrix shapes rather than a
-\reviewme{larger KS distance from MP}, and ratios should not be compared
+\reviewme{larger gridded bulk KS distance from MP at $\hat\sigma$}, and ratios should not be compared
 across shapes as effect sizes.
 
-\reviewme{At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the positive and negative
-differences become nearly equal in size: $\pm0.017$ to $\pm0.047$ for the trained matrices,
+\reviewme{At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the largest positive and
+negative differences of the trained matrices become close in magnitude, 0.017 to 0.047 and
+$-0.047$ to $-0.017$,
 against largest absolute differences of 0.001 to 0.018 for the controls (cell medians). In 17 of
 18 panels, the trained value exceeds the largest control value of either family. The exception is
 the Pythia-12B MLP up projection in layer 11 ($5120\times20480$, 90th-percentile band), at 0.0178
@@ -739,13 +740,13 @@ against trained values of 0.0178 to 0.0474.
 
 With the bulk fixed by rank instead of by $\tau_{99}$, and judged against the fixed-fraction
 thresholds of Table~\ref{tab:ff-thresholds}, no trained matrix of these shapes passes
-at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the 360 control replicates, 115 pass
-at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells, every
-cell of the $5120$ shapes and of $2048\times8192$ at the 50th and 90th percentiles, and one
-$768\times3072$ cell, no control replicate passes at any $f$; in those shapes, failure at every
-$f$ is not specific to trained weights. In every band, the smallest trained ratio of KS to
-threshold over $f$ (1.29 to 33.23 across bands) exceeds the largest control value of that band
-(0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
+at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the same 360 control replicates, evaluated at each $f$, 115 pass
+at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells (all 12 cells with
+$m = 5120$, the four $2048\times8192$ cells at the 50th and 90th percentiles, and one $768\times3072$
+cell), none of the ten evaluated replicates passes at any $f$; in those shapes, failure at every
+$f$ is not specific to trained weights. Taking for each matrix or replicate its smallest ratio of KS
+to threshold over $f$, the smallest trained value in each of the 18 examined bands (1.29 to 33.23
+across bands) exceeds the largest control value of that band in either family (0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
 and each trained curve is one representative matrix.}
 
 
@@ -753,8 +754,9 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
-  \caption{\reviewme{Most matrices fail gate (a) by step 1000 (0.7\% of training)
-  and all by step 8000 (5.6\%).} Median and interquartile range of
+  \caption{\reviewme{In the three main Pythia-70M to 410M runs, most matrices fail
+  gate (a) at the step-1000 checkpoint and all at step 8000 (0.7\% and 5.6\% of the 143000-step
+  schedule).} Median and interquartile range of
   bulk KS over threshold across matrices, by training step, for the
   main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
   Onset in Pythia-1B to 12B, including steps 128--512, is in
@@ -801,19 +803,22 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_onset.pdf}
-  \caption{\reviewme{The departure has the same shape at the first failing checkpoint, only smaller.
-  Signed ECDF $-$ MP at $\hat\sigma$ of the trained matrices of Figure~\ref{fig:ecdf} at step 0,
-  at their first failing sampled checkpoint (printed in each panel) and at step 143000. In 17 of 18
-  the first failure has the step-143000 pattern; the exception is Pythia-160M V layer 5 at step
-  1000, whose largest difference is negative (Amendment~14.3).}}
+  \caption{\reviewme{In 17 of 18 panels, the curve at the first failing checkpoint has the same dominant sign as
+  at step 143000, and in 17 of 18 its largest absolute deviation is smaller. Signed ECDF $-$ MP at
+  $\hat\sigma$ of the trained matrices of Figure~\ref{fig:ecdf}, selected at step 143000, at step 0,
+  at their first failing analyzed checkpoint (printed in each panel) and at step 143000. The
+  exception to the sign is Pythia-160M V layer 5 at step 1000, whose largest absolute deviation is
+  negative in sign (Amendment~14.3); the exception to the size is Pythia-1B V layer 13 at step 8000,
+  at 0.0527 against 0.0488 at step 143000.}}
   \label{fig:ecdf-onset}
 \end{figure}
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control_best.pdf}
-  \caption{\reviewme{At the best-case noise scale, the trained curves become balanced but stay larger
-  than the controls' in 17 of 18 panels. Figure~\ref{fig:ecdf} at each matrix's best-case
+  \caption{\reviewme{At the best-case noise scale, the trained curves' largest positive and negative deviations
+  become close in magnitude, and their largest absolute deviation exceeds that of every evaluated
+  control replicate in 17 of 18 panels; the retained bulk changes with the scale. Figure~\ref{fig:ecdf} at each matrix's best-case
   $\sigma$, with the bulk re-selected at that scale. The same rank-matching caveat applies
   (Amendment~14.2).}}
   \label{fig:ecdf-best}
@@ -822,8 +827,8 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{olmo_early_by_type.pdf}
-  \caption{\reviewme{In OLMo, every matrix fails gate (a) at every sampled checkpoint from step 17000; the
-  MLP down projections fail first.} Fraction of matrices passing gate (a) per matrix type over the
+  \caption{\reviewme{In OLMo-1B, every matrix fails gate (a) at every analyzed checkpoint from step 17000; the MLP
+  down projections are the first type in which a majority fails, all 16 at step 1000.} Fraction of matrices passing gate (a) per matrix type over the
   first 62B training tokens (steps 1000 to 30000), with step 0 shown for reference.}
   \label{fig:olmo-early}
 \end{figure}
@@ -840,10 +845,11 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.62\linewidth]{restart_cosine.pdf}
-  \caption{\reviewme{Similarity to initialization falls from each plotted checkpoint to the next in
-  the main runs shown (Pythia-70M to 410M at steps 1000 to 143000, and 1B, 1.4B, 6.9B and 12B at
-  steps 512, 1000, 36000, 72000 and 143000), so none of these checkpoints is a restart. Pythia-2.8B
-  and the PolyPythia seeds are not shown, and checkpoints between those plotted are not shown.} Median sketch cosine with step 0 over the query, key, value and
+  \caption{\reviewme{The plotted median cosines with step 0 fall from each plotted checkpoint to the next, with
+  no rebound toward initialization, in the main runs shown (Pythia-70M to 410M at steps 1000 to
+  143000, and 1B, 1.4B, 6.9B and 12B at steps 512, 1000, 36000, 72000 and 143000). Pythia-2.8B, the
+  PolyPythia seeds and the checkpoints between those plotted are not shown; the restart rule and
+  the provenance test are applied separately (Appendix~\ref{app:integrity}).} Median sketch cosine with step 0 over the query, key, value and
   MLP up matrices, by training step; the dashed line marks 0.9. At step 1000 every model lies
   above 0.9, which is why the first restart rule would have flagged ordinary warmup
   (Amendment~9.11).}
@@ -853,7 +859,8 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
-  \caption{\reviewme{Every matrix type fails gate (a)}; V lags by one
+  \caption{\reviewme{In the main Pythia-70M to 410M runs, every matrix of every type fails gate (a) from
+  step 8000}; V lags by one
   checkpoint at every size, and MLP up at 410M.
   Figure~\ref{fig:trajectory} by matrix type.}
   \label{fig:trajectory-type}
