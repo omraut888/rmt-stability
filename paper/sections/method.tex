@@ -201,9 +201,10 @@ using 401 logarithmically spaced values plus the value 1,
 then refining the search with 201 evenly spaced values between the two grid points neighboring the coarse minimum. \reviewme{At each candidate scale, the bulk is re-selected as the values at
 or below $\tau_{99}$ at that scale, so a smaller $\sigma$ moves more values out of the bulk.
 The search therefore changes both the scale and which values the fit is asked to match. At
-its optimum, the retained bulk is a median of 77\% of the spectrum in Pythia-70M to 410M and
-83\% in 1B to 12B, and as little as 37\% and 38\%. It checks whether a matrix could pass
-with a scale chosen to improve the fit, rather than only with the median-based estimate; it is
+its optimum, the retained bulk is a median of 77\% of the spectrum over the 504 trained
+matrix--checkpoint observations of Pythia-70M to 410M at steps 72000 and 143000, and 83\% over
+the 1296 of 1B to 12B (without 2.8B), and as little as 37\% and 38\%. It reports the smallest KS over the searched
+scales, so it checks whether a matrix could pass with a scale chosen to improve the fit, rather than only with the median-based estimate; it is
 not a fit at a fixed bulk.}
 
 \subsection{The rank-matched control}
@@ -213,31 +214,33 @@ not a fit at a fixed bulk.}
 far more values above $\tau_{99}$ (median $r$ by type at step 143000 of 45 to 708). A gate failure could
 therefore reflect a non-MP background or only high signal rank. Amendment~11 declared a control
 to separate the two, with its interpretation fixed before any control matrix was simulated.
-Each control matrix is $Y = X + Z$, with $Z$ iid Gaussian and $X = U\,\mathrm{diag}(x)\,V^\top$
-for Haar-random $U$ and $V$, so its background is MP by construction. The controls cover six
+Each control matrix is $Y = X + Z$, with $Z$ iid Gaussian with entries of variance $1/n$, so that
+the planted strengths $x$ are in the noise units of Section~\ref{sec:background}, and
+$X = U\,\mathrm{diag}(x)\,V^\top$ for Haar-random $U$ and $V$; its background is MP by
+construction. The controls cover six
 shapes ($m \times m$ and $m \times 4m$ for $m = 768$, 2048 and 5120, the shapes of Pythia-160M,
-of 1B and 1.4B, and of 12B) and three ranks per shape, $r = \mathrm{round}(qm)$, with $q$ the
-10th, 50th and 90th percentile of the trained matrices' observed $r/m$ at steps 72000 and
-143000. Two families set the spike strengths. S1 spreads $x/x_c$ log-uniformly over
+of 1B and 1.4B, and of 12B) and three planted ranks per shape, $r = \mathrm{round}(qm)$, with $q$ the
+10th, 50th and 90th percentile of the trained matrices' observed outlier fraction $r/m$ (their
+$\tau_{99}$ counts) at steps 72000 and 143000. Two families set the spike strengths. S1 spreads $x/x_c$ log-uniformly over
 $[0.5, 4]$, in units of the BBP threshold $x_c = \beta^{1/4}$, so about a third of its spikes lie
 below the threshold. S2 resamples the BBP estimates $\hat{x}$ of the real outliers of that shape
 at step 143000, all of which lie above it. Each of the 36 cells (shape, rank and family) has 100
 replicates from fixed seeds and runs the unchanged pipeline against the existing thresholds.
 
-A cell is ``mostly pass'' if the lower Wilson bound of its gate-(a) pass rate is at least 0.5
+A cell is ``mostly pass'' if the lower bound of the 95\% Wilson interval of its gate-(a) pass rate is at least 0.5
 and the rate is at least 0.8, ``mostly fail'' if the upper bound is at most 0.5 and the rate at
 most 0.2, and ``intermediate'' otherwise. If the controls mostly fail at the 50th-percentile
 rank in at least four of the six shapes (outcome 2), gate (a) cannot distinguish a non-MP
 background from high signal rank, and the claim is narrowed to ``inconsistent with a low-rank
 spiked MP reference''. If they mostly pass (outcome 1), the claim of a non-MP background stands.
 Amendment~13 revised the tie-break between the families before any control was simulated: if
-S1 and S2 disagree, the family whose controls fail more decides, because S2 contains no
-sub-threshold spikes and is likely the more lenient. Amendment~11 also declared two
+S1 and S2 disagree, the family whose controls fail more decides, on the reasoning, recorded there,
+that S2 contains no sub-threshold spikes and so may be the more lenient. Amendment~11 also declared two
 descriptive statistics for the trained matrices, and Amendment~15 declared, before computing them,
 the same statistics on the first 10 replicates of each cell, re-simulated from their seeds and
 checked against their records. The first is the signed difference between the ECDF of the gate-(a)
 bulk and the MP law at $\hat\sigma$, on 400 grid points from 0 to $\max(1.25\lambda_+,
-\min(\lambda_{\max}, 2\tau_{99}))$. The second fixes the bulk by rank instead of by $\tau_{99}$:
+\min(\lambda_{\max}, 2\tau_{99}))$, with $\lambda_{\max}$ the largest normalized value. The second fixes the bulk by rank instead of by $\tau_{99}$:
 the bulk is the $\lceil fm \rceil$ smallest normalized squared singular values, for
 $f = 0.5, 0.6, \ldots, 0.9$; the reference is the MP law truncated at its own $f$-quantile and
 renormalized, $\min(F_{\mathrm{MP}}/f, 1)$; the KS distance is evaluated on 2000 grid points over
@@ -258,7 +261,7 @@ at larger scales. We analyze nine checkpoints per model, adding
 steps 128, 256 and 512 to the six of
 Section~\ref{sec:models}. We also add the 31 published OLMo
 checkpoints in the first 2\% of its training (steps 1000 to
-30000) to track \reviewme{at which sampled checkpoints its matrices first fail gate (a)}. Amendment~9 pre-registers the extension before any of
+30000) to track \reviewme{the analyzed checkpoints at which we first observe each matrix failing gate (a)}. Amendment~9 pre-registers the extension before any of
 the added weights were read.
 
 Two confirmatory hypotheses test the regime finding at these
@@ -269,8 +272,8 @@ It could fail if enough matrices in the larger models retain an
 MP-like bulk or recover the fit when the noise scale is
 adjusted; in the main runs of the smaller models, the closest trained matrix was within a factor of 1.09 of its threshold under the best-case scale. H7 predicts that more
 than half of each model's matrices fail gate (a), at the
-median-based $\hat{\sigma}$, at step 1000. It could fail if larger
-models \reviewme{first fail at later checkpoints}; in the smaller models, the share
+median-based $\hat{\sigma}$, at step 1000. It could fail \reviewme{if, in the larger
+models, we first observe gate-(a) failures at later analyzed checkpoints}; in the smaller models, the share
 failing at step 1000 already fell with size. Each hypothesis
 requires at least four of the five models to meet its criterion.
 
@@ -304,10 +307,12 @@ exploratory onset, best-case, early-OLMo and scaling analyses.
 \begin{table}[t]
   \centering
   \scriptsize
-  \caption{\reviewme{Five rules were revised or clarified after the pre-registration. For each, the
-  outcome under the original and the amended wording. Two (integrity and restart) were revised
-  before the data they govern were read; the boundary rule and the H5 decision set were revised
-  after the outcome they bear on. Numbers from \texttt{results/extension/h6\_h7.json},
+  \caption{\reviewme{Five rules were revised or clarified after the pre-registration; for each, the
+  table gives the outcome under the original and the amended wording. Two (integrity and restart)
+  were revised before the data they govern were analyzed; the step-0 rule for 2.8B was clarified
+  (A9.10.3, Nov 9) after the step-0 checks and before any step-1000 or later weights of the new
+  models were read; the boundary rule and the H5 decision set were revised after the outcome they
+  bear on. Numbers from \texttt{results/extension/h6\_h7.json},
   \texttt{ext\_2.8b\_step1000.json} and
   \texttt{results/h5/analysis\_160m.json}.}}
   \label{tab:rules}
@@ -344,8 +349,8 @@ what correlated noise alone would produce. A naive
 independent-noise floor can make directions look persistent
 simply because the checkpoints share noise from the same
 training run. Our test instead uses a parametric null that
-accounts for \reviewme{the noise correlation, estimated from the correlation of projected
-residuals,} and the signal
+accounts for \reviewme{the correlation between the two checkpoints' projected residuals, which estimates the
+noise correlation under the reference model,} and the signal
 strengths.
 
 Appendix~\ref{app:persistence} gives the procedure
