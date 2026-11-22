@@ -54,9 +54,12 @@ direction $i$ is
 Only the left vectors, in the smaller dimension $m$, are compared; the right vectors enter only
 through the residuals used for $\hat\rho$ (Appendix~\ref{app:persistence}). A top direction is
 compared on its own $\omega_i(w)$; the bottom directions are summarized by the mean of
-$\omega_i(w)$ over the 40 smallest. The window is truncated at the ends of the spectrum, so
-with independent noise, for which $\mathbb{E}\,O_{ij} = 1/m$, the floor of the bottom mean is
-not $(2w+1)/m$ but the mean truncated window size over $m$: $4.925/m$ for $w = 2$. When the two
+$\omega_i(w)$ over the 40 smallest. Directions are indexed by
+their rank in each checkpoint, not tracked by identity; the window allows for swaps between
+neighboring ranks. The window is truncated at the ends of the spectrum, so for two checkpoints with
+independent, isotropically distributed singular vectors, for which $\mathbb{E}\,O_{ij} = 1/m$, the
+expected bottom mean (the floor) is not $(2w+1)/m$ but the mean truncated window size over $m$:
+$4.925/m$ for $w = 2$. When the two
 checkpoints have different outlier counts $r_a \neq r_b$, both use $r = \max(r_a, r_b)$, and a
 direction whose observed value lies inside the MP bulk, where the BBP map cannot be inverted,
 is planted in the null with $\hat{x} = 0$, that is, with no signal.
@@ -81,8 +84,8 @@ bulk only and says nothing about single extreme values.
 (ii)~\emph{Edge.} \citet{johnstone2001distribution} showed that, for a matrix whose entries are
 independent standard Gaussian variables, the largest squared singular value, centered and
 scaled, converges to the Tracy--Widom law of order 1 as both dimensions grow at a fixed ratio.
-$\tau_{99}$ uses that limit; outside Gaussian noise we treat it as a heuristic finite-size
-margin.
+$\tau_{99}$ uses that limit; outside Gaussian noise its use is an operational choice, a finite-size
+margin without demonstrated calibration.
 (iii)~\emph{Spikes.} \citet{baik2005phase} established the phase transition of the largest
 eigenvalue for complex Gaussian sample covariance matrices whose covariance differs from the
 identity in finitely many eigenvalues. \citet{benaych2012singular} proved almost-sure limits of the extreme
