@@ -6,17 +6,19 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control.pdf}
-  \caption{\reviewme{Trained matrices depart from MP at smaller $\lambda$ than rank-matched Gaussian
-  controls. Signed difference between the ECDF of the gate-(a) bulk (values at or below
-  $\tau_{99}$) and the MP law at $\hat\sigma$, against $\lambda/\lambda_+$, for the representative
-  matrix of each type (the layer with the median bulk KS at step 143000) of Pythia-160M, 1B and
-  12B (black), and for the representative S1 (solid) and S2 (dashed) controls of the same shape
-  and of the $r/m$ band that contains the trained matrix's observed $r/m$ (printed in each panel).
-  Comparisons are between curve values. Rank-matching caveat: in each panel the trained matrix has a higher observed outlier count, and
+  \caption{\reviewme{The trained excess of small eigenvalues peaks at smaller $\lambda$ than in
+  Gaussian controls with planted ranks set by trained outlier counts. Signed difference between the
+  ECDF of the gate-(a) bulk (values at or below $\tau_{99}$) and the MP law at $\hat\sigma$, on the
+  evaluated grid points, against $\lambda/\lambda_+$, for the representative matrix of each type
+  (the layer with the median bulk KS at step 143000) of Pythia-160M, 1B and 12B (black), and for
+  the S1 (solid) and S2 (dashed) controls of the same shape and of the $r/m$ band that contains the
+  trained matrix's observed $r/m$ (printed in each panel); each control curve is the replicate with
+  the median bulk KS of the ten re-simulated replicates of its cell. In all six shapes, the trained
+  curves peak at smaller $\lambda/\lambda_+$ than every evaluated control replicate of their panels.
+  Rank-matching caveat: in each panel the trained matrix has a higher observed outlier count, and
   so excludes more of its spectrum, than the controls of its band, whose detected counts were 0.43
   to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks; latent signal rank is not identified by
-  this experiment (Amendment~14.2). Descriptive
-  (Section~\ref{sec:res-what-fails}).}}
+  this experiment (Amendment~14.2). Descriptive (Section~\ref{sec:res-what-fails}).}}
   \label{fig:ecdf}
 \end{figure}
 
