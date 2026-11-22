@@ -307,7 +307,9 @@ background and signal unresolved.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{onset.pdf}
-  \caption{\reviewme{In Pythia-1B to 12B the output projections are the first to fail gate (a) at a sampled checkpoint, and in Pythia-6.9B and 12B nearly all other matrices still pass it at step 1000.} Fraction of
+  \caption{\reviewme{In the four larger Pythia models with valid step-0 checks, the output projections are
+  the first matrices observed to fail gate (a); at step 1000, one query matrix in 6.9B, and no
+  query, key, value or MLP up matrix in 12B, fails.} Fraction of
   matrices failing gate (a) by training step, per matrix type, for Pythia-70M to 12B; the
   vertical line marks step 1000 and the horizontal line half the matrices. Pythia-70M to
   410M have no checkpoints between steps 0 and 1000, so only their step-0 points are shown
@@ -324,27 +326,31 @@ checkpoint is a restart: the median cosine with step 0 is
 0.986 to 0.999, but it fell from step 512 in every model. Under the original restart rule, each of the four counted models would have counted as a restart at step 1000, and H7 would have failed with zero of five;
 the revision did not decide the outcome\reviewme{ (Table~\ref{tab:rules})}.
 
-\reviewme{In Pythia-1B to 12B, the output projections, attention output and MLP down, are the first matrices observed to fail gate (a) (Figure~\ref{fig:onset}): in 1B and 1.4B the first is a single attention-output matrix at step 256, and MLP down first fails at step 512; in 6.9B and 12B both first fail at step 512,} and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
+\reviewme{In the four larger Pythia models with valid step-0 checks, the output projections,
+attention output and MLP down, are the first matrices observed to fail gate (a)
+(Figure~\ref{fig:onset}); no matrix fails at step 128. In 1B and 1.4B the first failure is a single
+attention-output matrix at step 256, and MLP down first fails at step 512. In 6.9B and 12B both
+types first fail at step 512,} and by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In
 Pythia-1B and 1.4B, query and key matrices follow by step 1000.
 In 6.9B and 12B, every query, key, value and MLP up matrix but
-one still passes at step 1000, and all but one fail by step 8000. \reviewme{In every Pythia model, the output projections are also initialized with a smaller
-standard deviation than the query, key, value and MLP up matrices, under the initialization
-configured for Pythia: the ratio of the two is 0.198 in 1B, 0.132 in 1.4B, 0.125 in 6.9B and
-0.118 in 12B, and 0.099 to 0.527 across all eight Pythia sizes (from the training configurations
-and GPT-NeoX v1.0, not the weights; \texttt{results/extension/init\_scales.json}). No record here
-tests whether this is why they fail first, and gate (a) normalizes by $\hat\sigma$, so the
-initial scale does not enter the statistic itself.} These two models also used a different initialization
+one still passes at step 1000, and all but one fail by step 8000. \reviewme{In every Pythia model, the output projections are also configured with a smaller
+initialization standard deviation than the query, key, value and MLP up matrices: the configured
+standard deviation of the output projections divided by that of the other four types is 0.198 in
+1B, 0.132 in 1.4B, 0.125 in 6.9B and 0.118 in 12B, and 0.099 to 0.527 across all eight Pythia
+sizes (from the training configurations and GPT-NeoX v1.0, not the weights;
+\texttt{results/extension/init\_scales.json}). Gate (a) normalizes by $\hat\sigma$, so rescaling a
+fixed matrix leaves it unchanged; whether a smaller initial scale changes how these matrices
+train, and so when they first fail, is not tested here.} These two models also used a different initialization
 from the smaller ones, so this comparison cannot separate the
-effect of model size from that of initialization on \reviewme{the checkpoint at which the first
-failure is observed}.
+effect of model size from that of initialization on \reviewme{the first analyzed checkpoint at which we observe failure}.
 
 The early OLMo checkpoints show the same leading role for the
 output projections (Figure~\ref{fig:olmo-early}). The MLP down
 projections fail first, all 16 by step 1000, followed by the
 attention output and gate projections at step 3000. A majority
 of all 112 matrices fails by step 4000, about 0.3\% of OLMo's
-training, and \reviewme{none passes at any sampled checkpoint from step 17000 (through step 30000, and at
-steps 727000 and 1454000)}. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
+training, and \reviewme{in OLMo-1B none passes at any analyzed early checkpoint from step 17000 through step 30000,
+or at the two later checkpoints, steps 727000 and 1454000}. Unlike Pythia, where value matrices never cross before the other types, OLMo's query and key matrices
 are the last to cross.
 
 Pythia-2.8B, analyzed only as an exploratory replication from its
