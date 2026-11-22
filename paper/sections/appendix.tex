@@ -872,12 +872,17 @@ and each trained curve is one representative matrix.}
 \begin{tcolorbox}[title={Practitioner protocol}, colback=white, colframe=black!60,
   fonttitle=\bfseries, left=4pt, right=4pt, top=3pt, bottom=3pt]
 \reviewme{\begin{enumerate}
-    \item Check that the instrument recognizes the initialization (step-0 check).
-    \item Check bulk fit and bulk-vector localization (gates (a) and (b)) before using a
-    spiked-MP null; before reading a failure as a non-MP background, run a rank-matched control.
-    \item If the gates pass, check matched-noise calibration (criterion (c)) before
-    interpreting a $\rho$-calibrated persistence null.
-    \item For random interventions, use several independent draws, match norm and subspace, and
-    test across draws; three draws are a starting point, not a guarantee of power.
+    \item Use the initialization as a positive control: check that the instrument recognizes the
+    step-0 weights.
+    \item Calibrate the bulk-fit and bulk-vector gates (a) and (b) by simulation for each shape,
+    scale estimate and signal rank under the proposed null before using a spiked-MP null. A failed
+    bulk-fit gate leaves the background unidentified; before reading it as a non-MP background,
+    run a rank-matched control.
+    \item If the gates pass, run the full plug-in calibration of the persistence null, including
+    the selection step and the intended family of hypotheses, not only matched-noise calibration
+    (criterion (c)).
+    \item For random interventions, choose the number of independent draws from a variance
+    estimate or a prospective precision calculation, keep matched comparisons within draws, and
+    test across draws.
 \end{enumerate}}
 \end{tcolorbox}
