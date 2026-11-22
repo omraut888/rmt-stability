@@ -85,8 +85,8 @@ one-sided, with the 97.5th percentile of its simulated values. The registered se
 comparison at $\hat\rho \pm 0.01$, shifting $\hat\rho$ without re-estimating it, and at $r \pm 2$,
 re-estimating $\hat\rho$ from the union residuals at the changed rank, with $r - 2$ floored at 0
 (Section~5 and Amendment~1.4 of the pre-registration); the registration sets no cap for
-$\hat\rho + 0.01$ above 1. These runs were never executed, because the test was not run on trained
-weights, and no code implements them. Changing $r$ changes which directions are
+$\hat\rho + 0.01$ above 1. These runs were registered but never run, because the persistence test
+was not applied to trained weights; no code implements them. Changing $r$ changes which directions are
 removed before $\hat\rho$ is estimated and how many top directions are compared: too large an $r$ biased $\hat\rho$ downward in the tested recovery scenarios, and too small an $r$ leaves
 weak spikes in the residuals.}
 
