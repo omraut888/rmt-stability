@@ -458,6 +458,21 @@ subspace-matched noise, rather than the positive difference
 predicted by H5. This reanalysis was declared after the
 outcome and does not change the confirmatory decision.
 
+\begin{table}[ht]
+  \centering
+  \scriptsize
+  \caption{\reviewme{Draw-level H5 effects at Pythia-160M step 143000, by matrix type. Relative
+  perplexity increase: the median over units in each of the three draws, given as the smallest
+  and largest of the three. Paired $D$: each unit's mean over its three draws of the window-averaged
+  difference in loss change (bulk randomization minus subspace-matched noise, nats), with the median
+  and range over units; the number of units with $D > 0$ in all three draws; and the median of the
+  per-unit $t$ statistic over the three draws (Amendment~5.4, declared after the outcome). Source:
+  \texttt{results/h5/draw\_level.json}.}}
+  \label{tab:h5-draws}
+  \setlength{\tabcolsep}{3pt}
+  \input{tables/h5_draws}
+\end{table}
+
 Attention output is an exploratory exception to the overall
 pattern. Nine of its twelve units have positive differences in
 all three draws; across all twelve units, the median increase
