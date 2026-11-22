@@ -16,14 +16,15 @@ trained networks follow random-matrix (Porter--Thomas) statistics, with departur
 in the vectors of the largest singular values, and that agreement is their finding.
 \citet{staats2024small} compare transformer spectra with MP edges at an estimated noise scale,
 identify layer-type-specific departures, and find that attention output develops fewer
-outliers than the query matrices, possibly because it trains in a lazy regime. Their removal of
+outliers than the query matrices in their models, which they suggest may reflect a lazy training
+regime. Their removal of
 small singular values is a functional test in its own right, which does not depend on the
 reference fitting.
-Our addition is a pre-registered, calibrated gate
-that measures departures from a low-rank spiked MP reference across two model
-families, 30 Pythia runs from 70M to 410M and four larger
-Pythia models up to 12B, with a rank-matched Gaussian control showing that high signal rank
-alone is enough to fail it.}
+Our addition is a pre-registered gate, calibrated by simulation,
+that tests whether a low-rank spiked MP reference can license a persistence comparison, across
+two model families (30 Pythia runs from 70M to 410M, four larger Pythia models up to 12B with
+valid step-0 checks, and OLMo-1B), with a Gaussian control, its planted ranks set by trained
+outlier counts, that shows why a failure of the gate is ambiguous.}
 
 \citet{lu2024alphapruning} use heavy-tail spectral
 metrics to allocate layerwise sparsity in AlphaPruning,
@@ -46,9 +47,10 @@ singular-value distribution stabilizes early.
 \reviewme{Early training is a distinct phase in other respects too: networks change rapidly in their first
 few hundred to few thousand iterations~\citep{frankle2020early}, the Fisher information of the
 weights rises and then decays in an early critical period~\citep{achille2019critical}, and the
-gradient settles early into a small subspace~\citep{gurari2018tiny}. Our first observed
-failures of gate (a), between steps 256 and 1000 in Pythia, fall in this early phase; we did not
-test any link to these mechanisms.}
+gradient settles early into a small subspace~\citep{gurari2018tiny}. We first observe gate-(a)
+failures between steps 256 and 1000 in the analyzed Pythia runs, early by step count; step counts
+across different optimizers and schedules do not show that these are the same phase, and we did
+not test any link to these mechanisms.}
 Our focus is whether directional persistence exceeds
 what shared checkpoint noise would produce.
 Noise alone raises overlap to 5--23 times the iid
@@ -58,15 +60,17 @@ null those ratios cannot be split into noise and
 structure.
 
 \reviewme{Eigenvector overlaps between correlated random matrices have exact asymptotic descriptions.
-\citet{bun2018overlaps} derive the overlaps between eigenvectors of two large matrices
-correlated through a shared true matrix, \citet{pacco2023spiked} extend this to correlated
-pairs with spikes, including overlaps between an outlier of one matrix and the bulk of the other,
+\citet{bun2018overlaps} derive the overlaps between eigenvectors of two large
+matrices correlated through a shared true matrix, under additive or multiplicative noise,
+\citet{pacco2023spiked} study pairs of correlated GOE matrices with rank-one spikes, including
+overlaps between an outlier of one matrix and the bulk of the other,
 and \citet{riabov2025intersecting} compute the overlaps of sample covariance matrices built from
 intersecting time periods. Joint limit theorems for overlapping Wishart and sample covariance
 matrices concern their eigenvalues~\citep{kargin2015overlapping,dumitriu2018overlapping}. This
 theory describes the effect behind the correlated-noise trap, overlaps raised by shared noise
-rather than shared signal; our $\rho$-calibrated null simulates the effect instead of using these
-formulas, and was validated only under the Gaussian spiked model.}
+rather than shared signal; our setting differs in comparing left singular vectors of
+rectangular matrices with many spikes, and our $\rho$-calibrated null simulates the effect instead of
+using these formulas; its coverage was checked only under the Gaussian spiked model.}
 
 \citet{benaych2012singular} characterize singular
 outliers and vector alignment under low-rank
