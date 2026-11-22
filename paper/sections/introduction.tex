@@ -15,10 +15,13 @@
   trained matrix's observed $r/m$ (printed in each panel); each control curve is the replicate with
   the median bulk KS of the ten re-simulated replicates of its cell. In all six shapes, the trained
   curves peak at smaller $\lambda/\lambda_+$ than every evaluated control replicate of their panels.
+  The curves compare the bulk ECDF, renormalized over the values at or below $\tau_{99}$, with the
+  full MP CDF, so excluding more of the spectrum by itself raises them, including at small $\lambda$.
   Rank-matching caveat: in each panel the trained matrix has a higher observed outlier count, and
   so excludes more of its spectrum, than the controls of its band, whose detected counts were 0.43
   to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks; latent signal rank is not identified by
-  this experiment (Amendment~14.2). Descriptive (Section~\ref{sec:res-what-fails}).}}
+  this experiment (Amendment~14.2), and part of the difference between the curves may reflect the
+  larger excluded fraction. Descriptive (Section~\ref{sec:res-what-fails}).}}
   \label{fig:ecdf}
 \end{figure}
 
