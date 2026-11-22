@@ -47,6 +47,7 @@ FIGURE_SCRIPTS = {
     "a11_control.py": ["a11_control.pdf"],
     "aa_families_table.py": ["aa_families.tex"],
     "ff_thresholds_table.py": ["ff_thresholds.tex"],
+    "ecdf_peaks_table.py": ["ecdf_peaks.tex"],
 }
 
 

@@ -736,6 +736,20 @@ the tighter thresholds of larger matrix shapes rather than a
 \reviewme{larger gridded bulk KS distance from MP at $\hat\sigma$}, and ratios should not be compared
 across shapes as effect sizes.
 
+\begin{table}[ht]
+  \centering
+  \scriptsize
+  \caption{\reviewme{In every shape, each representative trained matrix's ECDF excess peaks below
+  the lowest peak among the evaluated control replicates. Location of the largest positive signed
+  ECDF $-$ MP difference at $\hat\sigma$, in units of $\lambda_+$, for the 18 representative trained
+  matrices of Figure~\ref{fig:ecdf} at step 143000, and the lowest and highest locations over the
+  control replicates (ten per cell, both families) of the cells of those matrices' $r/m$ bands.
+  Sources: \texttt{results/extension/a11\_ecdf\_\{160m,1b,12b\}.json},
+  \texttt{a11\_control\_desc\_cell<ii>.json}.}}
+  \label{tab:ecdf-peaks}
+  \input{tables/ecdf_peaks}
+\end{table}
+
 \reviewme{At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the largest positive and
 negative differences of the trained matrices become close in magnitude, 0.017 to 0.047 and
 $-0.047$ to $-0.017$,
