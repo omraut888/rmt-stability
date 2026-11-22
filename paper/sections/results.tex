@@ -239,7 +239,8 @@ unchanged analysis pipeline (Section~\ref{sec:method-control}).
   \centering
   \includegraphics[width=\linewidth]{a11_control.pdf}
   \caption{\reviewme{All 3600 rank-matched Gaussian controls fail gate (a) at the median-based
-  $\hat\sigma$.} KS over the gate-(a) threshold per shape and $r/m$ band (p10, p50, p90) at
+  $\hat\sigma$; panel (a) gives the margins of trained matrices and controls band by band.} KS over the
+  gate-(a) threshold per shape and $r/m$ band (p10, p50, p90) at
   (a) $\hat\sigma$ and (b) the best-case noise scale: the trained matrices of that shape in the
   band (median and 10th--90th percentile) and the S1 and S2 controls of the matching cell (median
   and 10th--90th percentile over 100 matrices); values above the line fail. \reviewme{The controls'
@@ -268,15 +269,18 @@ two overlap in four bands. Under the fixed-fraction check, some
 controls pass at retained fractions up to 0.7\reviewme{ (of the same 360 replicates, each
 judged against the fixed-fraction threshold simulated for its shape and $f$, 115 pass at
 $f = 0.5$, 57 at 0.6 and 10 at 0.7; Section~\ref{sec:method-control})} in the $768$- and
-$2048$-wide shapes and none at the $5120$ shapes\reviewme{ (in 17 of the 36 cells, including every
-$5120$ cell, no replicate passes at any $f$)}, while no trained
-matrix passes at any fraction\reviewme{ (0 of 1056)}; in every band, every trained matrix
-exceeds the largest control value\reviewme{ (smallest trained KS-to-threshold ratio over $f$ of 1.29
-to 33.23 across bands, against largest control values of 0.88 to 6.52)}. In Figure~\ref{fig:ecdf}, the excess of
+$2048$-wide shapes and none at the $5120$ shapes\reviewme{ (in 17 of the 36 cells, including all 12 cells with $m = 5120$, none of the ten evaluated
+replicates passes at any $f$)}, while no trained
+matrix passes at any fraction\reviewme{ (none of the 1056 trained matrix--checkpoint observations of these shapes, from
+Pythia-160M, 1B, 1.4B and 12B at steps 72000 and 143000, passes at any of the five fractions)}; in every band, every trained matrix
+exceeds the largest control value\reviewme{ (taking for each matrix or replicate its smallest ratio of KS to threshold over $f$,
+the smallest trained value in each of the 18 examined bands, 1.29 to 33.23 across bands, exceeds
+the largest control value of that band in either family, 0.88 to 6.52)}. In Figure~\ref{fig:ecdf}, the excess of
 small eigenvalues in the trained bulk peaks at smaller normalized
-eigenvalues than in every control tested, in every shape. \reviewme{At each matrix's best-case
-scale (Figure~\ref{fig:ecdf-best}), the trained matrix's largest absolute ECDF difference exceeds
-every control value of its panel in 17 of 18 panels; in the square shapes the control maxima are
+eigenvalues than in every control tested, in every shape. \reviewme{At each matrix's best-case scale (Figure~\ref{fig:ecdf-best}), the largest absolute
+gridded ECDF difference of the representative trained matrix exceeds that of every evaluated
+control replicate of its panel in 17 of 18 panels (the exception is the Pythia-12B MLP up
+projection in layer 11, at 0.0178 against an S2 maximum of 0.0188); in the square shapes the control maxima are
 at most 0.0094 and the trained values at least 0.0169, while in the MLP shapes the control maxima
 are 0.0122 to 0.0188 against trained values of 0.0178 to 0.0474.}
 
