@@ -11,9 +11,10 @@ data~\citep{martin2020heavy,martin2021predicting}, and applies these metrics to 
 Transformers~\citep{yang2023test}. These analyses use random-matrix classes as descriptive
 references, not as the null of a calibrated test, and need not assume a low-rank spiked MP
 reference, so our gate failure does not bear on them.
-\citet{thamm2022random} test random-matrix universality directly: most bulk singular vectors of
-trained networks follow random-matrix (Porter--Thomas) statistics, with departures concentrated
-in the vectors of the largest singular values, and that agreement is their finding.
+\citet{thamm2022random} report that the statistics of most singular values of trained networks
+follow universal random-matrix predictions and, comparing eigenvector entries with the
+Porter--Thomas distribution, that only the vectors belonging to the largest singular values
+deviate from the random-matrix prediction, which they suggest may encode learned information.
 \citet{staats2024small} compare transformer spectra with MP edges at an estimated noise scale,
 identify layer-type-specific departures, and find that attention output develops fewer
 outliers than the query matrices in their models, which they suggest may reflect a lazy training

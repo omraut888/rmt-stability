@@ -28,7 +28,11 @@ to between $-0.0005$ and $-0.0011$. With $r$ over-selected,
 the union estimate is still biased by up to $-0.0032$,
 which motivates the $\hat{\rho} \pm 0.01$ sensitivity runs. Using the same
 projection for both copies avoids comparing residuals
-formed by separately fitted subspaces.
+formed by separately fitted subspaces. \reviewme{With $Q$ and $P$ orthonormal bases of the spans
+of both checkpoints' top-$r$ left and right singular vectors ($r = \max(r_a, r_b)$), the residuals
+are $R_a = (I - QQ^\top) Y_a (I - PP^\top)$ and $R_b = (I - QQ^\top) Y_b (I - PP^\top)$, and
+$\hat\rho$ is the Pearson correlation of their entries, each centered at its own mean
+(\texttt{rmt.null.residual\_correlation}).}
 
 We use windowed overlap to allow nearby singular directions
 to exchange order between checkpoints. Rather than compare
@@ -78,7 +82,11 @@ percentile.
 simulates 100 pairs of copies with the planted strengths and noise correlated at $\hat\rho$. A top direction's pointwise 95\% band runs from the 2.5th to the 97.5th percentile of its 100
 simulated $\omega_i$ (linear interpolation between order statistics); the bottom mean is compared,
 one-sided, with the 97.5th percentile of its simulated values. The registered sensitivity runs repeat the
-comparison at $\hat\rho \pm 0.01$ and at $r \pm 2$. Changing $r$ changes which directions are
+comparison at $\hat\rho \pm 0.01$, shifting $\hat\rho$ without re-estimating it, and at $r \pm 2$,
+re-estimating $\hat\rho$ from the union residuals at the changed rank, with $r - 2$ floored at 0
+(Section~5 and Amendment~1.4 of the pre-registration); the registration sets no cap for
+$\hat\rho + 0.01$ above 1. These runs were never executed, because the test was not run on trained
+weights, and no code implements them. Changing $r$ changes which directions are
 removed before $\hat\rho$ is estimated and how many top directions are compared: too large an $r$ biased $\hat\rho$ downward in the tested recovery scenarios, and too small an $r$ leaves
 weak spikes in the residuals.}
 
@@ -239,8 +247,8 @@ Table~\ref{tab:coverage-all} gives the coverage of every null under every
 noise condition, with Wilson 95\% intervals, and Table~\ref{tab:coverage-tails} splits the misses
 by side. \reviewme{The Wilson intervals treat the 90 comparisons as independent, which they are
 not: the six spikes of one (seed, $\rho$) pair share a matrix pair, and the seeds and $\rho$
-values share a design. Because they treat dependent comparisons as independent, the
-intervals understate the uncertainty.}
+values share a design. The intervals do not account for this dependence, so they may
+misstate the uncertainty.}
 
 \begin{table}[ht]
   \centering
