@@ -771,6 +771,22 @@ to threshold over $f$, the smallest trained value in each of the 18 examined ban
 across bands) exceeds the largest control value of that band in either family (0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
 and each trained curve is one representative matrix.}
 
+\begin{table}[ht]
+  \centering
+  \scriptsize
+  \caption{\reviewme{In every examined band, the smallest trained value of the fixed-fraction statistic
+  exceeds the largest control value of either family. For each matrix or replicate, its smallest
+  ratio of KS to threshold over $f = 0.5, \ldots, 0.9$ (thresholds of Table~\ref{tab:ff-thresholds});
+  trained: the matrices of the band (tertiles of observed $r/m$, Pythia-160M, 1B, 1.4B and 12B at
+  steps 72000 and 143000), their $r/m$ range and smallest value; controls: the cell mapped to the
+  band (cell index and planted rank $r$) and the largest value over its ten replicates; Ratio is the
+  trained minimum over the larger control maximum. Sources:
+  \texttt{results/extension/a11\_ff\_\{160m,1b,1.4b,12b\}.json}, \texttt{a11\_control\_desc\_cell<ii>.json}.}}
+  \label{tab:ff-bands}
+  \setlength{\tabcolsep}{3pt}
+  \input{tables/ff_bands}
+\end{table}
+
 
 
 \begin{figure}[ht]
