@@ -1746,3 +1746,125 @@ Controls: medians per cell over 10 replicates. Trained: the 18 A11.2 representat
 - Ten replicates per cell describe typical behaviour and do not estimate pass rates (A15.3). Each trained curve is one representative matrix (A11.2).
 - The fixed-fraction statistic fails in all control cells of the 5120 shapes and of 2048 × 8192 p50 and p90. In those shapes, trained failures at every f (A14.4) are therefore not specific to trained weights. In the other shapes, some controls pass at f ≤ 0.7, and no trained matrix does.
 - **Paper use.** Figure 1 (`ecdf_trained_vs_control.pdf`) shows the σ̂ curves. The appendix figure `ecdf_trained_vs_control_best.pdf` shows the best-case curves. Each is built from the records above by `scripts/figures/ecdf.py`, and each caption states the rank-matching caveat.
+
+## Amendment 17 — November 21, 2026
+
+Everything above this line, including Amendments 1 to 16, is unchanged. This amendment declares one descriptive analysis, a control matched on the detected rather than the planted outlier count, before any part of it is run. It changes no rule, threshold, statistic, count, hypothesis or verdict, including the A11.1 decision (outcome 2, A14.1). H1 to H7 and every earlier decision are unchanged in every outcome below.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 16 (committed at `0fb1408`), and the A16 results.
+- An external reviewer's report on the paper, dated November 21, 2026, and the author's review packet of that date. The packet sets out every passage marked for review, with the committed records behind its numbers.
+- The paper revisions of November 21, 2026, up to commit `d40aefe`. These computed no new statistic. They tabulated, from committed records only:
+  - the A16 peak locations shape by shape (`paper/tables/ecdf_peaks.tex`);
+  - the A16 fixed-fraction comparison band by band (`paper/tables/ff_bands.tex`);
+  - the A11.3 fixed-fraction thresholds (`paper/tables/ff_thresholds.tex`);
+  - the A5.4 draw-level H5 effects (`paper/tables/h5_draws.tex`).
+- **A renormalization effect in the A11.2/A15 ECDF curves**, found by reading `scripts/a11.py` `ecdf_curves`:
+  - The curves compare the bulk ECDF, renormalized over the values at or below τ₉₉, with the full MP CDF.
+  - Removing r of m values multiplies the bulk ECDF by m/(m − r) below τ₉₉, so excluding more of the spectrum by itself raises the curves, including at small λ.
+  - In every band the trained matrices have higher observed outlier counts than the A11.1 controls. So part of the A16.2 difference between trained and control curves may reflect this.
+- The planted-to-detected ratios recorded in `a11_control_secondary.json`: 0.43–0.56 (S1) and 0.64–0.87 (S2), as ranges of per-cell medians.
+- The runtimes recorded in the A11.1, A15 and extension records, read for the compute estimate.
+- The targets of A17.2, computed from committed records for this amendment.
+- No control matrix has been simulated and no trained matrix has been read for this amendment.
+
+### A17.1 Question and motivation
+
+In A16.2, each representative trained matrix's positive ECDF − MP excess peaks at smaller λ/λ₊ than every evaluated control replicate, in all six shapes. Two features of that comparison favour the trained matrices:
+- In every band they have higher observed outlier counts than the controls.
+- Through the renormalization effect above, a larger excluded fraction by itself raises the curves.
+
+A17 asks whether the location difference survives when two things change:
+- each control cell's planted rank is tuned so that its **detected** outlier fraction matches the trained matrices' observed fraction in its band;
+- the trained side uses **every** trained matrix of the band rather than one representative.
+
+### A17.2 Targets
+
+For each shape s and band b, the target t(s, b) is the median observed r/m (τ₉₉ count / m at σ̂) of the trained matrices in that band:
+- the bands are the tertiles of observed r/m in `a11_control_summary.json`;
+- the matrices are those of `scripts/a11.py` `trained_rows`: Pythia-160M, 1B, 1.4B and 12B at step72000 and step143000.
+
+These values were recomputed from the committed records for this amendment. The A17 code must reproduce them to four decimals.
+
+| shape | p10 | p50 | p90 |
+|---|---|---|---|
+| 768 × 768 | 0.0853 | 0.1302 | 0.1895 |
+| 768 × 3072 | 0.0677 | 0.1048 | 0.1257 |
+| 2048 × 2048 | 0.0684 | 0.1016 | 0.1243 |
+| 2048 × 8192 | 0.0559 | 0.1089 | 0.1289 |
+| 5120 × 5120 | 0.0759 | 0.1037 | 0.1315 |
+| 5120 × 20480 | 0.0973 | 0.1221 | 0.1459 |
+
+### A17.3 Tuning procedure (36 cells: 6 shapes × 3 bands × 2 families)
+
+Everything else is as in A11.1 and unchanged:
+- the noise, Z with iid N(0, 1/n) entries;
+- the Haar factors;
+- the strength families: S1 log-uniform on [0.5, 4] x_c, and S2 resampled from the recorded x̂;
+- the pipeline (`extension_stats.matrix_record`);
+- the gate-(a) thresholds.
+
+1. **Grid.** Planted fraction ρ_k = c_k · t(s, b), with c_k ∈ {1.00, 1.25, 1.50, 1.75, 2.00, 2.25, 2.50, 3.00, 3.50}. The planted rank is r_k = round(ρ_k · m), capped at ⌊0.75 m⌋.
+2. **Sweep.** 20 replicates per grid point, seeds `SeedSequence([17, 0, cell, k, j])`, j = 0, …, 19. For each replicate, record the detected fraction d = τ₉₉ count / m at σ̂. Let D_k be the median of d over the 20 replicates.
+3. **Choice.** Let k\* be the grid point whose D_k is nearest t. Accept it if |D_k\* − t| ≤ 0.10 t.
+4. **Otherwise, one interpolation.** Interpolate the planted rank linearly in D between the two grid points that bracket t, run 20 more replicates (`SeedSequence([17, 0, cell, 99, j])`), and accept if within the tolerance.
+5. **Extension.** If D_k < t for every k, extend the grid once with c ∈ {4.00, 5.00} (k = 9, 10), still capped at ⌊0.75 m⌋, and apply steps 3–4.
+6. **Stopping rule.** A cell still outside the tolerance is recorded as **unmatched**, reported, and given no further tuning.
+7. **Confirmation.** 100 fresh replicates at the chosen rank, seeds `SeedSequence([17, 1, cell, j])`. The cell is matched if the median detected fraction of these 100 is within 0.10 t. Otherwise it is unmatched. Sweep replicates are never reused.
+
+### A17.4 Trained side
+
+For every trained matrix of the six shapes in `trained_rows` (Pythia-160M, 1B, 1.4B and 12B, step72000 and step143000; 1056 matrices), compute the A15.2 curve summary (`a11.curve_summary` of `a11.ecdf_curves`) at σ̂ and at that matrix's best-case scale. Each matrix is assigned to its band as in A17.2. This reads the weights again but changes no record.
+
+### A17.5 Statistics
+
+On the 100 confirmation replicates of each matched cell:
+- detected fraction (median, 10th–90th percentile) and chosen planted rank;
+- **primary:** the A15.2 curve summary at σ̂ and at the best-case scale: largest positive difference and its location (λ/λ₊), largest negative difference and its location, excluded fraction;
+- **secondary:**
+  - the same curves at the true noise scale (σ = 1 by construction);
+  - gate (a) and best-case (a) pass counts with 95% Wilson intervals;
+  - the A11.3 fixed-fraction statistic against the committed `a11_ff_thresholds_<shape>.json`.
+
+For each band and scale, the peak locations of all trained matrices of the band.
+
+### A17.6 Outcome rule (descriptive; per scale, σ̂ and best-case, reported side by side)
+
+- **Counted band.** A band counts if both families' cells are matched.
+- **Separated band.** The band is **separated** if the median peak location of its trained matrices is below the lowest peak location among its 200 matched control replicates (both families). Alongside it, report:
+  - the fraction of the band's trained matrices whose peak lies below that control minimum;
+  - the control 5th percentile.
+- **Counted shape.** A shape counts if at least two of its three bands count.
+- **Separated shape.** A counted shape is **separated** if every counted band of the shape is separated.
+- **Outcome A (survives):** at least four shapes count, and every counted shape is separated.
+- **Outcome B (does not survive):** at least four shapes count, and at most two counted shapes are separated.
+- **Outcome C (mixed):** at least four shapes count, and neither A nor B holds. The result is reported shape by shape.
+- **Undetermined:** fewer than four shapes count.
+
+**Interpretation, fixed now.**
+- **A:** the A16 peak-location difference is not explained by the difference in detected outlier counts, for these two strength families. The renormalization effect cannot account for it, because the excluded fractions are matched. It remains descriptive and specific to the controls examined; latent signal rank and the background's distribution remain unidentified.
+- **B:** the A16 location difference is attributed to the mismatch in detected counts and the renormalization effect. The paper withdraws it as a feature distinguishing trained matrices from Gaussian controls.
+- **C:** the paper reports which shapes separate and makes no general statement.
+- **If the σ̂ and best-case outcomes differ,** both are reported, and the paper states the weaker one.
+- **In every outcome:** H1 to H7, the A11.1 decision and every earlier decision are unchanged.
+
+### A17.7 Records and code
+
+- **Code:** `scripts/a17.py`, which imports the A11.1, A11.2, A11.3 and A15 functions of `scripts/a11.py` unchanged.
+- **Records:** written to `results/extension/`, with refusal to overwrite.
+  - `a17_sweep_cell<ii>.json`: every sweep replicate's planted rank and detected fraction, and the choice;
+  - `a17_control_cell<ii>.json`: the confirmation replicates and their summaries;
+  - `a17_trained_<model>.json`: curve summaries of every trained matrix;
+  - `a17_summary.json`: targets, matched or unmatched status, per-band and per-shape separation, and the outcome for each scale.
+- No existing record, threshold or script is modified.
+
+### A17.8 Compute estimate
+
+Per-replicate costs come from the recorded runtimes:
+- A15 re-simulations, Mac, including ECDF and fixed-fraction statistics: about 1.1 s at 768 × 768 and 768 × 3072, 4.1 s at 2048 × 2048 and 9.5 s at 2048 × 8192;
+- A15 on Explorer node c3148: about 50 s at 5120 × 5120 and 110 s at 5120 × 20480.
+
+Each shape has 6 cells × (9 × 20 sweep + 100 confirmation) = 1,680 matrices, plus up to 6 × 60 for interpolation and extension.
+- **Mac:** the four smaller shapes take about 7.4 h.
+- **Explorer:** the two 5120 shapes take about 75 job-hours at 16 threads (about 1,200 core-hours), or about 9 h wall-clock with 12 concurrent cell jobs.
+- **Trained side:** the recorded extension runs read and analysed the 1B, 1.4B and 12B checkpoints at step72000 and step143000 in about 9.4 job-hours on Explorer. Pythia-160M runs locally.
