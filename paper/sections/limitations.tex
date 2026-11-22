@@ -25,10 +25,11 @@ heavy-tailed alternative.}
 
 \reviewme{The control has its own limits. It covers six shapes, from three model sizes, and two
 strength families. Its planted ranks were set from the trained matrices' observed outlier
-counts, while its own TW99 counts recover only 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of the
-planted $r/m$, so a trained matrix likely carries more signal rank than the controls of its band
-(Amendment~14.2). The descriptive comparisons of Section~\ref{sec:res-what-fails} therefore
-cannot separate structure specific to trained weights from higher signal rank; they rest on 10
+counts, while its detected counts were only 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of the planted
+ranks, so the trained matrices have higher observed outlier counts and exclude more of their
+spectrum than the controls of their band (Amendment~14.2); latent signal rank is not identified by
+this experiment. The descriptive comparisons of Section~\ref{sec:res-what-fails} therefore cannot
+separate structure specific to trained weights from the difference in observed outlier counts; they rest on 10
 replicates per cell and one representative trained matrix per type and model.}
 
 The best-case noise-scale search is bounded and numerical. Ten

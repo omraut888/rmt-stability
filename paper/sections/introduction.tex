@@ -12,9 +12,10 @@
   matrix of each type (the layer with the median bulk KS at step 143000) of Pythia-160M, 1B and
   12B (black), and for the representative S1 (solid) and S2 (dashed) controls of the same shape
   and of the $r/m$ band that contains the trained matrix's observed $r/m$ (printed in each panel).
-  Comparisons are between curve values. Rank-matching caveat: the controls' TW99 counts are 0.43
-  to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted $r/m$, so a trained matrix likely carries
-  more signal rank than the controls of its band (Amendment~14.2). Descriptive
+  Comparisons are between curve values. Rank-matching caveat: in each panel the trained matrix has a higher observed outlier count, and
+  so excludes more of its spectrum, than the controls of its band, whose detected counts were 0.43
+  to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks; latent signal rank is not identified by
+  this experiment (Amendment~14.2). Descriptive
   (Section~\ref{sec:res-what-fails}).}}
   \label{fig:ecdf}
 \end{figure}

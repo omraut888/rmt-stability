@@ -198,10 +198,11 @@ excess follows the excluded fraction $r/m$. The ratio of the largest positive di
 is 0.56 to 0.76 for controls (over single replicates) and 0.54 to 0.96 for the trained matrices (a quantity not declared
 in Amendment~15, computed from two recorded ones), and the trained matrices exclude more of
 their spectrum (0.084 to 0.188) than the controls of their panel (cell medians 0.022 to 0.139),
-in all 18 panels. That gap is the rank-matching caveat of Amendment~14.2 seen within the bulk:
-the controls' TW99 counts are only 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted
-$r/m$, so a trained matrix likely carries more signal rank than the controls of its band, and
-the comparison cannot separate the two.
+in all 18 panels. That gap is the rank-matching caveat of Amendment~14.2 seen within the bulk: the
+controls' detected counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks, so
+the trained matrices have higher observed outlier counts and exclude more of their spectrum than
+the controls of their band. Latent signal rank is not identified by this experiment, and the
+difference in observed counts tilts the comparison.
 
 Appendix~\ref{app:pertype} gives the same comparison at the best-case $\sigma$
 (Figure~\ref{fig:ecdf-best}) and with the bulk fixed by rank;
@@ -229,9 +230,10 @@ unchanged analysis pipeline (Section~\ref{sec:method-control}).
   (a) $\hat\sigma$ and (b) the best-case noise scale: the trained matrices of that shape in the
   band (median and 10th--90th percentile) and the S1 and S2 controls of the matching cell (median
   and 10th--90th percentile over 100 matrices); values above the line fail. \reviewme{The controls'
-  planted ranks come from the trained matrices' observed outlier counts, but their own TW99 counts
-  are 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of the planted $r/m$, so a trained matrix likely
-  carries more signal rank than the controls of its band (Amendment~14.2).}}
+  planted ranks come from the trained matrices' observed outlier counts, but their detected counts
+  are 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of the planted ranks, so in every band the trained
+  matrices have higher observed outlier counts than the controls; latent signal rank is not
+  identified by this experiment (Amendment~14.2).}}
   \label{fig:a11-control}
 \end{figure}
 
@@ -271,9 +273,11 @@ the reference being tested. Planted components need not all appear as
 outliers: the controls' detected counts were 0.43 to 0.56 (first
 family) and 0.64 to 0.87 (second family) of their planted ranks, and
 in every panel of Figure~\ref{fig:ecdf} the trained matrix excludes more
-of its spectrum than its controls. A trained matrix therefore likely
-carries more signal rank than the controls of its band, which tilts
-each comparison toward the controls passing. The controls establish
+of its spectrum than its controls. \reviewme{The trained matrices
+therefore have higher observed outlier counts and exclude more of
+their spectrum than the controls of their band, which tilts each
+comparison toward the controls passing; latent signal rank is not
+identified by this experiment.} The controls establish
 that high-rank signal on a Gaussian background can reproduce the gate
 failure, and leave the trained matrices' decomposition into
 background and signal unresolved.
