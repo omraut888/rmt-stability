@@ -164,6 +164,21 @@ supporting the use of 100 trials.
   \src{results/synthetic/regime_thresholds_pythia_large.json}.}
 \end{table}
 
+\begin{table}[ht]
+  \centering
+  \scriptsize
+  \caption{\reviewme{Fixed-retained-fraction thresholds, derived separately from the gate-(a)
+  thresholds (Amendment~11.3). For each shape and retained fraction $f$, the 99th percentile of the
+  fixed-fraction KS statistic over simulated Gaussian matrices with six planted spikes
+  ($x = 3.0, 2.0, 1.5, 1.2, 1.0, 0.85$), with its 95\% order-statistic interval, in units of
+  $10^{-3}$; Sims is the number of simulated matrices. Every fixed-fraction comparison of trained
+  matrices and controls uses these thresholds. Source:
+  \texttt{results/extension/a11\_ff\_thresholds\_<shape>.json}.}}
+  \label{tab:ff-thresholds}
+  \setlength{\tabcolsep}{3pt}
+  \input{tables/ff_thresholds}
+\end{table}
+
 \subsection{Calibration under alternative noise}
 \label{app:calibration-alt}
 
@@ -718,7 +733,8 @@ against an S2 maximum of 0.0188. In the square shapes, the control maxima are at
 the trained values at least 0.0169; in the MLP shapes, the control maxima are 0.0122 to 0.0188,
 against trained values of 0.0178 to 0.0474.
 
-With the bulk fixed by rank instead of by $\tau_{99}$, no trained matrix of these shapes passes
+With the bulk fixed by rank instead of by $\tau_{99}$, and judged against the fixed-fraction
+thresholds of Table~\ref{tab:ff-thresholds}, no trained matrix of these shapes passes
 at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the 360 control replicates, 115 pass
 at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells, every
 cell of the $5120$ shapes and of $2048\times8192$ at the 50th and 90th percentiles, and one

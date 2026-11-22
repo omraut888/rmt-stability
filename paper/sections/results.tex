@@ -252,8 +252,9 @@ median trained matrix lies above the median control in every shape
 and rank band; in the $768$- and $2048$-wide square shapes most controls pass while almost no trained
 matrix does (2 of 416), whereas in MLP shapes many controls also fail and the
 two overlap in four bands. Under the fixed-fraction check, some
-controls pass at retained fractions up to 0.7\reviewme{ (115 of 360 replicates at $f = 0.5$, 57
-at 0.6 and 10 at 0.7)} in the $768$- and
+controls pass at retained fractions up to 0.7\reviewme{ (of the same 360 replicates, each
+judged against the fixed-fraction threshold simulated for its shape and $f$, 115 pass at
+$f = 0.5$, 57 at 0.6 and 10 at 0.7; Section~\ref{sec:method-control})} in the $768$- and
 $2048$-wide shapes and none at the $5120$ shapes\reviewme{ (in 17 of the 36 cells, including every
 $5120$ cell, no replicate passes at any $f$)}, while no trained
 matrix passes at any fraction\reviewme{ (0 of 1056)}; in every band, every trained matrix

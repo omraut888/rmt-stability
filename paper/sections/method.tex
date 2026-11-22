@@ -232,11 +232,22 @@ background from high signal rank, and the claim is narrowed to ``inconsistent wi
 spiked MP reference''. If they mostly pass (outcome 1), the claim of a non-MP background stands.
 Amendment~13 revised the tie-break between the families before any control was simulated: if
 S1 and S2 disagree, the family whose controls fail more decides, because S2 contains no
-sub-threshold spikes and is likely the more lenient. Amendment~15 then declared, before
-computing them, two descriptive analyses on the first 10 replicates of each cell, re-simulated
-from their seeds and checked against their records: signed ECDF $-$ MP curves, and gate (a)
-with the bulk fixed by rank instead of by $\tau_{99}$, at retained fractions $f = 0.5$ to 0.9.
-Neither decides anything.}
+sub-threshold spikes and is likely the more lenient. Amendment~11 also declared two
+descriptive statistics for the trained matrices, and Amendment~15 declared, before computing them,
+the same statistics on the first 10 replicates of each cell, re-simulated from their seeds and
+checked against their records. The first is the signed difference between the ECDF of the gate-(a)
+bulk and the MP law at $\hat\sigma$, on 400 grid points from 0 to $\max(1.25\lambda_+,
+\min(\lambda_{\max}, 2\tau_{99}))$. The second fixes the bulk by rank instead of by $\tau_{99}$:
+the bulk is the $\lceil fm \rceil$ smallest normalized squared singular values, for
+$f = 0.5, 0.6, \ldots, 0.9$; the reference is the MP law truncated at its own $f$-quantile and
+renormalized, $\min(F_{\mathrm{MP}}/f, 1)$; the KS distance is evaluated on 2000 grid points over
+the MP support, with retained values beyond $\lambda_+$ counting against the fit, and minimized
+over $\sigma/\hat\sigma$ on the grid of Section~\ref{sec:regime-gate}. Its thresholds are not
+those of gate (a): for each shape and $f$, the threshold is the 99th percentile of the same
+statistic over simulated Gaussian matrices with the six planted spikes used for the gate
+thresholds (1000 matrices per shape for $m \le 2048$, 200 for larger shapes), with an
+order-statistic 95\% interval (Table~\ref{tab:ff-thresholds}). We use these two statistics to
+describe how the trained and control spectra differ; neither decides the outcome.}
 
 \subsection{Extension design}
 \label{sec:method-extension}
