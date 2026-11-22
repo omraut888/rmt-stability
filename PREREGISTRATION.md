@@ -1868,3 +1868,24 @@ Each shape has 6 cells × (9 × 20 sweep + 100 confirmation) = 1,680 matrices, p
 - **Mac:** the four smaller shapes take about 7.4 h.
 - **Explorer:** the two 5120 shapes take about 75 job-hours at 16 threads (about 1,200 core-hours), or about 9 h wall-clock with 12 concurrent cell jobs.
 - **Trained side:** the recorded extension runs read and analysed the 1B, 1.4B and 12B checkpoints at step72000 and step143000 in about 9.4 job-hours on Explorer. Pythia-160M runs locally.
+
+## Amendment 18 — November 21, 2026
+
+Everything above this line, including Amendments 1 to 17, is unchanged. This amendment clarifies A17.4 and A17.8 before any A17 analysis is run. It changes no statistic, target, threshold, rule, outcome definition or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 17 (committed at `dd31beb`).
+- The A17 code and tests (`scripts/a17.py`, `tests/test_a17.py`, `scripts/slurm/a17_*.sbatch`; commit `2a62fc9`).
+- A smoke test of that code, run in a scratch folder outside `results/` before this amendment. Its outputs were not committed and are not used:
+  - cell 0's sweep with one replicate per grid point;
+  - two confirmation replicates;
+  - the Pythia-160M trained extraction. Of its output, only the six A11.2 representative matrices were compared with the committed `a11_ecdf_160m.json`, and they agreed exactly.
+- No A17 record has been produced, and no A17.6 statistic or outcome has been computed.
+
+### A18.1 Trained side (A17.4)
+
+For Pythia-1B, 1.4B and 12B, the trained side reads the singular values stored in the extension's full records on Explorer (`ext_<model>_<step>_full.json`, step72000 and step143000). `scripts/extension_run.py` writes those records in the same run as the committed `ext_<model>_<step>.json`, so they hold the same values the committed extension records were computed from. Only Pythia-160M re-reads its cached weights. "Reads the weights again" in A17.4 applies to Pythia-160M alone.
+
+### A18.2 Compute estimate (A17.8)
+
+Because no checkpoint of 1B, 1.4B or 12B is downloaded or decomposed again, the 9.4 job-hour estimate for the trained side is conservative.
