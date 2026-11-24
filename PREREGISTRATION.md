@@ -1986,3 +1986,76 @@ Concretely:
 ### A19.5 Unchanged
 
 H1 to H7, the A11.1 decision (outcome 2), the A16 records and every earlier amendment are unchanged. Outcome C withdraws no earlier record. It replaces the A16 statement "in all six shapes" with the shape-by-shape result above, wherever the paper relies on the A16 location comparison as a general feature.
+
+## Amendment 20 — November 24, 2026
+
+Everything above this line, including Amendments 1 to 19, is unchanged. This amendment does three things:
+- it records a correction to how the threshold intervals are described (A20.1);
+- it records the H5 status after the A4.5 date (A20.2);
+- it declares three descriptive analyses of existing A17 records, before any of them is computed (A20.3).
+
+It changes no rule, threshold, statistic, target, count, hypothesis or verdict. **The A17 outcomes stand under the registered rule (A17.6), whatever the analyses of A20.3 show: σ̂ A, best-case C, with the paper stating C (A19.4).** H1 to H7, the A11.1 decision and every earlier decision are unchanged.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 19 (`63f00b6`).
+- The records committed since:
+  - `a17_verify.json` with per-family fields (`a09de0f`);
+  - `a17_curves.json` (`efe2e14`): full curves of the 35 representative confirmation replicates, re-simulated from their seeds and identical to their records;
+  - `results/synthetic/threshold_ci_coverage.json` (`ad438ff`).
+- A third external review of the paper (November 24, 2026), through the author's list of the points it raises.
+- The code of `a11.ecdf_curves` and `a11.curve_summary`, read for A20.3(i).
+- The paper revisions up to the commit that adds this amendment.
+- No statistic declared in A20.3 has been computed.
+
+### A20.1 Correction: the threshold intervals are not 95% intervals
+
+The regime-gate thresholds and the fixed-fraction thresholds (A11.3) were reported with "95% confidence intervals from order statistics". The code (`derive_regime_thresholds.quantile_ci`, also used by `a11.py`) works as follows:
+- It returns the order statistics X₍ₐ₎ and X₍ᵦ₎ of the n simulated values, with a = binom.ppf(0.025, n, 0.99) and b = binom.ppf(0.975, n, 0.99) + 1, and the upper index capped at n.
+- For a continuous statistic, the number of simulated values below the true 99th percentile is Binomial(n, 0.99), so the interval's coverage is exactly P(a ≤ B ≤ b − 1), whatever the distribution.
+
+The actual coverage (`threshold_ci_coverage.json`):
+- **n = 1000** (every gate threshold; fixed-fraction thresholds with m ≤ 2048): X₍₉₈₃₎ to X₍₉₉₇₎, coverage **97.6%**.
+- **n = 200** (fixed-fraction thresholds with m = 4096 and 5120): X₍₁₉₅₎ to the sample maximum, coverage **85.0%**. No distribution-free interval for the 99th percentile from 200 values can reach 95%, because all 200 lie below it with probability 0.99²⁰⁰ ≈ 0.134.
+
+Wherever earlier amendments and records call these intervals 95% intervals, they are to be read as the order-statistic intervals with the coverage above.
+
+**No decision used them.** The only rule that depends on a threshold interval is the undecided rule for shapes that used the A9.2 500-simulation fallback, and no shape used it (`h6_h7.json` → `fallback_shapes` is empty). The paper now states the computed intervals and their coverage, in Tables 4 and 5 and Method (`0a7a862`).
+
+### A20.2 H5 after November 22, 2026
+
+Under A4.5, the H5 decision remained pending until 410M was evaluated or until November 22, 2026. That date has passed, and 410M was not evaluated (`results/h5/analysis_160m.json` → `done_410m` is null). The rule therefore decides on 70M and 160M, with both required. 70M's trained result is withheld (step-0 check failed) and 160M falls short (24 of 72 flagged, 36 required), so **H5 fails under the registered rule**.
+
+Separately, A5 (written after the outcome) had already made the verdict immediate by restricting the decision to 70M and 160M (A5.2, A5.5). Its role is unchanged, and the paper states the two separately.
+
+### A20.3 Descriptive analyses declared (existing records only)
+
+These analyses read only committed records: `a17_control_cell<ii>.json`, `a17_trained_<model>.json`, `a17_curves.json` and `a17_summary.json`. They simulate nothing, read no weights, and do not enter the A17.6 rule.
+
+**(i) Peak amplitude, ties and non-positive excess.**
+- **Amplitude alongside location.** For each counted band and each scale (σ̂ and best-case), report the peak amplitude (`max_pos`, the largest signed ECDF − MP difference) alongside its location (`max_pos_at`). For the band's trained matrices and for each family's 100 control replicates, give the median and the 10th–90th percentiles of both.
+- **How the code handles these cases** (read from the code, not computed):
+  - The location is `x[nanargmax(bulk)] / λ₊` on the 400-point grid from 0 to max(1.25 λ₊, min(λ_max, 2 τ₉₉)).
+  - `nanargmax` returns the first maximum, so ties go to the smallest λ.
+  - The first grid point is λ = 0, where the bulk ECDF and the MP CDF are both 0, so the curve is exactly 0 there.
+  - The largest value is therefore never negative, and a curve with no strictly positive value reports amplitude 0 at location 0.
+- **Counts.** Count the control replicates, and separately the trained matrices, per band and scale with:
+  - `max_pos` = 0;
+  - `max_pos` ≤ ε, with **ε = 0.001** fixed here, below the smallest gate-(a) KS threshold (0.00150);
+  - location exactly 0.
+- **Without those curves.** Report each band's control minimum, 5th percentile and separation again with the replicates of `max_pos` ≤ ε excluded. This is descriptive only, and the A17.6 outcome does not change.
+- **Finer grid: not computable from stored records.** The curves are stored only on the 400-point grid, and only for the 35 representative replicates (`a17_curves.json`) and the 18 A11.2 trained representatives. The other replicates keep summaries only, and their singular values are not stored. A finer location would require regenerating spectra from the recorded seeds, which A20 does not do.
+
+**(ii) Matching at both scales.** Per band, for the trained matrices and for each family's control replicates, at σ̂ and at the best-case scale (where the bulk is re-selected), report the median and 10th–90th percentiles of:
+- the excluded fraction, `excluded_fraction` (the observed outlier count over m);
+- the retained fraction, one minus the excluded fraction.
+
+Also report the difference between the trained median and each family's median at each scale, and whether the 10% A17.3 tolerance on the median would hold at the best-case scale. That check is descriptive; A17 matched at σ̂ only.
+
+**(iii) Controls at the true noise scale.** The confirmation records hold each replicate's curve summary at σ = 1 (`curves.true_sigma`). Per band and family, report the location and amplitude of the peak, and the excluded fraction, at the true σ alongside σ̂ and best-case. Also report the band comparison of A17.6 with the controls at the true σ and the trained matrices at σ̂ and at best-case. Trained matrices have no known noise scale, so the comparison separates the effect of estimating σ̂ on the controls from the deformation itself. It does not decide anything.
+
+### A20.4 Records and code
+
+- **Code:** `scripts/a20.py`, which reads the records above and computes only the quantities of A20.3, with tests.
+- **Record:** `results/extension/a20_descriptive.json`, written with refusal to overwrite.
+- **Results:** recorded in Amendment 21. Results 4.2 and Limitations will be updated from that record.
+- No existing record, threshold or script is modified.
