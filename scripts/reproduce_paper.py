@@ -250,6 +250,20 @@ def a17_shapes_separated(scale):
     return sum(v["separated"] for v in load("extension/a17_summary.json")["scales"][scale]["shapes"].values())
 
 
+def a20_bands():
+    return [b for b in load("extension/a20_descriptive.json")["bands"].values() if b is not None]
+
+
+def a20_family_counts(scale, field, shapes=None, family=None):
+    return sum(f["counts"][field] for k, b in load("extension/a20_descriptive.json")["bands"].items() if b is not None
+               and (shapes is None or k.split("/")[0] in shapes)
+               for name, f in b["i"][scale]["families"].items() if family is None or name == family)
+
+
+def a20_rel(scale, agg):
+    return agg(f["vs_trained"]["relative"] for b in a20_bands() for f in b["ii"][scale]["families"].values())
+
+
 INIT_MODELS = ("70m", "160m", "410m", "1b", "1.4b", "2.8b", "6.9b", "12b")
 
 
@@ -380,6 +394,26 @@ CHECKS = [
      lambda: sum(len(load(f"extension/a17_trained_{m}.json")["matrices"]) for m in ("160m", "1b", "1.4b", "12b")),
      None),
     ("A17 control replicates per band", 200, lambda: max(b["n_controls"] for b in a17_bands("sigma_hat")), None),
+    ("A20 best-case control replicates with max_pos <= 0.001", 311, lambda: a20_family_counts("best_case", "amp_le_eps"), None),
+    ("A20 of them in S2 square shapes (all)", 311,
+     lambda: a20_family_counts("best_case", "amp_le_eps", A17_SQUARE, "S2"), None),
+    ("A20 best-case control replicates of counted bands", 3400, lambda: a20_family_counts("best_case", "n"), None),
+    ("A20 best-case control replicates with no positive excess", 156, lambda: a20_family_counts("best_case", "amp_zero"), None),
+    ("A20 sigma_hat control replicates with max_pos <= 0.001", 0, lambda: a20_family_counts("sigma_hat", "amp_le_eps"), None),
+    ("A20 trained matrices with max_pos <= 0.001, either scale", 0,
+     lambda: sum(b["i"][sc]["trained"]["counts"]["amp_le_eps"] for b in a20_bands() for sc in ("sigma_hat", "best_case")), None),
+    ("A20 sigma_hat family-bands within 10% of the trained median", 34,
+     lambda: sum(f["vs_trained"]["within"] for b in a20_bands() for f in b["ii"]["sigma_hat"]["families"].values()), None),
+    ("A20 best-case family-bands within 10% of the trained median", 4,
+     lambda: sum(f["vs_trained"]["within"] for b in a20_bands() for f in b["ii"]["best_case"]["families"].values()), None),
+    ("A20 best-case control excluded fraction below trained median, smallest gap (3%)", -0.03, lambda: a20_rel("best_case", max), 2),
+    ("A20 best-case control excluded fraction below trained median, largest gap (54%)", -0.54, lambda: a20_rel("best_case", min), 2),
+    ("A20 best-case shapes separated with max_pos <= 0.001 excluded", 4,
+     lambda: load("extension/a20_descriptive.json")["shapes"]["best_case_excluding_le_eps"]["n_separated"], None),
+    ("A20 bands separated, trained sigma_hat vs controls at true sigma", 17,
+     lambda: sum(b["iii"]["trained_sigma_hat_vs_controls_true"]["separated"] for b in a20_bands()), None),
+    ("A20 bands separated, trained best-case vs controls at true sigma", 17,
+     lambda: sum(b["iii"]["trained_best_case_vs_controls_true"]["separated"] for b in a20_bands()), None),
     ("init std ratio, output to other, 1B", 0.198, lambda: init_ratio("1b"), 3),
     ("init std ratio, output to other, 1.4B", 0.132, lambda: init_ratio("1.4b"), 3),
     ("init std ratio, output to other, 6.9B", 0.125, lambda: init_ratio("6.9b"), 3),
