@@ -48,6 +48,7 @@ FIGURE_SCRIPTS = {
     "aa_families_table.py": ["aa_families.tex"],
     "ff_thresholds_table.py": ["ff_thresholds.tex"],
     "ecdf_peaks_table.py": ["ecdf_peaks.tex"],
+    "a17_bands_table.py": ["a17_bands.tex"],
     "ff_bands_table.py": ["ff_bands.tex"],
     "h5_draws_table.py": ["h5_draws.tex"],
 }

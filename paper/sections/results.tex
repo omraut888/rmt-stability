@@ -189,21 +189,23 @@ same shapes.
 \label{sec:res-what-fails}
 
 \reviewme{Figure~\ref{fig:ecdf} shows where the trained matrices depart from the reference, and
-how Gaussian controls with planted ranks set by trained outlier counts depart. For each matrix type
+how Gaussian controls matched on detected outlier count depart. For each matrix type
 of Pythia-160M, 1B and 12B, it plots, on the evaluated grid points, the signed difference between
 the ECDF of the gate-(a) bulk and the MP law at $\hat\sigma$, for the representative trained matrix
 (the layer with the median bulk KS at step 143000) and for the S1 and S2 controls of the same
-shape and $r/m$ band; the controls are the first ten re-simulated replicates of each cell, and the
-curve shown is the one with the median bulk KS.
-These comparisons are descriptive (Amendments~11, 15 and~16) and use curve values, which are
+shape and $r/m$ band of Amendment~17 (Section~\ref{sec:method-control}); the curve shown is the
+confirmation replicate with the median bulk KS of the 100 of its cell.
+These comparisons are descriptive (Amendments~11, 15--17 and~19) and use curve values, which are
 evaluated on a different grid from the recorded KS.
 
 At step 0, the curves of the same 18 matrices, selected at step 143000, stay within $\pm0.005$
 (Figure~\ref{fig:ecdf-onset}). At step 143000, every trained curve lies above MP at small
 $\lambda$ and slightly below it near $\lambda_+$: the largest positive difference is 0.046 to
 0.124, at 0.05 to $0.32\,\lambda_+$, and the negative minima range from about $-0.024$ to
-$-0.006$, at 0.77 to $0.94\,\lambda_+$. The controls, which also fail gate (a), have the same sign
-pattern, with a largest positive difference of 0.015 to 0.093 (cell medians). We compare three
+$-0.006$, at 0.77 to $0.94\,\lambda_+$. We first compare them with the controls of Amendment~15,
+the first ten re-simulated replicates of each cell with planted ranks set by trained outlier counts.
+These also fail gate (a) and have the same sign pattern, with a largest positive difference of
+0.015 to 0.093 (cell medians). We compare three
 features. First, peak location: in each of the six shapes, the trained excess peaks at smaller
 $\lambda$ than in every evaluated control replicate of its panels' cells, whose locations span 0.25
 to $0.68\,\lambda_+$ over single replicates (Table~\ref{tab:ecdf-peaks}, Appendix~\ref{app:pertype},
@@ -217,6 +219,38 @@ controls' detected counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their 
 the trained matrices have higher observed outlier counts and exclude more of their spectrum than
 the controls of their band. Latent signal rank is not identified by this experiment, and the
 difference in observed counts tilts the comparison.
+
+Amendment~17 removed that tilt for peak location. Each control cell's planted rank was tuned until
+the median detected outlier fraction of 100 confirmation replicates lay within 10\% of the median
+trained $r/m$ of its band, and every trained matrix of the band, not one representative, was
+compared with the 200 replicates of the band's two cells. Thirty-five of the 36 cells matched, at
+$-7.9\%$ to $+5.7\%$ of their targets; the S1 cell of the $768\times768$ 90th-percentile band did not,
+because its detected fraction fell at higher planted ranks, so that band does not count
+(Table~\ref{tab:a17-bands}). At $\hat\sigma$, the median trained peak location lies below the lowest
+control location in all 17 counted bands, with 75\% to 100\% of the band's trained matrices below it
+(outcome A). At the best-case scale it does so in every band of the three MLP shapes (81\% to 100\%
+below), but in only one of the eight counted bands of the three square shapes, $5120\times5120$ at
+the 10th percentile; in the other seven, the lowest control locations are at most $0.015\,\lambda_+$,
+all from S2 replicates (outcome C). Amendment~17 fixed in advance that the weaker outcome is stated
+when the two scales differ: the location difference is reported shape by shape, and is not a
+general feature distinguishing trained matrices from these controls (Amendment~19). The result is
+specific to the two strength families, and latent signal rank remains unidentified.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{\reviewme{Against controls matched on detected outlier count, the trained peak location
+  separates from the controls in every counted band at $\hat\sigma$, and at the best-case scale in
+  the MLP shapes only. Location of the largest positive signed ECDF $-$ MP difference, in units of
+  $\lambda_+$: the median over the $n$ trained matrices of the band (Pythia-160M, 1B, 1.4B and 12B at
+  steps 72000 and 143000; bold if below the control minimum, that is, separated), the minimum (Min.)
+  and 5th percentile (p5) over the 200 confirmation replicates of the band's S1 and S2 cells, and the
+  fraction of trained matrices below that minimum (Below). A shape is separated if every counted
+  band is; outcomes as declared in Amendment~17. Source:
+  \texttt{results/extension/a17\_summary.json}.}}
+  \label{tab:a17-bands}
+  \input{tables/a17_bands}
+\end{table}
 
 Appendix~\ref{app:pertype} gives the same comparison at the best-case $\sigma$
 (Figure~\ref{fig:ecdf-best}) and with the bulk fixed by rank;
