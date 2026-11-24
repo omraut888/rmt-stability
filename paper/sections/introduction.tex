@@ -64,9 +64,10 @@ pre-declared outcome~2, gate failure establishes that the calibrated
 low-rank reference is inadequate for these weights, while leaving open
 whether their background departs from MP. Further comparisons, which
 the binary gate cannot capture, separate trained weights from the
-controls most clearly in square shapes, and place the trained excess
-of small eigenvalues at smaller normalized eigenvalues than every
-control tested (Figure~\ref{fig:ecdf}).
+controls most clearly in square shapes\reviewme{; against controls matched on detected outlier
+count, the trained excess of small eigenvalues peaks at smaller normalized eigenvalues in every
+shape at the estimated noise scale, but at the best-fitting scale only in MLP-shaped matrices}
+(Figure~\ref{fig:ecdf}).
 
 The paper makes four contributions:
 \begin{enumerate}
@@ -79,7 +80,8 @@ reference such analyses assume, including two pre-registered tests at
 larger scale (Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
 \item We show \reviewme{with Gaussian controls with planted ranks set by trained outlier counts} that this rejection cannot
 distinguish a non-MP background from high signal rank, and describe
-where trained spectra nonetheless differ from such controls
+where trained spectra nonetheless differ from such controls\reviewme{, including controls matched
+on detected outlier count}
 (Section~\ref{sec:res-rank-matched}).
 \item We report a functional test that preserves every singular value
 while randomizing bulk orientation, \reviewme{which falls short of its
