@@ -2,83 +2,74 @@
 \label{sec:related}
 \label{sec:related-work}
 
-\reviewme{\citet{martin2021implicit} describe heavy-tailed weight
-spectra as evidence of implicit self-regularization. The same
+\reviewme{We relate each of the three central findings to the closest existing results.
+
+\paragraph{Trained weights reject the low-rank spiked reference, and high-rank Gaussian deformations do too.}
+Random-matrix theory describes a finite number of spikes on an MP background: their outliers,
+the BBP threshold and the alignment of their singular vectors are known for low-rank
+perturbations~\citep{benaych2012singular}. Applied to networks, \citet{martin2021implicit}
+describe heavy-tailed weight spectra as evidence of implicit self-regularization. The same
 heavy-tailed self-regularization line classifies layer spectra into phases of
-training~\citep{martin2019traditional}, uses fitted power-law exponents to predict trends in
-the test accuracy of pretrained models without any
-data~\citep{martin2020heavy,martin2021predicting}, and applies these metrics to language
-Transformers~\citep{yang2023test}. These analyses use random-matrix classes as descriptive
-references, not as the null of a calibrated test, and need not assume a low-rank spiked MP
-reference, so our gate failure does not bear on them.
+training~\citep{martin2019traditional}, uses fitted power-law exponents to predict trends in the
+test accuracy of pretrained models without any data~\citep{martin2020heavy,martin2021predicting},
+and applies these metrics to language Transformers~\citep{yang2023test}; \citet{lu2024alphapruning}
+use heavy-tail spectral metrics to allocate layerwise sparsity in AlphaPruning. These analyses use
+random-matrix classes as descriptive references, not as the null of a calibrated test, and need
+not assume a low-rank spiked MP reference, so our gate failure does not bear on them.
 \citet{thamm2022random} report that the statistics of most singular values of trained networks
 follow universal random-matrix predictions and, comparing eigenvector entries with the
 Porter--Thomas distribution, that only the vectors belonging to the largest singular values
 deviate from the random-matrix prediction, which they suggest may encode learned information.
-\citet{staats2024small} compare transformer spectra with MP edges at an estimated noise scale,
-identify layer-type-specific departures, and find that attention output develops fewer
-outliers than the query matrices in their models, which they suggest may reflect a lazy training
-regime. Their removal of
-small singular values is a functional test in its own right, which does not depend on the
-reference fitting.
-Our addition is a pre-registered gate, calibrated by simulation,
-that tests whether a low-rank spiked MP reference can license a persistence comparison, across
-two model families (30 Pythia runs from 70M to 410M, four larger Pythia models up to 12B with
-valid step-0 checks, and OLMo-1B), with a Gaussian control, its planted ranks set by trained
-outlier counts, that shows why a failure of the gate is ambiguous.}
+\citet{staats2024small} compare transformer spectra with MP edges at an estimated noise scale and
+identify layer-type-specific departures. These results establish that trained spectra depart
+from random-matrix references in describable ways; they leave open whether a calibrated
+low-rank spiked MP reference, the one a persistence null requires, fits trained weights, and
+whether a failure of that fit identifies a non-MP background. We add a pre-registered gate,
+calibrated by simulation, that rejects this reference across two model families (30 Pythia runs
+from 70M to 410M, four larger Pythia models up to 12B with valid step-0 checks, and OLMo-1B), and a
+Gaussian control with planted ranks set by trained outlier counts that also fails it, so the
+rejection cannot distinguish a non-MP background from high signal rank
+(Section~\ref{sec:method-theory}).
 
-\citet{lu2024alphapruning} use heavy-tail spectral
-metrics to allocate layerwise sparsity in AlphaPruning,
-and \citet{hu2025farms} introduce FARMS to reduce
-aspect-ratio bias in those metrics.
-These methods use spectral shape to guide model
-diagnosis and pruning; we instead test whether an
-MP-like noise-plus-signal reference supports a
-calibrated persistence comparison.
-Our gate failure does not by itself invalidate
-heavy-tail diagnostics, which need not assume
-an MP bulk.
+\paragraph{Trained matrices differ from such controls in shape-dependent ways.}
+\citet{staats2024small} find that attention output develops fewer outliers than the query
+matrices in their models, which they suggest may reflect a lazy training regime, and their
+removal of small singular values is a functional test in its own right, which does not depend
+on the reference fitting. \citet{hu2025farms} introduce FARMS to reduce aspect-ratio bias in
+heavy-tail metrics. These works establish that spectral statistics differ by layer type and
+that aspect ratio can bias them; they do not compare trained spectra with Gaussian controls
+matched on outlier count. We add such controls, matched on planted and then on detected outlier
+counts, and find that the statistics separating trained from control matrices differ by shape;
+in our design aspect ratio and matrix role are confounded, so these differences describe shapes,
+not layer types.
 
-\citet{yunis2024spectral} track singular-value and
-singular-vector dynamics during optimization,
-\citet{yu2026pretraining} report leading-vector
-stability under fine-tuning, and
-\citet{zhang2026stability} find that the normalized
-singular-value distribution stabilizes early.
-\reviewme{Early training is a distinct phase in other respects too: networks change rapidly in their first
-few hundred to few thousand iterations~\citep{frankle2020early}, the Fisher information of the
-weights rises and then decays in an early critical period~\citep{achille2019critical}, and the
-gradient settles early into a small subspace~\citep{gurari2018tiny}. We first observe gate-(a)
-failures between steps 256 and 1000 in the analyzed Pythia runs, early by step count; step counts
-across different optimizers and schedules do not show that these are the same phase, and we did
-not test any link to these mechanisms.}
-Our focus is whether directional persistence exceeds
-what shared checkpoint noise would produce.
-Noise alone raises overlap to 5--23 times the iid
-floor in our synthetic checks; real-checkpoint
-ratios reach about 119, although without a calibrated
-null those ratios cannot be split into noise and
-structure.
-
-\reviewme{Eigenvector overlaps between correlated random matrices have exact asymptotic descriptions.
-\citet{bun2018overlaps} derive the overlaps between eigenvectors of two large
-matrices correlated through a shared true matrix, under additive or multiplicative noise,
+\paragraph{Shared noise inflates the overlap of checkpoint singular vectors.}
+Eigenvector overlaps between correlated random matrices have exact asymptotic descriptions.
+\citet{bun2018overlaps} derive the overlaps between eigenvectors of two large matrices
+correlated through a shared true matrix, under additive or multiplicative noise,
 \citet{pacco2023spiked} study pairs of correlated GOE matrices with rank-one spikes, including
-overlaps between an outlier of one matrix and the bulk of the other,
-and \citet{riabov2025intersecting} compute the overlaps of sample covariance matrices built from
+overlaps between an outlier of one matrix and the bulk of the other, and
+\citet{riabov2025intersecting} compute the overlaps of sample covariance matrices built from
 intersecting time periods. Joint limit theorems for overlapping Wishart and sample covariance
-matrices concern their eigenvalues~\citep{kargin2015overlapping,dumitriu2018overlapping}. This
-theory describes the effect behind the correlated-noise trap, overlaps raised by shared noise
-rather than shared signal; our setting differs in comparing left singular vectors of
-rectangular matrices with many spikes, and our $\rho$-calibrated null simulates the effect instead of
-using these formulas; its coverage was checked only under the Gaussian spiked model.}
-
-\citet{benaych2012singular} characterize singular
-outliers and vector alignment under low-rank
-perturbations, and \citet{xie2026intruder} apply
-spiked-deformation theory to the emergence of new
-directions under LoRA updates.
-Our results identify limits of the Gaussian,
-MP-based persistence null for trained base weights.
-They do not rule out deformation models that
-explicitly accommodate a non-MP background spectrum.
+matrices concern their eigenvalues~\citep{kargin2015overlapping,dumitriu2018overlapping}. On
+the network side, \citet{yunis2024spectral} track singular-value and singular-vector dynamics
+during optimization, \citet{yu2026pretraining} report leading-vector stability under
+fine-tuning, \citet{zhang2026stability} find that the normalized singular-value distribution
+stabilizes early, and \citet{xie2026intruder} apply spiked-deformation theory to the emergence of
+new directions under LoRA updates. Early training is a distinct phase in other respects too:
+networks change rapidly in their first few hundred to few thousand
+iterations~\citep{frankle2020early}, the Fisher information of the weights rises and then decays
+in an early critical period~\citep{achille2019critical}, and the gradient settles early into a
+small subspace~\citep{gurari2018tiny}. The random-matrix theory establishes the effect behind the
+correlated-noise trap, overlaps raised by shared noise rather than shared signal; the network
+studies measure stability without separating the two. Our setting differs in comparing left
+singular vectors of rectangular matrices with many spikes. We add the demonstration that noise
+alone raises overlap to 5--23 times the iid floor, a $\rho$-calibrated null that simulates the
+effect instead of using these formulas (its coverage checked only under the Gaussian spiked
+model), and real-checkpoint ratios of up to about 119 that cannot be split into noise and
+structure without such a null. We first observe gate-(a) failures between steps 256 and 1000 in
+the analyzed Pythia runs, early by step count; step counts across different optimizers and
+schedules do not show that these are the same phase, and we did not test any link to these
+mechanisms. Our results identify limits of the Gaussian, MP-based persistence null for trained
+base weights; they do not rule out deformation models that explicitly accommodate a non-MP
+background spectrum.}
