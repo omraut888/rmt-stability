@@ -228,6 +228,27 @@ def control_cell_median_ratio(agg):
     return agg(meds)
 
 
+A17_SQUARE = ("768x768", "2048x2048", "5120x5120")
+
+
+def a17_bands(scale, shapes=None, only=None):
+    """Counted A17 band results at one scale (a17_summary.json), optionally for some shapes and only
+    separated (only=True) or not separated (only=False) bands."""
+    d = load("extension/a17_summary.json")["scales"][scale]["shapes"]
+    return [b for s, v in d.items() if shapes is None or s in shapes for b in v["bands"].values()
+            if b is not None and (only is None or b["separated"] == only)]
+
+
+def a17_detected_deviation(agg):
+    """min or max over the matched A17 cells of (confirmation median detected fraction - target) / target."""
+    c = load("extension/a17_summary.json")["cells"].values()
+    return agg((x["median_detected"] - x["target"]) / x["target"] for x in c if x["status"] == "matched")
+
+
+def a17_shapes_separated(scale):
+    return sum(v["separated"] for v in load("extension/a17_summary.json")["scales"][scale]["shapes"].values())
+
+
 INIT_MODELS = ("70m", "160m", "410m", "1b", "1.4b", "2.8b", "6.9b", "12b")
 
 
@@ -325,6 +346,27 @@ CHECKS = [
     ("trained matrices, 768 and 2048 squares", 416,
      lambda: sum(load("extension/a11_control_secondary.json")["trained"][sh][lv]["n"]
                  for sh in ("768x768", "2048x2048") for lv in ("p10", "p50", "p90")), None),
+    ("A17 matched cells", 35,
+     lambda: sum(c["status"] == "matched" for c in load("extension/a17_summary.json")["cells"].values()), None),
+    ("A17 detected fraction vs target, lowest (-7.9%)", -0.079, lambda: a17_detected_deviation(min), 3),
+    ("A17 detected fraction vs target, highest (+5.7%)", 0.057, lambda: a17_detected_deviation(max), 3),
+    ("A17 counted bands separated at sigma_hat", 17, lambda: len(a17_bands("sigma_hat", only=True)), None),
+    ("A17 counted bands at sigma_hat", 17, lambda: len(a17_bands("sigma_hat")), None),
+    ("A17 sigma_hat, lowest fraction of trained below the control minimum (75%)", 0.75,
+     lambda: min(b["frac_below_control_min"] for b in a17_bands("sigma_hat")), 2),
+    ("A17 best-case, lowest fraction below the control minimum, MLP shapes (81%)", 0.81,
+     lambda: min(b["frac_below_control_min"] for b in a17_bands("best_case", ("768x3072", "2048x8192", "5120x20480")) ), 2),
+    ("A17 best-case MLP bands, all separated", 9, lambda: len(a17_bands("best_case", ("768x3072", "2048x8192", "5120x20480"), True)), None),
+    ("A17 best-case square counted bands", 8, lambda: len(a17_bands("best_case", A17_SQUARE)), None),
+    ("A17 best-case square bands separated", 1, lambda: len(a17_bands("best_case", A17_SQUARE, True)), None),
+    ("A17 best-case non-separated bands, largest control minimum (x lambda+)", 0.015,
+     lambda: max(b["control_min"] for b in a17_bands("best_case", only=False)), 3),
+    ("A17 best-case shapes separated", 3, lambda: a17_shapes_separated("best_case"), None),
+    ("A17 sigma_hat shapes separated", 6, lambda: a17_shapes_separated("sigma_hat"), None),
+    ("A17 trained matrices compared", 1056,
+     lambda: sum(len(load(f"extension/a17_trained_{m}.json")["matrices"]) for m in ("160m", "1b", "1.4b", "12b")),
+     None),
+    ("A17 control replicates per band", 200, lambda: max(b["n_controls"] for b in a17_bands("sigma_hat")), None),
     ("init std ratio, output to other, 1B", 0.198, lambda: init_ratio("1b"), 3),
     ("init std ratio, output to other, 1.4B", 0.132, lambda: init_ratio("1.4b"), 3),
     ("init std ratio, output to other, 6.9B", 0.125, lambda: init_ratio("6.9b"), 3),
