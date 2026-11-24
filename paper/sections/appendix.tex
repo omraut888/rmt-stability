@@ -555,6 +555,25 @@ written; git commit timestamps give the chronology. Amendment~1
 is dated October 26, 2026 but was committed at 00:18 on
 October 27.
 
+\reviewme{Pre-registration fixed in advance the rule that withdrew H1--H3 when the gate failed. For
+H5, the registered 160M analysis flagged 24 of 72 units, short of 36; under the registered rule the
+verdict was pending until 410M was evaluated or November 22, 2026; 410M was not evaluated, so H5
+failed. Separately, an amendment written after the outcome had made the verdict immediate by
+restricting the decision to 70M and 160M. In the extension, H6 was supported and H7 was not. Two
+extension rules were revised before the data they govern were analyzed (Table~\ref{tab:rules}).
+The first integrity rule, which declared every shared file invalid, would have invalidated
+Pythia-12B's final checkpoint, and H6 would have failed with at most three of five rather than
+met with four; it was replaced by a provenance test, whose criteria were fixed before any file in
+it was read, when only the step-0 checks, the format check and Hugging Face metadata of the new
+models had been read. The first restart rule would have flagged ordinary warmup as a restart at
+step 1000 in each of the four models with valid step-0 checks, so H7 would have failed with zero of
+five rather than two; it was revised after the cosine-only provenance test on 12B's final
+checkpoint and a step-0 cosine check of the Stage-1 models, but before any gate, regime or step-0
+cosine statistic of the new models was computed. Later amendments, including the Gaussian
+controls, were informed by earlier results and by referee reports; the dated record of what had
+been read at each point is what separates the decisions fixed in advance from the findings that
+remain exploratory.}
+
 \begin{table}[ht]
   \centering
   \scriptsize
