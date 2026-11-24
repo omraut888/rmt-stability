@@ -2,7 +2,7 @@
 
 Reads results/extension/a11_ff_thresholds_<shape>.json (scripts/a11.py ff-thresholds; A11.3); no
 weights are read. For each shape, the number of simulated Gaussian-plus-six-spike matrices and, for
-each retained fraction f, the 99th percentile of the fixed-fraction KS statistic with its 95%
+each retained fraction f, the 99th percentile of the fixed-fraction KS statistic with its order-statistic (nominally 95%; see results/synthetic/threshold_ci_coverage.json for the exact coverage)
 order-statistic interval, in units of 10^-3. Writes paper/tables/ff_thresholds.tex.
 """
 import style as S

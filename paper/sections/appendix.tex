@@ -141,12 +141,13 @@ supporting the use of 100 trials.
   \centering
   \small
   \caption{Regime-gate thresholds are calibrated separately for each oriented matrix shape. Each
-  threshold is the 99th percentile over 1000 Gaussian-plus-six-spike matrices; brackets give 95\%
-  confidence intervals computed from order statistics.}
+  threshold is the 99th percentile over 1000 Gaussian-plus-six-spike matrices; \reviewme{brackets give
+  the 983rd and 997th of the 1000 simulated values, an order-statistic interval whose exact
+  distribution-free coverage is 97.6\%, not 95\%.}}
   \label{tab:thresholds}
   \begin{tabular}{llll}
     \toprule
-    Shape & Model & (a) KS threshold [95\% CI] & (b) IPR threshold [95\% CI] \\
+    Shape & Model & (a) KS threshold [\reviewme{interval}] & (b) IPR threshold [\reviewme{interval}] \\
     \midrule
     $512\times512$   & 70M  & 0.01277 [0.01258, 0.01301] & 3.669 [3.614, 3.864] \\
     $512\times2048$  & 70M  & 0.01412 [0.01400, 0.01479] & 3.697 [3.609, 3.898] \\
@@ -176,7 +177,11 @@ supporting the use of 100 trials.
   \caption{\reviewme{Fixed-retained-fraction thresholds, derived separately from the gate-(a)
   thresholds (Amendment~11.3). For each shape and retained fraction $f$, the 99th percentile of the
   fixed-fraction KS statistic over simulated Gaussian matrices with six planted spikes
-  ($x = 3.0, 2.0, 1.5, 1.2, 1.0, 0.85$), with its 95\% order-statistic interval, in units of
+  ($x = 3.0, 2.0, 1.5, 1.2, 1.0, 0.85$), with its order-statistic interval\reviewme{: the 983rd to 997th of
+  1000 simulated values, with exact distribution-free coverage 97.6\%, or, for 200 simulations, the
+  195th value to the sample maximum, with coverage 85.0\% (a distribution-free interval for the 99th
+  percentile from 200 values cannot reach 95\%, since all 200 lie below it with probability
+  $0.99^{200} \approx 0.134$)}, in units of
   $10^{-3}$; Sims is the number of simulated matrices. Every fixed-fraction comparison of trained
   matrices and controls uses these thresholds. Source:
   \texttt{results/extension/a11\_ff\_thresholds\_<shape>.json}.}}

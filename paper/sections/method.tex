@@ -178,8 +178,8 @@ containing Gaussian noise plus six planted spikes with
 strengths $x=3.0, 2.0, 1.5, 1.2, 1.0$ and $0.85$, then
 take the 99th percentile of each statistic as its
 threshold. Table~\ref{tab:thresholds} (Appendix~\ref{app:thresholds}) reports the thresholds
-and their 95\% confidence intervals computed from order
-statistics; across the 14 shapes, the KS thresholds range from 0.00150 to 0.01412 and the
+and \reviewme{their order-statistic intervals, the 983rd to 997th of the 1000 simulated values, whose
+exact distribution-free coverage is 97.6\%}; across the 14 shapes, the KS thresholds range from 0.00150 to 0.01412 and the
 IPR thresholds from 3.149 to 3.697. The 160M thresholds were derived before any
 trained weights were read; the 70M and 410M thresholds
 after 160M's trained weights had been examined, the
@@ -255,7 +255,8 @@ over $\sigma/\hat\sigma$ on the grid of Section~\ref{sec:regime-gate}. Its thres
 those of gate (a): for each shape and $f$, the threshold is the 99th percentile of the same
 statistic over simulated Gaussian matrices with the six planted spikes used for the gate
 thresholds (1000 matrices per shape for $m \le 2048$, 200 for larger shapes), with an
-order-statistic 95\% interval (Table~\ref{tab:ff-thresholds}). We use these two statistics to
+\reviewme{order-statistic interval of exact coverage 97.6\% for 1000 simulations and 85.0\% for 200,
+whose upper endpoint is then the sample maximum} (Table~\ref{tab:ff-thresholds}). We use these two statistics to
 describe how the trained and control spectra differ; neither decides the outcome.}
 
 \reviewme{Amendment~17 declared, before any of its matrices were simulated, a second control
