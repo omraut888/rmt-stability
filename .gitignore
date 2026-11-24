@@ -45,6 +45,7 @@ results/extension/step0_check_*_full.json
 !results/extension/a17_summary.json
 !results/extension/a17_verify.json
 !results/extension/a17_curves.json
+!results/extension/a20_descriptive.json
 results/extension/*.partial.json
 !results/extension/summary_olmo_early.json
 !results/extension/a11_*.json
