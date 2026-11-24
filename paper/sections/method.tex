@@ -258,6 +258,24 @@ thresholds (1000 matrices per shape for $m \le 2048$, 200 for larger shapes), wi
 order-statistic 95\% interval (Table~\ref{tab:ff-thresholds}). We use these two statistics to
 describe how the trained and control spectra differ; neither decides the outcome.}
 
+\reviewme{Amendment~17 declared, before any of its matrices were simulated, a second control
+matched on the detected rather than the planted outlier count. For each of the 36 cells, the target
+$t$ is the median observed $r/m$ of the trained matrices of its band (the tertiles of observed $r/m$
+in each shape). The planted rank is $\mathrm{round}(c\,t\,m)$, capped at $0.75m$, for nine
+multipliers $c$ from 1 to 3.5, with 20 replicates each; the multiplier whose median detected
+fraction is nearest $t$ is accepted if within $10\%$ of it, with one interpolation, and one
+extension to $c = 4$ and 5 if every multiplier detects too few, allowed before a cell is declared
+unmatched. A chosen rank is confirmed on 100 fresh replicates, and the cell is matched only if
+their median detected fraction is again within $10\%$ of $t$. Every trained matrix of the band
+(1056 in all) is then compared with the 200 confirmation replicates of the band's two cells, at
+$\hat\sigma$ and at the best-case scale. A band counts if both of its cells are matched and is
+separated if the median trained peak location lies below the lowest control location; a shape
+counts if at least two of its bands count, and a counted shape is separated if all its counted
+bands are. With at least four counted shapes, outcome A requires every counted shape to be
+separated, outcome B at most two, and outcome C covers the rest; if the two scales differ, the weaker
+outcome is stated. Amendment~18 clarified, before the runs, that the trained side of Pythia-1B,
+1.4B and 12B reads the singular values already stored by the extension.}
+
 \subsection{Extension design}
 \label{sec:method-extension}
 
