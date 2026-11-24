@@ -1,0 +1,290 @@
+commit 223fbc9b2a0588cc0b824f92e77498fca8b5d999
+host d0013 job 12053922 array task 28 threads 16
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-21T20:53:07-0500
+a17 sweep | output /projects/aiskunks/raut.om/rmt-stability/outputs | threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'} | host d0013
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  0 | detected 0.0607 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  1 | detected 0.0613 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  2 | detected 0.0643 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  3 | detected 0.0615 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  4 | detected 0.0646 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  5 | detected 0.0654 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  6 | detected 0.0631 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  7 | detected 0.0648 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  8 | detected 0.0609 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep  9 | detected 0.0617 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 10 | detected 0.0641 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 11 | detected 0.0613 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 12 | detected 0.0637 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 13 | detected 0.0596 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 14 | detected 0.0629 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 15 | detected 0.0613 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 16 | detected 0.0609 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 17 | detected 0.0623 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 18 | detected 0.0643 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 0 r 673 rep 19 | detected 0.0645 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  0 | detected 0.0775 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  1 | detected 0.0766 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  2 | detected 0.0719 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  3 | detected 0.0789 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  4 | detected 0.0725 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  5 | detected 0.0758 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  6 | detected 0.0771 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  7 | detected 0.0773 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  8 | detected 0.0787 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep  9 | detected 0.0758 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 10 | detected 0.0807 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 11 | detected 0.0762 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 12 | detected 0.0750 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 13 | detected 0.0779 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 14 | detected 0.0801 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 15 | detected 0.0760 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 16 | detected 0.0711 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 17 | detected 0.0758 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 18 | detected 0.0748 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 1 r 842 rep 19 | detected 0.0787 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  0 | detected 0.0873 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  1 | detected 0.0861 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  2 | detected 0.0891 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  3 | detected 0.0875 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  4 | detected 0.0900 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  5 | detected 0.0850 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  6 | detected 0.0863 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  7 | detected 0.0857 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  8 | detected 0.0875 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep  9 | detected 0.0904 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 10 | detected 0.0865 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 11 | detected 0.0838 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 12 | detected 0.0896 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 13 | detected 0.0865 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 14 | detected 0.0855 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 15 | detected 0.0908 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 16 | detected 0.0869 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 17 | detected 0.0865 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 18 | detected 0.0846 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 2 r 1010 rep 19 | detected 0.0889 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  0 | detected 0.0977 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  1 | detected 0.0977 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  2 | detected 0.0955 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  3 | detected 0.0984 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  4 | detected 0.0957 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  5 | detected 0.0969 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  6 | detected 0.0943 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  7 | detected 0.0967 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  8 | detected 0.0967 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep  9 | detected 0.0984 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 10 | detected 0.0982 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 11 | detected 0.0973 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 12 | detected 0.0926 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 13 | detected 0.0943 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 14 | detected 0.0965 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 15 | detected 0.0971 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 16 | detected 0.0977 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 17 | detected 0.0984 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 18 | detected 0.0957 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 3 r 1178 rep 19 | detected 0.0973 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  0 | detected 0.1066 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  1 | detected 0.1064 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  2 | detected 0.1053 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  3 | detected 0.0996 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  4 | detected 0.1057 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  5 | detected 0.1072 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  6 | detected 0.1045 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  7 | detected 0.1092 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  8 | detected 0.1020 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep  9 | detected 0.1053 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 10 | detected 0.1049 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 11 | detected 0.1078 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 12 | detected 0.1098 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 13 | detected 0.1049 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 14 | detected 0.1041 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 15 | detected 0.1064 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 16 | detected 0.1027 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 17 | detected 0.1072 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 18 | detected 0.1076 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 4 r 1347 rep 19 | detected 0.1016 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  0 | detected 0.1199 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  1 | detected 0.1184 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  2 | detected 0.1156 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  3 | detected 0.1219 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  4 | detected 0.1115 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  5 | detected 0.1131 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  6 | detected 0.1098 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  7 | detected 0.1176 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  8 | detected 0.1129 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep  9 | detected 0.1105 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 10 | detected 0.1180 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 11 | detected 0.1156 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 12 | detected 0.1141 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 13 | detected 0.1146 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 14 | detected 0.1170 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 15 | detected 0.1131 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 16 | detected 0.1137 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 17 | detected 0.1146 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 18 | detected 0.1174 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 5 r 1515 rep 19 | detected 0.1168 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  0 | detected 0.1187 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  1 | detected 0.1229 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  2 | detected 0.1229 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  3 | detected 0.1229 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  4 | detected 0.1158 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  5 | detected 0.1242 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  6 | detected 0.1219 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  7 | detected 0.1283 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  8 | detected 0.1248 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep  9 | detected 0.1217 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 10 | detected 0.1191 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 11 | detected 0.1232 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 12 | detected 0.1225 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 13 | detected 0.1246 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 14 | detected 0.1211 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 15 | detected 0.1250 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 16 | detected 0.1215 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 17 | detected 0.1211 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 18 | detected 0.1225 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 6 r 1683 rep 19 | detected 0.1203 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  0 | detected 0.1354 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  1 | detected 0.1320 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  2 | detected 0.1322 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  3 | detected 0.1316 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  4 | detected 0.1271 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  5 | detected 0.1307 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  6 | detected 0.1357 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  7 | detected 0.1371 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  8 | detected 0.1297 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep  9 | detected 0.1389 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 10 | detected 0.1338 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 11 | detected 0.1316 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 12 | detected 0.1346 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 13 | detected 0.1330 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 14 | detected 0.1354 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 15 | detected 0.1367 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 16 | detected 0.1346 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 17 | detected 0.1311 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 18 | detected 0.1340 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 7 r 2020 rep 19 | detected 0.1381 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  0 | detected 0.1389 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  1 | detected 0.1357 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  2 | detected 0.1352 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  3 | detected 0.1412 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  4 | detected 0.1416 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  5 | detected 0.1436 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  6 | detected 0.1365 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  7 | detected 0.1430 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  8 | detected 0.1404 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep  9 | detected 0.1385 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 10 | detected 0.1420 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 11 | detected 0.1377 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 12 | detected 0.1432 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 13 | detected 0.1412 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 14 | detected 0.1443 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 15 | detected 0.1484 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 16 | detected 0.1398 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 17 | detected 0.1457 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 18 | detected 0.1432 (target 0.1315)
+sweep cell 28 5120x5120 p90 S1 k 8 r 2356 rep 19 | detected 0.1357 (target 0.1315)
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/a17_sweep_cell28.json | {'status': 'matched', 'rank': 2020, 'k': 7, 'median_detected': 0.13388671875, 'reason': 'grid point'}
+a17 confirm | output /projects/aiskunks/raut.om/rmt-stability/outputs | threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'} | host d0013
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   0 | detected 0.1332 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   1 | detected 0.1367 | peak 0.257
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   2 | detected 0.1352 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   3 | detected 0.1332 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   4 | detected 0.1287 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   5 | detected 0.1354 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   6 | detected 0.1383 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   7 | detected 0.1332 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   8 | detected 0.1307 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep   9 | detected 0.1361 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  10 | detected 0.1396 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  11 | detected 0.1330 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  12 | detected 0.1340 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  13 | detected 0.1295 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  14 | detected 0.1324 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  15 | detected 0.1367 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  16 | detected 0.1375 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  17 | detected 0.1283 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  18 | detected 0.1313 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  19 | detected 0.1326 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  20 | detected 0.1311 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  21 | detected 0.1334 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  22 | detected 0.1299 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  23 | detected 0.1307 | peak 0.211
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  24 | detected 0.1309 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  25 | detected 0.1305 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  26 | detected 0.1314 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  27 | detected 0.1371 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  28 | detected 0.1361 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  29 | detected 0.1330 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  30 | detected 0.1316 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  31 | detected 0.1352 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  32 | detected 0.1350 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  33 | detected 0.1270 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  34 | detected 0.1268 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  35 | detected 0.1336 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  36 | detected 0.1270 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  37 | detected 0.1338 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  38 | detected 0.1346 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  39 | detected 0.1320 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  40 | detected 0.1293 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  41 | detected 0.1365 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  42 | detected 0.1309 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  43 | detected 0.1361 | peak 0.252
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  44 | detected 0.1289 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  45 | detected 0.1346 | peak 0.211
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  46 | detected 0.1324 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  47 | detected 0.1365 | peak 0.252
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  48 | detected 0.1328 | peak 0.252
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  49 | detected 0.1303 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  50 | detected 0.1324 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  51 | detected 0.1324 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  52 | detected 0.1400 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  53 | detected 0.1387 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  54 | detected 0.1330 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  55 | detected 0.1361 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  56 | detected 0.1303 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  57 | detected 0.1354 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  58 | detected 0.1297 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  59 | detected 0.1336 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  60 | detected 0.1348 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  61 | detected 0.1336 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  62 | detected 0.1373 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  63 | detected 0.1363 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  64 | detected 0.1334 | peak 0.257
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  65 | detected 0.1311 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  66 | detected 0.1309 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  67 | detected 0.1324 | peak 0.252
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  68 | detected 0.1334 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  69 | detected 0.1299 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  70 | detected 0.1334 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  71 | detected 0.1316 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  72 | detected 0.1336 | peak 0.211
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  73 | detected 0.1365 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  74 | detected 0.1285 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  75 | detected 0.1330 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  76 | detected 0.1336 | peak 0.216
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  77 | detected 0.1389 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  78 | detected 0.1352 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  79 | detected 0.1352 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  80 | detected 0.1348 | peak 0.211
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  81 | detected 0.1354 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  82 | detected 0.1311 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  83 | detected 0.1350 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  84 | detected 0.1342 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  85 | detected 0.1348 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  86 | detected 0.1297 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  87 | detected 0.1299 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  88 | detected 0.1371 | peak 0.247
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  89 | detected 0.1340 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  90 | detected 0.1340 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  91 | detected 0.1268 | peak 0.242
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  92 | detected 0.1352 | peak 0.257
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  93 | detected 0.1313 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  94 | detected 0.1303 | peak 0.232
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  95 | detected 0.1322 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  96 | detected 0.1297 | peak 0.221
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  97 | detected 0.1326 | peak 0.227
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  98 | detected 0.1381 | peak 0.237
+confirm cell 28 5120x5120 p90 S1 r 2020 rep  99 | detected 0.1316 | peak 0.227
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/a17_control_cell28.json | matched (median detected 0.1332, target 0.1315)
+end 2026-11-21T23:26:01-0500 exit 0
