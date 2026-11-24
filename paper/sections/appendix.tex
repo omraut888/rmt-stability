@@ -765,6 +765,44 @@ code.
 \section{Control comparisons: details}
 \label{app:controls}
 
+\subsection{Controls with planted ranks set by trained outlier counts (Amendment 15)}
+\label{app:a15}
+
+\reviewme{We compare the representative trained matrices of Figure~\ref{fig:ecdf} (Section~\ref{sec:res-what-fails}) with the controls of Amendment~15,}
+the first ten re-simulated replicates of each cell with planted ranks set by trained outlier counts.
+These also fail gate (a) and have the same sign pattern, with a largest positive difference of
+0.015 to 0.093 (cell medians). We compare three
+features. First, peak location: in each of the six shapes, the trained excess peaks at smaller
+$\lambda$ than in every evaluated control replicate of its panels' cells, whose locations span 0.25
+to $0.68\,\lambda_+$ over single replicates (Table~\ref{tab:ecdf-peaks}
+gives them shape by shape). Second, amplitude relative to the excluded fraction
+$r/m$: the ratio of the largest positive difference to $r/m$ is 0.56 to 0.76 for controls (over
+single replicates) and 0.54 to 0.96 for the trained matrices (a quantity not declared in
+Amendment~15, computed from two recorded ones), ranges that overlap. Third, the excluded fraction
+itself: the trained matrices exclude more of their spectrum (0.084 to 0.188) than the controls of
+their panel (cell medians 0.022 to 0.139), in all 18 panels. That gap is the rank-matching caveat of Amendment~14.2 seen within the bulk: the
+controls' detected counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks, so
+the trained matrices have higher observed outlier counts and exclude more of their spectrum than
+the controls of their band. Latent signal rank is not identified by this experiment, and the
+difference in observed counts tilts the comparison.
+
+\begin{table}[ht]
+  \centering
+  \scriptsize
+  \caption{\reviewme{Against the controls of Amendment~15, with planted ranks set by trained outlier
+  counts, each representative trained matrix's ECDF excess peaks below the lowest peak among the
+  evaluated replicates in every shape; Table~\ref{tab:a17-bands} gives the comparison with
+  controls matched on detected outlier count, under which this holds at the best-case scale only in
+  rectangular, 4:1 shapes. Location of the largest positive signed
+  ECDF $-$ MP difference at $\hat\sigma$, in units of $\lambda_+$, for the 18 representative trained
+  matrices of Figure~\ref{fig:ecdf} at step 143000, and the lowest and highest locations over the
+  control replicates (ten per cell, both families) of the cells of those matrices' $r/m$ bands.
+  Sources: \texttt{results/extension/a11\_ecdf\_\{160m,1b,12b\}.json},
+  \texttt{a11\_control\_desc\_cell<ii>.json}.}}
+  \label{tab:ecdf-peaks}
+  \input{tables/ecdf_peaks}
+\end{table}
+
 \subsection{Descriptive checks of the matched comparison (Amendments 20 and 21)}
 \label{app:a20}
 
@@ -815,23 +853,6 @@ its median by type is 0.04 to 0.09 across Pythia-1B to 12B, lower overall than i
 the tighter thresholds of larger matrix shapes rather than a
 \reviewme{larger gridded bulk KS distance from MP at $\hat\sigma$}, and ratios should not be compared
 across shapes as effect sizes.
-
-\begin{table}[ht]
-  \centering
-  \scriptsize
-  \caption{\reviewme{Against the controls of Amendment~15, with planted ranks set by trained outlier
-  counts, each representative trained matrix's ECDF excess peaks below the lowest peak among the
-  evaluated replicates in every shape; Table~\ref{tab:a17-bands} gives the comparison with
-  controls matched on detected outlier count, under which this holds at the best-case scale only in
-  rectangular, 4:1 shapes. Location of the largest positive signed
-  ECDF $-$ MP difference at $\hat\sigma$, in units of $\lambda_+$, for the 18 representative trained
-  matrices of Figure~\ref{fig:ecdf} at step 143000, and the lowest and highest locations over the
-  control replicates (ten per cell, both families) of the cells of those matrices' $r/m$ bands.
-  Sources: \texttt{results/extension/a11\_ecdf\_\{160m,1b,12b\}.json},
-  \texttt{a11\_control\_desc\_cell<ii>.json}.}}
-  \label{tab:ecdf-peaks}
-  \input{tables/ecdf_peaks}
-\end{table}
 
 \reviewme{At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the largest positive and
 negative differences of the trained matrices become close in magnitude, 0.017 to 0.047 and
