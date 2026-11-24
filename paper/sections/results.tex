@@ -220,7 +220,7 @@ the trained matrices have higher observed outlier counts and exclude more of the
 the controls of their band. Latent signal rank is not identified by this experiment, and the
 difference in observed counts tilts the comparison.
 
-Amendment~17 removed that tilt for peak location. Each control cell's planted rank was tuned until
+Amendment~17 reduced the mismatch in median detected outlier fractions; remaining differences in outlier fractions, strength distributions and fitted scales may contribute to the observed separation. Each control cell's planted rank was tuned until
 the median detected outlier fraction of 100 confirmation replicates lay within 10\% of the median
 trained $r/m$ of its band, and every trained matrix of the band, not one representative, was
 compared with the 200 replicates of the band's two cells. Thirty-five of the 36 cells matched, at
@@ -337,8 +337,9 @@ therefore have higher observed outlier counts and exclude more of
 their spectrum than the controls of their band, which tilts each
 comparison toward the controls passing; latent signal rank is not
 identified by this experiment.} \reviewme{For peak location, the controls matched on detected
-outlier count remove this tilt, with the shape-dependent result above; the other comparisons rest
-on planted ranks.} The controls establish
+outlier count reduce the mismatch in median detected outlier fractions; remaining differences in
+outlier fractions, strength distributions and fitted scales may contribute to the observed
+separation. The other comparisons rest on planted ranks.} The controls establish
 that high-rank signal on a Gaussian background can reproduce the gate
 failure, and leave the trained matrices' decomposition into
 background and signal unresolved.
