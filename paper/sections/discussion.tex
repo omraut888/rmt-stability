@@ -37,27 +37,27 @@ of the increase comes from thresholds shrinking as matrices grow.
 When comparing spectral statistics across models of different
 sizes, reporting the raw statistic alongside its threshold makes
 clear whether the discrepancy itself has grown, and ratios should
-not be read as effect sizes. \reviewme{The same caution applies within the bulk: in Figure~\ref{fig:ecdf}, peak location
-separated the trained curves from the controls we compared within each shape, and the observed
-outlier fractions differed too, so the comparison does not isolate the location shift
-(Section~\ref{sec:res-what-fails}).}
+not be read as effect sizes. \reviewme{The same caution applies within the bulk: against controls matched on detected outlier
+count, peak location separates trained matrices from controls in every shape at $\hat\sigma$ but
+only in MLP shapes at the best-case scale (Section~\ref{sec:res-what-fails}), so the location
+difference depends on the noise scale used to normalize the spectrum.}
 
 The remaining empirical question concerns the features that
 distinguish trained spectra from these controls. Under the best-case
 scale and the fixed-fraction check, the trained matrices lie above
 the controls of their band in at least the median comparison, and the
-separation is clearest in square shapes; the trained excess of small
-eigenvalues also peaks at smaller normalized eigenvalues than in every
-control. These observations motivate a targeted comparison of
+separation is clearest in square shapes; \reviewme{against controls matched on detected outlier
+count, the trained excess of small eigenvalues peaks at smaller normalized eigenvalues in every
+shape at the estimated scale, but at the best-case scale only in MLP shapes.} These observations motivate a targeted comparison of
 spectral shape. Their interpretation depends on the strength families
 examined and on \reviewme{matching the controls by planted rank: the
 trained matrices have higher observed outlier counts and exclude more
 of their spectrum than the controls of their band, whose detected
 counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted
-ranks, and latent signal rank is not identified by this experiment.} A
-stronger account of the background will require controls whose
-detected outlier counts, not only planted ranks, match the trained
-matrices.
+ranks, and latent signal rank is not identified by this experiment.} \reviewme{Controls whose
+detected outlier counts match the trained matrices (Amendment~17) remove that mismatch for peak
+location only; the other comparisons, and strength families beyond the two examined, still
+require them for a stronger account of the background.}
 
 Shared checkpoint noise also changes what apparent directional
 stability can establish. With \reviewme{projected-residual correlations $\hat{\rho}$} of
