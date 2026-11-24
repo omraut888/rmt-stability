@@ -29,10 +29,14 @@ per cell for the curve and fixed-fraction summaries. Its planted ranks were set 
 counts, while its detected counts were only 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of the planted
 ranks, so the trained matrices have higher observed outlier counts and exclude more of their
 spectrum than the controls of their band (Amendment~14.2); latent signal rank is not identified by
-this experiment. The descriptive comparisons of Section~\ref{sec:res-what-fails} therefore cannot
+this experiment. The descriptive comparisons of Section~\ref{sec:res-what-fails} with these controls therefore cannot
 separate structure specific to trained weights from the difference in observed outlier counts; they rest on 10
 replicates per cell and one representative trained matrix per type and model, the layer with the
-median bulk KS at step 143000.}
+median bulk KS at step 143000.} \reviewme{The controls matched on detected outlier count
+(Amendment~17) address this for peak location only: 35 of 36 cells matched, the S1 cell of the
+$768\times768$ 90th-percentile band could not be matched, and the location difference held in every
+shape at $\hat\sigma$ but only in the MLP shapes at the best-case scale. They use the same two
+strength families.}
 
 The best-case noise-scale search is bounded and numerical. Ten
 optima in Stage~1 and three in the extension lie within the first
@@ -84,7 +88,9 @@ the amendment history and should not be read as prospective
 confirmation. \reviewme{The Gaussian controls with planted ranks set by trained outlier counts (Amendment~11) were declared after the gate outcomes and after
 two referee reports, but before any control matrix was simulated; their descriptive analyses
 (Amendment~15) were declared after the control's outcome (Amendment~14) but before they were
-computed. The
+computed. \reviewme{The controls matched on detected outlier count (Amendment~17) were declared
+after the Amendment~16 results and an external review, but before any of their matrices were
+simulated; Amendment~19 records their outcome.} The
 pre-registration's timestamps are commits in a repository that was private until the paper was
 posted, so they are not independently verifiable.} At 70M, two step-0 failures among 36 matrices
 ($p \approx 0.050$, \reviewme{binomial under independence across matrices, with the asymptotic edge threshold at
