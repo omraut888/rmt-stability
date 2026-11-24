@@ -2059,3 +2059,69 @@ Also report the difference between the trained median and each family's median a
 - **Record:** `results/extension/a20_descriptive.json`, written with refusal to overwrite.
 - **Results:** recorded in Amendment 21. Results 4.2 and Limitations will be updated from that record.
 - No existing record, threshold or script is modified.
+
+## Amendment 21 — November 24, 2026
+
+Everything above this line, including Amendments 1 to 20, is unchanged. This amendment records the results of the descriptive checks declared in A20.3. It changes no rule, threshold, statistic, target, count, hypothesis or verdict. **The A17 outcomes stand under the registered rule (A17.6): σ̂ A, best-case C, with the paper stating C (A19.4).** H1 to H7, the A11.1 decision and every earlier decision are unchanged.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 20 (`d7e2620`).
+- `scripts/a20.py`, `tests/test_a20.py` and `results/extension/a20_descriptive.json` (`c314ce3`).
+  - The record reproduces `a17_summary.json` in every band at σ̂ and at the best-case scale (`checks` is empty).
+  - A separate recount, with band membership built by `scripts/a17_verify.py` rather than `a17.py`, agreed in all 68 band–family–scale groups.
+- The paper revisions up to the commit that adds this amendment.
+
+### A21.1 Peak amplitude and non-positive excess (A20.3(i))
+
+The counts below cover the 17 counted bands (3400 control replicates and 1024 trained matrices per scale).
+
+- **At σ̂:** no control replicate and no trained matrix has a largest positive difference at or below ε = 0.001. Trained and control amplitudes are of similar size: trained band medians 0.042–0.115, against family medians of 0.037–0.088.
+- **At the best-case scale:**
+  - **Controls:** 311 of the 3400 control replicates have `max_pos` ≤ 0.001, and all of them are S2 replicates in square shapes. Per band, out of 100 S2 replicates each:
+
+    | shape | p10 | p50 | p90 |
+    |---|---|---|---|
+    | 768 × 768 | 0 | 3 | not counted |
+    | 2048 × 2048 | 10 | 50 | 66 |
+    | 5120 × 5120 | 45 | 58 | 79 |
+
+  - **No positive excess at all:** 156 of the 311 (2048 × 2048 p50 19, p90 47; 5120 × 5120 p50 22, p90 68). As A20 stated from the code, their peak is located at λ = 0. Every location of exactly 0 belongs to a replicate with amplitude 0.
+  - **No S1 replicate and no trained matrix** has `max_pos` ≤ 0.001.
+  - **Amplitudes:** trained band medians are 0.017–0.047, against family medians of 0.000–0.024.
+- **With the 311 replicates excluded (best-case, descriptive):** 5120 × 5120 separates in all three bands, with 94%, 98% and 99% of trained matrices below the control minimum. 768 × 768 and 2048 × 2048 still do not separate: their control minima of 0.005–0.051 come from S2 replicates with a small positive excess (0.0012–0.0032). Four of the six shapes separate under this exclusion; the outcome category would still be C.
+- **Finer grid:** not computable from the stored records (A20.3(i)).
+
+### A21.2 Matching at both scales (A20.3(ii))
+
+- **At σ̂:** both families' median excluded fractions lie within 10% of the trained median in all 34 family–bands (relative differences −7.9% to +5.7%, the A17 confirmation range, since the excluded fraction at σ̂ is the detected fraction).
+- **At the best-case scale:** the controls' median excluded fraction is below the trained median in every family–band, by 3% to 54% of it. It is within 10% in only 4 of the 34:
+  - 2048 × 8192 p50, S2;
+  - 5120 × 5120 p90, S1 and S2;
+  - 5120 × 20480 p50, S2.
+- The largest gaps are in the square shapes, for example 768 × 768 p50 (trained 0.401, S1 0.201, S2 0.186).
+- The A17 matching therefore holds at the scale where it was done (σ̂), but not after the best-case optimization re-selects the bulk.
+
+### A21.3 Controls at the true noise scale (A20.3(iii))
+
+- At σ = 1, no control replicate has `max_pos` ≤ 0.001.
+- Against the 200 control replicates of each band at the true scale, the median trained peak location is below the control minimum in all 17 counted bands:
+  - with the trained matrices at σ̂, 75%–100% of them lie below that minimum;
+  - with the trained matrices at their best-case scale, 81%–100% do.
+- Descriptively, all six shapes separate under both comparisons.
+- **Not like-for-like.** The controls' true σ is known, while the trained matrices' is not. Comparing controls at the true σ with trained matrices at σ̂ or at the best-case scale therefore does not compare like with like, and these results are reported as suggestive only.
+- **S1:** the median peak location at the true scale lies between the σ̂ and best-case medians in every square-shape band, and near the best-case median in the rectangular shapes. For example, 2048 × 2048 p50 gives 0.293 (true), 0.308 (σ̂) and 0.210 (best-case).
+- **S2:** in the square shapes, the median at the true scale lies above the σ̂ median. Its best-case median moves in both directions, falling to 0.005 and 0.000 in 2048 × 2048 p90 and 5120 × 5120 p90.
+
+### A21.4 Reading (descriptive)
+
+The best-case non-separation in the square shapes involves two features of the best-case comparison:
+- fitting each control's own scale, under which the positive excess of many S2 replicates nearly or entirely vanishes;
+- excluded fractions that are no longer matched after the bulk is re-selected.
+
+Neither feature affects the σ̂ comparison. Against the controls at their true scale every counted band separates, which is suggestive only (A21.3).
+
+None of this changes A17.6, and the paper continues to state the weaker outcome, C. Latent signal rank and the background's distribution remain unidentified, and the results are specific to the two strength families.
+
+### A21.5 Paper
+
+Results 4.2 and Limitations report A21.1–A21.3 briefly, with the true-σ caveat of A21.3, and the appendix reports them in detail, all from `a20_descriptive.json`; the numbers are checked by the manifest (`5b03aa0`). The outcome the paper states remains C.
