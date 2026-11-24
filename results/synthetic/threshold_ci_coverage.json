@@ -1,0 +1,65 @@
+{
+ "purpose": "exact distribution-free coverage of the reported 99th-percentile threshold intervals",
+ "quantile": 0.99,
+ "nominal_level": 0.95,
+ "by_n": {
+  "200": {
+   "order_statistics": [
+    195,
+    200
+   ],
+   "coverage": 0.8499974182328607,
+   "upper_is_sample_maximum": true,
+   "max_possible_if_upper_is_max": 0.8660203251420383,
+   "index_rule_reproduced": true
+  },
+  "1000": {
+   "order_statistics": [
+    983,
+    997
+   ],
+   "coverage": 0.976094763497977,
+   "upper_is_sample_maximum": false,
+   "max_possible_if_upper_is_max": 0.9999568287525893,
+   "index_rule_reproduced": true
+  }
+ },
+ "files": {
+  "results/synthetic/regime_thresholds.json": [
+   1000
+  ],
+  "results/synthetic/regime_thresholds_70m_410m.json": [
+   1000
+  ],
+  "results/synthetic/regime_thresholds_olmo_1b.json": [
+   1000
+  ],
+  "results/synthetic/regime_thresholds_pythia_large.json": [
+   1000
+  ],
+  "results/extension/a11_ff_thresholds_2048x2048.json": [
+   1000
+  ],
+  "results/extension/a11_ff_thresholds_2048x8192.json": [
+   1000
+  ],
+  "results/extension/a11_ff_thresholds_4096x16384.json": [
+   200
+  ],
+  "results/extension/a11_ff_thresholds_4096x4096.json": [
+   200
+  ],
+  "results/extension/a11_ff_thresholds_5120x20480.json": [
+   200
+  ],
+  "results/extension/a11_ff_thresholds_5120x5120.json": [
+   200
+  ],
+  "results/extension/a11_ff_thresholds_768x3072.json": [
+   1000
+  ],
+  "results/extension/a11_ff_thresholds_768x768.json": [
+   1000
+  ]
+ }
+}
