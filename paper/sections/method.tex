@@ -207,6 +207,27 @@ the 1296 of 1B to 12B (without 2.8B), and as little as 37\% and 38\%. It reports
 scales, so it checks whether a matrix could pass with a scale chosen to improve the fit, rather than only with the median-based estimate; it is
 not a fit at a fixed bulk.}
 
+\reviewme{\paragraph{What gate (a) measures at high rank.}
+\label{sec:method-theory}
+For $m \times n$ matrices $A$ and $B$, the empirical distributions of the $m$ eigenvalues of $AA^\top$
+and $BB^\top$ differ by at most $\mathrm{rank}(A - B)/m$ in sup norm \citep[Lemma~2.6]{bai1999methodologies}.
+A rank-$r$ signal added to Gaussian noise therefore moves the full spectral CDF $F_Y$ by at most
+$r/m$ from that of the noise alone, at any fixed scale. Gate (a) does not compare $F_Y$ with MP: it
+first excludes the values above $\tau_{99}$. If these are the largest $q m$ of the $m$ values, the
+bulk ECDF is $F_{\mathrm{bulk}} = F_Y/(1-q)$ below $\tau_{99}$, so
+\begin{equation}
+  F_{\mathrm{bulk}} - F_{\mathrm{MP}} = \frac{F_Y - F_{\mathrm{MP}} + q\,F_{\mathrm{MP}}}{1 - q}.
+  \label{eq:bulk-decomposition}
+\end{equation}
+The bulk difference therefore combines three effects: the bias of the noise estimator, since
+$F_Y$ is evaluated at $\hat\sigma$, which is fitted to a spectrum that contains the signal; the
+renormalization term $q F_{\mathrm{MP}}/(1-q)$; and any genuine deformation of the spectrum by the
+signal or by a non-MP background. The renormalization term alone is of order $q$, while the KS
+thresholds are 0.00150 to 0.01412, so at outlier fractions of several percent, failure of gate (a)
+is expected in principle even with an MP background. The controls of Section~\ref{sec:res-control}
+and Amendment~17 do not test whether these effects are present; they measure how they combine at the
+observed ranks.}
+
 \subsection{\texorpdfstring{\reviewme{Gaussian controls with planted ranks set by trained outlier counts}}{Gaussian controls with planted ranks set by trained outlier counts}}
 \label{sec:method-control}
 
