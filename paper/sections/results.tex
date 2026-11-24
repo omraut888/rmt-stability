@@ -311,14 +311,19 @@ Pythia-160M, 1B, 1.4B and 12B at steps 72000 and 143000, passes at any of the fi
 exceeds the largest control value\reviewme{ (taking for each matrix or replicate its smallest ratio of KS to threshold over $f$,
 the smallest trained value in each of the 18 examined bands, 1.29 to 33.23 across bands, exceeds
 the largest control value of that band in either family, 0.88 to 6.52; Table~\ref{tab:ff-bands}
-gives each band)}. In Figure~\ref{fig:ecdf}, the excess of
-small eigenvalues in the trained bulk peaks at smaller normalized
-eigenvalues than in every control tested, in every shape. \reviewme{At each matrix's best-case scale (Figure~\ref{fig:ecdf-best}), the largest absolute
+gives each band)}. \reviewme{Against controls matched on detected outlier count (Figure~\ref{fig:ecdf},
+Table~\ref{tab:a17-bands}), the excess of small eigenvalues in the trained bulk peaks at smaller
+normalized eigenvalues in every shape at $\hat\sigma$, but at the best-case scale only in the MLP
+shapes; the paper states this weaker outcome (C, Amendment~19).} \reviewme{At each matrix's best-case scale, against the
+ten re-simulated replicates per cell of Amendment~15, the largest absolute
 gridded ECDF difference of the representative trained matrix exceeds that of every evaluated
 control replicate of its panel in 17 of 18 panels (the exception is the Pythia-12B MLP up
 projection in layer 11, at 0.0178 against an S2 maximum of 0.0188); in the square shapes the control maxima are
 at most 0.0094 and the trained values at least 0.0169, while in the MLP shapes the control maxima
-are 0.0122 to 0.0188 against trained values of 0.0178 to 0.0474.}
+are 0.0122 to 0.0188 against trained values of 0.0178 to 0.0474.} \reviewme{As a descriptive
+observation, at the best-fitting scale the statistics that separate trained from control matrices
+differ by shape: best-case KS and the fixed-fraction check in square shapes, peak location in MLP
+shapes.}
 
 These comparisons depend on how rank is matched. The trained outlier
 count is an observed statistic that depends on the estimated noise
@@ -331,7 +336,9 @@ of its spectrum than its controls. \reviewme{The trained matrices
 therefore have higher observed outlier counts and exclude more of
 their spectrum than the controls of their band, which tilts each
 comparison toward the controls passing; latent signal rank is not
-identified by this experiment.} The controls establish
+identified by this experiment.} \reviewme{For peak location, the controls matched on detected
+outlier count remove this tilt, with the shape-dependent result above; the other comparisons rest
+on planted ranks.} The controls establish
 that high-rank signal on a Gaussian background can reproduce the gate
 failure, and leave the trained matrices' decomposition into
 background and signal unresolved.
