@@ -1,0 +1,10 @@
+commit 223fbc9b2a0588cc0b824f92e77498fca8b5d999
+host c0646 job 12053909 array task 1 threads 16
+outputs /projects/aiskunks/raut.om/rmt-stability/outputs
+python /projects/aiskunks/raut.om/rmt-stability/env/bin/python (Python 3.11.18)
+start 2026-11-21T20:51:58-0500
+a17 trained | output /projects/aiskunks/raut.om/rmt-stability/outputs | threads {'OMP_NUM_THREADS': '16', 'OPENBLAS_NUM_THREADS': '16', 'MKL_NUM_THREADS': '16'} | host c0646
+trained 1.4b step72000 done
+trained 1.4b step143000 done
+wrote /projects/aiskunks/raut.om/rmt-stability/outputs/a17_trained_1.4b.json (288 matrices)
+end 2026-11-21T20:58:49-0500 exit 0

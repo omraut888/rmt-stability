@@ -1,0 +1,4 @@
+a17 trained | output /Users/omraut/rmt-a17-out | threads {'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None, 'MKL_NUM_THREADS': None} | host Oms-MacBook-Air.local
+trained 160m step72000 done
+trained 160m step143000 done
+wrote /Users/omraut/rmt-a17-out/a17_trained_160m.json (144 matrices)
