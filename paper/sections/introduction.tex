@@ -8,7 +8,7 @@
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control.pdf}
   \caption{\reviewme{At the estimated noise scale, the trained excess of small eigenvalues peaks at
   smaller $\lambda$ than in Gaussian controls matched on detected outlier count; at the best-case
-  scale this holds only in MLP shapes. Signed difference between the ECDF of the gate-(a) bulk
+  scale this holds only in the rectangular, 4:1 shapes. Signed difference between the ECDF of the gate-(a) bulk
   (values at or below $\tau_{99}$) and the MP law at $\hat\sigma$, on the evaluated grid points,
   against $\lambda/\lambda_+$, for the representative matrix of each type (the layer with the median
   bulk KS at step 143000) of Pythia-160M, 1B and 12B (black), and for the S1 (solid) and S2 (dashed)
@@ -21,7 +21,7 @@
   $\tau_{99}$, with the full MP CDF, so excluding more of the spectrum by itself raises them; here
   the excluded fractions are matched band by band. Taking every trained matrix of each band against
   its 200 control replicates, the median trained peak lies below every control peak in all 17
-  counted bands at $\hat\sigma$ (outcome A), but at the best-case scale only in the three MLP shapes
+  counted bands at $\hat\sigma$ (outcome A), but at the best-case scale only in the three rectangular, 4:1 shapes
   and not in the three square shapes (outcome C; Figure~\ref{fig:ecdf-best}, Appendix~\ref{app:pertype}).
   The paper states the weaker outcome, C. Descriptive (Section~\ref{sec:res-what-fails}).}}
   \label{fig:ecdf}
@@ -68,7 +68,7 @@ whether their background departs from MP. Further comparisons, which
 the binary gate cannot capture, separate trained weights from the
 controls most clearly in square shapes\reviewme{; against controls matched on detected outlier
 count, the trained excess of small eigenvalues peaks at smaller normalized eigenvalues in every
-shape at the estimated noise scale, but at the best-fitting scale only in MLP-shaped matrices}
+shape at the estimated noise scale, but at the best-fitting scale only in the rectangular, 4:1 shapes}
 (Figure~\ref{fig:ecdf}).
 
 The paper makes four contributions:
