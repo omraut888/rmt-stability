@@ -757,8 +757,11 @@ across shapes as effect sizes.
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{\reviewme{In every shape, each representative trained matrix's ECDF excess peaks below
-  the lowest peak among the evaluated control replicates. Location of the largest positive signed
+  \caption{\reviewme{Against the controls of Amendment~15, with planted ranks set by trained outlier
+  counts, each representative trained matrix's ECDF excess peaks below the lowest peak among the
+  evaluated replicates in every shape; Table~\ref{tab:a17-bands} gives the comparison with
+  controls matched on detected outlier count, under which this holds at the best-case scale only in
+  MLP shapes. Location of the largest positive signed
   ECDF $-$ MP difference at $\hat\sigma$, in units of $\lambda_+$, for the 18 representative trained
   matrices of Figure~\ref{fig:ecdf} at step 143000, and the lowest and highest locations over the
   control replicates (ten per cell, both families) of the cells of those matrices' $r/m$ bands.
@@ -771,7 +774,8 @@ across shapes as effect sizes.
 \reviewme{At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the largest positive and
 negative differences of the trained matrices become close in magnitude, 0.017 to 0.047 and
 $-0.047$ to $-0.017$,
-against largest absolute differences of 0.001 to 0.018 for the controls (cell medians). In 17 of
+against largest absolute differences of 0.001 to 0.018 for the controls of Amendment~15, ten re-simulated
+replicates per cell with planted ranks set by trained outlier counts (cell medians). In 17 of
 18 panels, the trained value exceeds the largest control value of either family. The exception is
 the Pythia-12B MLP up projection in layer 11 ($5120\times20480$, 90th-percentile band), at 0.0178
 against an S2 maximum of 0.0188. In the square shapes, the control maxima are at most 0.0094 and
@@ -872,11 +876,13 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control_best.pdf}
-  \caption{\reviewme{At the best-case noise scale, the trained curves' largest positive and negative deviations
-  become close in magnitude, and their largest absolute deviation exceeds that of every evaluated
-  control replicate in 17 of 18 panels; the retained bulk changes with the scale. Figure~\ref{fig:ecdf} at each matrix's best-case
-  $\sigma$, with the bulk re-selected at that scale. The same rank-matching caveat applies
-  (Amendment~14.2).}}
+  \caption{\reviewme{At the best-case noise scale, the trained excess of small eigenvalues peaks below
+  the controls matched on detected outlier count in the MLP shapes but not in the square shapes
+  (outcome C, Amendment~19). Figure~\ref{fig:ecdf} at each matrix's best-case $\sigma$, with the bulk
+  re-selected at that scale and the same controls, each at its own best-case scale; the 160M query
+  and key panels show S2 only (band not counted). The trained curves' largest positive and negative
+  deviations become close in magnitude, and the retained bulk changes with the scale.
+  Table~\ref{tab:a17-bands} gives every band.}}
   \label{fig:ecdf-best}
 \end{figure}
 
