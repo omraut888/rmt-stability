@@ -762,6 +762,44 @@ OLMo's initialization checkpoint, but how its initialization
 produced repeated matrices was not checked against its training
 code.
 
+\section{Control comparisons: details}
+\label{app:controls}
+
+\subsection{Descriptive checks of the matched comparison (Amendments 20 and 21)}
+\label{app:a20}
+
+\reviewme{Amendment~20 declared three descriptive checks of the comparison with controls matched on
+detected outlier count (Section~\ref{sec:res-what-fails}), computed from the existing records, and
+Amendment~21 records their results; they do not change the outcomes (A at $\hat\sigma$, C at the
+best-case scale; the paper states C). Source: \texttt{results/extension/a20\_descriptive.json}.
+
+First, peak amplitude. At $\hat\sigma$ no control replicate and no trained matrix has a largest
+positive difference at or below 0.001. At the best-case scale 311 of the 3400 control replicates
+of the counted bands do, all of them S2 replicates in square shapes; 156 have no positive excess at
+all, and the code then places their peak at $\lambda = 0$. No trained matrix does either. With
+those 311 replicates excluded, $5120\times5120$ also separates at the best-case scale, with 94\%,
+98\% and 99\% of the trained matrices of its three bands below the control minimum, while
+$768\times768$ and $2048\times2048$ still do not: their control minima, 0.005 to $0.051\,\lambda_+$,
+come from S2 replicates with a small positive excess. Four of the six shapes would then separate,
+and the outcome category would still be C.
+
+Second, matching at both scales. At $\hat\sigma$, both families' median excluded fractions lie
+within 10\% of the trained median in all 17 counted bands. After the best-case optimization, which
+re-selects the bulk, the controls' median excluded fraction is 3\% to 54\% below the trained median
+in every band and family, and within 10\% in only 4 of the 34; the largest gaps are in the square
+shapes, for example $768\times768$ at the 50th percentile (trained 0.401, S1 0.201, S2 0.186).
+
+Third, controls at their true noise scale. Against the 200 control replicates of each band at
+$\sigma = 1$, the median trained peak location lies below every control location in all 17 counted
+bands, with 75\% to 100\% of the band's trained matrices below the control minimum when they are
+taken at $\hat\sigma$, and 81\% to 100\% at their best-case scale. The controls' true $\sigma$ is
+known, while the trained matrices' is not, so this comparison is not like-for-like and is reported
+as suggestive only.
+
+The square-shape non-separation at the best-case scale thus involves fitting the controls' own
+scale, under which the excess of many S2 replicates nearly vanishes, and a best-case comparison of
+excluded fractions that is no longer matched.}
+
 \section{Per-type and supplementary figures}
 \label{app:pertype}
 
