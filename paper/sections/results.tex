@@ -262,6 +262,22 @@ attention matrices, so aspect ratio and matrix role are confounded, and the resu
 not the MLP projections as such. The result is
 specific to the two strength families, and latent signal rank remains unidentified.
 
+\reviewme{Amendment~20 declared three descriptive checks of this comparison, computed from the
+existing records; they do not change the outcomes. First, at $\hat\sigma$ no control curve has a
+largest positive difference at or below 0.001, but at the best-case scale 311 of the 3400 control
+replicates of the counted bands do, all of them S2 replicates in square shapes; 156 have no
+positive excess at all, and the code then places their peak at $\lambda = 0$. No trained matrix
+does either. With those 311 replicates excluded, $5120\times5120$ also separates at the best-case
+scale, while $768\times768$ and $2048\times2048$ still do not. Second, the matching holds at
+$\hat\sigma$, where both families' median excluded fractions lie within 10\% of the trained median
+in all 17 counted bands, but not after the best-case optimization, which re-selects the bulk: there
+the controls' median excluded fraction is 3\% to 54\% below the trained median in every band and
+family, within 10\% in only 4 of the 34. Third, against the controls at their true noise scale, the
+median trained peak location, at $\hat\sigma$ or at the best-case scale, lies below every control
+location in all 17 counted bands. The square-shape non-separation at the best-case scale thus
+involves fitting the controls' own scale, under which the excess of many S2 replicates nearly
+vanishes, and a best-case comparison of excluded fractions that is no longer matched.}
+
 \begin{table}[t]
   \centering
   \scriptsize
