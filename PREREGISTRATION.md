@@ -1889,3 +1889,100 @@ For Pythia-1B, 1.4B and 12B, the trained side reads the singular values stored i
 ### A18.2 Compute estimate (A17.8)
 
 Because no checkpoint of 1B, 1.4B or 12B is downloaded or decomposed again, the 9.4 job-hour estimate for the trained side is conservative.
+
+## Amendment 19 — November 24, 2026
+
+Everything above this line, including Amendments 1 to 18, is unchanged. This amendment records the results of the A17 analysis and the outcome its rule decides (A17.6). It changes no rule, threshold, statistic, target, count, hypothesis or verdict. H1 to H7, the A11.1 decision (outcome 2, A14.1) and every earlier decision are unchanged.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 18 (committed at `7fd78d7`).
+- The A17 records, committed in this order: the trained side (`2660145`); the summary (`fc079be`); the sweep and confirmation records and logs of cells 0–23 (`729edbb`) and of cells 24–35 (`9d656fe`).
+- An independent check of those records (`scripts/a17_verify.py`, `results/extension/a17_verify.json`; `a4e68aa`, extended with per-family control statistics at `a09de0f`). It rebuilds the targets, bands, tuning decisions, confirmation status, trained-side membership and A17.6 outcome from the raw records, without importing `scripts/a17.py` or `scripts/a11.py`.
+- Nine replicates re-simulated on the Mac from their recorded seeds: cells 0 (twice), 4 (one sweep replicate), 5, 11, 13, 21, 24 and 35. All reproduce their records, including the two Explorer cells; bulk KS agrees to 10⁻¹⁴ relative at 5120 × 5120 and exactly elsewhere.
+
+### A19.1 Runs
+
+- **Mac** (code `2a62fc9`): sweeps and confirmations of cells 0–23, and the Pythia-160M trained side. **Explorer** (code `223fbc9`, which changes no code relative to `2a62fc9`): cells 24–35 (job 12053905) and the 1B, 1.4B and 12B trained side (job 12053906), every task exiting 0.
+- The Mac sweep of cell 0 began about 10 s before the commit time of Amendment 18 (its record finished at 20:52:04 after 86.1 s; A18 is timestamped 20:50:48). All other runs started after it. A18 changed no part of the procedure.
+- Cell 13's confirmation ran for 15.3 h of wall-clock time in a single uninterrupted process, against 0.1 to 0.2 h for the other confirmations of its shape; no partial record was resumed in any cell.
+- No interpolation (A17.3 step 4) was needed: every matched cell was chosen at a grid point.
+- The extension (step 5) ran in cells 4 and 5 (768 × 768, p90, S1 and S2), where all nine grid medians fell below t = 0.1895:
+  - **Cell 4 (S1)** is **unmatched**. Its largest median detected fraction was 0.139, at c = 2.25, and detection fell at higher planted ranks. No grid point came within tolerance and none bracketed t, so no confirmation was run.
+  - **Cell 5 (S2)** matched at c = 2.25 (rank 327). `scripts/a17.py` runs the extension before step 3 whenever every grid median is below t, whereas A17.3 lists step 3 first. In cell 5 both orders choose the same rank, because the grid point is within tolerance and no extension point is nearer t.
+- The bands assign trained matrices by sorting on observed r/m, with ties at tertile boundaries broken as in `a11_control_summary.json`. Such ties occur at five boundaries, and breaking them in record order instead changes no band's separation and neither outcome.
+
+### A19.2 Matching
+
+35 of 36 cells are matched. Their confirmation medians lie within −7.9% and +5.7% of target; the cell-by-cell values are in `a17_verify.json`. No confirmation replicate passes gate (a) at σ̂ (0 of 3500).
+
+Because cell 4 is unmatched, the 768 × 768 p90 band does not count. The shape still counts, with two bands, so all six shapes count at both scales.
+
+### A19.3 Outcome (A17.6)
+
+Peak location of the positive ECDF − MP excess, in units of λ₊. For each band: the median of the trained matrices (n = 16 to 107), the minimum and 5th percentile of the 200 matched control replicates, and the fraction of the band's trained matrices below the control minimum.
+
+**At σ̂: outcome A.** All 6 counted shapes are separated, and so are all 17 counted bands.
+
+| shape | band | trained median | control min | control p5 | trained below min |
+|---|---|---|---|---|---|
+| 768 × 768 | p10 | 0.064 | 0.259 | 0.295 | 0.94 |
+| | p50 | 0.066 | 0.188 | 0.203 | 1.00 |
+| | p90 | not counted (cell 4 unmatched) | | | |
+| 768 × 3072 | p10 | 0.190 | 0.445 | 0.496 | 0.75 |
+| | p50 | 0.180 | 0.465 | 0.485 | 1.00 |
+| | p90 | 0.190 | 0.440 | 0.455 | 1.00 |
+| 2048 × 2048 | p10 | 0.096 | 0.303 | 0.338 | 0.96 |
+| | p50 | 0.091 | 0.253 | 0.278 | 1.00 |
+| | p90 | 0.091 | 0.217 | 0.237 | 1.00 |
+| 2048 × 8192 | p10 | 0.242 | 0.514 | 0.539 | 0.96 |
+| | p50 | 0.282 | 0.489 | 0.504 | 1.00 |
+| | p90 | 0.267 | 0.458 | 0.483 | 1.00 |
+| 5120 × 5120 | p10 | 0.156 | 0.317 | 0.332 | 1.00 |
+| | p50 | 0.161 | 0.262 | 0.287 | 1.00 |
+| | p90 | 0.161 | 0.211 | 0.216 | 1.00 |
+| 5120 × 20480 | p10 | 0.299 | 0.508 | 0.523 | 1.00 |
+| | p50 | 0.327 | 0.482 | 0.497 | 1.00 |
+| | p90 | 0.317 | 0.457 | 0.467 | 1.00 |
+
+At σ̂ the fraction of trained matrices below the control 5th percentile equals the fraction below the control minimum in every band.
+
+**At the best-case scale: outcome C.** Three of the 6 counted shapes are separated:
+- **Separated:** 768 × 3072, 2048 × 8192 and 5120 × 20480 (the MLP shapes), in every band.
+- **Not separated:** 768 × 768, 2048 × 2048 and 5120 × 5120 (the square shapes). Of their 8 counted bands, only 5120 × 5120 p10 is separated.
+
+| shape | band | trained median | control min | control p5 | trained below min | trained below p5 |
+|---|---|---|---|---|---|---|
+| 768 × 768 | p10 | 0.051 | 0.005 | 0.040 | 0.00 | 0.28 |
+| | p50 | 0.046 | 0.005 | 0.086 | 0.00 | 1.00 |
+| | p90 | not counted | | | | |
+| 768 × 3072 | p10 | 0.139 | 0.516 | 0.597 | 0.81 | 0.81 |
+| | p50 | 0.126 | 0.536 | 0.586 | 1.00 | 1.00 |
+| | p90 | 0.131 | 0.501 | 0.546 | 1.00 | 1.00 |
+| 2048 × 2048 | p10 | 0.070 | 0.015 | 0.116 | 0.00 | 0.92 |
+| | p50 | 0.051 | 0.000 | 0.000 | 0.00 | 0.00 |
+| | p90 | 0.051 | 0.000 | 0.000 | 0.00 | 0.00 |
+| 2048 × 8192 | p10 | 0.146 | 0.589 | 0.645 | 1.00 | 1.00 |
+| | p50 | 0.161 | 0.564 | 0.609 | 1.00 | 1.00 |
+| | p90 | 0.131 | 0.534 | 0.584 | 1.00 | 1.00 |
+| 5120 × 5120 | p10 | 0.101 | 0.141 | 0.181 | 0.94 | 1.00 |
+| | p50 | 0.101 | 0.000 | 0.000 | 0.00 | 0.00 |
+| | p90 | 0.106 | 0.000 | 0.000 | 0.00 | 0.00 |
+| 5120 × 20480 | p10 | 0.281 | 0.623 | 0.633 | 1.00 | 1.00 |
+| | p50 | 0.332 | 0.588 | 0.603 | 1.00 | 1.00 |
+| | p90 | 0.342 | 0.568 | 0.583 | 1.00 | 1.00 |
+
+The fraction below the control 5th percentile is descriptive and is not part of the A17.6 rule. In the bands with a control 5th percentile of 0.000, at least 5% of the 200 control replicates have their best-case positive excess largest at λ = 0, the first grid point. No trained matrix does. In every square-shape band that is not separated, the control minimum comes from S2 replicates (`a17_verify.json`, per-family fields).
+
+### A19.4 Decision
+
+The σ̂ and best-case outcomes differ (A and C). Under A17.6 both are reported, and the paper states the weaker one, **outcome C**. The interpretation fixed for C applies: the paper reports which shapes separate and makes no general statement.
+
+Concretely:
+- **At σ̂**, the A16 peak-location difference persists in every counted shape and band against controls matched on the detected outlier count, so the excluded fractions are matched. The best-case result shows that the difference depends on the noise scale.
+- **At the best-case scale**, the difference persists in the three MLP shapes and not in the three square shapes.
+- The paper does not state that the trained excess peaks at smaller normalized eigenvalues than in every control, or that the location difference is explained or not explained by the difference in detected outlier counts.
+- The result is specific to the two strength families. Latent signal rank and the background's distribution remain unidentified.
+
+### A19.5 Unchanged
+
+H1 to H7, the A11.1 decision (outcome 2), the A16 records and every earlier amendment are unchanged. Outcome C withdraws no earlier record. It replaces the A16 statement "in all six shapes" with the shape-by-shape result above, wherever the paper relies on the A16 location comparison as a general feature.
