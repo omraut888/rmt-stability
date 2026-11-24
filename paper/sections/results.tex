@@ -31,7 +31,7 @@ withdrawn (Table~\ref{tab:verdicts}).
     H4 (exploratory): optimal shrinkage \citep{gavish2017optimal,nadakuditi2014optshrink} beats hard rank truncation at matched rank, on perplexity
       & Dropped & Dropped before any trained weights were read & A1.6 \\
     H5: randomizing the bulk raises loss more than subspace-matched noise, per unit
-      & \reviewme{Fails under A5; registered rule: pending until 410M is evaluated or Nov 22, 2026, then fails if 410M is unevaluated} & \reviewme{Registered 160M analysis: 24 of 72 units flagged, 36 required; 70M withheld (step-0 check failed). A5, written after the outcome, made the verdict immediate by restricting the decision to 70M and 160M. Flags are not calibrated across intervention draws (A/A diagnostic)} & A4.5, A5.1, A5.2, A5.5 \\
+      & \reviewme{Failed under the registered rule (410M not evaluated by Nov 22, 2026); also fails under A5} & \reviewme{Registered 160M analysis: 24 of 72 units flagged, 36 required; 70M withheld (step-0 check failed). A5, written after the outcome, made the verdict immediate by restricting the decision to 70M and 160M. Flags are not calibrated across intervention draws (A/A diagnostic)} & A4.5, A5.1, A5.2, A5.5 \\
     H6: at least 95\% of trained matrices fail gate (a) under the best-case noise scale at steps
     72000 and 143000, per model (Pythia-1B to 12B)
       & \reviewme{Supported under the operative rule: 4 of 5, the minimum required. Original integrity rule: 12B's final checkpoint invalid, at most 3 of 5, fails} & \reviewme{Matrices failing gate (a) at both steps 72000 and 143000 under the best-case scale: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216, so all four models with valid step-0 checks meet the criterion; 2.8B is assigned as not meeting it under the step-0 rule} & A9.3, A9.5, A9.10.2, A10.1 \\
@@ -501,8 +501,8 @@ Stage~1b results had been seen, so it was not fixed in advance of those results.
 \label{sec:res-h5}
 \label{sec:results-h5}
 
-\reviewme{H5 fails under Amendment~5 and, if 410M remains unevaluated on November 22, 2026, under
-the registered rule.} At 160M,
+\reviewme{H5 failed under the registered rule: 410M was not evaluated by November 22, 2026, so
+the rule decided on 70M and 160M with both required. It also fails under Amendment~5.} At 160M,
 the step-0 sanity check passes: 30 of 72 units show a
 significant positive difference, leaving a majority without
 one. \reviewme{In the registered 160M analysis at step 143000,
@@ -511,10 +511,10 @@ between bulk randomization and subspace-matched noise after
 correction, and 36 were required.} At 70M, the step-0 check fails, with
 20 of 36 units showing a significant positive difference, so
 we withhold its trained result. \reviewme{Under the registered rule (Amendment~4.5), the decision remained
-pending until 410M was evaluated or November 22, 2026. If 410M is not evaluated by that date, the
-rule decides on 70M and 160M with both required, and since 70M's trained result is withheld and
-160M falls short, H5 fails. Amendment~5, written after the outcome, made the verdict immediate by
-restricting the decision to 70M and 160M (Amendments~5.2 and~5.5). The A/A diagnostic
+pending until 410M was evaluated or November 22, 2026. 410M was not evaluated by that date, so the
+rule decided on 70M and 160M with both required; 70M's trained result was withheld and 160M fell
+short, so H5 failed. Separately, Amendment~5, written after the outcome, had already made the
+verdict immediate by restricting the decision to 70M and 160M (Amendments~5.2 and~5.5). The A/A diagnostic
 (Section~\ref{sec:res-aa}) shows that the window-level bootstrap does not account for variation
 across intervention draws, so the 24 flags cannot be read as calibrated evidence about the
 intervention procedure.}
