@@ -1,0 +1,14 @@
+{
+ "amendment": "A17.3",
+ "cell": {
+  "index": 4,
+  "shape": "768x768",
+  "level": "p90",
+  "family": "S1"
+ },
+ "target": 0.1895,
+ "status": "unmatched",
+ "reason": "no grid point within tolerance and no bracketing pair",
+ "code_commit": "2a62fc91c8e497af2cdb19c857a948ac3fc21961",
+ "replicates": []
+}
