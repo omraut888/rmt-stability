@@ -46,33 +46,49 @@ def test_ecdf_cell_index_and_band_for():
 
 
 def _fake_loader(tmp_path, with_controls):
+    """Loader that serves a small a17_curves.json (or none), with the 768x768 p90 S1 cell unmatched."""
     curve = dict(x=[0.0, 1.0, 2.0], bulk=[0.0, 0.01, 0.0], lambda_plus=2.0, excluded_fraction=0.1, sigma_ratio=1.0)
+    real = S.load("extension/a11_control_summary.json")["trained"]
 
     def load(rel):
-        p = tmp_path / rel
-        if p.exists():
-            return json.loads(p.read_text())
-        if rel.startswith("extension/a11_control_desc_cell"):
-            raise FileNotFoundError(rel)
+        if rel == "extension/a17_curves.json":
+            if not with_controls:
+                raise FileNotFoundError(rel)
+            return json.loads((tmp_path / rel).read_text())
         return S.load(rel)
     if with_controls:
         (tmp_path / "extension").mkdir(parents=True, exist_ok=True)
-        for c in a11.cells():
-            d = dict(cell=c, representative_rep=3,
-                     replicates=[dict(rep=3, curves=dict(sigma_hat=curve, best_case=curve))])
-            (tmp_path / f"extension/a11_control_desc_cell{c['index']:02d}.json").write_text(json.dumps(d))
+        cells = {str(c["index"]): (dict(cell=c, status="unmatched") if c["index"] == 4 else
+                                   dict(cell=c, status="matched", curves=dict(sigma_hat=curve, best_case=curve)))
+                 for c in a11.cells()}
+        bands = {}
+        for m in E.MODELS:
+            for t, (k, shape, _, cv) in E.trained(m).items():
+                bands[f"{m}/step143000/{k}"] = dict(
+                    shape=shape, band=E.band_for(cv["step143000"]["sigma_hat"]["excluded_fraction"], real[shape]))
+        (tmp_path / "extension/a17_curves.json").write_text(json.dumps(dict(cells=cells, figure_bands=bands)))
     return load
 
 
-def test_ecdf_pairs_match_each_trained_matrix_to_its_shape_and_band(tmp_path):
+def test_ecdf_pairs_use_the_a17_band_and_mark_unmatched_cells(tmp_path):
     rows = E.pairs("sigma_hat", _fake_loader(tmp_path, True))
-    assert len(rows) == 18 and all(set(cc) == {"S1", "S2"} and cc["S1"] is not None for *_, cc in rows)
-    bands = S.load("extension/a11_control_summary.json")["trained"]
-    for m, t, c, lv, _ in rows:
-        shape = E.trained(m)[t][1]
-        assert lv == E.band_for(c["excluded_fraction"], bands[shape])
+    rec = json.loads((tmp_path / "extension/a17_curves.json").read_text())
+    assert len(rows) == 18
+    for m, t, c, lv, cc in rows:
+        key, shape = E.trained(m)[t][0], E.trained(m)[t][1]
+        assert lv == rec["figure_bands"][f"{m}/step143000/{key}"]["band"]
+        assert cc["S2"] is not None
+        assert (cc["S1"] is None) == (shape == "768x768" and lv == "p90")
 
 
-def test_ecdf_refuses_without_a15_records(tmp_path):
-    with pytest.raises(SystemExit, match="A15 control records missing"):
+def test_ecdf_committed_curves_record_bands():
+    """The committed record places the 160M Q and K representatives in the uncounted 768x768 p90 band."""
+    rec = S.load("extension/a17_curves.json")
+    assert rec["mismatches"] == [] and rec["cells"]["4"]["status"] == "unmatched"
+    p90 = sorted(k for k, v in rec["figure_bands"].items() if v["shape"] == "768x768" and v["band"] == "p90")
+    assert p90 == ["160m/step143000/K/7", "160m/step143000/Q/6"]
+
+
+def test_ecdf_refuses_without_a17_curves(tmp_path):
+    with pytest.raises(SystemExit, match="a17_curves.json missing"):
         E.trained_vs_control("sigma_hat", "unused.pdf", _fake_loader(tmp_path, False))

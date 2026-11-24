@@ -6,22 +6,24 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control.pdf}
-  \caption{\reviewme{The trained excess of small eigenvalues peaks at smaller $\lambda$ than in
-  Gaussian controls with planted ranks set by trained outlier counts. Signed difference between the
-  ECDF of the gate-(a) bulk (values at or below $\tau_{99}$) and the MP law at $\hat\sigma$, on the
-  evaluated grid points, against $\lambda/\lambda_+$, for the representative matrix of each type
-  (the layer with the median bulk KS at step 143000) of Pythia-160M, 1B and 12B (black), and for
-  the S1 (solid) and S2 (dashed) controls of the same shape and of the $r/m$ band that contains the
-  trained matrix's observed $r/m$ (printed in each panel); each control curve is the replicate with
-  the median bulk KS of the ten re-simulated replicates of its cell. In all six shapes, the trained
-  curves peak at smaller $\lambda/\lambda_+$ than every evaluated control replicate of their panels.
-  The curves compare the bulk ECDF, renormalized over the values at or below $\tau_{99}$, with the
-  full MP CDF, so excluding more of the spectrum by itself raises them, including at small $\lambda$.
-  Rank-matching caveat: in each panel the trained matrix has a higher observed outlier count, and
-  so excludes more of its spectrum, than the controls of its band, whose detected counts were 0.43
-  to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks; latent signal rank is not identified by
-  this experiment (Amendment~14.2), and part of the difference between the curves may reflect the
-  larger excluded fraction. Descriptive (Section~\ref{sec:res-what-fails}).}}
+  \caption{\reviewme{At the estimated noise scale, the trained excess of small eigenvalues peaks at
+  smaller $\lambda$ than in Gaussian controls matched on detected outlier count; at the best-case
+  scale this holds only in MLP shapes. Signed difference between the ECDF of the gate-(a) bulk
+  (values at or below $\tau_{99}$) and the MP law at $\hat\sigma$, on the evaluated grid points,
+  against $\lambda/\lambda_+$, for the representative matrix of each type (the layer with the median
+  bulk KS at step 143000) of Pythia-160M, 1B and 12B (black), and for the S1 (solid) and S2 (dashed)
+  controls of the same shape and $r/m$ band (printed in each panel), whose planted ranks were tuned
+  so that their median detected outlier fraction lies within 10\% of the band's median trained
+  fraction (Amendment~17); each control curve is the replicate with the median bulk KS of the 100
+  confirmation replicates of its cell. The 160M query and key matrices lie in the $768\times768$
+  90th-percentile band, whose S1 cell could not be matched, so that band does not count and its
+  panels show S2 only. The curves compare the bulk ECDF, renormalized over the values at or below
+  $\tau_{99}$, with the full MP CDF, so excluding more of the spectrum by itself raises them; here
+  the excluded fractions are matched band by band. Taking every trained matrix of each band against
+  its 200 control replicates, the median trained peak lies below every control peak in all 17
+  counted bands at $\hat\sigma$ (outcome A), but at the best-case scale only in the three MLP shapes
+  and not in the three square shapes (outcome C; Figure~\ref{fig:ecdf-best}, Appendix~\ref{app:pertype}).
+  The paper states the weaker outcome, C. Descriptive (Section~\ref{sec:res-what-fails}).}}
   \label{fig:ecdf}
 \end{figure}
 

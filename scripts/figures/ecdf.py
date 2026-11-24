@@ -1,24 +1,26 @@
-"""Figures: signed ECDF - MP curves of trained matrices (A11.2) and of rank-matched controls (A15).
+"""Figures: signed ECDF - MP curves of trained matrices (A11.2) and of detected-rank-matched controls (A17).
 
 Reads
   results/extension/a11_ecdf_{160m,1b,12b}.json        trained representative matrices (A11.2)
-  results/extension/a11_control_desc_cell<ii>.json      re-simulated controls (A15), representative replicate
-  results/extension/a11_control_summary.json            r/m bands of the trained matrices per shape
-No weights are read.
+  results/extension/a17_curves.json                    A17 controls: full curves of the representative
+                                                       (median bulk KS) confirmation replicate of each
+                                                       matched cell, and the A17 band of each trained
+                                                       representative (scripts/a17_curves.py)
+No weights are read. band_for and cell_index are kept for the A15 tables (ecdf_peaks_table.py).
 
   ecdf_trained_vs_control.pdf       (new Figure 1) rows Pythia-160M, 1B, 12B (shapes 768, 2048, 5120); one
                                     panel per matrix type. The bulk ECDF - MP at sigma_hat of the trained
                                     representative matrix at step143000 (ink), against the representative S1 and
-                                    S2 controls (violet, solid and dashed) of the same shape and the r/m band
-                                    that contains the trained matrix's observed r/m.
+                                    S2 A17 controls (violet, solid and dashed) of the same shape and of the A17
+                                    band of the trained matrix. A band with an unmatched cell (768x768 p90 S1)
+                                    is marked "not counted" and shows the matched family only.
   ecdf_trained_vs_control_best.pdf  the same at each matrix's best-case sigma (appendix).
   ecdf_trained_onset.pdf            trained only: step0, first failing checkpoint and step143000 at sigma_hat
-                                    (appendix). Needs no A15 records.
+                                    (appendix). Needs no control records.
 
-The x axis is lambda / lambda_plus. Every control comparison carries the A14.2 rank-matching caveat (the
-controls' TW99 counts are 0.43-0.56 (S1) and 0.64-0.87 (S2) of the planted r/m), which the caption must state.
+The x axis is lambda / lambda_plus. The captions must state the A17 outcomes (sigma_hat A, best-case C; A19).
 
-Usage: python ecdf.py [--onset-only]   (without A15 records, only ecdf_trained_onset.pdf can be built)
+Usage: python ecdf.py [--onset-only]   (without a17_curves.json, only ecdf_trained_onset.pdf can be built)
 """
 import argparse
 
@@ -53,26 +55,27 @@ def trained(model, load=S.load):
     return {v["type"]: (k, v["shape"], v["first_failure"], v["curves"]) for k, v in d.items()}
 
 
-def control_curve(shape, level, family, scale, load=S.load):
-    """The representative replicate's curve of an A15 control cell (None if the record is missing)."""
+def a17_curves(load=S.load):
     try:
-        d = load(f"extension/a11_control_desc_cell{cell_index(shape, level, family):02d}.json")
+        return load("extension/a17_curves.json")
     except FileNotFoundError:
         return None
-    assert (d["cell"]["shape"], d["cell"]["level"], d["cell"]["family"]) == (shape, level, family)
-    rep = [r for r in d["replicates"] if r["rep"] == d["representative_rep"]][0]
-    return rep["curves"][scale]
 
 
 def pairs(scale, load=S.load):
-    """[(model, type, trained curve at step143000, band, {family: control curve})] for the main figure."""
-    bands = load("extension/a11_control_summary.json")["trained"]
+    """[(model, type, trained curve at step143000, band, {family: A17 control curve or None if unmatched})]."""
+    rec = a17_curves(load)
+    if rec is None:
+        raise SystemExit("results/extension/a17_curves.json missing: run scripts/a17_curves.py, or use --onset-only")
     out = []
     for model in MODELS:
         for t, (key, shape, _, curves) in trained(model, load).items():
-            c = curves["step143000"][scale]
-            lv = band_for(curves["step143000"]["sigma_hat"]["excluded_fraction"], bands[shape])
-            out.append((model, t, c, lv, {f: control_curve(shape, lv, f, scale, load) for f in FAMILIES}))
+            lv = rec["figure_bands"][f"{model}/step143000/{key}"]["band"]
+            cc = {}
+            for f in FAMILIES:
+                c = rec["cells"][str(cell_index(shape, lv, f))]
+                cc[f] = c["curves"][scale] if c["status"] == "matched" else None
+            out.append((model, t, curves["step143000"][scale], lv, cc))
     return out
 
 
@@ -100,18 +103,29 @@ def grid():
 
 def trained_vs_control(scale, name, load=S.load):
     rows = pairs(scale, load)
-    missing = [(m, t) for m, t, _, _, cc in rows if any(v is None for v in cc.values())]
-    if missing:
-        raise SystemExit(f"A15 control records missing for {len(missing)} panels (e.g. {missing[0]}): "
-                         "run and commit a11.py control-desc first, or use --onset-only")
     fig, axes = grid()
+    style = {"S1": dict(color=S.VIOLET, lw=0.9, label="control S1"),
+             "S2": dict(color=S.VIOLET, lw=0.9, ls="--", label="control S2")}
     for m, t, c, lv, cc in rows:
         ax = axes[MODELS.index(m), S.TYPES.index(t)]
-        draw(ax, cc["S1"], color=S.VIOLET, lw=0.9, label="control S1", zorder=2)
-        draw(ax, cc["S2"], color=S.VIOLET, lw=0.9, ls="--", label="control S2", zorder=2)
+        for f in FAMILIES:
+            if cc[f] is not None:
+                draw(ax, cc[f], zorder=2, **style[f])
         draw(ax, c, color=S.INK, lw=1.1, label="trained, step 143000", zorder=3)
-        ax.annotate(lv, (0.97, 0.05), xycoords="axes fraction", ha="right", fontsize=5.5, color=S.GREY_DARK)
-    h, lab = axes[0, 0].get_legend_handles_labels()
+        unmatched = [f for f in FAMILIES if cc[f] is None]
+        if unmatched:  # upper right, clear of the curves
+            only = "/".join(f for f in FAMILIES if cc[f] is not None)
+            ax.annotate(f"{lv}\nnot counted\n({only} only)", (0.97, 0.95), xycoords="axes fraction", ha="right",
+                        va="top", fontsize=5.5, color=S.GREY_DARK)
+        else:
+            ax.annotate(lv, (0.97, 0.05), xycoords="axes fraction", ha="right", fontsize=5.5, color=S.GREY_DARK)
+    h, lab = [], []
+    for ax in axes.flat:  # one legend entry per label, from whichever panels carry it
+        for hh, ll in zip(*ax.get_legend_handles_labels()):
+            if ll not in lab:
+                h.append(hh), lab.append(ll)
+    order = [lab.index(x) for x in ("control S1", "control S2", "trained, step 143000")]
+    h, lab = [h[i] for i in order], [lab[i] for i in order]
     fig.legend(h, lab, loc="outside upper center", ncol=3, fontsize=6.5)
     S.save(fig, name)
 
