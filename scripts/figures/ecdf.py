@@ -8,7 +8,7 @@ Reads
                                                        representative (scripts/a17_curves.py)
 No weights are read. band_for and cell_index are kept for the A15 tables (ecdf_peaks_table.py).
 
-  ecdf_trained_vs_control.pdf       (new Figure 1) rows Pythia-160M, 1B, 12B (shapes 768, 2048, 5120); one
+  ecdf_trained_vs_control.pdf       (Results 4.2) rows Pythia-160M, 1B, 12B (shapes 768, 2048, 5120); one
                                     panel per matrix type. The bulk ECDF - MP at sigma_hat of the trained
                                     representative matrix at step143000 (ink), against the representative S1 and
                                     S2 A17 controls (violet, solid and dashed) of the same shape and of the A17

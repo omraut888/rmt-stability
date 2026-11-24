@@ -45,6 +45,7 @@ FIGURE_SCRIPTS = {
     "olmo_early_by_type.py": ["olmo_early_by_type.pdf"],
     "restart_cosine.py": ["restart_cosine.pdf"],
     "a11_control.py": ["a11_control.pdf"],
+    "gate_vs_controls.py": ["gate_vs_controls.pdf"],
     "aa_families_table.py": ["aa_families.tex"],
     "ff_thresholds_table.py": ["ff_thresholds.tex"],
     "ecdf_peaks_table.py": ["ecdf_peaks.tex"],
