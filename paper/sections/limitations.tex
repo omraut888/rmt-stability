@@ -36,7 +36,14 @@ median bulk KS at step 143000.} \reviewme{The controls matched on detected outli
 (Amendment~17) reduce the mismatch in median detected outlier fractions for peak location only: 35 of 36 cells matched, the S1 cell of the
 $768\times768$ 90th-percentile band could not be matched, and the location difference held in every
 shape at $\hat\sigma$ but only in the rectangular, 4:1 shapes at the best-case scale. They use the same two
-strength families.}
+strength families.} \reviewme{Four further limits apply to that comparison. It matches the median
+detected outlier fraction of each band, not the distribution of outlier fractions within it. The
+matching was done at $\hat\sigma$; after the best-case scale optimization, which re-selects the
+bulk, the outlier counts and retained fractions of trained matrices and controls may no longer
+match. Peak location is the argmax of the positive ECDF excess, so it is sensitive to curves whose
+largest positive difference is negligible, where the location is poorly determined. And aspect
+ratio and matrix role are confounded: the rectangular, 4:1 shapes are those of the MLP projections
+and the square shapes those of the attention matrices.}
 
 The best-case noise-scale search is bounded and numerical. Ten
 optima in Stage~1 and three in the extension lie within the first
