@@ -14,8 +14,7 @@ possible description of noise. Its thresholds come from
 Gaussian noise plus six planted spikes, using 1000 simulations
 per shape. Trained matrices have far more outliers than six
 (median $r$ by type of 45 to 146 at step 143000 in
-Pythia-70M to 410M, and 163 to 708 in 1B to 12B), which tilts the gate
-toward failure. \reviewme{The Gaussian controls with planted ranks set by trained outlier counts tested this directly
+Pythia-70M to 410M, and 163 to 708 in 1B to 12B). \reviewme{The Gaussian controls with planted ranks set by trained outlier counts tested this directly
 (Section~\ref{sec:res-control}): all 3600 Gaussian matrices with planted ranks set from the trained
 matrices' outlier counts fail gate (a) (Amendment~14). In the tested Gaussian ensembles, high
 planted rank is therefore sufficient to fail gate (a), so the gate cannot distinguish a non-MP
@@ -35,7 +34,9 @@ replicates per cell and one representative trained matrix per type and model, th
 median bulk KS at step 143000.} \reviewme{The controls matched on detected outlier count
 (Amendment~17) reduce the mismatch in median detected outlier fractions for peak location only: 35 of 36 cells matched, the S1 cell of the
 $768\times768$ 90th-percentile band could not be matched, and the location difference held in every
-shape at $\hat\sigma$ but only in the rectangular, 4:1 shapes at the best-case scale. They use the same two
+shape at $\hat\sigma$; \reviewme{after refitting, separation holds across every counted band only in
+the three rectangular shapes, and one square band (the lowest outlier-fraction band of
+$5120\times5120$) still separates}. They use the same two
 strength families.} \reviewme{Four further limits apply to that comparison. It matches the median
 detected outlier fraction of each band, not the distribution of outlier fractions within it. The
 matching was done at $\hat\sigma$; after the best-case scale optimization, which re-selects the
