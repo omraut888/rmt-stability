@@ -38,8 +38,8 @@ removal of small singular values is a functional test in its own right, which do
 on the reference fitting. \citet{hu2025farms} introduce FARMS to reduce aspect-ratio bias in
 heavy-tail metrics. These works establish that spectral statistics differ by layer type and
 that aspect ratio can bias them; they do not compare trained spectra with Gaussian controls
-matched on outlier count. We add such controls, matched on planted and then on detected outlier
-counts, and find that the statistics separating trained from control matrices differ by shape;
+matched on outlier count. We add such controls, \reviewme{first setting planted ranks from trained outlier counts, then
+tuning planted ranks to match median detected outlier fractions at the estimated scale}, and find that the statistics separating trained from control matrices differ by shape;
 in our design aspect ratio and matrix role are confounded, so these differences describe shapes,
 not layer types.
 
