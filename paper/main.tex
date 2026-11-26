@@ -66,11 +66,11 @@ Pythia models (1B to 12B) under an amended checkpoint-integrity rule. All 3600
 Gaussian-background controls with planted ranks set by trained outlier counts also fail the test,
 so rejection leaves the background distribution unidentified. Against controls tuned to match
 median detected outlier fractions at the estimated noise scale, the trained spectral excess peaks
-at smaller normalized eigenvalues in all six examined shapes; after refitting the scales, the
-median outlier fractions largely diverge, and separation across all counted bands holds only in the three
-rectangular shapes. In separate simulations, shared noise raises the overlap between signal-free
-directions to 5--23 times the independent-noise baseline, so independent-noise baselines cannot
-establish persistence. A singular-value-preserving weight intervention fails its pre-registered
+at smaller normalized eigenvalues in all six examined shapes. After refitting, only 4 of 34
+band--family comparisons remain within the matching tolerance, and peak-location separation across
+every counted band holds only in the three rectangular shapes. In separate simulations, shared noise
+raises the overlap between signal-free directions to 5--23 times the independent-noise baseline,
+so exceeding that baseline alone does not establish persistence. A singular-value-preserving weight intervention fails its pre-registered
 criterion, and an A/A diagnostic exposes draw-to-draw variation that the window bootstrap misses.}
 \end{abstract}
 
