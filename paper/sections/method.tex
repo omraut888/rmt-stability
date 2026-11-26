@@ -355,8 +355,15 @@ exploratory onset, best-case, early-OLMo and scaling analyses.
   \centering
   \scriptsize
   \caption{\reviewme{Five rules were revised or clarified after the pre-registration; for each, the
-  table gives the outcome under the original and the amended wording. Two (integrity and restart)
-  were revised before the data they govern were analyzed; the step-0 rule for 2.8B was clarified
+  table gives the outcome under the original and the amended wording. The integrity rule was
+  replaced on November 9 (A9.10.2), after the step-0 checks, the format check on 1B step 36000 and a
+  hash audit of Hugging Face metadata (no weight bytes), and before any step-1000 or later weights
+  of the new models were read. The restart rule was revised on November 13 (A9.11) after, in
+  addition, two cosine calculations: a provenance test of 12B step 143000 that computed sketch
+  cosines between that checkpoint and steps 49000, 51000, 57000, 59000 and 142000 only, and a check
+  on Pythia-70M, 160M and 410M that computed each restart-set matrix's sketch cosine with its own
+  step 0 at steps 1000 to 143000, which showed the original rule flagging warmup as a restart; no
+  cosine with step 0, gate or regime statistic of the new models had been computed. The step-0 rule for 2.8B was clarified
   (A9.10.3, Nov 9) after the step-0 checks and before any step-1000 or later weights of the new
   models were read; the boundary rule and the H5 decision set were revised after the outcome they
   bear on. Numbers from \texttt{results/extension/h6\_h7.json},
