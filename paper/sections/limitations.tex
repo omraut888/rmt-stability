@@ -40,7 +40,8 @@ strength families.} \reviewme{Four further limits apply to that comparison. It m
 detected outlier fraction of each band, not the distribution of outlier fractions within it. The
 matching was done at $\hat\sigma$; after the best-case scale optimization, which re-selects the
 bulk, it no longer holds: the controls' median excluded fraction is 3\% to 54\% below the trained
-median (Amendment~20). Peak location is the argmax of the positive ECDF excess, so it is sensitive
+median (Amendment~20). Peak location is the location of the maximum signed ECDF difference, and a curve with no positive
+excess is assigned location zero, so it is sensitive
 to curves whose largest positive difference is negligible, where the location is poorly
 determined; at the best-case scale this applies to 311 of the 3400 control replicates of the counted
 bands, all S2 replicates in square shapes. Against the controls at their true noise scale every
