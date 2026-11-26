@@ -98,9 +98,10 @@ words, the perturbation is ``chosen independently from $X_n$ in a somehow `isotr
 The outlier map \eqref{eq:bbp-map} and the overlap \eqref{eq:bbp-overlap} are the explicit
 formulas of their example of Gaussian noise, a special case of that setting. With many spikes, or noise of another distribution, they are approximations whose accuracy here
 is not established. Section~\ref{sec:validation-domain} shows that the Gaussian parametric null
-keeps its calibration under Gaussian noise, is marginal under Student-$t$ noise with five degrees
-of freedom, and fails under Student-$t$ noise with three degrees of freedom and a power-law bulk;
-outside these tested settings its calibration is not established. If trained weights violate the reference, the null's overlap
+covers the planted spikes in 84 of 90 comparisons under Gaussian noise, 80 of 90 under Student-$t$
+noise with five degrees of freedom, 8 of 90 under Student-$t$ noise with three degrees of freedom and
+2 of 90 under a power-law bulk, against a criterion of 82 of 90; outside these tested settings its
+coverage is not known. If trained weights violate the reference, the null's overlap
 bands cannot be assumed valid. The regime gate (Section~\ref{sec:regime-gate}) checks the
 reference before any persistence result is interpreted.}
 
