@@ -7,10 +7,10 @@ failures establish. All 3600 controls fail gate (a) despite their Gaussian backg
 margins as large as those of the trained weights. The trained results therefore establish
 incompatibility with the calibrated low-rank spiked MP reference, and leave the background's
 distribution unresolved, because sufficiently high signal rank produces the same rejection; we
-narrow the claim accordingly. Equation~\eqref{eq:bulk-decomposition} shows why: once the outliers
-are excluded, the bulk difference combines estimator bias, renormalization and any genuine
-deformation, and the renormalization term alone exceeds the thresholds at the observed ranks
-(Section~\ref{sec:method-theory}). The gate remains a check on whether the persistence null is
+narrow the claim accordingly. Removing detected outliers changes the bulk ECDF
+(Section~\ref{sec:method-theory}). The resulting discrepancy can reflect scale estimation,
+truncation and deformation of the full spectrum. In our controls, those effects together were
+enough to fail the gate even with an exactly Gaussian background. The gate remains a check on whether the persistence null is
 supported, but its failure cannot identify which assumption breaks. For the same reason, a ratio
 to a calibrated threshold measures how far a statistic lies beyond a decision boundary, not how
 large the underlying discrepancy is: in our extension, the ratio of bulk KS to its threshold
