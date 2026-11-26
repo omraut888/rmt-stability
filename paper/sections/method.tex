@@ -364,8 +364,8 @@ exploratory onset, best-case, early-OLMo and scaling analyses.
   on Pythia-70M, 160M and 410M that computed each restart-set matrix's sketch cosine with its own
   step 0 at steps 1000 to 143000, which showed the original rule flagging warmup as a restart; no
   cosine with step 0, gate or regime statistic of the new models had been computed. The step-0 rule for 2.8B was clarified
-  (A9.10.3, Nov 9) after the step-0 checks and before any step-1000 or later weights of the new
-  models were read; the boundary rule and the H5 decision set were revised after the outcome they
+  (A9.10.3, Nov 9) after the step-0 checks and before any weights of the new models other than those
+  and the 1B step-36000 format check were read; the boundary rule and the H5 decision set were revised after the outcome they
   bear on. Numbers from \texttt{results/extension/h6\_h7.json},
   \texttt{ext\_2.8b\_step1000.json} and
   \texttt{results/h5/analysis\_160m.json}.}}
@@ -374,7 +374,7 @@ exploratory onset, best-case, early-OLMo and scaling analyses.
     \toprule
     Rule & Original (amendment) & Amended (amendment, date) & Read before the revision & Outcome, original & Outcome, amended \\
     \midrule
-    Integrity & A checkpoint with any file shared with another branch is invalid (A9.10.2, first wording) & Shared files assigned by a provenance test on cosines with neighboring checkpoints (A9.10.2, Nov 9) & Step-0 checks; format check (1B step 36000); Hugging Face metadata and hash audit; no weights at step 1000 or later & 12B step 143000 invalid: H6 at most 3 of 5, fails & 12B files assigned to step 143000: H6 4 of 5, supported \\
+    Integrity & A checkpoint with any file shared with another branch is invalid (A9.10.2, first wording) & Shared files assigned by a provenance test on cosines with neighboring checkpoints (A9.10.2, Nov 9) & Step-0 checks; format check (1B step 36000); Hugging Face metadata and hash audit; \reviewme{no other weights of the new models} & 12B step 143000 invalid: H6 at most 3 of 5, fails & 12B files assigned to step 143000: H6 4 of 5, supported \\
     Restart & Median sketch cosine with step 0 above 0.9 (A9.7 (v), A9.9) & Above 0.9 and more than 0.05 above the previous checkpoint (A9.11, Nov 13) & As for integrity, plus the cosine-only provenance test on 12B step 143000 and neighbors (no cosine with step 0), step-0 cosines of 70M to 410M and the OLMo hash audit; no gate, regime or step-0 cosine of the new models & All four counted models restart at step 1000: H7 0 of 5 & No restart: H7 2 of 5; fails either way \\
     Grid boundary & Optimum exactly at the edge of the $\sigma/\hat\sigma$ search (A9.5) & Within the first grid step, $\sigma/\hat\sigma \le 0.251303$ (A11.0, Nov 14) & H6 and H7 outcomes (A10) & 12B 216 of 216 fail & 12B 214 of 216 (needs 206): H6 unchanged \\
     Step 0 and 2.8B & A model failing its step-0 check counts as not meeting H6 and H7 (A9.3) & Unchanged; 2.8B's verified files analyzed as an exploratory replication only (A9.10.3, Nov 9) & Step-0 checks; hash audit & 2.8B counts as not meeting H6 and H7 & Same. Were 2.8B counted from its verified files: 137 of 192 fail at step 1000 (97 needed), so H7 3 of 5, still fails; H6 cannot be assessed (no verified step-143000 file) \\
