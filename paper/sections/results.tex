@@ -191,8 +191,9 @@ same shapes.
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control.pdf}
   \caption{\reviewme{At the estimated noise scale, the trained excess of small eigenvalues peaks at
-  smaller $\lambda$ than in Gaussian controls matched on detected outlier count; at the best-case
-  scale this holds only in the rectangular, 4:1 shapes. Signed difference between the ECDF of the gate-(a) bulk
+  smaller $\lambda$ than in Gaussian controls tuned to match median detected outlier fractions at
+  that scale; after refitting at the best-case scale, this holds across all counted bands only in
+  the rectangular, 4:1 shapes. Signed difference between the ECDF of the gate-(a) bulk
   (values at or below $\tau_{99}$) and the MP law at $\hat\sigma$, on the evaluated grid points,
   against $\lambda/\lambda_+$, for the representative matrix of each type (the layer with the median
   bulk KS at step 143000) of Pythia-160M, 1B and 12B (black), and for the S1 (solid) and S2 (dashed)
@@ -204,9 +205,11 @@ same shapes.
   panels show S2 only. The curves compare the bulk ECDF, renormalized over the values at or below
   $\tau_{99}$, with the full MP CDF, so excluding more of the spectrum by itself raises them; here
   the excluded fractions are matched band by band. Taking every trained matrix of each band against
-  its 200 control replicates, the median trained peak lies below every control peak in all 17
-  counted bands at $\hat\sigma$ (outcome A), but at the best-case scale only in the three rectangular, 4:1 shapes
-  and not in the three square shapes (outcome C; Figure~\ref{fig:ecdf-best}, Appendix~\ref{app:pertype}).
+  its 200 control replicates, the median trained peak lies below every control peak in 17 of 17
+  counted bands at $\hat\sigma$ (outcome A). After refitting at the best-case scale it does so in 10
+  of 17, including one of the eight square bands, so only the three rectangular, 4:1 shapes meet
+  the all-counted-bands criterion; at that scale only 4 of the 34 band--family comparisons still
+  meet the 10\% matching tolerance (outcome C; Figure~\ref{fig:ecdf-best}, Appendix~\ref{app:pertype}).
   The paper states the weaker outcome, C. Descriptive (Section~\ref{sec:res-what-fails}).}}
   \label{fig:ecdf}
 \end{figure}
@@ -239,9 +242,11 @@ $-7.9\%$ to $+5.7\%$ of their targets; the S1 cell of the $768\times768$ 90th-pe
 because its detected fraction fell at higher planted ranks, so that band does not count
 (Table~\ref{tab:a17-bands}). At $\hat\sigma$, the median trained peak location lies below the lowest
 control location in all 17 counted bands, with 75\% to 100\% of the band's trained matrices below it
-(outcome A). At the best-case scale it does so in every band of the three rectangular, 4:1 shapes (81\% to 100\%
-below), but in only one of the eight counted bands of the three square shapes, $5120\times5120$ at
-the 10th percentile; in the other seven, the lowest control locations are at most $0.015\,\lambda_+$,
+(outcome A). \reviewme{After refitting at the best-case scale it does so in 10 of the 17 counted
+bands: every band of the three rectangular, 4:1 shapes (81\% to 100\% below), which therefore meet
+the all-counted-bands criterion, but only 4 of the 34 band--family comparisons still meet the 10\%
+matching tolerance at that scale (Appendix~\ref{app:a20}); and one of the eight counted bands of
+the three square shapes, $5120\times5120$ at the 10th percentile.} In the other seven, the lowest control locations are at most $0.015\,\lambda_+$,
 all from S2 replicates (outcome C). Amendment~17 fixed in advance that the weaker outcome is stated
 when the two scales differ: the location difference is reported shape by shape, and is not a
 general feature distinguishing trained matrices from these controls (Amendment~19). In this
@@ -260,9 +265,11 @@ the trained matrices' is not, so that comparison is not like-for-like and is sug
 \begin{table}[t]
   \centering
   \scriptsize
-  \caption{\reviewme{Against controls matched on detected outlier count, the trained peak location
-  separates from the controls in every counted band at $\hat\sigma$, and at the best-case scale in
-  the rectangular, 4:1 shapes only. Location of the largest positive signed ECDF $-$ MP difference, in units of
+  \caption{\reviewme{Against controls tuned to match median detected outlier fractions at
+  $\hat\sigma$, the trained peak location separates from the controls in 17 of 17 counted bands at
+  $\hat\sigma$; after refitting at the best-case scale, it separates in 10 of 17, including one of
+  the eight square bands, so only the rectangular, 4:1 shapes are separated in every counted band,
+  and only 4 of the 34 band--family comparisons still meet the 10\% matching tolerance. Location of the largest positive signed ECDF $-$ MP difference, in units of
   $\lambda_+$: the median over the $n$ trained matrices of the band (Pythia-160M, 1B, 1.4B and 12B at
   steps 72000 and 143000; bold if below the control minimum, that is, separated), the minimum (Min.)
   and 5th percentile (p5) over the 200 confirmation replicates of the band's S1 and S2 cells, and the
