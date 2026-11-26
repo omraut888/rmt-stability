@@ -562,7 +562,8 @@ verdict was pending until 410M was evaluated or November 22, 2026; 410M was not 
 failed. Separately, an amendment written after the outcome had made the verdict immediate by
 restricting the decision to 70M and 160M. In the extension, H6 was supported and H7 was not. Two
 extension rules were revised before their outcomes were computed (Table~\ref{tab:rules}), at
-different points: the integrity rule before any of the data it governs had been read, and the
+different points: the integrity rule when, of the new models' weights, only the step-0 checkpoints and the
+format-check checkpoint (1B step 36000) had been read, and the
 restart rule before any restart cosine, gate or regime statistic of the new models had been
 computed, but after the provenance test had read 12B's step-143000 shards.
 The first integrity rule, which declared every shared file invalid, would have invalidated
