@@ -657,8 +657,8 @@ assigns it to the branch whose immediate neighbors (about 1000
 steps away, with files of their own) it matches: its best median
 cosine with a neighbor must exceed 0.99, and its distance
 ($1 - \text{cosine}$) must be at most one fifth of that at any
-other branch carrying the file. Only cosines are computed, so the
-test reveals nothing about the hypotheses. A checkpoint the test
+other branch carrying the file. \reviewme{The provenance test computed sketch cosines only. It did not compute the restart
+statistic or evaluate H6 or H7.} A checkpoint the test
 cannot assign is invalid, and its model counts as not meeting the
 affected hypothesis.
 
