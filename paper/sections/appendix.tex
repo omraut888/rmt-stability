@@ -564,8 +564,9 @@ restricting the decision to 70M and 160M. In the extension, H6 was supported and
 extension rules were revised before their outcomes were computed (Table~\ref{tab:rules}), at
 different points: the integrity rule when, of the new models' weights, only the step-0 checkpoints and the
 format-check checkpoint (1B step 36000) had been read, and the
-restart rule before any restart cosine, gate or regime statistic of the new models had been
-computed, but after the provenance test had read 12B's step-143000 shards.
+restart rule before any restart statistic or H6 or H7 outcome of the new models had been
+computed (their only gate statistics were those of the 1B step-36000 format check, alongside the
+full-spectrum KS of the step-0 checks), but after the provenance test had read 12B's step-143000 shards.
 The first integrity rule, which declared every shared file invalid, would have invalidated
 Pythia-12B's final checkpoint, and H6 would have failed with at most three of five rather than
 met with four; it was replaced by a provenance test, whose criteria were fixed before any file in
@@ -573,8 +574,8 @@ it was read, when only the step-0 checks, the format check and Hugging Face meta
 models had been read. The first restart rule would have flagged ordinary warmup as a restart at
 step 1000 in each of the four models with valid step-0 checks, so H7 would have failed with zero of
 five rather than two; it was revised after the cosine-only provenance test on 12B's final
-checkpoint and a step-0 cosine check of the Stage-1 models, but before any gate, regime or step-0
-cosine statistic of the new models was computed. Later amendments, including the Gaussian
+checkpoint and a step-0 cosine check of the Stage-1 models, but before any restart statistic or H6 or
+H7 outcome of the new models was computed. Later amendments, including the Gaussian
 controls, were informed by earlier results and by referee reports; the dated record of what had
 been read at each point is what separates the decisions fixed in advance from the findings that
 remain exploratory.}
