@@ -18,7 +18,7 @@ rises with model size while the absolute bulk KS stays roughly flat, at about 0.
 Pythia-1B to 12B, so reporting the raw statistic alongside its threshold makes clear whether the
 discrepancy itself has grown. The timing of the failure is also confounded: H7 fails because only
 two of the five larger Pythia models have a majority of matrices failing gate (a) at step 1000,
-and the two that do not, Pythia-6.9B and 12B, also used a different initialization, remain
+and the two evaluable models that do not, Pythia-6.9B and 12B, also used a different initialization, remain
 closer to it at step 1000 (median cosine 0.999, against 0.986 and 0.990 in 1B and 1.4B) and first
 fail at a later analyzed checkpoint (step 512 against 256). These models differ in both size and
 initialization, and we did not vary the two independently; Pythia-2.8B, which shares the smaller
