@@ -5,7 +5,7 @@ Reads results/extension/h6_h7.json (scripts/h6_h7.py; A10.1, A10.2). No weights 
   h6_h7_outcome.pdf  two panels, (a) H6 and (b) H7. One row per model (1B to 12B). The fraction of the
                      model's matrices that fail is a dot, filled where the criterion holds and
                      open where it does not; the required count is a vertical bar; the counts are
-                     written beside each row. 2.8B has no dot and is labelled "step 0 failed" (A9.3, A9.10.3).
+                     written beside each row (12B's H6 count labelled as the original A9.5 boundary count). 2.8B has no dot and is labelled "step 0 failed" (A9.3, A9.10.3).
 """
 import matplotlib.pyplot as plt
 
@@ -33,6 +33,8 @@ def main():
                 ax.plot([r["n_fail"] / n], [y], ls="none", marker="o", ms=5, mew=1.0, color=st["color"],
                         mfc=st["color"] if r["meets"] else "white", zorder=3, clip_on=False)
                 text = f"{r['n_fail']}/{n}, needs {r['required']}"
+                if h == "H6" and m == "12b":  # A9.5 exact-edge boundary count; A11.0 count is in the caption
+                    text = f"{r['n_fail']}/{n} (original boundary count), needs {r['required']}"
             ax.text(1.07, y, text, va="center", ha="left", fontsize=6.5, color=S.INK,
                     transform=ax.get_yaxis_transform())
         ax.set_xlim(0, 1.0)
