@@ -968,8 +968,10 @@ and each trained curve is one representative matrix.}
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control_best.pdf}
   \caption{\reviewme{At the best-case noise scale, the trained excess of small eigenvalues peaks below
-  the controls matched on detected outlier count in the rectangular, 4:1 shapes but not in the square shapes
-  (outcome C, Amendment~19). Figure~\ref{fig:ecdf} at each matrix's best-case $\sigma$, with the bulk
+  controls tuned to match median detected outlier fractions at the estimated scale in every counted
+  band of the rectangular, 4:1 shapes, but not of the square shapes (outcome C, Amendment~19); at the
+  best-fit scale shown, the matching tolerance generally no longer holds (4 of 34 band--family
+  comparisons within 10\%, Appendix~\ref{app:a20}). Figure~\ref{fig:ecdf} at each matrix's best-case $\sigma$, with the bulk
   re-selected at that scale and the same controls, each at its own best-case scale; the 160M query
   and key panels show S2 only (band not counted). The trained curves' largest positive and negative
   deviations become close in magnitude, and the retained bulk changes with the scale.
