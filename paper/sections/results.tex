@@ -421,8 +421,8 @@ from the smaller ones, so this comparison cannot separate the
 effect of model size from that of initialization on \reviewme{the first analyzed checkpoint at which we observe failure}.
 
 The early OLMo checkpoints show the same leading role for the
-output projections (Figure~\ref{fig:olmo-early}). The MLP down
-projections fail first, all 16 by step 1000, followed by the
+output projections (Figure~\ref{fig:olmo-early}). \reviewme{MLP down is the
+first type in which a majority fails, all 16 by step 1000,} followed by the
 attention output and gate projections at step 3000. A majority
 of all 112 matrices fails by step 4000, about 0.3\% of OLMo's
 training, and \reviewme{in OLMo-1B none passes at any analyzed early checkpoint from step 17000 through step 30000,
