@@ -14,15 +14,15 @@ possible description of noise. Its thresholds come from
 Gaussian noise plus six planted spikes, using 1000 simulations
 per shape. Trained matrices have far more outliers than six
 (median $r$ by type of 45 to 146 at step 143000 in
-Pythia-70M to 410M, and 163 to 708 in 1B to 12B). \reviewme{The Gaussian controls with planted ranks set by trained outlier counts tested this directly
+Pythia-70M to 410M, and 163 to 708 in 1B to 12B). The Gaussian controls with planted ranks set by trained outlier counts tested this directly
 (Section~\ref{sec:res-control}): all 3600 Gaussian matrices with planted ranks set from the trained
 matrices' outlier counts fail gate (a) (Amendment~14). In the tested Gaussian ensembles, high
 planted rank is therefore sufficient to fail gate (a), so the gate cannot distinguish a non-MP
 background from high signal rank. Its failure on trained weights shows that they are inconsistent
 with a low-rank spiked MP reference under the gate's calibration; it does not identify the source of the departure, say whether the background is MP, or establish a
-heavy-tailed alternative.}
+heavy-tailed alternative.
 
-\reviewme{The control has its own limits. It covers six shapes, with three widths ($m = 768$, 2048 and
+The control has its own limits. It covers six shapes, with three widths ($m = 768$, 2048 and
 5120), and two strength families, with 100 replicates per cell for the primary comparison and 10
 per cell for the curve and fixed-fraction summaries. Its planted ranks were set from the trained matrices' observed outlier
 counts, while its detected counts were only 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of the planted
@@ -31,13 +31,13 @@ spectrum than the controls of their band (Amendment~14.2); latent signal rank is
 this experiment. The descriptive comparisons of Appendix~\ref{app:a15} with these controls therefore cannot
 separate structure specific to trained weights from the difference in observed outlier counts; they rest on 10
 replicates per cell and one representative trained matrix per type and model, the layer with the
-median bulk KS at step 143000.} \reviewme{The controls matched on detected outlier count
+median bulk KS at step 143000. The controls matched on detected outlier count
 (Amendment~17) reduce the mismatch in median detected outlier fractions for peak location only: 35 of 36 cells matched, the S1 cell of the
 $768\times768$ 90th-percentile band could not be matched, and the location difference held in every
-shape at $\hat\sigma$; \reviewme{after refitting, separation holds across every counted band only in
+shape at $\hat\sigma$; after refitting, separation holds across every counted band only in
 the three rectangular shapes, and one square band (the lowest outlier-fraction band of
-$5120\times5120$) still separates}. They use the same two
-strength families.} \reviewme{Four further limits apply to that comparison. It matches the median
+$5120\times5120$) still separates. They use the same two
+strength families. Four further limits apply to that comparison. It matches the median
 detected outlier fraction of each band, not the distribution of outlier fractions within it. The
 matching was done at $\hat\sigma$; after the best-case scale optimization, which re-selects the
 bulk, it no longer holds: the controls' median excluded fraction is 3\% to 54\% below the trained
@@ -50,7 +50,7 @@ counted band separates (Amendment~21, Appendix~\ref{app:a20}), but the controls'
 known and the trained matrices' is not, so that comparison is not like-for-like and is suggestive
 only; the outcome stated remains C. And aspect
 ratio and matrix role are confounded: the rectangular, 4:1 shapes are those of the MLP projections
-and the square shapes those of the attention matrices.}
+and the square shapes those of the attention matrices.
 
 The best-case noise-scale search is bounded and numerical. Ten
 optima in Stage~1 and three in the extension lie within the first
@@ -99,16 +99,16 @@ after the H5 outcome; and the decisive restriction of H5 to 70M
 and 160M, like the record that its dose-response was not run,
 was written after the outcome. These decisions are recorded in
 the amendment history and should not be read as prospective
-confirmation. \reviewme{The Gaussian controls with planted ranks set by trained outlier counts (Amendment~11) were declared after the gate outcomes and after
+confirmation. The Gaussian controls with planted ranks set by trained outlier counts (Amendment~11) were declared after the gate outcomes and after
 two referee reports, but before any control matrix was simulated; their descriptive analyses
 (Amendment~15) were declared after the control's outcome (Amendment~14) but before they were
-computed. \reviewme{The controls matched on detected outlier count (Amendment~17) were declared
+computed. The controls matched on detected outlier count (Amendment~17) were declared
 after the Amendment~16 results and an external review, but before any of their matrices were
-simulated; Amendment~19 records their outcome.} The
+simulated; Amendment~19 records their outcome. The
 pre-registration's timestamps are commits in a repository that was private until the paper was
-posted, so they are not independently verifiable.} At 70M, two step-0 failures among 36 matrices
-($p \approx 0.050$, \reviewme{binomial under independence across matrices, with the asymptotic edge threshold at
-the estimated scale}) remain unexplained.
+posted, so they are not independently verifiable. At 70M, two step-0 failures among 36 matrices
+($p \approx 0.050$, binomial under independence across matrices, with the asymptotic edge threshold at
+the estimated scale) remain unexplained.
 
 The decline in the
 step-1000 failure share that motivated H7 was not monotone:

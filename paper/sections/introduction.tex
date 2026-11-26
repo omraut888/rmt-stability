@@ -6,7 +6,7 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{gate_vs_controls.pdf}
-  \caption{\reviewme{All 1056 trained matrix--checkpoint observations and every one of the 3600
+  \caption{All 1056 trained matrix--checkpoint observations and every one of the 3600
   high-rank Gaussian controls fail gate (a) at $\hat\sigma$, so the gate cannot separate them. Bulk KS over the gate-(a) threshold at
   the median-based $\hat\sigma$, per shape, for the 1056 trained matrix--checkpoint observations of Pythia-160M, 1B, 1.4B and
   12B at steps 72000 and 143000 (black) and for the S1 (filled) and S2 (open) controls with planted
@@ -16,8 +16,8 @@
   That the trained matrices lie higher shows a larger discrepancy under gate (a); because the
   controls exclude less of their spectrum, this does not identify the background distribution. The
   controls detect fewer outliers than their planted ranks (0.43 to 0.56 of planted for S1, 0.64 to
-  0.87 for S2); see the matched comparison in Section~\ref{sec:res-what-fails}.}}
-  \label{fig:gate}
+  0.87 for S2); see the matched comparison in Section~\ref{sec:res-what-fails}.}
+  \label{fig:gate-controls}
 \end{figure}
 
 Random-matrix methods interpret neural-network weights by comparing
@@ -39,8 +39,8 @@ between signal-free directions to 5--23 times the independent-noise
 floor.
 
 We construct a correlation-calibrated persistence null and map where
-it works. \reviewme{We checked components of the null in Gaussian simulations. Full calibration
-with estimated parameters remains untested.} It fails
+it works. We checked components of the null in Gaussian simulations. Full calibration
+with estimated parameters remains untested. It fails
 under strongly heavy-tailed and structured alternatives. The trained
 weights also fail the regime gate required before the null can be
 used: in the main Pythia-70M to 410M runs, all 504 late-training
@@ -52,19 +52,19 @@ failure persists at scale, with at least 95\% of matrices failing in
 four of five models (H6), but not that it begins as early in the
 largest models (H7).
 
-\reviewme{Gaussian controls with planted ranks set by trained outlier counts then narrow what these failures mean.} Gaussian
+Gaussian controls with planted ranks set by trained outlier counts then narrow what these failures mean. Gaussian
 noise with planted signals at the trained matrices' observed ranks,
 run through the unchanged pipeline, fails the same gate in all 3600
-cases\reviewme{ (Figure~\ref{fig:gate})}, sometimes by margins as large as the trained weights'. Under
+cases (Figure~\ref{fig:gate-controls}), sometimes by margins as large as the trained weights'. Under
 pre-declared outcome~2, gate failure establishes that the calibrated
 low-rank reference is inadequate for these weights, while leaving open
 whether their background departs from MP. Further comparisons, which
 the binary gate cannot capture, separate trained weights from the
-controls most clearly in square shapes\reviewme{; against controls whose median detected outlier fractions Amendment~17 matched band by
+controls most clearly in square shapes; against controls whose median detected outlier fractions Amendment~17 matched band by
 band at the estimated noise scale, the trained excess of small eigenvalues peaks at smaller
 normalized eigenvalues in every shape at that scale; after refitting, separation across every
-counted band holds only in the three rectangular shapes}
-(Figure~\ref{fig:ecdf}).
+counted band holds only in the three rectangular shapes
+(Section~\ref{sec:res-what-fails}).
 
 The paper makes four contributions:
 \begin{enumerate}
@@ -75,18 +75,18 @@ domain of a correlation-calibrated persistence null
 12B and OLMo-1B, are inconsistent with the low-rank spiked MP
 reference such analyses assume, including two pre-registered tests at
 larger scale (Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
-\item \reviewme{We ran Gaussian-background controls with planted ranks set by the trained matrices'
-detected outlier counts. All 3600 failed the same bulk-fit gate. We show} that this rejection cannot
+\item We ran Gaussian-background controls with planted ranks set by the trained matrices'
+detected outlier counts. All 3600 failed the same bulk-fit gate. We show that this rejection cannot
 distinguish a non-MP background from high signal rank, and describe
-where trained spectra nonetheless differ from such controls\reviewme{, including controls matched
-on detected outlier count}
+where trained spectra nonetheless differ from such controls, including controls matched
+on detected outlier count
 (Section~\ref{sec:res-rank-matched}).
 \item We report a functional test that preserves every singular value
-while randomizing bulk orientation, \reviewme{which fell short of its
+while randomizing bulk orientation, which fell short of its
 confirmatory criterion under the registered rule (24 of 72 units flagged at 160M, 36 required),
 and an A/A diagnostic showing that window-level bootstrapping does not
 account for variation across intervention draws, so those flags cannot
-be read as calibrated evidence} (Section~\ref{sec:res-h5}).
+be read as calibrated evidence (Section~\ref{sec:res-h5}).
 \end{enumerate}
 
 We report the study through its dated amendments and pre-declared

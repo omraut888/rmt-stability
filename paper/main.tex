@@ -41,11 +41,10 @@
 \DeclareUrlCommand\src{\def\UrlFont{\scriptsize\ttfamily\color{black!55}}}
 \newcommand{\TODO}[1]{\textcolor{red!70!black}{\textbf{TODO:} #1}}
 % drafted by the assistant for the author's review: remove the wrapper once accepted
-\newcommand{\reviewme}[1]{{\color{blue!70!black}#1}}
 % figure placeholder for figures not built yet
 \newcommand{\placeholderfig}[2]{\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\small\color{black!60}#1}}}
 
-\title{\reviewme{On the Limits of Spiked Random Matrix Models for Transformer Weights}}
+\title{On the Limits of Spiked Random Matrix Models for Transformer Weights}
 
 \author{%
   Om Raut\\
@@ -58,7 +57,7 @@
 \maketitle
 
 \begin{abstract}
-\reviewme{We test whether a low-rank spiked random matrix model supports inference about trained
+We test whether a low-rank spiked random matrix model supports inference about trained
 transformer weights. All 504 late-training matrix--checkpoint observations from the main
 Pythia-70M to 410M runs fail a simulation-calibrated test of bulk spectral fit, even after a
 bounded search over noise scales, and the late-training failure extends to four of five larger
@@ -71,7 +70,7 @@ band--family comparisons remain within the matching tolerance, and peak-location
 every counted band holds only in the three rectangular shapes. In separate simulations, shared noise
 raises the overlap between signal-free directions to 5--23 times the independent-noise baseline,
 so exceeding that baseline alone does not establish persistence. A singular-value-preserving weight intervention fails its pre-registered
-criterion, and an A/A diagnostic exposes draw-to-draw variation that the window bootstrap misses.}
+criterion, and an A/A diagnostic exposes draw-to-draw variation that the window bootstrap misses.
 \end{abstract}
 
 \input{sections/introduction}
@@ -91,13 +90,13 @@ figure is regenerated from those files alone by the scripts in
 \texttt{scripts/figures/}; \texttt{scripts/reproduce\_paper.py} runs them all and checks the
 headline numbers against their results files. The pre-registration
 (\texttt{PREREGISTRATION.md}) was committed at \texttt{f8f7f7b}
-before any real-model weights were read, and Amendments \reviewme{1--21} were
+before any real-model weights were read, and Amendments 1--21 were
 committed at \texttt{b260048}, \texttt{eaea2b7}, \texttt{dfcba60},
 \texttt{65e926d}, \texttt{c2681b1}, \texttt{e93080d} (with a note at
 \texttt{dc127ba}), \texttt{c4ea3ef}, \texttt{b5f0964}, \texttt{43b7888}
 (extended at \texttt{ecb20ac}, \texttt{d36ae6d} and \texttt{5ba20b0}),
 \texttt{61679ae}, \texttt{c5dd9b9}, \texttt{3f018c7}, \texttt{ff317fd}, \texttt{c833c91},
-\texttt{c2ba73d}, \texttt{0fb1408}\reviewme{, \texttt{dd31beb}, \texttt{7fd78d7}, \texttt{63f00b6}, \texttt{d7e2620} and \texttt{ce1bf8d}}.
+\texttt{c2ba73d}, \texttt{0fb1408}, \texttt{dd31beb}, \texttt{7fd78d7}, \texttt{63f00b6}, \texttt{d7e2620} and \texttt{ce1bf8d}.
 Amendment~1 is dated October 26, 2026 and was committed at 00:18 on
 October 27. All models are public Hugging Face checkpoints (Pythia,
 PolyPythia and OLMo-1B-0724) at the revisions recorded in the

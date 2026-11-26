@@ -2,7 +2,7 @@
 \label{sec:related}
 \label{sec:related-work}
 
-\reviewme{We relate each of the three central findings to the closest existing results.
+We relate each of the three central findings to the closest existing results.
 
 \paragraph{Trained weights reject the low-rank spiked reference, and high-rank Gaussian deformations do too.}
 Random-matrix theory describes a finite number of spikes on an MP background: their outliers,
@@ -38,8 +38,8 @@ removal of small singular values is a functional test in its own right, which do
 on the reference fitting. \citet{hu2025farms} introduce FARMS to reduce aspect-ratio bias in
 heavy-tail metrics. These works establish that spectral statistics differ by layer type and
 that aspect ratio can bias them; they do not compare trained spectra with Gaussian controls
-matched on outlier count. We add such controls, \reviewme{first setting planted ranks from trained outlier counts, then
-tuning planted ranks to match median detected outlier fractions at the estimated scale}, and find that the statistics separating trained from control matrices differ by shape;
+matched on outlier count. We add such controls, first setting planted ranks from trained outlier counts, then
+tuning planted ranks to match median detected outlier fractions at the estimated scale, and find that the statistics separating trained from control matrices differ by shape;
 in our design aspect ratio and matrix role are confounded, so these differences describe shapes,
 not layer types.
 
@@ -73,4 +73,4 @@ the analyzed Pythia runs, early by step count; step counts across different opti
 schedules do not show that these are the same phase, and we did not test any link to these
 mechanisms. Our results identify limits of the Gaussian, MP-based persistence null for trained
 base weights; they do not rule out deformation models that explicitly accommodate a non-MP
-background spectrum.}
+background spectrum.

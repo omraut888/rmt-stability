@@ -7,8 +7,8 @@ outlier count $r$. We estimate the signal strengths
 $\hat{x}$ by inverting the BBP outlier map, which relates
 a population spike to its observed singular
 value~\citep{baik2005phase,benaych2012singular}. We then
-estimate \reviewme{the correlation $\hat{\rho}$ between the two checkpoints' projected residuals, which
-estimates the noise correlation under the reference model},
+estimate the correlation $\hat{\rho}$ between the two checkpoints' projected residuals, which
+estimates the noise correlation under the reference model,
 calculate windowed overlaps between directions, and
 compare them with simulated overlaps from the calibrated
 null, which plants each copy's estimated signal strengths along
@@ -28,11 +28,11 @@ to between $-0.0005$ and $-0.0011$. With $r$ over-selected,
 the union estimate is still biased by up to $-0.0032$,
 which motivates the $\hat{\rho} \pm 0.01$ sensitivity runs. Using the same
 projection for both copies avoids comparing residuals
-formed by separately fitted subspaces. \reviewme{With $Q$ and $P$ orthonormal bases of the spans
+formed by separately fitted subspaces. With $Q$ and $P$ orthonormal bases of the spans
 of both checkpoints' top-$r$ left and right singular vectors ($r = \max(r_a, r_b)$), the residuals
 are $R_a = (I - QQ^\top) Y_a (I - PP^\top)$ and $R_b = (I - QQ^\top) Y_b (I - PP^\top)$, and
 $\hat\rho$ is the Pearson correlation of their entries, each centered at its own mean
-(\texttt{rmt.null.residual\_correlation}).}
+(\texttt{rmt.null.residual\_correlation}).
 
 We use windowed overlap to allow nearby singular directions
 to exchange order between checkpoints. Rather than compare
@@ -43,9 +43,9 @@ exactly the same window as the observed statistic, so the
 comparison includes the same allowance for swaps on both
 sides. The choice $w=2$ passed its pre-registered Gaussian
 coverage check at exactly 82 of 90 comparisons, with a
-Wilson interval of $[0.834,0.954]$~\citep{wilson1927probable}\reviewme{, a reference calculation that treats the 90
+Wilson interval of $[0.834,0.954]$~\citep{wilson1927probable}, a reference calculation that treats the 90
 comparisons as independent (Appendix~\ref{app:coverage}); its eight misses are 3 below the
-band and 5 above}.
+band and 5 above.
 This and all other coverage checks supplied the null with
 the true signal strengths and rank; the BBP inversion was
 validated separately (for example, $\hat{x} = 2.986$ for
@@ -78,7 +78,7 @@ percentile.
   \end{algorithmic}
 \end{algorithm}
 
-\reviewme{\paragraph{Null quantiles and sensitivity runs.} The persistence null
+\paragraph{Null quantiles and sensitivity runs.} The persistence null
 simulates 100 pairs of copies with the planted strengths and noise correlated at $\hat\rho$. A top direction's pointwise 95\% band runs from the 2.5th to the 97.5th percentile of its 100
 simulated $\omega_i$ (linear interpolation between order statistics); the bottom mean is compared,
 one-sided, with the 97.5th percentile of its simulated values. The registered sensitivity runs repeat the
@@ -88,7 +88,7 @@ re-estimating $\hat\rho$ from the union residuals at the changed rank, with $r -
 $\hat\rho + 0.01$ above 1. These runs were registered but never run, because the persistence test
 was not applied to trained weights; no code implements them. Changing $r$ changes which directions are
 removed before $\hat\rho$ is estimated and how many top directions are compared: too large an $r$ biased $\hat\rho$ downward in the tested recovery scenarios, and too small an $r$ leaves
-weak spikes in the residuals.}
+weak spikes in the residuals.
 
 \section{Calibration domain}
 \label{app:calibration}
@@ -127,7 +127,7 @@ synthetic checks. Across 15 runs (three seeds and five noise
 correlations), $\hat{\rho}$ is within 0.0012 of the true
 correlation. With window $w = 0$, the nominal 95\% null band
 covers 84 of 90 comparisons (Wilson interval
-$[0.862, 0.969]$\reviewme{, an independence-based calculation}), with 4 misses below the band and 2 above.
+$[0.862, 0.969]$, an independence-based calculation), with 4 misses below the band and 2 above.
 Increasing the number of null trials from 100 to 500 shifts
 each band limit by at most about 0.10 of the band width on
 average over seeds (at most 0.20 in any single run), and
@@ -141,13 +141,13 @@ supporting the use of 100 trials.
   \centering
   \small
   \caption{Regime-gate thresholds are calibrated separately for each oriented matrix shape. Each
-  threshold is the 99th percentile over 1000 Gaussian-plus-six-spike matrices; \reviewme{brackets give
+  threshold is the 99th percentile over 1000 Gaussian-plus-six-spike matrices; brackets give
   the 983rd and 997th of the 1000 simulated values, an order-statistic interval whose exact
-  distribution-free coverage is 97.6\%, not 95\%.}}
+  distribution-free coverage is 97.6\%, not 95\%.}
   \label{tab:thresholds}
   \begin{tabular}{llll}
     \toprule
-    Shape & Model & (a) KS threshold [\reviewme{interval}] & (b) IPR threshold [\reviewme{interval}] \\
+    Shape & Model & (a) KS threshold [interval] & (b) IPR threshold [interval] \\
     \midrule
     $512\times512$   & 70M  & 0.01277 [0.01258, 0.01301] & 3.669 [3.614, 3.864] \\
     $512\times2048$  & 70M  & 0.01412 [0.01400, 0.01479] & 3.697 [3.609, 3.898] \\
@@ -174,17 +174,17 @@ supporting the use of 100 trials.
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{\reviewme{Fixed-retained-fraction thresholds, derived separately from the gate-(a)
+  \caption{Fixed-retained-fraction thresholds, derived separately from the gate-(a)
   thresholds (Amendment~11.3). For each shape and retained fraction $f$, the 99th percentile of the
   fixed-fraction KS statistic over simulated Gaussian matrices with six planted spikes
-  ($x = 3.0, 2.0, 1.5, 1.2, 1.0, 0.85$), with its order-statistic interval\reviewme{: the 983rd to 997th of
+  ($x = 3.0, 2.0, 1.5, 1.2, 1.0, 0.85$), with its order-statistic interval: the 983rd to 997th of
   1000 simulated values, with exact distribution-free coverage 97.6\%, or, for 200 simulations, the
   195th value to the sample maximum, with coverage 85.0\% (a finite interval whose endpoints are sample
   order statistics cannot cover the 99th percentile from 200 values with probability 95\%, since
-  all 200 lie below it with probability $0.99^{200} \approx 0.134$)}, in units of
+  all 200 lie below it with probability $0.99^{200} \approx 0.134$), in units of
   $10^{-3}$; Sims is the number of simulated matrices. Every fixed-fraction comparison of trained
   matrices and controls uses these thresholds. Source:
-  \texttt{results/extension/a11\_ff\_thresholds\_<shape>.json}.}}
+  \texttt{results/extension/a11\_ff\_thresholds\_<shape>.json}.}
   \label{tab:ff-thresholds}
   \setlength{\tabcolsep}{3pt}
   \input{tables/ff_thresholds}
@@ -193,15 +193,15 @@ supporting the use of 100 trials.
 \subsection{Calibration under alternative noise}
 \label{app:calibration-alt}
 
-\reviewme{The synthetic checks use Gaussian noise, Student-$t$ noise with
+The synthetic checks use Gaussian noise, Student-$t$ noise with
 5 or 3 degrees of freedom scaled to unit variance, and a power-law bulk
 $Z = U\,\mathrm{diag}(i^{-\alpha})\,V^\top$ with $\alpha = 0.25$, $i = 1, \ldots, m$, and $U$ and
 $V$ independent Haar-random factors, rescaled to the same mean squared entry as the Gaussian
 noise. The second copy of each pair is $\rho$ times the first plus $\sqrt{1-\rho^2}$ times an
 independent draw of the same kind. The power-law bulk has no planted low-rank signal, and its
-spectrum does not follow MP.}
+spectrum does not follow MP.
 
-\reviewme{Under Student-$t$ noise with five degrees of freedom, coverage is 80/90 and nine of its
+Under Student-$t$ noise with five degrees of freedom, coverage is 80/90 and nine of its
 ten misses fall below the band; its Wilson interval, $[0.807, 0.939]$, is a reference calculation
 under independence (Appendix~\ref{app:coverage}). For square matrices, coverage is 83/90 under
 Gaussian noise and 26/90 under Student-$t_3$ noise. Of the six Pythia-160M residual types resampled
@@ -210,16 +210,16 @@ miss it have 6 misses below the band and 4 above, and 6 and 5 (Table~\ref{tab:co
 gives the synthetic conditions). Resampling the entries probes only their marginal distribution,
 not the dependence structure of the original matrices, and meeting criterion (c) does not identify
 what makes gates (a) and (b) fail: the Gaussian controls with planted ranks set by trained outlier counts show that high planted rank in a
-Gaussian background is enough to fail gate (a) (Section~\ref{sec:res-control}).}
+Gaussian background is enough to fail gate (a) (Section~\ref{sec:res-control}).
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{coverage.pdf}
-  \caption{\reviewme{Over the 90-comparison design, the Gaussian null covers the planted spikes in 84
+  \caption{Over the 90-comparison design, the Gaussian null covers the planted spikes in 84
   of 90 comparisons under Gaussian noise and 80 of 90 under $t_5$ noise, against a criterion of 82,
-  and in 8 under $t_3$ noise and 2 under a power-law bulk.}
+  and in 8 under $t_3$ noise and 2 under a power-law bulk.
   (a) Coverage of the null's 95\% band (of 90 comparisons, with
-  Wilson 95\% intervals\reviewme{ that treat the dependent comparisons as independent}) for each noise condition, for the Gaussian
+  Wilson 95\% intervals that treat the dependent comparisons as independent) for each noise condition, for the Gaussian
   null and the resampled null, with rank fixed at 6 or chosen by
   parallel analysis (Appendix~\ref{app:coverage}). (b) Criterion (c)
   on Pythia-160M residual noise ($w = 2$): four matrix types pass, and
@@ -251,10 +251,10 @@ parallel-analysis rank~\citep{horn1965rationale}.
 
 Table~\ref{tab:coverage-all} gives the coverage of every null under every
 noise condition, with Wilson 95\% intervals, and Table~\ref{tab:coverage-tails} splits the misses
-by side. \reviewme{The Wilson intervals treat the 90 comparisons as independent, which they are
+by side. The Wilson intervals treat the 90 comparisons as independent, which they are
 not: the six spikes of one (seed, $\rho$) pair share a matrix pair, and the seeds and $\rho$
 values share a design. The intervals do not account for this dependence, so they may
-misstate the uncertainty.}
+misstate the uncertainty.
 
 \begin{table}[ht]
   \centering
@@ -262,7 +262,7 @@ misstate the uncertainty.}
   \caption{Both nulls cover the planted spikes under Gaussian noise and, marginally, $t_5$ noise, and
   neither does under $t_3$ noise or a power-law bulk. Coverage of the null's 95\% band over the
   90-comparison design (6 spikes $\times$ 5 values of $\rho$ $\times$ 3 seeds, 100 null trials,
-  top-direction window $w=0$), with Wilson 95\% intervals \reviewme{(computed as if the comparisons were independent)}. Matrices are $768\times3072$, or
+  top-direction window $w=0$), with Wilson 95\% intervals (computed as if the comparisons were independent). Matrices are $768\times3072$, or
   $768\times768$ where marked square. Sources: \texttt{results/synthetic/validate\_heavy\_tail.json}
   (Gaussian null), \texttt{validate\_resampled\_null\_fixed\_r.json} (resampled null, rank fixed at
   the true $r=6$) and \texttt{validate\_resampled\_null.json} (resampled null, rank by parallel
@@ -295,12 +295,12 @@ misstate the uncertainty.}
 \begin{table}[ht]
   \centering
   \small
-  \caption{\reviewme{Where coverage falls below 82/90, misses below the band outnumber those above in
+  \caption{Where coverage falls below 82/90, misses below the band outnumber those above in
   every condition except the power-law bulk under the resampled null at $r=6$ (22 below, 29
   above). Misses of the null's 95\%
   band by side, and the number of the 15 (seed, $\rho$) clusters with any miss (Cl.), for each null and noise
   condition of Table~\ref{tab:coverage-all}. Generated by \texttt{scripts/coverage\_tails.py} from the
-  stored per-comparison sides, \texttt{results/synthetic/coverage\_tails.json}.}}
+  stored per-comparison sides, \texttt{results/synthetic/coverage\_tails.json}.}
   \label{tab:coverage-tails}
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{lrrrrrrrrr}
@@ -375,12 +375,12 @@ The test statistic is
 Positive values mean that bulk randomization causes more
 damage than subspace-matched noise. The confirmatory test
 uses the full bulk (100\% dose) at step 143000, with a
-one-sided paired bootstrap over windows (10000 resamples). \reviewme{The registered nominal one-sided $p$-value of a unit is
+one-sided paired bootstrap over windows (10000 resamples). The registered nominal one-sided $p$-value of a unit is
 $(1 + \#\{b : \overline{D}^{*}_b \le 0\})/(B+1)$, where $\overline{D}^{*}_b$ is the mean of $D(w)$
 over the $b$-th of $B = 10000$ resamples of the 200 non-overlapping evaluation windows, with the
 same resampled windows for every intervention. It is a bootstrap tail fraction over windows with
 the three draws held fixed, since $D(w)$ uses the draw-averaged changes, and it is not calibrated
-for new intervention draws (Appendix~\ref{app:aa}).}
+for new intervention draws (Appendix~\ref{app:aa}).
 A secondary per-type dose-response (all layers of one matrix
 type at once, at doses of 10\%, 25\%, 50\% and 100\%) was
 registered but is not reported: it was run only for 70M at
@@ -389,12 +389,12 @@ step 143000, whose trained results are withheld, and not for
 
 Before a model's trained result is interpreted,
 its step-0 sanity check must pass: a majority of units must
-show no significant positive difference at initialization. \reviewme{The check rests on the
+show no significant positive difference at initialization. The check rests on the
 expectation that, at initialization, randomizing a random bulk orientation should do no more
 damage than matched noise; the two interventions can perturb activations differently despite
 matched norm and subspace, so it is a plausibility check rather than a calibrated test. The A/A
 diagnostic identifies one plausible contributor to its failure at 70M
-(Section~\ref{sec:res-aa}), without showing how much of that failure it explains.}
+(Section~\ref{sec:res-aa}), without showing how much of that failure it explains.
 
 We add an A/A diagnostic and a draw-level reanalysis to
 check the statistical procedure. The A/A diagnostic
@@ -467,13 +467,13 @@ outcome and does not change the confirmatory decision.
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{\reviewme{Draw-level H5 effects at Pythia-160M step 143000, by matrix type. Relative
+  \caption{Draw-level H5 effects at Pythia-160M step 143000, by matrix type. Relative
   perplexity increase: the median over units in each of the three draws, given as the smallest
   and largest of the three. Paired $D$: each unit's mean over its three draws of the window-averaged
   difference in loss change (bulk randomization minus subspace-matched noise, nats), with the median
   and range over units; the number of units with $D > 0$ in all three draws; and the median of the
   per-unit $t$ statistic over the three draws (Amendment~5.4, declared after the outcome). Source:
-  \texttt{results/h5/draw\_level.json}.}}
+  \texttt{results/h5/draw\_level.json}.}
   \label{tab:h5-draws}
   \setlength{\tabcolsep}{3pt}
   \input{tables/h5_draws}
@@ -491,10 +491,10 @@ The type medians also hide extreme sensitivity in the first
 MLP layer. Bulk randomization of a layer-0 MLP matrix raises
 perplexity to as much as 446 times its unmodified value,
 whereas subspace-matched noise of the same size raises it at
-most about 9.5 times. \reviewme{In these two units, the layer-0 MLP up and MLP
+most about 9.5 times. In these two units, the layer-0 MLP up and MLP
 down projections, the two interventions differ substantially. Because the units were not singled out in advance and the MLP-up median points the
 other way, we report this as a difference between two interventions, not as evidence that
-bulk orientation matters.}
+bulk orientation matters.
 
 \subsection{A/A diagnostic}
 \label{app:aa}
@@ -547,8 +547,8 @@ the other.
 \section{Amendments summary}
 \label{app:amendments}
 
-Table~\ref{tab:amendments} summarizes the \reviewme{twenty-one amendments to the
-pre-registration, dated October 26 to November 24, 2026.} The pre-registration was committed before any
+Table~\ref{tab:amendments} summarizes the twenty-one amendments to the
+pre-registration, dated October 26 to November 24, 2026. The pre-registration was committed before any
 real-model weights were read. Each amendment is appended to
 \texttt{PREREGISTRATION.md} without editing earlier text, is
 dated, and opens by stating what had been read when it was
@@ -556,7 +556,7 @@ written; git commit timestamps give the chronology. Amendment~1
 is dated October 26, 2026 but was committed at 00:18 on
 October 27.
 
-\reviewme{Pre-registration fixed in advance the rule that withdrew H1--H3 when the gate failed. For
+Pre-registration fixed in advance the rule that withdrew H1--H3 when the gate failed. For
 H5, the registered 160M analysis flagged 24 of 72 units, short of 36; under the registered rule the
 verdict was pending until 410M was evaluated or November 22, 2026; 410M was not evaluated, so H5
 failed. Separately, an amendment written after the outcome had made the verdict immediate by
@@ -578,12 +578,12 @@ checkpoint and a step-0 cosine check of the Stage-1 models, but before any resta
 H7 outcome of the new models was computed. Later amendments, including the Gaussian
 controls, were informed by earlier results and by referee reports; the dated record of what had
 been read at each point is what separates the decisions fixed in advance from the findings that
-remain exploratory.}
+remain exploratory.
 
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{\reviewme{Twenty-one dated amendments, October 26 to November 24, 2026,} record each change to the analysis or
+  \caption{Twenty-one dated amendments, October 26 to November 24, 2026, record each change to the analysis or
   its reporting, with what had been read before each was written; git commit timestamps give the
   chronology.}
   \label{tab:amendments}
@@ -605,17 +605,17 @@ remain exploratory.}
     A9.10 & Nov 9 & Step-0 checks (2.8B fails); LFS hash audit: stale 2.8B files, shared 12B step-143000 shards & File-integrity rule with provenance test, revised before data; 2.8B exploratory only & \texttt{d36ae6d} \\
     A9.11 & Nov 13 & Stage 1 cosine check: restart rule flags warmup; OLMo hash audit clean & Restart rule revised before any statistic it governs was computed & \texttt{5ba20b0} \\
     A10 & Nov 14 & H6 supported (4 of 5; 2.8B counts as not meeting it); H7 fails (2 of 5) & Outcomes recorded; no rule changed & \texttt{61679ae} \\
-    A11 & Nov 14 & Referee reports; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & \reviewme{Gaussian controls with planted ranks set by trained outlier counts} and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
+    A11 & Nov 14 & Referee reports; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & Gaussian controls with planted ranks set by trained outlier counts and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
     A12 & Nov 16 & Pythia-2.8B exploratory records from verified files: sharded step-0 files pass the step-0 check; 137/192 fail (a) at step 1000; 192/192 fail best-case (a) at step 72000 & Descriptive record only; no verdict changed & \texttt{3f018c7} \\
     A13 & Nov 16 & S2 strengths all above the BBP threshold (no sub-threshold spikes) & A11.1 tie-break revised before any control matrix: the family whose controls fail more decides & \texttt{ff317fd} \\
     A14 & Nov 20 & A11.1: all 3600 controls fail gate (a) (outcome 2); A11.2, A11.3 descriptive & Claim narrowed to ``inconsistent with a low-rank spiked MP reference''; no verdict changed & \texttt{c833c91} \\
     A15 & Nov 20 & A14; one development run of two control replicates & ECDF curves and fixed-fraction statistic on re-simulated controls declared (descriptive) & \texttt{c2ba73d} \\
     A16 & Nov 20 & The 36 A15 records (360 replicates, all passing the identity check) & Results recorded (descriptive); no rule or verdict changed & \texttt{0fb1408} \\
-    A17 & Nov 21 & \reviewme{A16; an external review; the renormalization effect in the ECDF curves} & \reviewme{Controls matched on detected outlier count declared, with outcome rule and interpretation fixed in advance} & \texttt{dd31beb} \\
-    A18 & Nov 21 & \reviewme{A17 code and a scratch smoke test} & \reviewme{A17 trained side reads the extension's stored singular values; no rule changed} & \texttt{7fd78d7} \\
-    A19 & Nov 24 & \reviewme{A17: 35 of 36 cells matched; outcome A at $\hat\sigma$, C at the best-case scale} & \reviewme{Results recorded; the paper states C; no rule or verdict changed} & \texttt{63f00b6} \\
-    A20 & Nov 24 & \reviewme{A19 records; a third external review; the threshold-interval code} & \reviewme{Threshold intervals' coverage corrected (97.6\%, 85.0\%); H5 fails under A4.5; descriptive checks of A17 declared} & \texttt{d7e2620} \\
-    A21 & Nov 24 & \reviewme{The A20 record} & \reviewme{A20 results recorded (descriptive); outcome C stands; no rule or verdict changed} & \texttt{ce1bf8d} \\
+    A17 & Nov 21 & A16; an external review; the renormalization effect in the ECDF curves & Controls matched on detected outlier count declared, with outcome rule and interpretation fixed in advance & \texttt{dd31beb} \\
+    A18 & Nov 21 & A17 code and a scratch smoke test & A17 trained side reads the extension's stored singular values; no rule changed & \texttt{7fd78d7} \\
+    A19 & Nov 24 & A17: 35 of 36 cells matched; outcome A at $\hat\sigma$, C at the best-case scale & Results recorded; the paper states C; no rule or verdict changed & \texttt{63f00b6} \\
+    A20 & Nov 24 & A19 records; a third external review; the threshold-interval code & Threshold intervals' coverage corrected (97.6\%, 85.0\%); H5 fails under A4.5; descriptive checks of A17 declared & \texttt{d7e2620} \\
+    A21 & Nov 24 & The A20 record & A20 results recorded (descriptive); outcome C stands; no rule or verdict changed & \texttt{ce1bf8d} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -651,14 +651,14 @@ Pythia-2.8B, consistent with its failed step-0 check, and shared
 files at Pythia-12B's final checkpoint, which a provenance test
 assigned to that checkpoint. The paragraphs below give the details.
 
-From Amendment~9.10 onward, every file read is checked against an audit of the published files' hashes across all branches of each repository; the two earlier reads, the format check and the step-0 checks, were checked against it afterwards. The audit found files shared between branches, which may not be genuine at every branch that carries them.
+From Amendment~9.10 onward, every file read is checked against an audit of the published files' hashes across all branches of each repository; the two earlier reads, the format check and the step-0 checks, were checked against it afterward. The audit found files shared between branches, which may not be genuine at every branch that carries them.
 For a shared file needed by a hypothesis, a provenance test
 assigns it to the branch whose immediate neighbors (about 1000
 steps away, with files of their own) it matches: its best median
 cosine with a neighbor must exceed 0.99, and its distance
 ($1 - \text{cosine}$) must be at most one fifth of that at any
-other branch carrying the file. \reviewme{The provenance test computed sketch cosines only. It did not compute the restart
-statistic or evaluate H6 or H7.} A checkpoint the test
+other branch carrying the file. The provenance test computed sketch cosines only. It did not compute the restart
+statistic or evaluate H6 or H7. A checkpoint the test
 cannot assign is invalid, and its model counts as not meeting the
 affected hypothesis.
 
@@ -776,7 +776,7 @@ code.
 \subsection{Controls with planted ranks set by trained outlier counts (Amendment 15)}
 \label{app:a15}
 
-\reviewme{We compare the representative trained matrices of Figure~\ref{fig:ecdf} (Section~\ref{sec:res-what-fails}) with the controls of Amendment~15,}
+We compare the representative trained matrices of Figure~\ref{fig:ecdf} (Section~\ref{sec:res-what-fails}) with the controls of Amendment~15,
 the first ten re-simulated replicates of each cell with planted ranks set by trained outlier counts.
 These also fail gate (a) and have the same sign pattern, with a largest positive difference of
 0.015 to 0.093 (cell medians). We compare three
@@ -791,13 +791,13 @@ itself: the trained matrices exclude more of their spectrum (0.084 to 0.188) tha
 their panel (cell medians 0.022 to 0.139), in all 18 panels. That gap is the rank-matching caveat of Amendment~14.2 seen within the bulk: the
 controls' detected counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks, so
 the trained matrices have higher observed outlier counts and exclude more of their spectrum than
-the controls of their band. Latent signal rank is not identified by this experiment, and \reviewme{the
-difference in observed counts may contribute to the differences in bulk-fit statistics.}
+the controls of their band. Latent signal rank is not identified by this experiment, and the
+difference in observed counts may contribute to the differences in bulk-fit statistics.
 
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{\reviewme{Against the controls of Amendment~15, with planted ranks set by trained outlier
+  \caption{Against the controls of Amendment~15, with planted ranks set by trained outlier
   counts, each representative trained matrix's ECDF excess peaks below the lowest peak among the
   evaluated replicates in every shape; Table~\ref{tab:a17-bands} gives the comparison with
   controls matched on detected outlier count, under which this holds at the best-case scale only in
@@ -806,7 +806,7 @@ difference in observed counts may contribute to the differences in bulk-fit stat
   matrices of Figure~\ref{fig:ecdf} at step 143000, and the lowest and highest locations over the
   control replicates (ten per cell, both families) of the cells of those matrices' $r/m$ bands.
   Sources: \texttt{results/extension/a11\_ecdf\_\{160m,1b,12b\}.json},
-  \texttt{a11\_control\_desc\_cell<ii>.json}.}}
+  \texttt{a11\_control\_desc\_cell<ii>.json}.}
   \label{tab:ecdf-peaks}
   \input{tables/ecdf_peaks}
 \end{table}
@@ -814,7 +814,7 @@ difference in observed counts may contribute to the differences in bulk-fit stat
 \subsection{Descriptive checks of the matched comparison (Amendments 20 and 21)}
 \label{app:a20}
 
-\reviewme{Amendment~20 declared three descriptive checks of the comparison with controls tuned to match
+Amendment~20 declared three descriptive checks of the comparison with controls tuned to match
 median detected outlier fractions at the estimated scale (Section~\ref{sec:res-what-fails}),
 computed from the existing records, and Amendment~21 records their results; they do not change the
 outcomes (A at $\hat\sigma$; C at the best-case scale, where after refitting the separation holds
@@ -846,7 +846,7 @@ as suggestive only.
 Amendment~21 thus found two features of the best-case comparison in the square shapes: under
 fitting of each control's own scale, the positive excess of many S2 replicates nearly or entirely
 vanishes, and after refitting the excluded fractions are no longer matched. These checks do not
-determine how much of the non-separation either feature accounts for.}
+determine how much of the non-separation either feature accounts for.
 
 \section{Per-type and supplementary figures}
 \label{app:pertype}
@@ -861,10 +861,10 @@ ranges from 5 to 14 in Pythia-70M to 410M and from 30 to 52 in
 12B. The absolute bulk KS does not grow (Figure~\ref{fig:scaling}b):
 its median by type is 0.04 to 0.09 across Pythia-1B to 12B, lower overall than in the smaller models. The larger ratios therefore reflect
 the tighter thresholds of larger matrix shapes rather than a
-\reviewme{larger gridded bulk KS distance from MP at $\hat\sigma$}, and ratios should not be compared
+larger gridded bulk KS distance from MP at $\hat\sigma$, and ratios should not be compared
 across shapes as effect sizes.
 
-\reviewme{At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the largest positive and
+At each matrix's best-case $\sigma$ (Figure~\ref{fig:ecdf-best}), the largest positive and
 negative differences of the trained matrices become close in magnitude, 0.017 to 0.047 and
 $-0.047$ to $-0.017$,
 against largest absolute differences of 0.001 to 0.018 for the controls of Amendment~15, ten re-simulated
@@ -884,19 +884,19 @@ cell), none of the ten evaluated replicates passes at any $f$; in those shapes, 
 $f$ is not specific to trained weights. Taking for each matrix or replicate its smallest ratio of KS
 to threshold over $f$, the smallest trained value in each of the 18 examined bands (1.29 to 33.23
 across bands) exceeds the largest control value of that band in either family (0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
-and each trained curve is one representative matrix.}
+and each trained curve is one representative matrix.
 
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{\reviewme{In every examined band, the smallest trained value of the fixed-fraction statistic
+  \caption{In every examined band, the smallest trained value of the fixed-fraction statistic
   exceeds the largest control value of either family. For each matrix or replicate, its smallest
   ratio of KS to threshold over $f = 0.5, \ldots, 0.9$ (thresholds of Table~\ref{tab:ff-thresholds});
   trained: the matrices of the band (tertiles of observed $r/m$, Pythia-160M, 1B, 1.4B and 12B at
   steps 72000 and 143000), their $r/m$ range and smallest value; controls: the cell mapped to the
   band (cell index and planted rank $r$) and the largest value over its ten replicates; Ratio is the
   trained minimum over the larger control maximum. Sources:
-  \texttt{results/extension/a11\_ff\_\{160m,1b,1.4b,12b\}.json}, \texttt{a11\_control\_desc\_cell<ii>.json}.}}
+  \texttt{results/extension/a11\_ff\_\{160m,1b,1.4b,12b\}.json}, \texttt{a11\_control\_desc\_cell<ii>.json}.}
   \label{tab:ff-bands}
   \setlength{\tabcolsep}{3pt}
   \input{tables/ff_bands}
@@ -907,9 +907,9 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.5\linewidth]{regime_trajectory.pdf}
-  \caption{\reviewme{In the three main Pythia-70M to 410M runs, most matrices fail
+  \caption{In the three main Pythia-70M to 410M runs, most matrices fail
   gate (a) at the step-1000 checkpoint and all at step 8000 (0.7\% and 5.6\% of the 143000-step
-  schedule).} Median and interquartile range of
+  schedule). Median and interquartile range of
   bulk KS over threshold across matrices, by training step, for the
   main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
   Onset in Pythia-1B to 12B, including steps 128--512, is in
@@ -937,9 +937,9 @@ and each trained curve is one representative matrix.}
   Pythia-1B to 12B; the bar marks the required 95\%. (b) Fraction failing gate (a) at step
   1000; the bar marks the required majority. Filled markers: criterion holds; open markers:
   not met. Pythia-2.8B counts as not meeting either hypothesis because it failed its step-0
-  check. Each criterion must hold in four of five models. \reviewme{For 12B, 216/216 is the original
+  check. Each criterion must hold in four of five models. For 12B, 216/216 is the original
   boundary count (A9.5); counting the two A11.0 boundary optima as undecided gives 214/216; both
-  clear the required 206 (Table~\ref{tab:verdicts}).}}
+  clear the required 206 (Table~\ref{tab:verdicts}).}
   \label{fig:h6h7-outcome}
 \end{figure}
 
@@ -950,44 +950,44 @@ and each trained curve is one representative matrix.}
   KS itself does not. (a) Median and interquartile range over all matrices of each model at
   step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the regime
   gate. (b) The same for the absolute bulk KS, with the gate (a) thresholds of square
-  ($h \times h$) and MLP ($h \times 4h$) shapes drawn as step lines. \reviewme{Pythia-2.8B, which failed
-  its step-0 check, is not shown.}}
+  ($h \times h$) and MLP ($h \times 4h$) shapes drawn as step lines. Pythia-2.8B, which failed
+  its step-0 check, is not shown.}
   \label{fig:scaling}
 \end{figure}
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_onset.pdf}
-  \caption{\reviewme{In 17 of 18 panels, the curve at the first failing checkpoint has the same dominant sign as
+  \caption{In 17 of 18 panels, the curve at the first failing checkpoint has the same dominant sign as
   at step 143000, and in 17 of 18 its largest absolute deviation is smaller. Signed ECDF $-$ MP at
   $\hat\sigma$ of the trained matrices of Figure~\ref{fig:ecdf}, selected at step 143000, at step 0,
   at their first failing analyzed checkpoint (printed in each panel) and at step 143000. The
   exception to the sign is Pythia-160M V layer 5 at step 1000, whose largest absolute deviation is
   negative in sign (Amendment~14.3); the exception to the size is Pythia-1B V layer 13 at step 8000,
-  at 0.0527 against 0.0488 at step 143000.}}
+  at 0.0527 against 0.0488 at step 143000.}
   \label{fig:ecdf-onset}
 \end{figure}
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control_best.pdf}
-  \caption{\reviewme{At the best-case noise scale, the trained excess of small eigenvalues peaks below
+  \caption{At the best-case noise scale, the trained excess of small eigenvalues peaks below
   controls tuned to match median detected outlier fractions at the estimated scale in every counted
   band of the rectangular, 4:1 shapes, but not of the square shapes (outcome C, Amendment~19); at the
-  best-fit scale shown, the matching tolerance generally no longer holds (4 of 34 band--family
+  best-case scale shown, the matching tolerance generally no longer holds (4 of 34 band--family
   comparisons within 10\%, Appendix~\ref{app:a20}). Figure~\ref{fig:ecdf} at each matrix's best-case $\sigma$, with the bulk
   re-selected at that scale and the same controls, each at its own best-case scale; the 160M query
   and key panels show S2 only (band not counted). The trained curves' largest positive and negative
   deviations become close in magnitude, and the retained bulk changes with the scale.
-  Table~\ref{tab:a17-bands} gives every band.}}
+  Table~\ref{tab:a17-bands} gives every band.}
   \label{fig:ecdf-best}
 \end{figure}
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{olmo_early_by_type.pdf}
-  \caption{\reviewme{In OLMo-1B, every matrix fails gate (a) at every analyzed checkpoint from step 17000; the MLP
-  down projections are the first type in which a majority fails, all 16 at step 1000.} Fraction of matrices passing gate (a) per matrix type over the
+  \caption{In OLMo-1B, every matrix fails gate (a) at every analyzed checkpoint from step 17000; the MLP
+  down projections are the first type in which a majority fails, all 16 at step 1000. Fraction of matrices passing gate (a) per matrix type over the
   first 62B training tokens (steps 1000 to 30000), with step 0 shown for reference.}
   \label{fig:olmo-early}
 \end{figure}
@@ -1004,11 +1004,11 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.62\linewidth]{restart_cosine.pdf}
-  \caption{\reviewme{The plotted median cosines with step 0 fall from each plotted checkpoint to the next, with
+  \caption{The plotted median cosines with step 0 fall from each plotted checkpoint to the next, with
   no rebound toward initialization, in the main runs shown (Pythia-70M to 410M at steps 1000 to
   143000, and 1B, 1.4B, 6.9B and 12B at steps 512, 1000, 36000, 72000 and 143000). Pythia-2.8B, the
   PolyPythia seeds and the checkpoints between those plotted are not shown; the restart rule and
-  the provenance test are applied separately (Appendix~\ref{app:integrity}).} Median sketch cosine with step 0 over the query, key, value and
+  the provenance test are applied separately (Appendix~\ref{app:integrity}). Median sketch cosine with step 0 over the query, key, value and
   MLP up matrices, by training step; the dashed line marks 0.9. At step 1000 every model lies
   above 0.9, which is why the first restart rule would have flagged ordinary warmup
   (Amendment~9.11).}
@@ -1018,8 +1018,8 @@ and each trained curve is one representative matrix.}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{regime_trajectory_by_type.pdf}
-  \caption{\reviewme{In the main Pythia-70M to 410M runs, every matrix of every type fails gate (a) from
-  step 8000}; V lags by one
+  \caption{In the main Pythia-70M to 410M runs, every matrix of every type fails gate (a) from
+  step 8000; V lags by one
   checkpoint at every size, and MLP up at 410M.
   Figure~\ref{fig:trajectory} by matrix type.}
   \label{fig:trajectory-type}
@@ -1030,7 +1030,7 @@ and each trained curve is one representative matrix.}
 
 \begin{tcolorbox}[title={Practitioner protocol}, colback=white, colframe=black!60,
   fonttitle=\bfseries, left=4pt, right=4pt, top=3pt, bottom=3pt]
-\reviewme{\begin{enumerate}
+\begin{enumerate}
     \item Use the initialization as a positive control: check that the instrument recognizes the
     step-0 weights.
     \item Calibrate the bulk-fit and bulk-vector gates (a) and (b) by simulation for each shape,
@@ -1043,5 +1043,5 @@ and each trained curve is one representative matrix.}
     \item For random interventions, choose the number of independent draws from a variance
     estimate or a prospective precision calculation, keep matched comparisons within draws, and
     test across draws.
-\end{enumerate}}
+\end{enumerate}
 \end{tcolorbox}
