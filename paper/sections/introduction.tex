@@ -6,17 +6,17 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{gate_vs_controls.pdf}
-  \caption{\reviewme{All 1056 trained matrix--checkpoint observations shown and every one of the 3600
+  \caption{\reviewme{All 1056 trained matrix--checkpoint observations and every one of the 3600
   high-rank Gaussian controls fail gate (a) at $\hat\sigma$, so the gate cannot separate them. Bulk KS over the gate-(a) threshold at
-  the median-based $\hat\sigma$, per shape, for the 1056 trained matrices of Pythia-160M, 1B, 1.4B and
+  the median-based $\hat\sigma$, per shape, for the 1056 trained matrix--checkpoint observations of Pythia-160M, 1B, 1.4B and
   12B at steps 72000 and 143000 (black) and for the S1 (filled) and S2 (open) controls with planted
   ranks set by trained outlier counts (violet); bars mark medians, and values above the dashed line
   fail. The clusters within each control column are its three planted-rank levels, the 10th, 50th
   and 90th percentiles of the trained outlier fraction, pooled (300 matrices per family and shape).
-  That the trained matrices lie higher should not be read as a larger departure from MP: the
+  That the trained matrices lie higher shows a larger discrepancy under gate (a); because the
+  controls exclude less of their spectrum, this does not identify the background distribution. The
   controls detect fewer outliers than their planted ranks (0.43 to 0.56 of planted for S1, 0.64 to
-  0.87 for S2), so they exclude less of their spectrum than the trained matrices; see the matched
-  comparison in Section~\ref{sec:res-what-fails}.}}
+  0.87 for S2); see the matched comparison in Section~\ref{sec:res-what-fails}.}}
   \label{fig:gate}
 \end{figure}
 
