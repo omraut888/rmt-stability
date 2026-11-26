@@ -29,12 +29,15 @@ establish, a role for initialization.
 The remaining empirical question concerns the features that distinguish trained spectra from
 these controls. Under the best-case scale and the fixed-fraction check, the trained matrices lie
 above the controls of their band in at least the median comparison, and the separation is
-clearest in square shapes; against controls matched on detected outlier count, the trained excess
-of small eigenvalues peaks at smaller normalized eigenvalues in every shape at the estimated
-scale, but at the best-case scale only in the rectangular, 4:1 shapes. Which statistic separates
-the two therefore depends on the shape and on the noise scale used to normalize the spectrum. In
-this design the rectangular shapes are the MLP projections, so aspect ratio and matrix role are
-confounded. These observations motivate a targeted comparison of spectral shape. Their
+clearest in square shapes; against controls tuned to match median detected outlier fractions at
+the estimated scale, the trained excess of small eigenvalues peaks at smaller normalized
+eigenvalues in every shape at that scale, but after refitting at the best-case scale only in the
+rectangular, 4:1 shapes, and at that scale the matching itself breaks down (4 of 34 band--family
+comparisons within the 10\% tolerance). Which statistic separates the two therefore depends on the
+shape and on the noise scale used to normalize the spectrum, and the observed separation depends
+on the fitting procedure. In this design the rectangular shapes are the MLP projections, so aspect
+ratio and matrix role are confounded, and the comparison cannot isolate aspect ratio as the
+cause. These observations motivate a targeted comparison of spectral shape. Their
 interpretation depends on the strength families examined and on how the controls are matched:
 with planted ranks set by trained outlier counts, the trained matrices have higher observed
 outlier counts than the controls of their band, whose detected counts were 0.43 to 0.56 (S1) and
@@ -56,7 +59,8 @@ removal experiments.
 
 \paragraph{What valid functional and persistence experiments require.}
 A persistence comparison requires a null calibrated for shared noise and a reference that fits the
-matrices it is applied to; ours had the first and, on trained weights, not the second. A
+matrices it is applied to. The proposed null accounts for shared noise in the Gaussian component
+checks. Its full calibration with estimated parameters remains untested. A
 functional test requires replication across intervention draws. H5 does not establish a special
 functional role for bulk orientation at the single-matrix level in Pythia-160M: keeping every
 singular value while randomizing bulk directions generally causes damage comparable to
