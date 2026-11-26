@@ -229,6 +229,36 @@ def control_cell_median_ratio(agg):
     return agg(meds)
 
 
+def h6_12b_a11_boundary():
+    """12B matrices failing at both H6 checkpoints, counting A11.0 boundary optima (sigma/sigma_hat <= 0.251303) as undecided."""
+    r = {st: load(f"extension/ext_12b_step{st}.json")["matrices"] for st in (72000, 143000)}
+    return sum(1 for k in r[72000] if not r[72000][k]["pass_a_best"] and not r[143000][k]["pass_a_best"]
+               and all(r[st][k]["sigma_ratio"] > 0.251303 for st in r))
+
+
+def _a11_band_ranges():
+    """Per A11 band: (shape, smallest trained best-case KS / threshold, largest control value over both families)."""
+    sys.path.insert(0, str(FIG_DIR))
+    from a11_control import FAMILIES, LEVELS, SHAPES, control, trained_bands
+    out = []
+    for sh in SHAPES:
+        tb = trained_bands(sh)
+        for lv in LEVELS:
+            out.append((sh, min(r[3] for r in tb[lv]), max(max(control(sh, lv, f)[1]) for f in FAMILIES)))
+    return out
+
+
+def a11_best_separated(square):
+    sq = ("768x768", "2048x2048", "5120x5120")
+    return sum(1 for sh, t, c in _a11_band_ranges() if (sh in sq) == square and t > c)
+
+
+def fig1_trained_failing():
+    sys.path.insert(0, str(FIG_DIR))
+    from a11_control import SHAPES, trained
+    return sum(1 for sh in SHAPES for r in trained(sh) if r[2] > 1)
+
+
 A17_SQUARE = ("768x768", "2048x2048", "5120x5120")
 
 
@@ -436,6 +466,11 @@ CHECKS = [
      lambda: min(b["iii"]["trained_sigma_hat_vs_controls_true"]["frac_below_control_min"] for b in a20_bands()), 2),
     ("A20 trained best-case vs controls at true sigma, smallest fraction below minimum", 0.81,
      lambda: min(b["iii"]["trained_best_case_vs_controls_true"]["frac_below_control_min"] for b in a20_bands()), 2),
+    ("H6 12B failing, A11.0 boundary optima undecided", 214, h6_12b_a11_boundary, None),
+    ("A17 best-case bands separated", 10, lambda: len(a17_bands("best_case", only=True)), None),
+    ("A11 best-case gate, square bands with trained minimum above control maximum", 9, lambda: a11_best_separated(True), None),
+    ("A11 best-case gate, rectangular bands overlapping", 4, lambda: 9 - a11_best_separated(False), None),
+    ("Figure 1 trained observations failing gate (a) at sigma_hat", 1056, fig1_trained_failing, None),
     ("init std ratio, output to other, 1B", 0.198, lambda: init_ratio("1b"), 3),
     ("init std ratio, output to other, 1.4B", 0.132, lambda: init_ratio("1.4b"), 3),
     ("init std ratio, output to other, 6.9B", 0.125, lambda: init_ratio("6.9b"), 3),
