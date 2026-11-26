@@ -58,31 +58,20 @@
 \maketitle
 
 \begin{abstract}
-\reviewme{One random-matrix reference used to interpret neural-network
-weights is the low-rank spiked model: a Marchenko--Pastur noise bulk
-plus a few signal outliers. We test whether this reference describes
-trained transformer weights well enough to license calibrated tests of
-directional persistence. Across Pythia-70M to 12B and OLMo-1B, it does
-not: all 504 late-training matrix--checkpoints of the main Pythia-70M
-to 410M runs fail a calibrated bulk-fit gate even at the best-fitting
-noise scale, and a pre-registered extension to Pythia-1B through 12B
-confirms the late-training failure in four of five models (supported
-under an amended integrity rule), but not its early onset in the
-largest models. The rejection is less informative than it appears. All
-3600 Gaussian controls with planted ranks set by trained outlier counts
-fail the same gate, some by margins as large as the trained weights',
-so gate failure cannot distinguish a non-MP background from high signal
-rank. Against controls matched on detected outlier count, the trained
-excess of small eigenvalues peaks at smaller normalized eigenvalues in
-all six shapes examined at the estimated noise scale, but at the
-best-fitting scale only in rectangular, 4:1 shapes. Separately, shared
-noise between checkpoints raises the overlap of signal-free directions
-to 5--23 times the independent-noise floor; a correlation-calibrated
-null corrects for this under Gaussian noise but not under strongly
-heavy-tailed or structured alternatives. A singular-value-preserving
-functional intervention fails its confirmatory criterion, and an A/A
-diagnostic shows that window-level bootstrapping misses variation
-across intervention draws.}
+\reviewme{We test whether a low-rank spiked random matrix model supports inference about trained
+transformer weights. All 504 late-training matrix--checkpoint observations from the main
+Pythia-70M to 410M runs fail a simulation-calibrated test of bulk spectral fit, even after a
+bounded search over noise scales, and the late-training failure extends to four of five larger
+Pythia models (1B to 12B) under an amended checkpoint-integrity rule. All 3,600
+Gaussian-background controls with planted ranks set by trained outlier counts also fail the test,
+so rejection leaves the background distribution unidentified. Against controls tuned to match
+median detected outlier fractions at the estimated noise scale, the trained spectral excess peaks
+at smaller normalized eigenvalues in all six examined shapes; after refitting the scales, the
+median outlier fractions diverge, and separation across all counted bands holds only in the three
+rectangular shapes. In separate simulations, shared noise raises the overlap between signal-free
+directions to 5--23 times the independent-noise baseline, so independent-noise baselines cannot
+establish persistence. A singular-value-preserving weight intervention fails its pre-registered
+criterion, and an A/A diagnostic exposes draw-to-draw variation that the window bootstrap misses.}
 \end{abstract}
 
 \input{sections/introduction}
