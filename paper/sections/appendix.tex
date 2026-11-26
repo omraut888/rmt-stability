@@ -547,8 +547,8 @@ the other.
 \section{Amendments summary}
 \label{app:amendments}
 
-Table~\ref{tab:amendments} summarizes the \reviewme{nineteen} amendments to the
-pre-registration. The pre-registration was committed before any
+Table~\ref{tab:amendments} summarizes the \reviewme{twenty-one amendments to the
+pre-registration, dated October 26 to November 24, 2026.} The pre-registration was committed before any
 real-model weights were read. Each amendment is appended to
 \texttt{PREREGISTRATION.md} without editing earlier text, is
 dated, and opens by stating what had been read when it was
@@ -561,7 +561,10 @@ H5, the registered 160M analysis flagged 24 of 72 units, short of 36; under the 
 verdict was pending until 410M was evaluated or November 22, 2026; 410M was not evaluated, so H5
 failed. Separately, an amendment written after the outcome had made the verdict immediate by
 restricting the decision to 70M and 160M. In the extension, H6 was supported and H7 was not. Two
-extension rules were revised before the data they govern were analyzed (Table~\ref{tab:rules}).
+extension rules were revised before their outcomes were computed (Table~\ref{tab:rules}), at
+different points: the integrity rule before any of the data it governs had been read, and the
+restart rule before any restart cosine, gate or regime statistic of the new models had been
+computed, but after the provenance test had read 12B's step-143000 shards.
 The first integrity rule, which declared every shared file invalid, would have invalidated
 Pythia-12B's final checkpoint, and H6 would have failed with at most three of five rather than
 met with four; it was replaced by a provenance test, whose criteria were fixed before any file in
@@ -578,7 +581,7 @@ remain exploratory.}
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{\reviewme{Nineteen} dated amendments record each change to the analysis or
+  \caption{\reviewme{Twenty-one dated amendments, October 26 to November 24, 2026,} record each change to the analysis or
   its reporting, with what had been read before each was written; git commit timestamps give the
   chronology.}
   \label{tab:amendments}
