@@ -349,8 +349,13 @@ control replicate of its panel in 17 of 18 panels (the exception is the Pythia-1
 projection in layer 11, at 0.0178 against an S2 maximum of 0.0188); in the square shapes the control maxima are
 at most 0.0094 and the trained values at least 0.0169, while in the MLP shapes the control maxima
 are 0.0122 to 0.0188 against trained values of 0.0178 to 0.0474.} \reviewme{As a descriptive
-observation, at the best-fitting scale the statistics that separate trained from control matrices
-differ by shape: best-case KS and the fixed-fraction check in square shapes, peak location in the rectangular, 4:1 shapes.}
+observation, the comparisons separate trained from control matrices in different ways. In the
+fixed-fraction check, every trained matrix of every examined band, in all six shapes, exceeds the
+largest value among that band's sampled controls (ten replicates per cell). In the best-case gate
+comparison, separation is clearer in square shapes: the smallest trained best-case KS ratio exceeds
+the largest control value in all nine square bands, while the two overlap in four of the nine
+rectangular bands. Peak location, after refitting at the best-case scale, separates across all
+counted bands only in the rectangular, 4:1 shapes.}
 
 These comparisons depend on how rank is matched. The trained outlier
 count is an observed statistic that depends on the estimated noise
@@ -361,8 +366,8 @@ family) and 0.64 to 0.87 (second family) of their planted ranks, and
 \reviewme{in each of the 18 panels compared with the controls of Amendment~15
 (Section~\ref{sec:res-what-fails}) the trained matrix excludes more of its spectrum than its controls.} \reviewme{The trained matrices
 therefore have higher observed outlier counts and exclude more of
-their spectrum than the controls of their band, which tilts each
-comparison toward the controls passing; latent signal rank is not
+their spectrum than the controls of their band, which may contribute to the differences in
+bulk-fit statistics; latent signal rank is not
 identified by this experiment.} \reviewme{For peak location, the controls matched on detected
 outlier count reduce the mismatch in median detected outlier fractions; remaining differences in
 outlier fractions, strength distributions and fitted scales may contribute to the observed
