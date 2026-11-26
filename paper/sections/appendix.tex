@@ -179,9 +179,9 @@ supporting the use of 100 trials.
   fixed-fraction KS statistic over simulated Gaussian matrices with six planted spikes
   ($x = 3.0, 2.0, 1.5, 1.2, 1.0, 0.85$), with its order-statistic interval\reviewme{: the 983rd to 997th of
   1000 simulated values, with exact distribution-free coverage 97.6\%, or, for 200 simulations, the
-  195th value to the sample maximum, with coverage 85.0\% (a distribution-free interval for the 99th
-  percentile from 200 values cannot reach 95\%, since all 200 lie below it with probability
-  $0.99^{200} \approx 0.134$)}, in units of
+  195th value to the sample maximum, with coverage 85.0\% (a finite interval whose endpoints are sample
+  order statistics cannot cover the 99th percentile from 200 values with probability 95\%, since
+  all 200 lie below it with probability $0.99^{200} \approx 0.134$)}, in units of
   $10^{-3}$; Sims is the number of simulated matrices. Every fixed-fraction comparison of trained
   matrices and controls uses these thresholds. Source:
   \texttt{results/extension/a11\_ff\_thresholds\_<shape>.json}.}}
