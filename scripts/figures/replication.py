@@ -8,7 +8,7 @@ Reads
   results/exploratory/summary_olmo.json                  OLMo-1B-0724 (A4.6 (iii))
 No weights are read.
 
-  replication.pdf  (a-c) fraction of matrices passing gate (a) against training step, one
+  replication.pdf  (a-c) fraction of matrices passing the bulk-fit test against training step, one
                    line per seed. Seed 0 is the thick line. 410M seeds 3 and 4 end at
                    step72000 because their step143000 comes after a restart from their own
                    step-0 weights (A6.1); those two checkpoints are drawn as amber crosses
@@ -78,7 +78,7 @@ def main():
         S.panel_label(ax, f"({letter}) {S.MODEL_LABEL[m].removeprefix('Pythia-')}", x=0.98, y=0.98, ha="right")
         if m != S.MODELS[0]:
             ax.set_yticklabels([])
-    axes[0].set_ylabel("fraction passing gate (a)")
+    axes[0].set_ylabel("fraction passing the bulk-fit test")
     axes[2].legend(loc="center right", bbox_to_anchor=(1.0, 0.62), handlelength=1.2, borderaxespad=0.1)
 
     o = S.load("exploratory/summary_olmo.json")
