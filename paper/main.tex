@@ -95,21 +95,23 @@ tests the realized intervention draws, not the kind of intervention.
 \section*{Code and Data Availability}
 All code, tests and figure scripts are available at
 \url{https://github.com/omraut888/rmt-stability}; the version
-described here is tagged \texttt{v1.0}. Every number in the paper
+described here is tagged \texttt{v1.1}, and the first posted version remains tagged
+\texttt{v1.0}. Every number in the paper
 comes from a tracked results file under \texttt{results/}, and every
 figure is regenerated from those files alone by the scripts in
 \texttt{scripts/figures/}; \texttt{scripts/reproduce\_paper.py} runs them all and checks the
 headline numbers against their results files. The pre-registration
 (\texttt{PREREGISTRATION.md}) was committed at \texttt{f8f7f7b}
-before any real-model weights were read, and Amendments 1--21 were
+before any real-model weights were read, and Amendments 1--22 were
 committed at \texttt{b260048}, \texttt{eaea2b7}, \texttt{dfcba60},
 \texttt{65e926d}, \texttt{c2681b1}, \texttt{e93080d} (with a note at
 \texttt{dc127ba}), \texttt{c4ea3ef}, \texttt{b5f0964}, \texttt{43b7888}
 (extended at \texttt{ecb20ac}, \texttt{d36ae6d} and \texttt{5ba20b0}),
 \texttt{61679ae}, \texttt{c5dd9b9}, \texttt{3f018c7}, \texttt{ff317fd}, \texttt{c833c91},
-\texttt{c2ba73d}, \texttt{0fb1408}, \texttt{dd31beb}, \texttt{7fd78d7}, \texttt{63f00b6}, \texttt{d7e2620} and \texttt{ce1bf8d}.
+\texttt{c2ba73d}, \texttt{0fb1408}, \texttt{dd31beb}, \texttt{7fd78d7}, \texttt{63f00b6}, \texttt{d7e2620}, \texttt{ce1bf8d} and \texttt{16d414a}.
 Amendment~1 is dated October 26, 2026 and was committed at 00:18 on
-October 27. All models are public Hugging Face checkpoints (Pythia,
+October 27. The repository was private until the paper was posted, so these commit
+timestamps could not be checked independently before that date. All models are public Hugging Face checkpoints (Pythia,
 PolyPythia and OLMo-1B-0724) at the revisions recorded in the
 results files; no new weights are released.
 
@@ -121,15 +123,20 @@ thank EleutherAI and the Allen Institute for AI for releasing their
 training checkpoints, and the author of
 the public discussion that first reported the PolyPythia restarts.
 This work received no external funding.
-
-I directed this study and made the final decisions on its design,
-pre-registration, analyses and interpretation. I used an AI
-assistant (Claude, by Anthropic) for programming support, for
-checking reported numbers against the results files, for
-suggestions on analysis design, and for drafting and editing text,
-all of which I reviewed and revised. I take full responsibility for
-the content of this paper.
 \end{ack}
+
+\section*{AI Use}
+I directed this study and made the final decisions on its design,
+pre-registration, analyses and interpretation. I used two AI assistants, Claude (Anthropic) and
+ChatGPT (OpenAI). Claude provided programming support, checked reported numbers against the
+results files, suggested analysis designs, and drafted and edited text. ChatGPT was used only to
+generate critiques of the paper. The critiques that Amendments~11, 17 and~20 call referee reports
+or external reviews were AI-generated critiques I produced with ChatGPT and Claude, not human peer
+reviews; both tools were used across them, and which tool produced which critique was not
+recorded. Amendment~22 records this, and that the November~14 and November~24 critiques were not
+archived; the November~21 critique is in the repository (\texttt{docs/ai\_critiques/}). I
+reviewed and revised all of this work and take full responsibility for the content of this
+paper.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
