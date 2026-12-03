@@ -2125,3 +2125,38 @@ None of this changes A17.6, and the paper continues to state the weaker outcome,
 ### A21.5 Paper
 
 Results 4.2 and Limitations report A21.1–A21.3 briefly, with the true-σ caveat of A21.3, and the appendix reports them in detail, all from `a20_descriptive.json`; the numbers are checked by the manifest (`5b03aa0`). The outcome the paper states remains C.
+
+## Amendment 22 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 21, is unchanged. This amendment corrects how three earlier amendments describe documents they list as read, records which of those documents were archived, and fixes the terms in which outcomes are reported. It changes no rule, threshold, statistic, target, count, hypothesis or verdict. H1 to H7, the A11.1 decision, the A17 outcomes and every earlier decision are unchanged.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 21 (`ce1bf8d`), and the paper as released at `v1.0` (`7ef3cb2`).
+- A review of `v1.0` by the study's faculty sponsor, received December 3, 2026. This one is a human review. It asks, among other things, who or what produced the documents the amendments call referee reports and external reviews, and that H6 and H5 be reported in the terms of A22.3.
+- No statistic has been computed for this amendment, and no weight or results file was read beyond those already cited in the paper.
+
+### A22.1 Provenance of the critiques
+
+- The "two referee reports on the paper" (A11), the "external reviewer's report on the paper, dated November 21, 2026" (A17) and the "third external review of the paper (November 24, 2026)" (A20) were **AI-generated critiques produced by the author with ChatGPT and Claude, not human peer reviews**. No human reviewer was involved in any of them.
+- There were four critiques across three dates: two read for A11 (November 14), one for A17 (November 21) and one for A20 (November 24). The critique A20 calls the "third" was therefore the fourth.
+- Both ChatGPT and Claude were used across the four critiques. Which tool produced which critique was not recorded and cannot now be determined, so no single critique is attributed to either tool.
+- Wherever Amendments 11, 17 and 20 say "referee report", "external reviewer's report" or "external review", read "AI-generated critique".
+- Their role is unchanged: they were inputs the author read before writing those amendments, as each amendment states. None of them computed or supplied a statistic.
+
+### A22.2 Archive status
+
+- **November 14** (the two critiques read for A11): not archived.
+- **November 21** (the critique read for A17): archived. It is committed with this amendment, verbatim, at `docs/ai_critiques/2026-11-21.md` (SHA-256 `26976498402bcfd8a28b9362e843a6f18763352c655dde022dd2295e2b340cb1`).
+- **November 24** (the critique read for A20): not archived. The file meant to hold it contains only the shell command that was meant to paste it.
+- For the two dates without an archive, the record of what the critiques raised survives only where the amendments themselves state it: A11 ("They raise the question that A11.1 tests…") and A20 ("through the author's list of the points it raises").
+
+### A22.3 Reporting terms
+
+- **H6** is reported as "met under the amended integrity rule" (A9.10.2), with the result under the original rule alongside it (at most 3 of 5). Where A10, A11 and later amendments say H6 is "supported", read it that way.
+- **H5 and H7** are reported as "did not meet the registered criterion". Where earlier amendments say they "fail" or "failed", read it that way.
+- **The H5 bootstrap** is described as testing the realized intervention draws: it resamples evaluation windows with each unit's draws held fixed, so it does not test bulk randomization as a kind of intervention.
+- **The A15 fixed-fraction comparison** (A11.3) stays a descriptive analysis, declared before it was computed. Reporting it as a main result of the paper changes its prominence, not its status.
+
+### A22.4 Paper
+
+The paper's references to these documents, and its statement of AI use, are revised to match A22.1, and its verdict wording to match A22.3. No number in the paper changes because of this amendment.
