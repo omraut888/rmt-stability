@@ -2181,3 +2181,35 @@ Everything above this line, including Amendments 1 to 22, is unchanged. This ame
 ### A23.2 Paper
 
 The paper states that A18 was committed seconds after the first control sweep began and that it changed no part of the procedure. The A17 outcomes (A at σ̂, C at the best-case scale; the paper states C) are unchanged.
+
+## Amendment 24 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 23, is unchanged. This amendment records that a smoke test ran before Amendment 18 was committed, whether any of its output is used, and how the recorded Pythia-160M trained-side run can be dated. It changes no rule, threshold, statistic, target, count, hypothesis, outcome or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 23 (`b09f0c1`).
+- A second audit of the branch `v1.1-revision` at `28676d4`, run on December 3, 2026 with Claude (an AI-generated audit, not a human review). It compared A18's own list of what had been read with the paper's statements about A18's timing.
+- The committed A17 records, logs and code, and the files and file times in the Mac output folder that the A17 logs name (`rmt-a17-out`).
+- No statistic has been computed for this amendment, and no weight or results file was read beyond those already cited in the paper.
+
+### A24.1 A smoke test ran before A18 was committed
+
+- Amendment 18 (`7fd78d7`, 2026-11-21 20:50:48 −0500) lists among what had been read "A smoke test of that code, run in a scratch folder outside `results/` before this amendment": cell 0's sweep with one replicate per grid point, two confirmation replicates, and the Pythia-160M trained extraction.
+- A control sweep and the Pythia-160M trained-side extraction therefore ran before A18 was committed. A23's "first A17 control sweep" and its statement that the trained-side runs began after A18 refer to the **recorded** runs, whose records are committed.
+
+### A24.2 No smoke-test output is used in any reported result
+
+- Every Mac A17 log (25 files in `results/extension/cluster_logs/a17_mac/`) names the output folder `rmt-a17-out`, not a scratch folder. All 48 committed Mac A17 records (the sweeps and confirmations of cells 0–23 and `a17_trained_160m.json`) are byte-identical to the files of the same names in that folder.
+- The committed sweep of cell 0 has 20 replicates at each of its 9 grid points, and its confirmation 100 replicates, against one per grid point and two in the smoke test. The Explorer records were written by jobs that started after A18: cells 24–35 between 20:51:58 and 20:58:28 (`cluster_logs/rmt-a17-control-12053905_{24..35}.out`), and the 1B, 1.4B and 12B trained side at 20:51:57, 20:51:58 and 20:52:01 (A23.1).
+- `a17_summary.json`, `a17_verify.json`, `a17_curves.json` and `a20_descriptive.json` are computed from the committed records (A19, A20, A21).
+- The only use of smoke-test output recorded anywhere is A18's own check that its six A11.2 representative matrices agreed exactly with the committed `a11_ecdf_160m.json`. That check enters no reported number.
+- The smoke-test outputs were not committed, and no copy of them was found on the Mac.
+
+### A24.3 Dating the recorded Pythia-160M trained-side run
+
+- The committed log `a17_mac/a17_trained_160m.log` has no timestamps. The record's `code_commit` (`2a62fc9`) is that of the Mac checkout used for every Mac A17 record, from 2026-11-21 20:52 to 2026-11-22 20:30, so it does not date the run.
+- The start of the run can be dated only from a file outside the repository. The Mac output `rmt-a17-out/a17_trained_160m.json`, byte-identical to the committed record, has modification time 2026-11-22 20:31:36 −0500; with the record's `runtime_s` of 78.8 s, the run began at about 20:30:17 on November 22, after A18. That file time is not committed and cannot be checked from the repository.
+
+### A24.4 Paper
+
+The paper states that A18 was committed about 10 s after the first recorded control sweep began, changed nothing in the procedure, and preceded every recorded trained-side run, citing this amendment. No number in the paper changes because of this amendment.
