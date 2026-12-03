@@ -356,7 +356,9 @@ fixed matrix leaves it unchanged; whether a smaller initial scale changes how th
 and so when they first fail, is not tested here. Second, Pythia-6.9B and 12B, the two models that do
 not meet H7, also used a different initialization scheme from the smaller models, so this design
 cannot separate the effect of model size from that of initialization on the first analyzed
-checkpoint at which we observe failure.
+checkpoint at which we observe failure. Pythia-2.8B, which shares the smaller models'
+initialization and has a majority failing by step 1000, is consistent with, but cannot establish,
+a role for initialization.
 
 The early OLMo checkpoints (one run) show the same leading role for the output projections
 (Figure~\ref{fig:olmo-early}). MLP down is the first type in which a majority fails, all 16 by step
