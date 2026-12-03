@@ -3,7 +3,7 @@
 Reads results/stage1/summary_trajectory_<size>.json (scripts/regime_trajectory.py);
 no weights are read. Each matrix's bulk KS is divided by the (a) threshold of
 its shape (h x h for Q, K, V and attention.dense, h x 4h for the MLP types), so
-1.0 is the regime gate for every matrix.
+1.0 is the bulk-fit threshold for every matrix.
 
   regime_trajectory.pdf          main figure, one panel: one line per model,
                                  the median over all matrices of that model,
@@ -38,7 +38,7 @@ def draw(ax, x, data_by_model, gate_label=True):
         st = S.MODEL_STYLE[model]
         ax.fill_between(x, q1, q3, color=st["color"], alpha=0.18, lw=0)
         ax.plot(x, med, label=S.MODEL_LABEL[model], **st)
-    S.gate_line(ax, label="regime gate" if gate_label else None)
+    S.gate_line(ax, label="bulk-fit threshold" if gate_label else None)
     ax.set_yscale("log")
     S.step_axis(ax)
 

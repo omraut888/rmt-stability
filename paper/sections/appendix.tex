@@ -895,7 +895,7 @@ representative matrix.
   gate (a) at the step-1000 checkpoint and all at step 8000 (0.7\% and 5.6\% of the 143000-step
   schedule). Median and interquartile range of
   bulk KS over threshold across matrices, by training step, for the
-  main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
+  main Pythia-70M, 160M and 410M runs; the dashed line marks the bulk-fit threshold.
   Onset in Pythia-1B to 12B, including steps 128--512, is in
   Section~\ref{sec:res-onset}.}
   \label{fig:trajectory}
@@ -932,8 +932,8 @@ representative matrix.
   \includegraphics[width=\linewidth]{scaling.pdf}
   \caption{The ratio of bulk KS to its threshold grows with model size, but the bulk
   KS itself does not. (a) Median and interquartile range over all matrices of each model (main
-  run, one per model) at step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the regime
-  gate. (b) The same for the absolute bulk KS, with the gate (a) thresholds of square
+  run, one per model) at step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the
+  bulk-fit threshold. (b) The same for the absolute bulk KS, with the gate (a) thresholds of square
   ($h \times h$) and MLP ($h \times 4h$) shapes drawn as step lines. Pythia-2.8B, which failed
   its step-0 check, is not shown.}
   \label{fig:scaling}

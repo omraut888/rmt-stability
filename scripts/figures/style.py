@@ -158,7 +158,7 @@ def step_axis(ax, ticks=(1e3, 1e4, 1e5), labels=("$10^3$", "$10^4$", "$10^5$"), 
         ax.plot([x0 / 1.15, x0 * 1.15], [-0.025, 0.025], transform=tr, color=INK, lw=0.6, clip_on=False)
 
 
-def gate_line(ax, y=1.0, label="regime gate", horizontal=True):
+def gate_line(ax, y=1.0, label="bulk-fit threshold", horizontal=True):
     if horizontal:
         ax.axhline(y, color=INK, lw=0.6, ls="--", zorder=1)
         if label:
