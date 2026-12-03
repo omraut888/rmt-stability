@@ -133,11 +133,17 @@ calibrated, so we first require the matrix to pass a regime
 gate.
 
 We start at initialization to check the instrument itself.
-Every step-0 matrix must have KS $< 0.02$, and the number of
-matrices with a value above $\tau_{99}$ must be consistent with
-the 1\% expected under noise. This checks whether our analysis recognizes
-the expected noise spectrum before we apply it to trained
-weights.
+For the three main runs, the registered step-0 gate requires every step-0 matrix to have a
+full-spectrum KS $< 0.02$ and no value above $\tau_{99}$ (pre-registration, Section~6). Five
+of the 252 matrices had exactly one such value; Amendment~2 took the 160M check as passed because
+one exceedance in 72 matrices is consistent with chance at 1\% per matrix, and Amendment~3
+recorded the two at 70M and the two at 410M with their chance probabilities, as not affecting the
+outcome (Section~\ref{sec:res-control}; \texttt{results/stage1/summary\_\{70m,160m,410m\}.json}).
+For the larger models, Amendment~9.3 registered a binomial rule instead: every matrix must have
+KS $< 0.02$, and the number of matrices with a value above $\tau_{99}$ must be consistent with the
+1\% expected under noise, at most its binomial 99th percentile (4 of 96, 5 of 144, 6 of 192 and 6
+of 216; \texttt{results/extension/step0\_check\_<model>.json}). This checks whether our analysis
+recognizes the expected noise spectrum before we apply it to trained weights.
 
 The regime gate has three criteria. Criterion (a) requires
 the KS distance between the bulk (values at or below
