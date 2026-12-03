@@ -4,7 +4,7 @@
 
 We relate each of the three central findings to the closest existing results.
 
-\paragraph{Trained weights reject the low-rank spiked reference, and high-rank Gaussian deformations do too.}
+\paragraph{The calibrated test rejects a six-spike reference for trained weights and for high-rank Gaussian controls.}
 Random-matrix theory describes a finite number of spikes on an MP background: their outliers,
 the BBP threshold and the alignment of their singular vectors are known for low-rank
 perturbations~\citep{benaych2012singular}. Applied to networks, \citet{martin2021implicit}
@@ -25,7 +25,7 @@ identify layer-type-specific departures. These results establish that trained sp
 from random-matrix references in describable ways; they leave open whether a calibrated
 low-rank spiked MP reference, the one a persistence null requires, fits trained weights, and
 whether a failure of that fit identifies a non-MP background. We add a pre-registered gate,
-calibrated by simulation, that rejects this reference across two model families (30 Pythia runs
+calibrated by simulation, that rejects one such reference, Gaussian noise plus six spikes, across two model families (30 Pythia runs
 from 70M to 410M, four larger Pythia models up to 12B with valid step-0 checks, one run each, and
 one OLMo-1B run), and a
 Gaussian control with planted ranks set by trained outlier counts that also fails it, so the
@@ -72,6 +72,6 @@ remains open), and real-checkpoint ratios of up to about 119 that cannot be spli
 structure without such a null. We first observe gate-(a) failures between steps 256 and 1000 in
 the analyzed Pythia runs, early by step count; step counts across different optimizers and
 schedules do not show that these are the same phase, and we did not test any link to these
-mechanisms. Our results identify limits of the Gaussian, MP-based persistence null for trained
+mechanisms. Our results show that the six-spike reference this persistence null requires does not fit trained
 base weights; they do not rule out deformation models that explicitly accommodate a non-MP
 background spectrum.
