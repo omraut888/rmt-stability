@@ -737,7 +737,7 @@ step 0 to step 26000, plus steps 53000 and 103000), and the single
 steps 0 and 140000; its sharded safetensors, published up to step
 25000, are unique. At step 143000 both single files are shared with
 other branches, so 2.8B's final checkpoint has no verified file. A
-public report had described the stale safetensors; that the
+public report, a Hugging Face discussion opened by a third party on August 12, 2026, had described the stale safetensors (recorded in Amendment~9.10);\footnote{\url{https://huggingface.co/EleutherAI/pythia-2.8b/discussions/7}.} that the
 \texttt{.bin} is also stale is our own finding. In Pythia-12B, the
 three shards at step 143000 also appear at step 58000, and two of
 them at step 50000. In Pythia-1B, steps 0 and 1 share both files;
