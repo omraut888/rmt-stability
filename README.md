@@ -10,15 +10,16 @@ Status: preprint; arXiv link coming soon. The PDF is in [`paper/main.pdf`](paper
 
 ## Key findings
 
-- **Correlated-noise trap.** In synthetic tests, signal-free directions overlap at 5–22 times the independent-noise floor when checkpoint noise is correlated. A correlation-calibrated null accounts for this under Gaussian noise.
-- **Calibration domain.** That null loses calibration under strongly heavy-tailed (Student-t₃) and structured (power-law bulk) noise, and a null built from the matrix's own residuals does not rescue it.
-- **Trained weights fail the regime gate.** In Pythia, a majority of matrices fail the bulk-fit gate by 0.7% of training, and all but 1 of 9792 matrix–checkpoints fail from 5.6%, across 3 sizes and 10 seeds. In the main Pythia runs, all 504 late-training matrix–checkpoints fail even at the best-fitting noise scale. OLMo-1B fails in all 112 matrices at every trained checkpoint. The pre-registered persistence hypotheses H1–H3 are therefore withdrawn.
-- **H5 not met.** Randomizing bulk orientation while keeping every singular value causes significantly more damage than subspace-matched noise in 24 of 72 Pythia-160M units, against 36 required.
-- **A/A diagnostic.** Comparing two draws of the same intervention, the window-level bootstrap finds 35–41% of comparisons significant at p ≤ 0.01, against about 1% expected.
+- **The test rejects Gaussian controls too.** A simulation-calibrated test of whether a matrix's bulk spectrum fits one low-rank spiked reference, Gaussian noise plus six spikes, rejects all 3600 Gaussian control matrices whose planted ranks were set by the outlier counts of trained matrices (36 cells of 100 draws). A rejection therefore shows that the six-spike reference does not fit, not that the background is non-Gaussian, and it does not identify the signal rank.
+- **Trained weights are rejected.** All 504 late-training matrix–checkpoints of the three main Pythia runs (70M to 410M) are rejected, even after a bounded search over the noise scale; so are all but 1 of 9792 from step 8000 onward across 30 Pythia runs (3 sizes × 10 seeds), and all 112 matrices at both trained checkpoints of one OLMo-1B run. The pre-registered persistence hypotheses H1–H3 are therefore withdrawn.
+- **Larger models.** For Pythia-1B to 12B (one run each), the pre-registered criterion that at least 95% of matrices are rejected late in training (H6) was met under the amended integrity rule in 4 of 5 models, the minimum required, though not under the original rule. The prediction that a majority is rejected by step 1000 (H7) did not meet its registered criterion (2 of 5 models, 4 required).
+- **Where trained weights differ from the controls** (descriptive analyses, declared before they were computed). With the bulk fixed at retained fractions from 0.5 to 0.9, none of 1056 trained matrix–checkpoints (four runs) passes at any fraction, and in each of 18 shape-and-rank bands the smallest trained statistic is 1.3 to 6.1 times the largest control value (ten control draws per cell).
+- **Correlated-noise trap (in simulations).** Shared noise between checkpoints raises the overlap of signal-free directions to 5–23 times the independent-noise floor. A correlation-calibrated null accounts for this under Gaussian noise; it loses calibration under strongly heavy-tailed (Student-t₃) and structured (power-law bulk) noise, and its full plug-in calibration is untested.
+- **H5 did not meet the registered criterion.** A weight intervention that keeps every singular value flagged 24 of 72 units in one Pythia-160M run, against 36 required. Its window-level bootstrap tests the realized intervention draws, not the kind of intervention: comparing two draws of the same intervention, it finds 35–41% of comparisons significant at p ≤ 0.01, against about 1% expected.
 
 ## Pre-registration
 
-[`PREREGISTRATION.md`](PREREGISTRATION.md) was committed (`f8f7f7b`, 2026-10-02) before any real-model weights were read. It states the hypotheses, kill criteria and analysis rules. Eight dated amendments follow it. Each is appended without editing earlier text and opens by stating what had been read when it was written; the git history gives the chronology. Amendment 8 records that a registered secondary H5 dose-response was not run for 160M.
+[`PREREGISTRATION.md`](PREREGISTRATION.md) was committed (`f8f7f7b`, 2026-10-02) before any real-model weights were read. It states the hypotheses, kill criteria and analysis rules. Twenty-two dated amendments follow it. Each is appended without editing earlier text and opens by stating what had been read when it was written; the git history gives the chronology. Amendment 22 records that the critiques the earlier amendments call referee reports or external reviews were AI-generated with ChatGPT and Claude, not human peer reviews; the one archived critique is in [`docs/ai_critiques/`](docs/ai_critiques/).
 
 ## Repository layout
 
@@ -56,7 +57,7 @@ Run the steps in order; each script writes its outputs under `results/`. Model c
 python -m pytest -q
 ```
 
-**2. Synthetic validation** (Section 4.5, Appendix B)
+**2. Synthetic validation** (Section 4.4, Appendix B)
 
 ```bash
 python scripts/validate_synthetic.py
@@ -83,7 +84,7 @@ python scripts/regime_trajectory.py --model 160m      # likewise 70m, 410m; up t
 python scripts/robustness_best_mp_fit.py
 ```
 
-**4. Exploratory analyses** (Sections 4.1 and 4.5, Appendix E). PolyPythia and OLMo checkpoints are streamed: each is downloaded after a free-disk check, analyzed and deleted before the next.
+**4. Exploratory analyses** (Sections 4.1 and 4.4, Appendix E). PolyPythia and OLMo checkpoints are streamed: each is downloaded after a free-disk check, analyzed and deleted before the next.
 
 ```bash
 python scripts/trap_real_data.py                      # about 5 min
@@ -98,7 +99,7 @@ python scripts/olmo_checkpoint_hashes.py
 python scripts/olmo_tensor_hashes.py --statistic-matches --scaled-copies
 ```
 
-**5. H5** (Section 4.6, Appendix C). Evaluations ran on Apple MPS (`--device` overrides the default). A 160M checkpoint takes several hours (about 37 s per evaluation); `run_h5.py` is resumable.
+**5. H5** (Section 4.5, Appendix C). Evaluations ran on Apple MPS (`--device` overrides the default). A 160M checkpoint takes several hours (about 37 s per evaluation); `run_h5.py` is resumable.
 
 ```bash
 python scripts/run_h5.py --model 70m --checkpoint step0
@@ -124,11 +125,11 @@ rounding). It exits non-zero on any failed script, unscripted figure or mismatch
 `tests/test_reproduce_paper.py` runs the same checks. Regenerated PDFs differ from the committed ones only
 in their embedded timestamps.
 
-The initialization ratios quoted in Section 4.4 come from configuration, not weights:
+The initialization ratios quoted in Section 4.3 come from configuration, not weights:
 `python scripts/init_scales.py --force` rewrites `results/extension/init_scales.json` from the Pythia
 configs and GPT-NeoX v1.0 sources vendored in `configs/pythia_init/` (provenance in its `SOURCES.md`).
 
-**A17 (declared, not yet run): detected-rank-matched controls.** `scripts/a17.py` implements Amendment 17:
+**A17: detected-rank-matched controls.** `scripts/a17.py` implements Amendment 17:
 `sweep` and `confirm` per control cell (cells 0–23 on a Mac, the twelve 5120 cells with
 `scripts/slurm/a17_control.sbatch`), `trained` per model (160M locally, 1B, 1.4B and 12B with
 `scripts/slurm/a17_trained.sbatch`, from the extension's `ext_<m>_<step>_full.json`), and `summary`.
