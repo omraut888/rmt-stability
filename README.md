@@ -30,7 +30,7 @@ scripts/figures/  figure and table scripts; read only the tracked results JSONs
 tests/            pytest suite for src/rmt and the analysis scripts
 results/          outputs; the tracked JSONs behind every number in the paper
 configs/          frozen evaluation set for perplexity (eval.json)
-paper/            LaTeX source, figures and the built PDF
+paper/            LaTeX source and figures (the PDF is built in step 7)
 docs/             README assets
 ```
 
