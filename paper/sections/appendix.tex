@@ -546,8 +546,8 @@ is dated October 26, 2026 but was committed at 00:18 on
 October 27.
 
 The pre-registration fixed in advance the rule that withdrew H1--H3 when the gate failed. H5 did
-not meet its registered criterion (Pythia-160M, one run: 24 of 72 units flagged, 36 required). In the
-extension, H6 was met under the amended integrity rule, and H7 did not meet its registered criterion.
+not meet the registered criterion (Pythia-160M, one run: 24 of 72 units flagged, 36 required). In the
+extension, H6 was met under the amended integrity rule, and H7 did not meet the registered criterion.
 Table~\ref{tab:rules} gives, for each rule revised or clarified after the pre-registration, what had
 been read before the revision and the outcome under the original and the amended wording; the
 provenance test that replaced the first integrity rule is described in Appendix~\ref{app:integrity}.
@@ -572,7 +572,7 @@ remain exploratory.
     A2 & Oct 27 & 160M Stage 1: (a) fails all 144 trained matrix--checkpoints & H1--H3 withdrawn for 160M; 70M/410M gate and trajectory declared & \texttt{eaea2b7} \\
     A3 & Oct 27 & 70M, 410M: (a) fails all; trajectory & Best-case MP fit declared & \texttt{dfcba60} \\
     A4 & Oct 27 & Best-case: 0/504 pass & H5 pre-registered; trap on real data, PolyPythia, OLMo declared & \texttt{65e926d} \\
-    A5 & Oct 29 & H5 does not meet its criterion (160M 24/72; 70M step-0 check failed) & A/A diagnostic, draw-level reanalysis declared; 410M demoted & \texttt{c2681b1} \\
+    A5 & Oct 29 & H5 did not meet the registered criterion (160M 24/72; 70M step-0 check failed) & A/A diagnostic, draw-level reanalysis declared; 410M demoted & \texttt{c2681b1} \\
     A6 & Oct 30 & 410M seeds 3/4 restarts; OLMo \texttt{main} = step 1454000 & Two-version reporting rule (A6.2); A6.4 note & \texttt{e93080d}; A6.4: \texttt{dc127ba} \\
     A7 & Oct 30 & OLMo step-0 copies in the checkpoint (99 of 112 distinct); 410M seed 6: no restart found & Per-model H5 analysis files with the A5 verdict (A7.3); seed 6 not excluded & \texttt{c4ea3ef} \\
     A8 & Nov 2 & Secondary H5 dose-response run only for 70M step 143000 (withheld); not run for 160M or 70M step 0 & No dose-response result reported; written after the H5 outcome & \texttt{b5f0964} \\
@@ -580,7 +580,7 @@ remain exploratory.
     A9.9 & Nov 7 & --- & Restart-rule matrix set clarified & \texttt{ecb20ac} \\
     A9.10 & Nov 9 & Step-0 checks (2.8B fails); LFS hash audit: stale 2.8B files, shared 12B step-143000 shards & File-integrity rule with provenance test, revised before data; 2.8B exploratory only & \texttt{d36ae6d} \\
     A9.11 & Nov 13 & Stage 1 cosine check: restart rule flags warmup; OLMo hash audit clean & Restart rule revised before any statistic it governs was computed & \texttt{5ba20b0} \\
-    A10 & Nov 14 & H6 met under the amended integrity rule (4 of 5; 2.8B counts as not meeting it); H7 not met (2 of 5) & Outcomes recorded; no rule changed & \texttt{61679ae} \\
+    A10 & Nov 14 & H6 met under the amended integrity rule (4 of 5; 2.8B counts as not meeting it); H7 did not meet the registered criterion (2 of 5) & Outcomes recorded; no rule changed & \texttt{61679ae} \\
     A11 & Nov 14 & Two AI-generated critiques; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & Gaussian controls with planted ranks set by trained outlier counts and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
     A12 & Nov 16 & Pythia-2.8B exploratory records from verified files: sharded step-0 files pass the step-0 check; 137/192 fail (a) at step 1000; 192/192 fail best-case (a) at step 72000 & Descriptive record only; no verdict changed & \texttt{3f018c7} \\
     A13 & Nov 16 & S2 strengths all above the BBP threshold (no sub-threshold spikes) & A11.1 tie-break revised before any control matrix: the family whose controls fail more decides & \texttt{ff317fd} \\
@@ -590,7 +590,7 @@ remain exploratory.
     A17 & Nov 21 & A16; an AI-generated critique; the renormalization effect in the ECDF curves & Controls matched on detected outlier count declared, with outcome rule and interpretation fixed in advance & \texttt{dd31beb} \\
     A18 & Nov 21 & A17 code and a scratch smoke test & A17 trained side reads the extension's stored singular values; no rule changed & \texttt{7fd78d7} \\
     A19 & Nov 24 & A17: 35 of 36 cells matched; outcome A at $\hat\sigma$, C at the best-case scale & Results recorded; the paper states C; no rule or verdict changed & \texttt{63f00b6} \\
-    A20 & Nov 24 & A19 records; an AI-generated critique; the threshold-interval code & Threshold intervals' coverage corrected (97.6\%, 85.0\%); H5 not met under A4.5; descriptive checks of A17 declared & \texttt{d7e2620} \\
+    A20 & Nov 24 & A19 records; an AI-generated critique; the threshold-interval code & Threshold intervals' coverage corrected (97.6\%, 85.0\%); H5 did not meet the registered criterion under A4.5; descriptive checks of A17 declared & \texttt{d7e2620} \\
     A21 & Nov 24 & The A20 record & A20 results recorded (descriptive); outcome C stands; no rule or verdict changed & \texttt{ce1bf8d} \\
     A22 & Dec 3 & Everything through A21; the paper at \texttt{v1.0}; the faculty sponsor's review of it & The critiques cited in A11, A17 and A20 were AI-generated (ChatGPT, Claude), not human peer reviews; four critiques, not three; Nov 14 and Nov 24 not archived; reporting terms for H5--H7; no rule or verdict changed & \texttt{16d414a} \\
     A23 & Dec 3 & Everything through A22; an AI-generated audit (Claude) of the revision's timestamps & The first A17 control sweep began about 10 s before A18 was committed (as A19 notes); A18 changed nothing in the procedure; the trained-side runs it governs began afterward; no rule or verdict changed & \texttt{b09f0c1} \\
@@ -892,7 +892,7 @@ representative matrix.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{h6_h7_outcome.pdf}
-  \caption{H6 was met under the amended integrity rule; H7 did not meet its registered criterion. Pythia-1B to 12B, one run each. (a) Fraction of matrices
+  \caption{H6 was met under the amended integrity rule; H7 did not meet the registered criterion. Pythia-1B to 12B, one run each. (a) Fraction of matrices
   failing gate (a) at both step 72000 and step 143000 under the best-case noise scale, for
   Pythia-1B to 12B; the bar marks the required 95\%. (b) Fraction failing gate (a) at step
   1000; the bar marks the required majority. Filled markers: criterion holds; open markers:

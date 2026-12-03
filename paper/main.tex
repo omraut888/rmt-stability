@@ -70,8 +70,8 @@ over the noise scale; all but one of 9792 observations from step 8000 onward acr
 runs; and all 112 matrices at both trained checkpoints of one OLMo-1B run. For Pythia-1B to 12B
 (one run each), a pre-registered criterion that at least 95\% of matrices are rejected late in
 training was met under the amended integrity rule in four of five models, the minimum required;
-a first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5); a registered prediction that a majority of matrices is
-rejected by step 1000 did not meet its criterion (two of five models, four required). Trained
+a first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5); a prediction that a majority of matrices is
+rejected by step 1000 did not meet the registered criterion (two of five models, four required). Trained
 weights and controls also differ beyond the decision: with the bulk fixed at retained fractions
 from 0.5 to 0.9, none of 1056 trained observations (four runs) passes at any fraction, and in each
 of 18 shape-and-rank bands the smallest trained statistic is 1.3 to 6.1 times the largest control
@@ -81,7 +81,7 @@ at the estimated scale; after refitting, only 4 of 34 comparisons stay matched, 
 holds in every band only for the three rectangular shapes. Separately, in simulations, shared
 noise between checkpoints raises the overlap of signal-free directions to 5 to 23 times the
 independent-noise baseline, and a weight intervention preserving every singular value did not
-meet its registered criterion (24 of 72 units in one Pythia-160M run, 36 required); its bootstrap
+meet the registered criterion (24 of 72 units in one Pythia-160M run, 36 required); its bootstrap
 tests the realized intervention draws, not the kind of intervention.
 \end{abstract}
 

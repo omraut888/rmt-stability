@@ -42,7 +42,7 @@ one OLMo-1B run, all 112 matrices fail at both trained checkpoints. In a pre-reg
 to Pythia-1B through 12B (one run each), the criterion that at least 95\% of matrices fail late in
 training (H6) was met under the amended integrity rule in four of five models, the minimum
 required, and a first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5); the prediction that a majority fails by step 1000
-(H7) did not meet its registered criterion, in two of five models against four required
+(H7) did not meet the registered criterion, in two of five models against four required
 (Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
 
 Comparisons declared as descriptive before they were computed show where trained weights and these
@@ -71,7 +71,7 @@ controls with planted ranks set by trained outlier counts, so its rejections can
 non-Gaussian background from high signal rank (Section~\ref{sec:res-control}).
 \item We show that trained transformer weights, across Pythia-70M to 12B and OLMo-1B, are rejected
 by the same test, including in two pre-registered tests at larger scale, one met under the amended
-integrity rule and one that did not meet its registered criterion
+integrity rule and one that did not meet the registered criterion
 (Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
 \item We describe where trained spectra nonetheless differ from these controls, in all 18 bands
 under a fixed-fraction statistic and in shape-dependent ways under the others, in comparisons
@@ -79,13 +79,13 @@ declared as descriptive (Section~\ref{sec:res-what-fails}).
 \item We demonstrate the correlated-noise trap in simulation and map the calibration domain of a
 correlation-calibrated persistence null (Section~\ref{sec:val-trap}).
 \item We report a functional test that preserves every singular value while randomizing bulk
-orientation, which did not meet its registered criterion (24 of 72 units in one Pythia-160M run,
+orientation, which did not meet the registered criterion (24 of 72 units in one Pythia-160M run,
 36 required), and show that its window-level bootstrap tests the realized intervention draws, not
 the kind of intervention (Section~\ref{sec:res-h5}).
 \end{enumerate}
 
 We report the study through its dated amendments and pre-declared decision rules, including
-withdrawn hypotheses, two predictions that did not meet their registered criteria and the narrowed
+withdrawn hypotheses, two predictions that did not meet the registered criterion and the narrowed
 claim, and we document integrity problems in the public checkpoints we read. Our spectral analyses
 cover Pythia models up to 12B parameters and OLMo-1B, with Pythia-2.8B counting as not meeting the
 confirmatory criteria after its step-0 check failed; the functional evidence comes from
