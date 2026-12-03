@@ -333,7 +333,7 @@ where $r$ is the count above $\tau_{99}$. Bulk randomization
 replaces the bulk left and right singular vectors with
 Haar-random orthonormal bases in the complements of the
 top-$r$ subspaces, keeping all singular values and the
-top-$r$ singular pairs. The primary baseline adds
+top-$r$ singular pairs. The primary comparison intervention adds
 subspace-matched noise,
 \begin{equation}
     E=P_{U^\perp}GP_{V^\perp},
@@ -344,19 +344,19 @@ subspace-matched noise,
 where $G$ has independent Gaussian entries, the projectors
 remove the top-$r$ left and right subspaces, and $W'$ is
 the bulk-randomized matrix from the same draw. The secondary
-baseline adds isotropic noise with the same Frobenius norm.
+comparison intervention adds isotropic noise with the same Frobenius norm.
 We use three random draws per condition and record their
 seeds. Here, $r$ defines the intervention boundary; it is
 not an established signal--noise split.
 
-We use subspace-matched noise as the primary baseline
+We use subspace-matched noise as the primary comparison
 because equal Frobenius norms do not guarantee equal
 effects on activations. If activations concentrate outside
 the top-$r$ input directions, bulk randomization can perturb
 the output more than isotropic noise of the same norm, by a
 factor of up to $d_{\mathrm{in}}/(d_{\mathrm{in}}-r)$, even
 without functional information in the bulk orientation.
-Restricting the primary noise baseline to the same subspace
+Restricting the primary comparison noise to the same subspace
 controls for this geometric advantage.
 
 We measure each intervention's effect on 200 non-overlapping
