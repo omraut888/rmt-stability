@@ -197,7 +197,7 @@ controls of the same shape.
 \end{table}
 
 \paragraph{Fixed-fraction comparison.}
-Gate (a) selects its bulk by $\tau_{99}$, so how much of the spectrum it excludes depends on each
+The bulk-fit test selects its bulk by $\tau_{99}$, so how much of the spectrum it excludes depends on each
 matrix's outlier count, the quantity on which trained matrices and controls are mismatched
 (Section~\ref{sec:res-control}). The fixed-fraction statistic removes that dependence: the bulk is the $\lceil fm \rceil$ smallest normalized
 squared singular values, for $f = 0.5, 0.6, \ldots, 0.9$, compared with the MP law truncated at its
@@ -347,7 +347,7 @@ configured with a smaller initialization standard deviation than the query, key,
 matrices: the configured standard deviation of the output projections divided by that of the other
 four types is 0.198 in 1B, 0.132 in 1.4B, 0.125 in 6.9B and 0.118 in 12B, and 0.099 to 0.527 across
 all eight Pythia sizes (from the training configurations and GPT-NeoX v1.0, not the weights;
-\texttt{results/extension/init\_scales.json}). Gate (a) normalizes by $\hat\sigma$, so rescaling a
+\texttt{results/extension/init\_scales.json}). The bulk-fit test normalizes by $\hat\sigma$, so rescaling a
 fixed matrix leaves it unchanged; whether a smaller initial scale changes how these matrices train,
 and so when they first fail, is not tested here. Second, Pythia-6.9B and 12B, the two models that do
 not meet H7, also used a different initialization scheme from the smaller models, so this design
