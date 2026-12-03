@@ -64,8 +64,8 @@ def main():
     fig, (a, b) = plt.subplots(1, 2, figsize=(S.FULL_WIDTH, 2.1), constrained_layout=True)
     x, obs, null_mean, null_hi = syn
     a.axhline(1.0, color=S.GREY_DARK, lw=0.6, zorder=1)
-    a.annotate("iid floor", (1.0, 1.0), xycoords=("axes fraction", "data"), xytext=(-2, -2),
-               textcoords="offset points", fontsize=6.5, color=S.GREY_DARK, ha="right", va="top")
+    a.annotate("independent-noise baseline", (1.0, 1.0), xycoords=("axes fraction", "data"), xytext=(-2, 2),
+               textcoords="offset points", fontsize=6.5, color=S.GREY_DARK, ha="right", va="bottom")
     a.plot(x, null_mean, color=S.VIOLET, lw=1.2, label=r"$\rho$-null mean", zorder=2)
     a.plot(x, null_hi, color=S.VIOLET, lw=0.8, ls="--", label=r"$\rho$-null 97.5%", zorder=2)
     for i, row in enumerate(obs):
@@ -74,7 +74,7 @@ def main():
     a.set_yscale("log")
     a.set_xlim(-0.03, 1)
     a.set_xlabel(r"noise correlation $\rho$")
-    a.set_ylabel("bottom-40 overlap / iid floor")
+    a.set_ylabel("bottom-40 overlap / baseline")
     a.legend(loc="upper left")
     S.panel_label(a, "(a)", x=-0.2, y=1.04)
 
@@ -93,7 +93,7 @@ def main():
     for ax in axes[-1]:
         ax.set_xlabel(r"$\hat\rho$")
     for ax in axes[:, 0]:
-        ax.set_ylabel("overlap / iid floor")
+        ax.set_ylabel("overlap / baseline")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside upper center", ncol=4)
     S.save(fig, "trap_by_type.pdf")

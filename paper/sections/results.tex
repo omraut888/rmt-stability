@@ -378,10 +378,10 @@ output projections first, as in Pythia-1B and 1.4B.
   \includegraphics[width=\linewidth]{trap.pdf}
   \caption{Correlated noise alone makes signal-free directions look stable. (a) Synthetic
   $768 \times 3072$ matrices: windowed overlap ($w = 2$) of the bottom 40 directions relative to
-  the independent-noise floor, as the noise correlation $\rho$ grows. The observed overlap (three
+  the independent-noise baseline, as the noise correlation $\rho$ grows. The observed overlap (three
   seeds per $\rho$) tracks the $\rho$-calibrated null (mean and 97.5th percentile), reaching 5.2
-  times the floor at $\rho = 0.8$ and 23 times at $\rho = 0.95$. (b) All 252 matrices of the three
-  main Pythia runs, step 72000 against step 143000: observed-to-floor ratio against $\hat{\rho}$, the
+  times the baseline at $\rho = 0.8$ and 23 times at $\rho = 0.95$. (b) All 252 matrices of the three
+  main Pythia runs, step 72000 against step 143000: observed-to-baseline ratio against $\hat{\rho}$, the
   correlation between the two checkpoints' projected residuals. The synthetic curve is shown for
   scale only; it is not a calibrated null for these weights.}
   \label{fig:trap}
@@ -399,13 +399,13 @@ data, and how often its bands cover under each simulated condition.
 We compare two noisy copies whose bottom singular directions contain no signal, with their noise
 correlated at $\rho$. Each copy is a $768 \times 3072$ matrix with six planted spikes ($x = 3$, 2,
 1.5, 1.2, 1.0 and 0.85) in its top directions; we measure the windowed overlap ($w = 2$) of the
-bottom 40 directions against the independent-noise floor $4.925/m \approx 0.0064$ (the mean window
+bottom 40 directions against the independent-noise baseline $4.925/m \approx 0.0064$ (the mean window
 size over the bottom 40 directions, truncated at the end of the spectrum, divided by $m$). This
 isolates whether shared noise alone can make those directions appear stable across copies.
 
-In simulations, bottom-direction overlap rises well above the floor as $\rho$ increases
+In simulations, bottom-direction overlap rises well above the baseline as $\rho$ increases
 (Figure~\ref{fig:trap}a). Averaged over three seeds, the overlap is 0.0332 at $\rho = 0.8$ and
-0.1452 at $\rho = 0.95$, about 5.2 and 23 times the floor, despite the absence of signal in those
+0.1452 at $\rho = 0.95$, about 5.2 and 23 times the baseline, despite the absence of signal in those
 directions. The correlation-calibrated null accounts for this increase. With 100 null trials, its
 mean overlaps are 0.0345 and 0.1387 at $\rho = 0.8$ and $\rho = 0.95$. Across all 15 runs (3 seeds
 $\times$ 5 values of $\rho$), the observed overlap never exceeds the null's 97.5th percentile.
@@ -416,7 +416,7 @@ $\times$ 5 values of $\rho$), the observed overlap never exceeds the null's 97.5
 We report the real-checkpoint overlaps descriptively, because no calibrated null is available for
 these out-of-regime weights. We compare steps 72000 and 143000 using the bottom 40 singular
 directions of each matrix of the three main Pythia runs, measuring their windowed overlap ($w=2$)
-against the same floor, $4.925/m$. All 252 matrices lie above that floor, with observed-to-floor
+against the same baseline, $4.925/m$. All 252 matrices lie above that baseline, with observed-to-baseline
 ratios ranging from 1.97 to about 119 (Figure~\ref{fig:trap}b).
 
 The correlation $\hat{\rho}$ between the two checkpoints' projected residuals
