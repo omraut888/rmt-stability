@@ -693,7 +693,7 @@ seed 3's restart and from 24.1 to 2.7 at seed 4's, against 2.7 at
 step 0.
 
 The files themselves are intact: the SHA-256 hash of every
-checkpoint file equals its Hugging Face LFS hash, every commit used in the analysis matches the one recorded at the time, and each repository's
+checkpoint file equals its Hugging Face LFS hash, every commit recorded earlier matches its record (the four checkpoints either side of the restarts, steps 75000, 76000, 122000 and 123000, were read only for this check and have no earlier record), and each repository's
 155 branches share one configuration. The two seeds start from
 distinct initializations (cosine $-0.0007$ to $0.0013$ across all
 19 compared matrices). The restarts were first reported in a
