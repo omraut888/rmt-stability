@@ -347,9 +347,12 @@ run on any matrix of those shapes; Pythia-1B and 1.4B share
 OLMo's shapes and reuse its thresholds. Second, a format check
 computed every gate statistic from both the 32-bit and the 16-bit
 published files of Pythia-1B at step 36000, a checkpoint neither
-hypothesis uses; the statistics were identical, so the 16-bit
-files, the only format published at every checkpoint, are used
-throughout. Third, each model's step-0 check tests whether the
+hypothesis uses; the statistics were identical. The 16-bit \texttt{.bin} files are the only format
+published at every checkpoint of Pythia-6.9B and 12B; Pythia-1B and 1.4B also publish 32-bit and
+Pythia-2.8B 16-bit safetensors at every branch (\texttt{results/extension/hf\_meta.json},
+\texttt{lfs\_hash\_audit.json}). The 16-bit \texttt{.bin} files, the one format common to every
+checkpoint of all five models, are used throughout, so that every model is read from the same
+format; the format check supports this choice. Third, each model's step-0 check tests whether the
 instrument recognizes its initialization.
 
 Every file read is checked against a hash audit of the published
