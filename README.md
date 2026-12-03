@@ -2,7 +2,7 @@
 
 Code, results and pre-registration for the paper *What a Spiked Random-Matrix Test Can and Cannot Show About Transformer Weights* (Om Raut, 2026).
 
-Status: preprint; arXiv link coming soon. The PDF is in [`paper/main.pdf`](paper/main.pdf).
+Status: preprint; arXiv link coming soon.
 
 ![Overview](docs/teaser.png)
 
