@@ -6,7 +6,7 @@ Status: preprint; arXiv link coming soon.
 
 ![Overview](docs/teaser.png)
 
-*Overview figure (not one of the paper's figures). (a) Correlated noise raises the overlap of signal-free bottom directions far above the independent-noise floor, and the ρ-calibrated null tracks it. (b) Median bulk KS over its gate threshold for Pythia-70M, 160M and 410M crosses the regime gate early in training. (c) Pythia-160M: median perplexity increase by matrix type under bulk randomization and subspace-matched noise.*
+*Overview figure (not one of the paper's figures). (a) Correlated noise raises the overlap of signal-free bottom directions far above the independent-noise floor, and the ρ-calibrated null tracks it. (b) Median bulk KS over its threshold for Pythia-70M, 160M and 410M crosses the bulk-fit threshold early in training. (c) Pythia-160M: median perplexity increase by matrix type under bulk randomization and subspace-matched noise.*
 
 ## Key findings
 
