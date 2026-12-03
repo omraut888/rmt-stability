@@ -202,8 +202,8 @@ then refining the search with 201 evenly spaced values between the two grid poin
 or below $\tau_{99}$ at that scale, so a smaller $\sigma$ moves more values out of the bulk.
 The search therefore changes both the scale and which values the fit is asked to match. At
 its optimum, the retained bulk is a median of 77\% of the spectrum over the 504 trained
-matrix--checkpoint observations of Pythia-70M to 410M at steps 72000 and 143000, and 83\% over
-the 1296 of 1B to 12B (without 2.8B), and as little as 37\% and 38\%. It reports the smallest KS over the searched
+matrix--checkpoint observations of the three main Pythia-70M to 410M runs at steps 72000 and 143000, and 83\% over
+the 1296 of 1B to 12B (one run each, without 2.8B), and as little as 37\% and 38\%. It reports the smallest KS over the searched
 scales, so it checks whether a matrix could pass with a scale chosen to improve the fit, rather than only with the median-based estimate; it is
 not a fit at a fixed bulk.
 
@@ -308,8 +308,8 @@ at larger scales. We analyze nine checkpoints per model, adding
 steps 128, 256 and 512 to the six of
 Section~\ref{sec:models}. We also add the 31 published OLMo
 checkpoints in the first 2\% of its training (steps 1000 to
-30000) to track the analyzed checkpoints at which we first observe each matrix failing gate (a). Amendment~9 pre-registers the extension before any of
-the added weights were read.
+30000) to track the analyzed checkpoints at which we first observe each matrix failing gate (a). The extension was pre-registered before any of
+the added weights were read (Appendix~\ref{app:amendments}).
 
 Two confirmatory hypotheses test the regime finding at these
 scales. H6 predicts that, in each model, at least 95\% of
