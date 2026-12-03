@@ -239,7 +239,7 @@ behaves in the tested high-rank ensembles.
 \label{sec:method-control}
 
 Gate (a)'s thresholds come from matrices with six spikes, while trained matrices have
-far more values above $\tau_{99}$ (median $r$ by type at step 143000 of 45 to 708). A gate failure could
+far more values above $\tau_{99}$ (the median $r$ by model and matrix type at step 143000 ranges from 45, Pythia-70M V, to 708, Pythia-12B MLP up). A gate failure could
 therefore reflect a non-MP background or only high signal rank. Amendment~11 declared a control
 to test whether the same gate failure could occur with a Gaussian background and high planted rank, with its interpretation fixed before any control matrix was simulated.
 Each control matrix is $Y = X + Z$, with $Z$ iid Gaussian with entries of variance $1/n$, so that
