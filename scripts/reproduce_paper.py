@@ -297,25 +297,37 @@ def a20_rel(scale, agg):
 def from_step8000(field):
     """Matrix-checkpoint observations of the 30 Pythia runs (seed 0 from Stage 1, PolyPythia seeds 1-9) at
     step >= 8000, without the two restarted final checkpoints (A6.2): their number (field="n") or the
-    number passing gate (a) (field="pass_a")."""
-    excl = set(load("exploratory/gate_a_passes.json")["excluded"])
-    recs = [mm for s in ("70m", "160m", "410m") for st, mm in load(f"stage1/trajectory_{s}.json")["matrices"].items()
-            if int(st[4:]) >= 8000]
-    recs += [v["matrices"] for k, v in load("exploratory/polypythia_full.json").items()
-             if int(k.split("/")[2][4:]) >= 8000 and k not in excl]
-    return sum(len(mm) if field == "n" else sum(x["pass_a"] for x in mm.values()) for mm in recs)
+    number passing gate (a) (field="pass_a"). Read from the tracked summaries: seed 0 from
+    stage1/summary_trajectory_<size>.json, seeds 1-9 from exploratory/summary_polypythia_excl_restarts.json,
+    whose exclusions must be those of exploratory/gate_a_passes.json."""
+    poly = load("exploratory/summary_polypythia_excl_restarts.json")
+    assert sorted(poly["excluded"]) == sorted(load("exploratory/gate_a_passes.json")["excluded"])
+    total = 0
+    for s in ("70m", "160m", "410m"):
+        for steps in load(f"stage1/summary_trajectory_{s}.json")["summary"].values():
+            for st, v in steps.items():
+                if int(st[4:]) >= 8000:
+                    total += len(v["bulk_ks"]["per_layer"]) if field == "n" else v["pass_a"]
+    for types in poly["summary"].values():
+        for steps in types.values():
+            for st, v in steps.items():
+                if int(st[4:]) >= 8000:
+                    total += sum(c["n_layers"] if field == "n" else c["pass_a"] for c in v["per_seed"].values())
+    return total
 
 
 def olmo_trained(field):
-    """OLMo-1B matrices at the two trained checkpoints (steps 727000 and 1454000): the number at each
-    (field="n", the same at both) or the total passing gate (a) (field="pass_a")."""
-    d = load("exploratory/olmo_full.json")
-    ck = [d[k]["matrices"] for k in d if k.startswith(("step727000", "step1454000"))]
-    assert len(ck) == 2
+    """OLMo-1B matrices at the two trained checkpoints (steps 727000 and 1454000), from the tracked
+    exploratory/summary_olmo.json: the number at each (field="n", the same at both) or the total passing
+    gate (a) (field="pass_a")."""
+    d = load("exploratory/summary_olmo.json")["summary"]
+    revs = [r for r in next(iter(d.values())) if r.startswith(("step727000", "step1454000"))]
+    assert len(revs) == 2
     if field == "n":
-        assert len({len(m) for m in ck}) == 1
-        return len(ck[0])
-    return sum(x["pass_a"] for m in ck for x in m.values())
+        ns = {sum(len(v[r]["bulk_ks"]["per_layer"]) for v in d.values()) for r in revs}
+        assert len(ns) == 1
+        return ns.pop()
+    return sum(v[r]["pass_a"] for v in d.values() for r in revs)
 
 
 def trap_over_floor(rho):
