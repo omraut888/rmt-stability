@@ -344,6 +344,14 @@ def ff_band(stat):
             "fam_max": [b[f][2] for b in r for f in ("S1", "S2")]}[stat]
 
 
+def stage1_grid_edge(stat):
+    """Stage 1 trained best-case optima within the first grid step of the lower search edge
+    (sigma/sigma_hat <= 0.251303, A11.0): their number, or the min/max of their best KS over threshold."""
+    v = [x["best_ks"] / x["ks_threshold"] for xs in _stage1_trained_best().values() for x in xs
+         if round(x["sigma_ratio"], 6) <= 0.251303]  # the first grid point is stored as 0.2513034...
+    return len(v) if stat == "n" else (min(v) if stat == "min" else max(v))
+
+
 INIT_MODELS = ("70m", "160m", "410m", "1b", "1.4b", "2.8b", "6.9b", "12b")
 
 
@@ -545,6 +553,13 @@ CHECKS = [
     ("fixed-fraction control maximum per band and family, smallest (0.88)", 0.88, lambda: min(ff_band("fam_max")), 2),
     ("fixed-fraction control maximum per band and family, largest (6.52)", 6.52, lambda: max(ff_band("fam_max")), 2),
     ("fixed-fraction larger control maximum per band, smallest (0.98)", 0.98, lambda: min(ff_band("cmax")), 2),
+    ("H6 1B required", 92, lambda: h67("H6", "1b", "required"), None),
+    ("H6 1.4B required", 137, lambda: h67("H6", "1.4b", "required"), None),
+    ("H6 6.9B required", 183, lambda: h67("H6", "6.9b", "required"), None),
+    ("trained best-case observations, Pythia-1B to 12B without 2.8B", 1296, lambda: len(_ext_trained()), None),
+    ("Stage 1 best-case optima within the first grid step", 10, lambda: stage1_grid_edge("n"), None),
+    ("of them, smallest best-case KS / threshold (3.26)", 3.26, lambda: stage1_grid_edge("min"), 2),
+    ("of them, largest best-case KS / threshold (8.45)", 8.45, lambda: stage1_grid_edge("max"), 2),
 ]
 
 
