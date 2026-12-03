@@ -403,6 +403,10 @@ def init_ratio(model):
 CHECKS = [
     ("Stage 1 trained matrix-checkpoints (best case)", 504, stage1_trained_count, None),
     ("Stage 1 best-case passes", 0, stage1_best_passes, None),
+    ("Stage 1 bulk-vector test passes at steps 72000 and 143000 (189 of 504)", 189,
+     lambda: sum(v[s]["pass_b"] for m in ("70m", "160m", "410m")
+                 for v in json.loads((RES / "stage1" / f"summary_{m}.json").read_text())["matrices"].values()
+                 for s in ("step72000", "step143000")), None),
     ("best-case KS / threshold median, 70M", 3.4, lambda: best_ratio_median("70m"), 1),
     ("best-case KS / threshold median, 160M", 4.3, lambda: best_ratio_median("160m"), 1),
     ("best-case KS / threshold median, 410M", 4.5, lambda: best_ratio_median("410m"), 1),
