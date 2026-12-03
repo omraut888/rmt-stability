@@ -2160,3 +2160,24 @@ Everything above this line, including Amendments 1 to 21, is unchanged. This ame
 ### A22.4 Paper
 
 The paper's references to these documents, and its statement of AI use, are revised to match A22.1, and its verdict wording to match A22.3. No number in the paper changes because of this amendment.
+
+## Amendment 23 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 22, is unchanged. This amendment records the timing of the first A17 run relative to Amendment 18. It changes no rule, threshold, statistic, target, count, hypothesis, outcome or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 22 (`16d414a`).
+- An audit of the branch `v1.1-revision` at `72177fc`, run on December 3, 2026 with Claude (an AI-generated audit, not a human review), which compared the start time of every committed A17 record with the commit time of Amendment 18.
+- No statistic has been computed for this amendment, and no weight or results file was read beyond the timestamps and logs already committed.
+
+### A23.1 The first A17 control sweep began before A18 was committed
+
+- Amendment 18 (`7fd78d7`) is timestamped 2026-11-21 20:50:48 −0500 and says it was written "before any A17 analysis is run".
+- The Mac sweep of control cell 0 (`results/extension/a17_sweep_cell00.json`, log `results/extension/cluster_logs/a17_mac/a17_cell00.log`) finished at 20:52:04 after 86.1 s, so it began at about 20:50:38, **about 10 s before A18 was committed**. Amendment 19 already records this.
+- A18 changed nothing in the A17 procedure. It clarified only where the trained side reads its singular values (A18.1) and the compute estimate (A18.2). The control sweeps, confirmations, targets, tolerance and outcome rule are those of A17 (`dd31beb`), committed before any A17 run.
+- The trained-side runs that A18.1 governs began afterward: the Explorer runs for Pythia-1B, 1.4B and 12B log their first timestamps at 20:51:57, 20:51:58 and 20:52:01 (`results/extension/cluster_logs/rmt-a17-trained-12053906_{0,1,2}.out`). The Pythia-160M trained extraction on the Mac logs no timestamps; Amendment 19 records it as starting after A18.
+- No A17 record was written before A18 was committed: the first, `a17_sweep_cell00.json`, was written at 20:52:04.
+
+### A23.2 Paper
+
+The paper states that A18 was committed seconds after the first control sweep began and that it changed no part of the procedure. The A17 outcomes (A at σ̂, C at the best-case scale; the paper states C) are unchanged.
