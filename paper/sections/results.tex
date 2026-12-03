@@ -12,29 +12,29 @@ the registered criterion, and H1--H3 were withdrawn when the trained weights fai
   not meet the registered criterion, and H1--H3 were withdrawn. The integrity and restart rules
   that bear on H6 and H7 were revised after partial reads of the new models' data and before either
   outcome was computed; Table~\ref{tab:rules} gives what had been read and the outcome under each
-  wording.}
+  wording, and Table~\ref{tab:verdict-amendments} (Appendix~\ref{app:amendments}) the amendments behind each verdict.}
   \label{tab:verdicts}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
     \toprule
-    Hypothesis & Verdict & Evidence & Amendment \\
+    Hypothesis & Verdict & Evidence \\
     \midrule
     H1: among outlier directions, the stability residual predicts the perplexity cost of ablating
     that rank-1 component beyond what $\log\sigma_i$ alone predicts
-      & Withdrawn (no confirmatory claim) & Every trained matrix of the three main Pythia runs failed the regime gate & A2.2, A3.1 \\
+      & Withdrawn (no confirmatory claim) & Every trained matrix of the three main Pythia runs failed the regime gate \\
     H2: a layer-aggregated stability score predicts per-layer pruning sensitivity better than
     AlphaPruning's $\alpha$ and MP-KS distance
-      & Withdrawn (no confirmatory claim) & As for H1 & A2.2, A3.1 \\
+      & Withdrawn (no confirmatory claim) & As for H1 \\
     H3: bottom-spectrum directions show stability beyond the $\rho$-null (no directional prediction)
-      & Withdrawn (no confirmatory claim) & As for H1 & A2.2, A3.1 \\
+      & Withdrawn (no confirmatory claim) & As for H1 \\
     H4 (exploratory): optimal shrinkage \citep{gavish2017optimal,nadakuditi2014optshrink} beats hard rank truncation at matched rank, on perplexity
-      & Dropped & Dropped before any trained weights were read & A1.6 \\
+      & Dropped & Dropped before any trained weights were read \\
     H5: randomizing the bulk raises loss more than subspace-matched noise, per unit
-      & Did not meet the registered criterion (410M not evaluated by Nov 22, 2026) & Pythia-160M, one run, three draws per unit: 24 of 72 units flagged, 36 required; Pythia-70M (one run) withheld after its step-0 check failed. The bootstrap tests the realized draws (Section~\ref{sec:res-h5}) & A4.5, A5.1, A5.2, A5.5 \\
-    H6: at least 95\% of trained matrices fail gate (a) under the best-case noise scale at steps
+      & Did not meet the registered criterion (410M not evaluated by Nov 22, 2026) & Pythia-160M, one run, three draws per unit: 24 of 72 units flagged, 36 required; Pythia-70M (one run) withheld after its step-0 check failed. The bootstrap tests the realized draws (Section~\ref{sec:res-h5}) \\
+    H6: at least 95\% of trained matrices fail the bulk-fit test under the best-case noise scale at steps
     72000 and 143000, per model (Pythia-1B to 12B)
-      & Met under the amended integrity rule: 4 of 5, the minimum required. A first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5) & One run per model. Matrices failing gate (a) at both steps under the best-case scale: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216 (214/216 under the revised boundary rule, A11.0; 206 required); 2.8B is assigned as not meeting it under the step-0 rule & A9.3, A9.5, A9.10.2, A10.1, A11.0 \\
-    H7: more than half of matrices fail gate (a) at step 1000, per model (Pythia-1B to 12B)
-      & Did not meet the registered criterion (2 of 5, 4 required; 0 of 5 under the original restart rule) & One run per model. Matrices failing gate (a) at step 1000: 1B 72/96 and 1.4B 104/144 meet it; 6.9B 65/192 (needs 97) and 12B 72/216 (needs 109) do not; 2.8B is assigned as not meeting it under the step-0 rule & A9.3, A9.6, A9.11, A10.2 \\
+      & Met under the amended integrity rule: 4 of 5, the minimum required. A first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5) & One run per model. Matrices failing the bulk-fit test at both steps under the best-case scale: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216 (214/216 under the revised boundary rule; 206 required); 2.8B is assigned as not meeting it under the step-0 rule \\
+    H7: more than half of matrices fail the bulk-fit test at step 1000, per model (Pythia-1B to 12B)
+      & Did not meet the registered criterion (2 of 5, 4 required; 0 of 5 under the original restart rule) & One run per model. Matrices failing the bulk-fit test at step 1000: 1B 72/96 and 1.4B 104/144 meet it; 6.9B 65/192 (needs 97) and 12B 72/216 (needs 109) do not; 2.8B is assigned as not meeting it under the step-0 rule \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -46,31 +46,31 @@ the registered criterion, and H1--H3 were withdrawn when the trained weights fai
 \label{sec:res-rank-matched}
 
 \paragraph{Gaussian controls.}
-We first ask whether a Gaussian background with many planted signal components passes gate (a).
+We first ask whether a Gaussian background with many planted signal components passes the bulk-fit test.
 Each control matrix combines Gaussian noise with a planted signal whose rank is the 10th, 50th or
 90th percentile of the trained matrices' observed outlier fraction for its shape, at six shapes from
-$768 \times 768$ to $5120 \times 20480$. Two families set the signal strengths: S1 spreads them
-across the BBP threshold, and S2 resamples the strengths inverted from trained outliers. Each of the
+$768 \times 768$ to $5120 \times 20480$. Two families set the signal strengths: the spread-strength controls spread them
+across the BBP threshold, and the resampled-strength controls resample the strengths inverted from trained outliers. Each of the
 36 cells (6 shapes $\times$ 3 rank levels $\times$ 2 families) has 100 independent draws, run
 through the unchanged pipeline (Section~\ref{sec:method-control}).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{a11_control.pdf}
-  \caption{All 3600 Gaussian controls with planted ranks set by trained outlier counts fail gate (a)
+  \caption{All 3600 Gaussian controls with planted ranks set by trained outlier counts fail the bulk-fit test
   at the median-based $\hat\sigma$; panel (a) gives the margins of trained matrices and controls band
-  by band. KS over the gate-(a) threshold per shape and $r/m$ band (p10, p50, p90) at (a)
+  by band. KS over the bulk-fit threshold per shape and $r/m$ band (p10, p50, p90) at (a)
   $\hat\sigma$ and (b) the best-case noise scale: the trained matrices of that shape in the band
   (Pythia-160M, 1B, 1.4B and 12B, one run each, steps 72000 and 143000; median and 10th--90th
-  percentile) and the S1 and S2 controls of the matching cell (median and 10th--90th percentile over
+  percentile) and the spread-strength and resampled-strength controls of the matching cell (median and 10th--90th percentile over
   100 draws); values above the line fail. The controls detect fewer outliers than they plant
   (Section~\ref{sec:res-control}).}
   \label{fig:a11-control}
 \end{figure}
 
-All 3600 controls fail gate (a) at the estimated scale, in both strength families
+All 3600 controls fail the bulk-fit test at the estimated scale, in both strength families
 (Figures~\ref{fig:gate-controls} and~\ref{fig:a11-control}), with median bulk KS of 2.1 to 42.5
-times the threshold per cell. A rejection by gate (a) therefore shows that the six-spike reference
+times the threshold per cell. A rejection by the bulk-fit test therefore shows that the six-spike reference
 does not fit. It does not separate a non-Gaussian background from a signal rank high enough to
 reshape the bulk, and the size of the KS-to-threshold ratio cannot separate them either: some
 controls fail by margins as large as those of the trained weights.
@@ -78,7 +78,7 @@ controls fail by margins as large as those of the trained weights.
 The rank matching is approximate. The trained outlier count is an observed statistic that depends
 on the estimated noise scale and $\tau_{99}$, and reading it as signal rank already relies on the
 reference being tested. Planted components need not all appear as outliers: the controls' detected
-counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks. The trained matrices
+counts were 0.43 to 0.56 (spread strengths) and 0.64 to 0.87 (resampled strengths) of their planted ranks. The trained matrices
 therefore have higher observed outlier counts than the controls of their band, and exclude more of
 their spectrum: in each of the 18 shape--band panels compared with ten control draws per cell
 (Appendix~\ref{app:a15}), the representative trained matrix excludes more (0.084 to 0.188) than its
@@ -89,7 +89,7 @@ Section~\ref{sec:res-what-fails} are read with this mismatch in mind.
 \paragraph{Positive control at initialization.}
 The step-0 checks show that the analysis recognizes random weights. In the three main Pythia runs
 (70M, 160M and 410M, seed 0), 247 of the 252 step-0 matrices have no value above $\tau_{99}$: 34 of
-36 at 70M, 71 of 72 at 160M and 142 of 144 at 410M, and 251 pass gates (a) and (b) together. The
+36 at 70M, 71 of 72 at 160M and 142 of 144 at 410M, and 251 pass the bulk-fit and bulk-vector tests together. The
 five exceedances are consistent with chance under the nominal 99\% threshold
 ($p \approx 0.11$). The two at 70M are at the edge of chance on their own ($p \approx 0.050$) and
 remain unexplained. These are binomial tail probabilities of at least 5 exceedances in 252
@@ -101,9 +101,9 @@ value above $\tau_{99}$.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{gate_stats.pdf}
-  \caption{Step-0 matrices fit the bulk reference (251 of 252 pass both gates (a) and (b)); almost
+  \caption{Step-0 matrices fit the bulk reference (251 of 252 pass both the bulk-fit and bulk-vector tests); almost
   no trained matrix does, even at the best-fitting noise scale, with the bulk re-selected at that
-  scale. (a) Bulk KS for gate (a) against bulk-vector IPR for gate (b), each divided by its shape's
+  scale. (a) Bulk KS for the bulk-fit test against bulk-vector IPR for the bulk-vector test, each divided by its shape's
   threshold, at step 0 and step 143000 for the three main runs, Pythia-70M, 160M and 410M; values
   below 1 pass. (b) Best-case KS over threshold against KS at the median-based $\hat{\sigma}$ for
   the trained matrix--checkpoint observations at steps 72000 and 143000: 504 for the three main
@@ -114,14 +114,14 @@ value above $\tau_{99}$.
 \end{figure}
 
 \paragraph{Trained weights.}
-In the three main runs, the trained matrices of every type fail gate (a), the bulk-fit criterion
-(Figure~\ref{fig:gate}): at steps 72000 and 143000, gate (a) fails for all 504 matrix--checkpoint
-observations, and at each checkpoint none of the 252 matrices passes (a) and (b) together. Gate (b)
+In the three main runs, the trained matrices of every type fail the bulk-fit test
+(Figure~\ref{fig:gate}): at steps 72000 and 143000, the bulk-fit test fails for all 504 matrix--checkpoint
+observations, and at each checkpoint none of the 252 matrices passes both tests together. The bulk-vector test
 alone passes for some trained matrices (for example, 17 of 72 at 160M at step 143000), so the
 departure lies mainly in the shape of the bulk spectrum rather than only in its vectors.
 
 Choosing the best-fitting noise scale in a bounded search, with the bulk re-selected at each scale
-(Section~\ref{sec:regime-gate}), does not make any of the 504 observations pass gate (a). The median
+(Section~\ref{sec:regime-gate}), does not make any of the 504 observations pass the bulk-fit test. The median
 minimized KS distance remains 3.4, 4.3 and 4.5 times the threshold for 70M, 160M and 410M. For 10 of
 the 504 the minimum lies within the first grid step of the lower edge of the search
 ($\sigma/\hat{\sigma} \le 0.2513$), so their minimized KS may be an upper bound; they remain 3.26 to
@@ -131,17 +131,16 @@ the 504 the minimum lies within the first grid step of the lower edge of the sea
 \label{sec:res-replication}
 The same holds across the 30 Pythia runs, three sizes with ten seeds each, of which the three main
 runs are seed 0. From step 8000 onward, all but one of the 9792 matrix--checkpoint observations fail
-gate (a); the restarted final checkpoints of PolyPythia 410M seeds 3 and 4 are reported separately
+the bulk-fit test; the restarted final checkpoints of PolyPythia 410M seeds 3 and 4 are reported separately
 (Appendix~\ref{app:integrity}). The exception is the layer-18 attention output projection of the
-410M seed-6 run at step 72000 (KS 0.0062 against a threshold of 0.00714), which fails the bulk-IPR
-gate (b) and is far from its initialization (Appendix~\ref{app:integrity}), so no observation passes
+410M seed-6 run at step 72000 (KS 0.0062 against a threshold of 0.00714), which fails the bulk-vector
+test and is far from its initialization (Appendix~\ref{app:integrity}), so no observation passes
 both (Figure~\ref{fig:replication}, Appendix~\ref{app:pertype}).
 
-A second model family shows the same departure. In one OLMo-1B run, all 112 matrices pass gate
-(a) at step 0, and 111 pass (a) and (b) together; only 99 of them are distinct up to scaling,
+A second model family shows the same departure. In one OLMo-1B run, all 112 matrices pass the bulk-fit test at step 0, and 111 pass both tests together; only 99 of them are distinct up to scaling,
 because the initialization checkpoint itself contains copies, which do not occur in the trained
 checkpoints. At both trained checkpoints (steps 727000 and 1454000), none of the 112 matrices
-passes gate (a); the median KS distance is roughly 18 to 19.5 times its threshold, a median KS of
+passes the bulk-fit test; the median KS distance is roughly 18 to 19.5 times its threshold, a median KS of
 about 0.07--0.08, similar to Pythia-1B at the same shapes.
 
 These rejections trigger the pre-registered withdrawal rule for all three Pythia sizes: more than
@@ -158,7 +157,7 @@ shapes as effect sizes.
 \label{sec:res-h6}
 H6 was met under the amended integrity rule (Figure~\ref{fig:h6h7-outcome}a,
 Appendix~\ref{app:pertype}). In each of Pythia-1B, 1.4B, 6.9B and 12B, one run each, at least 95\%
-of matrices fail gate (a) at both step 72000 and step 143000 under the best-case noise scale: 95 of
+of matrices fail the bulk-fit test at both step 72000 and step 143000 under the best-case noise scale: 95 of
 96, 144 of 144, 192 of 192 and 216 of 216, against required counts of 92, 137, 183 and 206. Three
 12B attention-output optima lie within the first grid step of the lower edge of the search;
 counting the two affected matrices as undecided leaves 214 of 216, still above the 206 required.
@@ -213,22 +212,21 @@ to threshold over $f$, the smallest trained value in each of the 18 bands (1.29 
 the largest control value of that band in either family (0.98 to 6.52), by 1.32 to 6.14 times
 (Table~\ref{tab:ff-bands}). The comparison has three limits: the control maximum is a maximum over
 ten draws per cell, so a larger sample would raise it; the controls' ranks are planted, not matched
-on detected counts; and its thresholds are its own, simulated for this statistic, not those of gate
-(a).
+on detected counts; and its thresholds are its own, simulated for this statistic, not those of the bulk-fit test.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{ecdf_trained_vs_control.pdf}
   \caption{At the estimated noise scale, the trained excess of small eigenvalues peaks at smaller
   $\lambda$ than in Gaussian controls matched on median detected outlier fraction at that scale.
-  Signed difference between the ECDF of the gate-(a) bulk (values at or below $\tau_{99}$) and the
+  Signed difference between the ECDF of the bulk-fit test's bulk (values at or below $\tau_{99}$) and the
   MP law at $\hat\sigma$, on the evaluated grid points, against $\lambda/\lambda_+$, for the
   representative matrix of each type (the layer with the median bulk KS at step 143000) of
-  Pythia-160M, 1B and 12B (one run each; black), and for the S1 (solid) and S2 (dashed) controls of
+  Pythia-160M, 1B and 12B (one run each; black), and for the spread-strength (solid) and resampled-strength (dashed) controls of
   the same shape and $r/m$ band (printed in each panel); each control curve is the draw with the
   median bulk KS of the 100 confirmation draws of its cell. The 160M query and key matrices lie in
-  the $768\times768$ 90th-percentile band, whose S1 cell could not be matched, so that band does not
-  count and its panels show S2 only. The curves compare the bulk ECDF, renormalized over the values
+  the $768\times768$ 90th-percentile band, whose spread-strength cell could not be matched, so that band does not
+  count and its panels show the resampled-strength controls only. The curves compare the bulk ECDF, renormalized over the values
   at or below $\tau_{99}$, with the full MP CDF, so excluding more of the spectrum by itself raises
   them; here the median excluded fractions are matched band by band at $\hat\sigma$.
   Figure~\ref{fig:ecdf-best} (Appendix~\ref{app:pertype}) gives the same comparison at the
@@ -246,7 +244,7 @@ bulk ECDF and MP is largest (Figure~\ref{fig:ecdf}, Table~\ref{tab:a17-bands}).
 
 \begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt,topsep=2pt]
 \item \emph{Matching.} Thirty-five of the 36 cells matched, at $-7.9\%$ to $+5.7\%$ of their
-  targets. The S1 cell of the $768\times768$ 90th-percentile band did not, because its detected
+  targets. The spread-strength cell of the $768\times768$ 90th-percentile band did not, because its detected
   fraction fell at higher planted ranks, so that band does not count and 17 bands do.
 \item \emph{At the estimated scale.} The median trained peak lies below every control peak in 17
   of 17 bands, with 75\% to 100\% of each band's trained matrices below the control minimum.
@@ -255,10 +253,9 @@ bulk ECDF and MP is largest (Figure~\ref{fig:ecdf}, Table~\ref{tab:a17-bands}).
   controls' median excluded fractions are 3\% to 54\% below the trained median. At that scale 10 of
   the 17 bands separate: all 9 rectangular bands, with 81\% to 100\% of their trained matrices below
   the control minimum, and 1 of the 8 square bands, the lowest outlier-fraction band of
-  $5120\times5120$. In the other seven, the control minima are at most $0.015\,\lambda_+$, all from
-  S2 draws.
+  $5120\times5120$. In the other seven, the control minima are at most $0.015\,\lambda_+$, all from resampled-strength draws.
 \item \emph{Undefined peaks.} At the refitted scale, 311 of the 3400 control draws of the counted
-  bands (17 bands $\times$ 200), all S2 draws in square shapes, have a maximum positive excess of at
+  bands (17 bands $\times$ 200), all resampled-strength draws in square shapes, have a maximum positive excess of at
   most 0.001, so their peak location is poorly determined; 156 of them have no positive excess at
   all, and the code then places their peak at $\lambda = 0$. No trained matrix is affected, at
   either scale. With the 311 excluded, $5120\times5120$ also separates, with 94\%, 98\% and 99\% of
@@ -286,7 +283,7 @@ bulk ECDF and MP is largest (Figure~\ref{fig:ecdf}, Table~\ref{tab:a17-bands}).
   the maximum signed ECDF $-$ MP difference, in units of $\lambda_+$: the median over the $n$
   trained matrices of the band (Pythia-160M, 1B, 1.4B and 12B, one run each, at steps 72000 and
   143000; bold if below the control minimum, that is, separated), the minimum (Min.) and 5th
-  percentile (p5) over the 200 confirmation draws of the band's S1 and S2 cells, and the fraction of
+  percentile (p5) over the 200 confirmation draws of the band's two cells (one per strength family), and the fraction of
   trained matrices below that minimum (Below). A shape is separated if every counted band is.
   Source: \texttt{results/extension/a17\_summary.json}.}
   \label{tab:a17-bands}
@@ -313,16 +310,15 @@ the signal rank (Section~\ref{sec:res-control}).
   \centering
   \includegraphics[width=\linewidth]{onset.pdf}
   \caption{In the four larger Pythia models with valid step-0 checks (one run each), the output
-  projections are the first matrices observed to fail gate (a); at step 1000, one query matrix in
-  6.9B, and no query, key, value or MLP up matrix in 12B, fails. Fraction of matrices failing gate
-  (a) by training step, per matrix type, for Pythia-70M to 12B (main runs); the vertical line marks
+  projections are the first matrices observed to fail the bulk-fit test; at step 1000, one query matrix in
+  6.9B, and no query, key, value or MLP up matrix in 12B, fails. Fraction of matrices failing the bulk-fit test by training step, per matrix type, for Pythia-70M to 12B (main runs); the vertical line marks
   step 1000 and the horizontal line half the matrices. Pythia-70M to 410M have no checkpoints
   between steps 0 and 1000, so only their step-0 points are shown in that range.}
   \label{fig:onset}
 \end{figure}
 
 Onset in this paper means the first observed failure at a sampled checkpoint. Across the three
-sizes and ten seeds of Pythia-70M to 410M (30 runs), a majority of matrices already fails gate (a)
+sizes and ten seeds of Pythia-70M to 410M (30 runs), a majority of matrices already fails the bulk-fit test
 by step 1000, about 0.7\% of training (Figures~\ref{fig:trajectory} and~\ref{fig:replication},
 Appendix~\ref{app:pertype}). We analyzed no checkpoints
 between steps 0 and 1000 for these runs, so step 1000 is the first at which their failures can be
@@ -330,7 +326,7 @@ observed; the extension to Pythia-1B to 12B adds steps 128, 256 and 512
 (Section~\ref{sec:method-extension}).
 
 H7 did not meet the registered criterion (Figure~\ref{fig:h6h7-outcome}b,
-Appendix~\ref{app:pertype}). At step 1000, more than half of the matrices fail gate (a) in Pythia-1B
+Appendix~\ref{app:pertype}). At step 1000, more than half of the matrices fail the bulk-fit test in Pythia-1B
 (72 of 96) and 1.4B (104 of 144), but not in 6.9B (65 of 192, 32 short of the required 97) or 12B
 (72 of 216, 37 short of 109), one run each, so the criterion holds in two of five models, against
 four required. No step-1000 checkpoint is a restart: the median cosine with step 0 is 0.986 to
@@ -338,7 +334,7 @@ four required. No step-1000 checkpoint is a restart: the median cosine with step
 been met in none of the five; the revision did not decide the outcome (Table~\ref{tab:rules}).
 
 In the four larger Pythia models with valid step-0 checks, the output projections, attention output
-and MLP down, are the first matrices observed to fail gate (a) (Figure~\ref{fig:onset}); no matrix
+and MLP down, are the first matrices observed to fail the bulk-fit test (Figure~\ref{fig:onset}); no matrix
 fails at step 128. In 1B and 1.4B the first failure is a single attention-output matrix at step
 256, and MLP down first fails at step 512. In 6.9B and 12B both types first fail at step 512, and
 by step 1000 a majority of them fail in every model, including Pythia-70M to 410M. In Pythia-1B and
@@ -368,7 +364,7 @@ where value matrices never cross before the other types, OLMo's query and key ma
 to cross.
 
 Pythia-2.8B, analyzed only as an exploratory replication from its verified files (one run), shows
-the same pattern: its sharded step-0 files pass the step-0 check, all 192 matrices fail gate (a) at
+the same pattern: its sharded step-0 files pass the step-0 check, all 192 matrices fail the bulk-fit test at
 step 72000 even under the best-case noise scale, and at step 1000 137 of 192 already fail, with the
 output projections first, as in Pythia-1B and 1.4B.
 
@@ -442,11 +438,11 @@ In a diagnostic run with the 90-comparison design and overlap window $w = 0$
 (Figure~\ref{fig:coverage}, Appendix~\ref{app:calibration-alt}), the Gaussian null covers 84/90
 comparisons under Gaussian noise, 80/90 under Student-$t$ noise with five degrees of freedom, 8/90
 with three degrees of freedom and 2/90 for a power-law bulk, where noise outliers dominate the top
-directions. Criterion (c) of the regime gate, run on Pythia-160M residuals (main run) with $w = 2$
+directions. The matched-noise check of the regime gate, run on Pythia-160M residuals (main run) with $w = 2$
 and requiring 82/90, is met by four matrix types (82/90 to 87/90) and narrowly missed by both MLP
 types (80/90 and 79/90): with the residual entries resampled independently, the null meets the
 criterion for four of six types. The fallback trigger of coverage at or below 81/90 was committed
-only after the Stage~1b results had been seen, so it was not fixed in advance of those results.
+only after the heavy-tailed-noise coverage results (Appendix~\ref{app:calibration-alt}) had been seen, so it was not fixed in advance of those results.
 
 \subsection{The singular-value-preserving intervention did not meet the registered criterion, and its bootstrap tests the realized draws}
 \label{sec:res-h5}

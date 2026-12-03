@@ -7,15 +7,15 @@
   \centering
   \includegraphics[width=\linewidth]{gate_vs_controls.pdf}
   \caption{All 1056 trained matrix--checkpoint observations and all 3600 Gaussian controls with many
-  planted components fail gate (a) at $\hat\sigma$: the test rejects the six-spike reference for
-  both, so it cannot separate them. Bulk KS over the gate-(a) threshold at the median-based
+  planted components fail the bulk-fit test at $\hat\sigma$: the test rejects the six-spike reference for
+  both, so it cannot separate them. Bulk KS over the bulk-fit threshold at the median-based
   $\hat\sigma$, per shape, for the 1056 trained matrix--checkpoint observations of Pythia-160M, 1B,
-  1.4B and 12B (one run each) at steps 72000 and 143000 (black) and for the S1 (filled) and S2
+  1.4B and 12B (one run each) at steps 72000 and 143000 (black) and for the spread-strength (filled) and resampled-strength
   (open) controls with planted ranks set by trained outlier counts (violet; 36 cells of 100 draws);
   bars mark medians, and values above the dashed line fail. The clusters within each control column
   are its three planted-rank levels, the 10th, 50th and 90th percentiles of the trained outlier
   fraction, pooled (300 matrices per family and shape). That the trained matrices lie higher shows a
-  larger discrepancy under gate (a), not a different background (Section~\ref{sec:res-control}).}
+  larger discrepancy under the bulk-fit test, not a different background (Section~\ref{sec:res-control}).}
   \label{fig:gate-controls}
 \end{figure}
 
@@ -27,7 +27,7 @@ that comparison requires both a calibrated reference and care about
 what its rejection establishes. This paper is about the second.
 
 We calibrated by simulation a test of whether a matrix's bulk spectrum fits one low-rank spiked
-reference, Gaussian noise plus six spikes (gate (a), Section~\ref{sec:regime-gate}). Gaussian noise
+reference, Gaussian noise plus six spikes (the bulk-fit test, Section~\ref{sec:regime-gate}). Gaussian noise
 with planted signals at the ranks of the trained matrices' observed outlier counts, run through the
 unchanged pipeline, fails that test in all 3600 cases (36 cells of 100 draws;
 Figure~\ref{fig:gate-controls}), some by margins as large as the trained weights'. A rejection by

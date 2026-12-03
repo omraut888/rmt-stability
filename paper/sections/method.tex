@@ -144,7 +144,9 @@ the KS distance between the bulk (values at or below
 $\tau_{99}$) and MP to be at or below the threshold for
 that matrix shape. Criterion (b) requires the bulk IPR
 defined in Equation~\eqref{eq:bulk-ipr} to be at or below
-its shape-specific threshold. We use a bulk vector because
+its shape-specific threshold. Criterion (a) is also called gate (a); the Introduction and
+Section~\ref{sec:results} call it \emph{the bulk-fit test}, criterion (b) (gate (b)) \emph{the
+bulk-vector test}, and criterion (c) below \emph{the matched-noise check}. We use a bulk vector because
 localization in the top singular vectors could reflect
 learned structure rather than a failure of the noise bulk.
 Reports of outlier features and massive activations
@@ -241,9 +243,9 @@ construction. The controls cover six
 shapes ($m \times m$ and $m \times 4m$ for $m = 768$, 2048 and 5120, the shapes of Pythia-160M,
 of 1B and 1.4B, and of 12B) and three planted ranks per shape, $r = \mathrm{round}(qm)$, with $q$ the
 10th, 50th and 90th percentile of the trained matrices' observed outlier fraction $r/m$ (their
-$\tau_{99}$ counts) at steps 72000 and 143000. Two families set the spike strengths. S1 spreads $x/x_c$ log-uniformly over
+$\tau_{99}$ counts) at steps 72000 and 143000. Two families set the spike strengths. S1, which Section~\ref{sec:results} calls \emph{the spread-strength controls}, spreads $x/x_c$ log-uniformly over
 $[0.5, 4]$, in units of the BBP threshold $x_c = \beta^{1/4}$, so about a third of its spikes lie
-below the threshold. S2 resamples the BBP estimates $\hat{x}$ of the real outliers of that shape
+below the threshold. S2, \emph{the resampled-strength controls}, resamples the BBP estimates $\hat{x}$ of the real outliers of that shape
 at step 143000, all of which lie above it. Each of the 36 cells (shape, rank and family) has 100
 replicates from fixed seeds and runs the unchanged pipeline against the existing thresholds.
 
@@ -412,7 +414,9 @@ noise correlation under the reference model, and the signal
 strengths.
 
 Appendix~\ref{app:persistence} gives the procedure
-(Algorithm~\ref{alg:persistence}) and its details.
+(Algorithm~\ref{alg:persistence}) and its details. Its calibration under heavy-tailed and structured noise was checked in the
+synthetic runs the pre-registration calls Stage~1b, which Section~\ref{sec:results} calls \emph{the
+heavy-tailed-noise coverage runs} (Appendix~\ref{app:calibration-alt}).
 
 On real trained weights, this test was never run as a
 confirmatory test because the regime gate in

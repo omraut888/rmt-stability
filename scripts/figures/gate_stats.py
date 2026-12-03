@@ -50,8 +50,8 @@ def main():
     a.set_yscale("log")
     a.axvline(1.0, color=S.INK, lw=0.6, ls="--", zorder=1)
     a.axhline(1.0, color=S.INK, lw=0.6, ls="--", zorder=1)
-    a.set_xlabel("bulk KS / threshold for gate (a)")
-    a.set_ylabel("bulk IPR / threshold for gate (b)")
+    a.set_xlabel("bulk KS / bulk-fit threshold")
+    a.set_ylabel("bulk IPR / bulk-vector threshold")
     handles = [plt.Line2D([], [], ls="none", marker="o", mfc="none", mec=c, label=STEP_LABEL[r])
                for r, c in STEPS.items()]
     handles += [plt.Line2D([], [], ls="none", marker=S.MODEL_STYLE[m]["marker"], mfc="none",

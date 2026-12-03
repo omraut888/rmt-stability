@@ -63,7 +63,7 @@ def main():
     for ax in axes[-1]:
         ax.set_xlabel("training step")
     for ax in axes[:, 0]:
-        ax.set_ylabel("fraction failing (a)")
+        ax.set_ylabel("fraction failing\nbulk-fit test")
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="outside upper center", ncol=7, handlelength=2.2, columnspacing=0.9)
     S.save(fig, "onset.pdf")
