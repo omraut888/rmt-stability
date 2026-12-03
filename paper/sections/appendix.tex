@@ -411,11 +411,11 @@ outcome.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{h5_effects.pdf}
-  \caption{Bulk randomization is no more damaging than subspace-matched noise
-  in most units of every type except attention output, where it is more damaging
-  in all 12 units; the K and MLP-down medians are slightly higher under bulk
+  \caption{Bulk randomization raises perplexity no more than subspace-matched noise
+  in most units of every type except attention output, where it raises perplexity
+  more, in these draws, in all 12 units; the K and MLP-down medians are slightly higher under bulk
   randomization although most of their units go the other way.
-  Pythia-160M at step 143000, full bulk: relative perplexity
+  Pythia-160M (one run) at step 143000, full bulk: relative perplexity
   increase per unit (arithmetic mean and range over three draws) under bulk
   randomization, subspace-matched noise and isotropic noise, by
   matrix type. Descriptive; no significance is shown. The largest
@@ -499,17 +499,6 @@ bulk orientation matters.
 \subsection{A/A diagnostic}
 \label{app:aa}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.5\linewidth]{aa_rates.pdf}
-  \caption{The window-level bootstrap is strongly anticonservative: comparing
-  two draws of the same intervention gives 35--41\% significant
-  comparisons at $p \leq 0.01$, against about 1\% expected. Fraction
-  significant per model and checkpoint, by family (intervention and
-  draw pair) and pooled; the dashed line marks the 0.05 rule of
-  Amendment~5.}
-  \label{fig:aa}
-\end{figure}
 
 For each model, checkpoint and unit, the A/A diagnostic compares
 every ordered pair of the three draws (six pairs) within each of
@@ -737,7 +726,10 @@ The provenance test assigned all three shared 12B shards to step
 143000. Their best median cosine with step 142000 exceeds 0.9998,
 and their distance ($1 - \text{cosine}$) is 0.00013 to 0.00015,
 against 0.062 to 0.095 at the other branches carrying them, more
-than 400 times larger and far beyond the required factor of five.
+than 400 times larger and far beyond the required factor of five. No checkpoint counted for H6
+or H7 is a restart, and every counted checkpoint was read from files unique to it, with two
+exceptions: Pythia-1B at step 0, read from a file it shares with step 1 and accepted as genuine,
+and Pythia-12B at step 143000, whose files the provenance test assigned to it.
 Two format checks, on Pythia-1B at step 36000 and Pythia-2.8B at
 step 72000, computed every gate statistic from both published file
 formats and found them identical.
@@ -776,11 +768,8 @@ $r/m$: the ratio of the largest positive difference to $r/m$ is 0.56 to 0.76 for
 single replicates) and 0.54 to 0.96 for the trained matrices (a quantity not declared in
 Amendment~15, computed from two recorded ones), ranges that overlap. Third, the excluded fraction
 itself: the trained matrices exclude more of their spectrum (0.084 to 0.188) than the controls of
-their panel (cell medians 0.022 to 0.139), in all 18 panels. That gap is the rank-matching caveat of Amendment~14.2 seen within the bulk: the
-controls' detected counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks, so
-the trained matrices have higher observed outlier counts and exclude more of their spectrum than
-the controls of their band. Latent signal rank is not identified by this experiment, and the
-difference in observed counts may contribute to the differences in bulk-fit statistics.
+their panel (cell medians 0.022 to 0.139), in all 18 panels, the rank mismatch of
+Section~\ref{sec:res-control} seen within the bulk.
 
 \begin{table}[ht]
   \centering
@@ -863,32 +852,14 @@ against an S2 maximum of 0.0188. In the square shapes, the control maxima are at
 the trained values at least 0.0169; in the MLP shapes, the control maxima are 0.0122 to 0.0188,
 against trained values of 0.0178 to 0.0474.
 
-With the bulk fixed by rank instead of by $\tau_{99}$, and judged against the fixed-fraction
-thresholds of Table~\ref{tab:ff-thresholds}, no trained matrix of these shapes passes
-at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the same 360 control replicates, evaluated at each $f$, 115 pass
-at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells (all 12 cells with
-$m = 5120$, the four $2048\times8192$ cells at the 50th and 90th percentiles, and one $768\times3072$
-cell), none of the ten evaluated replicates passes at any $f$; in those shapes, failure at every
-$f$ is not specific to trained weights. Taking for each matrix or replicate its smallest ratio of KS
-to threshold over $f$, the smallest trained value in each of the 18 examined bands (1.29 to 33.23
-across bands) exceeds the largest control value of that band in either family (0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
-and each trained curve is one representative matrix.
+The fixed-fraction comparison, with the bulk fixed by rank instead of by $\tau_{99}$, is reported
+in Section~\ref{sec:res-what-fails} (Table~\ref{tab:ff-bands}). The 17 control cells in which none of
+the ten draws passes at any $f$ are all 12 cells with $m = 5120$, the four $2048\times8192$ cells
+at the 50th and 90th percentiles, and one $768\times3072$ cell. Ten draws per cell describe
+typical curves and do not estimate pass rates, and each trained curve in the figures is one
+representative matrix.
 
-\begin{table}[ht]
-  \centering
-  \scriptsize
-  \caption{In every examined band, the smallest trained value of the fixed-fraction statistic
-  exceeds the largest control value of either family. For each matrix or replicate, its smallest
-  ratio of KS to threshold over $f = 0.5, \ldots, 0.9$ (thresholds of Table~\ref{tab:ff-thresholds});
-  trained: the matrices of the band (tertiles of observed $r/m$, Pythia-160M, 1B, 1.4B and 12B at
-  steps 72000 and 143000), their $r/m$ range and smallest value; controls: the cell mapped to the
-  band (cell index and planted rank $r$) and the largest value over its ten replicates; Ratio is the
-  trained minimum over the larger control maximum. Sources:
-  \texttt{results/extension/a11\_ff\_\{160m,1b,1.4b,12b\}.json}, \texttt{a11\_control\_desc\_cell<ii>.json}.}
-  \label{tab:ff-bands}
-  \setlength{\tabcolsep}{3pt}
-  \input{tables/ff_bands}
-\end{table}
+
 
 
 
