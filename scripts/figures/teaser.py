@@ -6,8 +6,8 @@ Reads only committed results JSONs; no weights are read.
   results/h5/analysis_160m.json                      (c) scripts/analyze_h5.py
 
   teaser.pdf  (a) synthetic, 768 x 3072: bottom-40 windowed overlap (w = 2) over the
-              iid floor (4.925/m, truncated windows) against the true noise correlation rho, mean over the
-              3 data seeds (amber), with the rho-null mean (violet) and the floor at 1
+              independent-noise baseline (4.925/m, truncated windows) against the true noise correlation rho, mean over the
+              3 data seeds (amber), with the rho-null mean (violet) and the baseline at 1
               (grey). The same quantities as trap.pdf (a).
               (b) Pythia-70M/160M/410M, seed 0: median over all matrices of bulk KS over
               its shape's gate-(a) threshold, against training step; dashed line at 1.
@@ -49,8 +49,8 @@ def main():
     x, obs, null_mean, _ = synthetic()
     mean_obs = obs.mean(0)
     a.axhline(1.0, color=S.GREY_DARK, lw=0.6, zorder=1)
-    a.annotate("iid floor", (1.0, 1.0), xycoords=("axes fraction", "data"), xytext=(-2, 2),
-               textcoords="offset points", fontsize=6.5, color=S.GREY_DARK, ha="right", va="bottom")
+    a.annotate("independent-\nnoise baseline", (1.0, 1.0), xycoords=("axes fraction", "data"), xytext=(-2, 2),
+               textcoords="offset points", fontsize=6.5, color=S.GREY_DARK, ha="right", va="bottom", multialignment="right")
     a.plot(x, null_mean, color=S.VIOLET, lw=1.2, label=r"$\rho$-null mean", zorder=2)
     a.plot(x, mean_obs, ls="none", marker="o", ms=3.5, mfc=S.AMBER, mec="white", mew=0.4,
            label="observed", zorder=3)
@@ -63,7 +63,7 @@ def main():
     a.set_yscale("log")
     a.set_xlim(-0.03, 1)
     a.set_xlabel(r"noise correlation $\rho$")
-    a.set_ylabel("bottom-40 overlap / iid floor")
+    a.set_ylabel("bottom-40 overlap /\nindependent-noise baseline")
     a.legend(loc="upper left", handletextpad=0.3)
 
     # (b) the regime failure
