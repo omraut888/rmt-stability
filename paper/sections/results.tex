@@ -32,7 +32,7 @@ their registered criteria, and H1--H3 were withdrawn when the trained weights fa
       & Did not meet the registered criterion (410M not evaluated by Nov 22, 2026) & Pythia-160M, one run, three draws per unit: 24 of 72 units flagged, 36 required; Pythia-70M (one run) withheld after its step-0 check failed. The bootstrap tests the realized draws (Section~\ref{sec:res-h5}) & A4.5, A5.1, A5.2, A5.5 \\
     H6: at least 95\% of trained matrices fail gate (a) under the best-case noise scale at steps
     72000 and 143000, per model (Pythia-1B to 12B)
-      & Met under the amended integrity rule: 4 of 5, the minimum required. Not met under the original rule (at most 3 of 5) & One run per model. Matrices failing gate (a) at both steps under the best-case scale: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216 (214/216 under the revised boundary rule, A11.0; 206 required); 2.8B is assigned as not meeting it under the step-0 rule & A9.3, A9.5, A9.10.2, A10.1, A11.0 \\
+      & Met under the amended integrity rule: 4 of 5, the minimum required. A first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5) & One run per model. Matrices failing gate (a) at both steps under the best-case scale: 1B 95/96, 1.4B 144/144, 6.9B 192/192, 12B 216/216 (214/216 under the revised boundary rule, A11.0; 206 required); 2.8B is assigned as not meeting it under the step-0 rule & A9.3, A9.5, A9.10.2, A10.1, A11.0 \\
     H7: more than half of matrices fail gate (a) at step 1000, per model (Pythia-1B to 12B)
       & Did not meet the registered criterion (2 of 5, 4 required; 0 of 5 under the original restart rule) & One run per model. Matrices failing gate (a) at step 1000: 1B 72/96 and 1.4B 104/144 meet it; 6.9B 65/192 (needs 97) and 12B 72/216 (needs 109) do not; 2.8B is assigned as not meeting it under the step-0 rule & A9.3, A9.6, A9.11, A10.2 \\
     \bottomrule
@@ -163,8 +163,8 @@ of matrices fail gate (a) at both step 72000 and step 143000 under the best-case
 12B attention-output optima lie within the first grid step of the lower edge of the search;
 counting the two affected matrices as undecided leaves 214 of 216, still above the 206 required.
 Pythia-2.8B failed its step-0 check and counts as a model not meeting H6. The verdict is four of
-five, the minimum required. Under the original integrity rule, 12B's final checkpoint would have
-been invalid and H6 would not have been met, with at most three of five (Table~\ref{tab:rules}).
+five, the minimum required. A first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5), because it would have invalidated 12B's final checkpoint
+(Table~\ref{tab:rules}).
 The only matrix in these four models that does not fail is the layer-15 attention output projection
 of Pythia-1B, whose best-case KS is 0.98 times its threshold at step 72000 and 0.95 times at step
 143000. Appendix~\ref{app:integrity} gives the provenance of every counted checkpoint.
