@@ -236,6 +236,13 @@ def h6_12b_a11_boundary():
                and all(r[st][k]["sigma_ratio"] > 0.251303 for st in r))
 
 
+def _ecdf_peak_rows():
+    """Per shape (tab:ecdf-peaks): control peak locations over the replicates of the cells of its panels."""
+    sys.path.insert(0, str(FIG_DIR))
+    from ecdf_peaks_table import rows
+    return rows()
+
+
 def _a11_band_ranges():
     """Per A11 band: (shape, smallest trained best-case KS / threshold, largest control value over both families)."""
     sys.path.insert(0, str(FIG_DIR))
@@ -556,6 +563,8 @@ CHECKS = [
      lambda: min(load("exploratory/trap_exact_floor.json")["real"]["attention_type_medians"]), 1),
     ("real-checkpoint overlap over the exact floor, attention-type medians, largest (8.5)", 8.5,
      lambda: max(load("exploratory/trap_exact_floor.json")["real"]["attention_type_medians"]), 1),
+    ("A15 control peak locations over the panels' cells, lowest (0.25)", 0.25, lambda: min(r["ctrl_min"] for r in _ecdf_peak_rows()), 2),
+    ("A15 control peak locations over the panels' cells, highest (0.65)", 0.65, lambda: max(r["ctrl_max"] for r in _ecdf_peak_rows()), 2),
     ("synthetic bottom overlap over the exact floor, rho = 0.8 (5.2)", 5.2, lambda: trap_over_floor("0.8"), 1),
     ("synthetic bottom overlap over the exact floor, rho = 0.95 (23)", 23, lambda: trap_over_floor("0.95"), 0),
     ("fixed-fraction bands", 18, lambda: ff_band("n"), None),
