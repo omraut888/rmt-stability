@@ -2213,3 +2213,24 @@ Everything above this line, including Amendments 1 to 23, is unchanged. This ame
 ### A24.4 Paper
 
 The paper states that A18 was committed about 10 s after the first recorded control sweep began, changed nothing in the procedure, and preceded every recorded trained-side run, citing this amendment. No number in the paper changes because of this amendment.
+
+## Amendment 25 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 24, is unchanged. This amendment corrects one count stated in Amendment 24. It changes no rule, threshold, statistic, target, hypothesis, outcome or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 24 (`6ef503a`).
+- A third audit of the branch `v1.1-revision` at `c7a845e`, run on December 3, 2026 with Claude (an AI-generated audit, not a human review). It counted the committed Mac A17 records that A24.2 lists.
+- The committed A17 records, and the files of the same names in the Mac output folder `rmt-a17-out`.
+- No statistic has been computed for this amendment, and no weight or results file was read beyond those already cited in the paper.
+
+### A25.1 Correction to A24.2
+
+- A24.2 states: "All 48 committed Mac A17 records (the sweeps and confirmations of cells 0–23 and `a17_trained_160m.json`) are byte-identical to the files of the same names in that folder."
+- The list it gives has **49** files: 24 sweeps (`a17_sweep_cell00.json` to `a17_sweep_cell23.json`), 24 confirmations (`a17_control_cell00.json` to `a17_control_cell23.json`) and the Pythia-160M trained record (`a17_trained_160m.json`). All 49 have `code_commit` `2a62fc9`. Forty-eight record the host of the Mac; `a17_control_cell04.json`, the record of the unmatched cell, records no host, and its log, `a17_mac/a17_cell04.log`, is a Mac log.
+- All 49 are byte-identical to the files of the same names in `rmt-a17-out` (compared with `cmp` on December 3, 2026). That folder is outside the repository, so the comparison cannot be checked from the repository.
+- "48" in A24.2 is a counting error. Every other statement of A24 is unchanged.
+
+### A25.2 Paper
+
+The paper does not state this count. No number, statement or verdict in the paper changes because of this amendment; the amendment count and the amendments table are updated.
