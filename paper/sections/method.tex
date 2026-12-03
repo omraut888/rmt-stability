@@ -284,8 +284,10 @@ describe how the trained and control spectra differ; neither decides the outcome
 Amendment~17 declared, before any of its matrices were simulated, a second control
 matched on the detected rather than the planted outlier count. For each of the 36 cells, the target
 $t$ is the median observed $r/m$ of the trained matrices of its band (the tertiles of observed $r/m$
-in each shape; matrices tied in $r/m$ at a tertile boundary are ordered by whether they pass
-gate (a) and then by their best-case KS ratio, the order in which the code sorts the records). The planted rank is $\mathrm{round}(c\,t\,m)$, capped at $0.75m$, for nine
+in each shape). Matrices tied in $r/m$ at a tertile boundary are ordered by whether they pass
+gate (a) and then, for the fixed-fraction and matched-control comparisons (Tables~\ref{tab:ff-bands}
+and~\ref{tab:a17-bands}), by their best-case KS ratio, or, for the planted-rank comparison of
+Figure~\ref{fig:a11-control}, in the order of the records; this is the order in which the code sorts them. The planted rank is $\mathrm{round}(c\,t\,m)$, capped at $0.75m$, for nine
 multipliers $c$ from 1 to 3.5, with 20 replicates each; the multiplier whose median detected
 fraction is nearest $t$ is accepted if within $10\%$ of it, with one interpolation, and one
 extension to $c = 4$ and 5 if every multiplier detects too few, allowed before a cell is declared
