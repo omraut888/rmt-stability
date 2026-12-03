@@ -19,7 +19,7 @@ Status: preprint; arXiv link coming soon. The PDF is in [`paper/main.pdf`](paper
 
 ## Pre-registration
 
-[`PREREGISTRATION.md`](PREREGISTRATION.md) was committed (`f8f7f7b`, 2026-10-02) before any real-model weights were read. It states the hypotheses, kill criteria and analysis rules. Twenty-two dated amendments follow it. Each is appended without editing earlier text and opens by stating what had been read when it was written; the git history gives the chronology. Amendment 22 records that the critiques the earlier amendments call referee reports or external reviews were AI-generated with ChatGPT and Claude, not human peer reviews; the one archived critique is in [`docs/ai_critiques/`](docs/ai_critiques/).
+[`PREREGISTRATION.md`](PREREGISTRATION.md) was committed (`f8f7f7b`, 2026-10-02) before any real-model weights were read. It states the hypotheses, kill criteria and analysis rules. Twenty-three dated amendments follow it. Each is appended without editing earlier text and opens by stating what had been read when it was written; the git history gives the chronology. Amendment 22 records that the critiques the earlier amendments call referee reports or external reviews were AI-generated with ChatGPT and Claude, not human peer reviews; the one archived critique is in [`docs/ai_critiques/`](docs/ai_critiques/). Amendment 23 records that the first A17 control sweep began about 10 seconds before Amendment 18 was committed; A18 changed nothing in the procedure, and the trained-side runs it governs began afterward.
 
 ## Repository layout
 

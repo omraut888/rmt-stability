@@ -296,8 +296,9 @@ separated if the median trained peak location lies below the lowest control loca
 counts if at least two of its bands count, and a counted shape is separated if all its counted
 bands are. With at least four counted shapes, outcome A requires every counted shape to be
 separated, outcome B at most two, and outcome C covers the rest; if the two scales differ, the weaker
-outcome is stated. Amendment~18 clarified, before the runs, that the trained side of Pythia-1B,
-1.4B and 12B reads the singular values already stored by the extension.
+outcome is stated. Amendment~18 clarified that the trained side of Pythia-1B, 1.4B and 12B reads the singular values
+already stored by the extension; it was committed about 10\,s after the first control sweep had
+begun, changed nothing in the procedure, and preceded every trained-side run (Amendment~23).
 
 \subsection{Extension design}
 \label{sec:method-extension}
@@ -392,7 +393,7 @@ under both wordings.
 \paragraph{Amendments and integrity.}
 \label{sec:res-transparency}
 \label{sec:res-integrity}
-We record changes to the analysis and its reporting in twenty-two dated amendments (October 26 to December 3); the ninth was extended on November 7, 9 and 13. Each records what had
+We record changes to the analysis and its reporting in twenty-three dated amendments (October 26 to December 3); the ninth was extended on November 7, 9 and 13. Each records what had
 been read before it was written, with git timestamps providing
 the chronology. Appendix~\ref{app:amendments} summarizes the
 amendment history and Appendix~\ref{app:integrity} gives the
