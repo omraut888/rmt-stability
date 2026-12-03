@@ -294,6 +294,56 @@ def a20_rel(scale, agg):
     return agg(f["vs_trained"]["relative"] for b in a20_bands() for f in b["ii"][scale]["families"].values())
 
 
+def from_step8000(field):
+    """Matrix-checkpoint observations of the 30 Pythia runs (seed 0 from Stage 1, PolyPythia seeds 1-9) at
+    step >= 8000, without the two restarted final checkpoints (A6.2): their number (field="n") or the
+    number passing gate (a) (field="pass_a")."""
+    excl = set(load("exploratory/gate_a_passes.json")["excluded"])
+    recs = [mm for s in ("70m", "160m", "410m") for st, mm in load(f"stage1/trajectory_{s}.json")["matrices"].items()
+            if int(st[4:]) >= 8000]
+    recs += [v["matrices"] for k, v in load("exploratory/polypythia_full.json").items()
+             if int(k.split("/")[2][4:]) >= 8000 and k not in excl]
+    return sum(len(mm) if field == "n" else sum(x["pass_a"] for x in mm.values()) for mm in recs)
+
+
+def olmo_trained(field):
+    """OLMo-1B matrices at the two trained checkpoints (steps 727000 and 1454000): the number at each
+    (field="n", the same at both) or the total passing gate (a) (field="pass_a")."""
+    d = load("exploratory/olmo_full.json")
+    ck = [d[k]["matrices"] for k in d if k.startswith(("step727000", "step1454000"))]
+    assert len(ck) == 2
+    if field == "n":
+        assert len({len(m) for m in ck}) == 1
+        return len(ck[0])
+    return sum(x["pass_a"] for m in ck for x in m.values())
+
+
+def trap_over_floor(rho):
+    """Synthetic bottom overlap over the exact independent-noise floor, mean over the three seeds."""
+    return load("exploratory/trap_exact_floor.json")["synthetic"]["by_rho"][rho]["mean_obs"]
+
+
+def _ff_bands():
+    sys.path.insert(0, str(FIG_DIR))
+    from ff_bands_table import rows
+    return rows()
+
+
+def ff_band(stat):
+    """Fixed-fraction comparison per band (tab:ff-bands): 'n' bands; 'ratio' smallest trained value over the
+    larger control maximum; 'tmin' smallest trained value; 'cmax' larger control maximum; 'fam_max' each
+    family's control maximum (two per band); and 'separated' the bands whose smallest trained value exceeds
+    the larger control maximum."""
+    r = _ff_bands()
+    cmax = [max(b["S1"][2], b["S2"][2]) for b in r]
+    if stat == "n":
+        return len(r)
+    if stat == "separated":
+        return sum(b["tmin"] > c for b, c in zip(r, cmax))
+    return {"ratio": [b["tmin"] / c for b, c in zip(r, cmax)], "tmin": [b["tmin"] for b in r], "cmax": cmax,
+            "fam_max": [b[f][2] for b in r for f in ("S1", "S2")]}[stat]
+
+
 INIT_MODELS = ("70m", "160m", "410m", "1b", "1.4b", "2.8b", "6.9b", "12b")
 
 
@@ -477,6 +527,24 @@ CHECKS = [
     ("init std ratio, output to other, 12B", 0.118, lambda: init_ratio("12b"), 3),
     ("init std ratio, output to other, smallest of 8", 0.099, lambda: min(init_ratio(m) for m in INIT_MODELS), 3),
     ("init std ratio, output to other, largest of 8", 0.527, lambda: max(init_ratio(m) for m in INIT_MODELS), 3),
+    # v1.1
+    ("matrix-checkpoints from step 8000, 30 runs, restarts excluded", 9792, lambda: from_step8000("n"), None),
+    ("of them passing gate (a)", 1, lambda: from_step8000("pass_a"), None),
+    ("OLMo-1B matrices per trained checkpoint", 112, lambda: olmo_trained("n"), None),
+    ("OLMo-1B matrices passing (a) at steps 727000 and 1454000", 0, lambda: olmo_trained("pass_a"), None),
+    ("synthetic bottom overlap over the exact floor, rho = 0.8 (5.2)", 5.2, lambda: trap_over_floor("0.8"), 1),
+    ("synthetic bottom overlap over the exact floor, rho = 0.95 (23)", 23, lambda: trap_over_floor("0.95"), 0),
+    ("fixed-fraction bands", 18, lambda: ff_band("n"), None),
+    ("fixed-fraction bands, trained minimum above the control maximum", 18, lambda: ff_band("separated"), None),
+    ("fixed-fraction ratio, trained minimum over control maximum, smallest (1.32)", 1.32, lambda: min(ff_band("ratio")), 2),
+    ("fixed-fraction ratio, trained minimum over control maximum, largest (6.14)", 6.14, lambda: max(ff_band("ratio")), 2),
+    ("fixed-fraction ratio, abstract rounding, smallest (1.3)", 1.3, lambda: min(ff_band("ratio")), 1),
+    ("fixed-fraction ratio, abstract rounding, largest (6.1)", 6.1, lambda: max(ff_band("ratio")), 1),
+    ("fixed-fraction trained minimum by band, smallest (1.29)", 1.29, lambda: min(ff_band("tmin")), 2),
+    ("fixed-fraction trained minimum by band, largest (33.23)", 33.23, lambda: max(ff_band("tmin")), 2),
+    ("fixed-fraction control maximum per band and family, smallest (0.88)", 0.88, lambda: min(ff_band("fam_max")), 2),
+    ("fixed-fraction control maximum per band and family, largest (6.52)", 6.52, lambda: max(ff_band("fam_max")), 2),
+    ("fixed-fraction larger control maximum per band, smallest (0.98)", 0.98, lambda: min(ff_band("cmax")), 2),
 ]
 
 
