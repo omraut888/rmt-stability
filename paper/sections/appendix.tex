@@ -782,14 +782,15 @@ code.
 
 We compare the representative trained matrices of Figure~\ref{fig:ecdf} (Section~\ref{sec:res-what-fails}) with the controls of Amendment~15,
 the first ten re-simulated replicates of each cell with planted ranks set by trained outlier counts.
-These also fail gate (a) and have the same sign pattern, with a largest positive difference of
-0.015 to 0.093 (cell medians). We compare three
+These also fail gate (a) and have the same sign pattern. Over the cells of the figure's panels (both
+families of each panel's $r/m$ band; 26 cells), the largest positive difference is 0.016 to 0.093
+(cell medians). We compare three
 features. First, peak location: in each of the six shapes, the trained excess peaks at smaller
 $\lambda$ than in every evaluated control replicate of its panels' cells, whose locations span 0.25
 to $0.65\,\lambda_+$ over single replicates (Table~\ref{tab:ecdf-peaks}
 gives them shape by shape). Second, amplitude relative to the excluded fraction
-$r/m$: the ratio of the largest positive difference to $r/m$ is 0.56 to 0.76 for controls (over
-single replicates) and 0.54 to 0.96 for the trained matrices (a quantity not declared in
+$r/m$: the ratio of the largest positive difference to $r/m$ is 0.59 to 0.76 for the controls of the
+panels' cells (over single replicates) and 0.54 to 0.96 for the trained matrices (a quantity not declared in
 Amendment~15, computed from two recorded ones), ranges that overlap. Third, the excluded fraction
 itself: the trained matrices exclude more of their spectrum (0.084 to 0.188) than the controls of
 their panel (cell medians 0.022 to 0.139), in all 18 panels, the rank mismatch of

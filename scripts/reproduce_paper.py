@@ -236,6 +236,28 @@ def h6_12b_a11_boundary():
                and all(r[st][k]["sigma_ratio"] > 0.251303 for st in r))
 
 
+def _a15_panel_stats():
+    """A15 controls of the cells of the fig:ecdf panels (both families of each representative's r/m band):
+    per-cell medians of the largest positive ECDF - MP difference at sigma_hat, and that difference over
+    the excluded fraction r/m for every replicate. Same band assignment as scripts/figures/ecdf_peaks_table.py."""
+    sys.path.insert(0, str(FIG_DIR))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import a11
+    from ecdf import FAMILIES, MODELS, band_for, cell_index
+    bands = json.loads((RES / "extension" / "a11_control_summary.json").read_text())["trained"]
+    cells = set()
+    for m in MODELS:
+        for v in json.loads((RES / "extension" / f"a11_ecdf_{m}.json").read_text())["matrices"].values():
+            c = a11.curve_summary(v["curves"]["step143000"]["sigma_hat"])
+            cells |= {cell_index(v["shape"], band_for(c["excluded_fraction"], bands[v["shape"]]), f) for f in FAMILIES}
+    med, amp = [], []
+    for i in sorted(cells):
+        reps = json.loads((RES / "extension" / f"a11_control_desc_cell{i:02d}.json").read_text())["replicates"]
+        med.append(float(np.median([r["sigma_hat"]["max_pos"] for r in reps])))
+        amp += [r["sigma_hat"]["max_pos"] / r["sigma_hat"]["excluded_fraction"] for r in reps]
+    return dict(cells=sorted(cells), max_pos_medians=med, amplitude=amp)
+
+
 def _ecdf_peak_rows():
     """Per shape (tab:ecdf-peaks): control peak locations over the replicates of the cells of its panels."""
     sys.path.insert(0, str(FIG_DIR))
@@ -565,6 +587,14 @@ CHECKS = [
      lambda: max(load("exploratory/trap_exact_floor.json")["real"]["attention_type_medians"]), 1),
     ("A15 control peak locations over the panels' cells, lowest (0.25)", 0.25, lambda: min(r["ctrl_min"] for r in _ecdf_peak_rows()), 2),
     ("A15 control peak locations over the panels' cells, highest (0.65)", 0.65, lambda: max(r["ctrl_max"] for r in _ecdf_peak_rows()), 2),
+    ("A15 control largest positive difference, cell medians over the panels' cells, smallest (0.016)", 0.016,
+     lambda: min(_a15_panel_stats()["max_pos_medians"]), 3),
+    ("A15 control largest positive difference, cell medians over the panels' cells, largest (0.093)", 0.093,
+     lambda: max(_a15_panel_stats()["max_pos_medians"]), 3),
+    ("A15 control largest positive difference / r/m over the panels' cells' replicates, smallest (0.59)", 0.59,
+     lambda: min(_a15_panel_stats()["amplitude"]), 2),
+    ("A15 control largest positive difference / r/m over the panels' cells' replicates, largest (0.76)", 0.76,
+     lambda: max(_a15_panel_stats()["amplitude"]), 2),
     ("synthetic bottom overlap over the exact floor, rho = 0.8 (5.2)", 5.2, lambda: trap_over_floor("0.8"), 1),
     ("synthetic bottom overlap over the exact floor, rho = 0.95 (23)", 23, lambda: trap_over_floor("0.95"), 0),
     ("fixed-fraction bands", 18, lambda: ff_band("n"), None),
