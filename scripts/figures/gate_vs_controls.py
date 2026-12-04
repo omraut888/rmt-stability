@@ -4,7 +4,7 @@ Reads the same records as a11_control.py (whose functions it reuses): the 36 con
 (results/extension/a11_control_cell<ii>.json, 100 matrices each) and the trained matrices of the six shapes
 (Pythia-160M, 1B, 1.4B and 12B at step72000 and step143000; 1056 in all). No weights are read.
 
-  gate_vs_controls.pdf   KS over the gate-(a) threshold at the median-based sigma_hat, per shape: every trained
+  gate_vs_controls.pdf   KS over the bulk-fit threshold at the median-based sigma_hat, per shape: every trained
                          matrix (ink) and every control matrix of the S1 and S2 families (violet, filled and
                          open), the controls pooled over the three r/m bands of the shape (300 per family).
                          Horizontal jitter only separates the points. Values above the line fail.
