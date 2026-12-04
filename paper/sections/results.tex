@@ -360,9 +360,12 @@ The early OLMo checkpoints (one run) show the same leading role for the output p
 (Figure~\ref{fig:olmo-early}). MLP down is the first type in which a majority fails, all 16 by step
 1000, followed by the attention output and gate projections at step 3000. A majority of all 112
 matrices fails by step 4000, about 0.3\% of OLMo's training, and none passes at any analyzed early
-checkpoint from step 17000 through step 30000, or at the two trained checkpoints. Unlike Pythia,
-where value matrices never cross before the other types, OLMo's query and key matrices are the last
-to cross.
+checkpoint from step 17000 through step 30000, or at the two trained checkpoints. The order of the
+other types differs between the two families. In each of the seven Pythia models in
+Figure~\ref{fig:onset}, value is the last matrix type, or tied for last, in which a majority fails
+(step 8000 in all seven). In OLMo, a majority of value matrices fails by step 4000, before MLP up
+(step 4500), query (step 6000) and key (step 8000), so query and key are the last types in which a
+majority fails.
 
 Pythia-2.8B, analyzed only as an exploratory replication from its verified files (one run), shows
 the same pattern: its sharded step-0 files pass the step-0 check, all 192 matrices fail the bulk-fit test at
