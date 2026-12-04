@@ -6,94 +6,87 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{gate_vs_controls.pdf}
-  \caption{All 1056 trained matrix--checkpoint observations and every one of the 3600
-  high-rank Gaussian controls fail gate (a) at $\hat\sigma$, so the gate cannot separate them. Bulk KS over the gate-(a) threshold at
-  the median-based $\hat\sigma$, per shape, for the 1056 trained matrix--checkpoint observations of Pythia-160M, 1B, 1.4B and
-  12B at steps 72000 and 143000 (black) and for the S1 (filled) and S2 (open) controls with planted
-  ranks set by trained outlier counts (violet); bars mark medians, and values above the dashed line
-  fail. The clusters within each control column are its three planted-rank levels, the 10th, 50th
-  and 90th percentiles of the trained outlier fraction, pooled (300 matrices per family and shape).
-  That the trained matrices lie higher shows a larger discrepancy under gate (a); because the
-  controls exclude less of their spectrum, this does not identify the background distribution. The
-  controls detect fewer outliers than their planted ranks (0.43 to 0.56 of planted for S1, 0.64 to
-  0.87 for S2); see the matched comparison in Section~\ref{sec:res-what-fails}.}
+  \caption{All 1056 trained matrix--checkpoint observations and all 3600 Gaussian controls with many
+  planted components fail the bulk-fit test at $\hat\sigma$: the test rejects the six-spike reference for
+  both, so it cannot separate them. Bulk KS over the bulk-fit threshold at the median-based
+  $\hat\sigma$, per shape, for the 1056 trained matrix--checkpoint observations of Pythia-160M, 1B,
+  1.4B and 12B (one run each) at steps 72000 and 143000 (black) and for the spread-strength (filled) and resampled-strength
+  (open) controls with planted ranks set by trained outlier counts (violet; 36 cells of 100 draws);
+  bars mark medians, and values above the dashed line fail. The clusters within each control column
+  are its three planted-rank levels, the 10th, 50th and 90th percentiles of the trained outlier
+  fraction, pooled (300 matrices per family and shape). That the trained matrices lie higher shows a
+  larger discrepancy under the bulk-fit test, not a different background (Section~\ref{sec:res-control}).}
   \label{fig:gate-controls}
 \end{figure}
 
 Random-matrix methods interpret neural-network weights by comparing
 their spectra with a noise reference: an MP-like bulk provides a
-baseline, and departures from it can indicate learned structure
+reference, and departures from it can indicate learned structure
 \citep{martin2021implicit,thamm2022random,staats2024small}. Making
 that comparison requires both a calibrated reference and care about
-what its rejection establishes. We study both through checkpoint
-comparisons, synthetic controls and functional interventions.
+what its rejection establishes. This paper is about the second.
 
-We initially asked whether learned singular directions persist across
-training beyond what shared noise would produce. Financial
-applications of random-matrix theory motivate the broader problem of
-separating apparent structure from noise
-\citep{laloux1999noise,plerou1999universal}. For training checkpoints,
-the complication is that the two matrices inherit noise from the same
-run: in our synthetic tests, shared noise alone raises the overlap
-between signal-free directions to 5--23 times the independent-noise
-floor.
+We calibrated by simulation a test of whether a matrix's bulk spectrum fits one low-rank spiked
+reference, Gaussian noise plus six spikes (the bulk-fit test, Section~\ref{sec:regime-gate}). Gaussian noise
+with planted signals at the ranks of the trained matrices' observed outlier counts, run through the
+unchanged pipeline, fails that test in all 3600 cases (36 cells of 100 draws;
+Figure~\ref{fig:gate-controls}), some by margins as large as the trained weights'. A rejection by
+this test therefore shows that the six-spike reference does not fit. It does not show that the
+background is non-Gaussian, and it does not identify the signal rank
+(Section~\ref{sec:res-control}).
 
-We construct a correlation-calibrated persistence null and map where
-it works. We checked components of the null in Gaussian simulations. Full calibration
-with estimated parameters remains untested. It fails
-under strongly heavy-tailed and structured alternatives. The trained
-weights also fail the regime gate required before the null can be
-used: in the main Pythia-70M to 410M runs, all 504 late-training
-matrix--checkpoint observations fail the bulk-fit criterion, even
-after optimizing the noise scale, and the pre-registered rule
-withdraws the original persistence hypotheses. A pre-registered
-extension to Pythia-1B through 12B confirms that this late-training
-failure persists at scale, with at least 95\% of matrices failing in
-four of five models (H6), but not that it begins as early in the
-largest models (H7).
+Trained transformer weights are rejected too. In the three main Pythia-70M to 410M runs, all 504
+late-training matrix--checkpoint observations fail, even after a bounded search over the noise
+scale; across 30 Pythia runs, all but one of 9792 observations from step 8000 onward fail; and in
+one OLMo-1B run, all 112 matrices fail at both trained checkpoints. In a pre-registered extension
+to Pythia-1B through 12B (one run each), the criterion that at least 95\% of matrices fail late in
+training (H6) was met under the amended integrity rule in four of five models, the minimum
+required, and a first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5); the prediction that a majority fails by step 1000
+(H7) did not meet the registered criterion, in two of five models against four required
+(Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
 
-Gaussian controls with planted ranks set by trained outlier counts then narrow what these failures mean. Gaussian
-noise with planted signals at the trained matrices' observed ranks,
-run through the unchanged pipeline, fails the same gate in all 3600
-cases (Figure~\ref{fig:gate-controls}), sometimes by margins as large as the trained weights'. Under
-pre-declared outcome~2, gate failure establishes that the calibrated
-low-rank reference is inadequate for these weights, while leaving open
-whether their background departs from MP. Further comparisons, which
-the binary gate cannot capture, separate trained weights from the
-controls most clearly in square shapes; against controls whose median detected outlier fractions Amendment~17 matched band by
-band at the estimated noise scale, the trained excess of small eigenvalues peaks at smaller
-normalized eigenvalues in every shape at that scale; after refitting, separation across every
-counted band holds only in the three rectangular shapes
-(Section~\ref{sec:res-what-fails}).
+Comparisons declared as descriptive before they were computed show where trained weights and these
+controls differ (Section~\ref{sec:res-what-fails}). With the bulk fixed at retained fractions from
+0.5 to 0.9, none of 1056 trained observations (four runs) passes at any fraction, and in each of 18
+shape-and-rank bands the smallest trained statistic exceeds the largest control value (ten control
+draws per cell). Against controls matched on median detected outlier fraction, the trained excess
+of small eigenvalues peaks at smaller normalized eigenvalues in every shape at the estimated scale;
+after refitting, only 4 of 34 comparisons stay matched, and the separation holds in every band only
+for the three rectangular shapes.
 
-The paper makes four contributions:
+The study began with a different question: whether learned singular directions persist across
+training beyond what shared noise would produce. Financial applications of random-matrix theory
+motivate the broader problem of separating apparent structure from noise
+\citep{laloux1999noise,plerou1999universal}. For training checkpoints, the complication is that the
+two matrices inherit noise from the same run: in our simulations, shared noise alone raises the
+overlap between signal-free directions to 5--23 times the independent-noise baseline. We propose a
+correlation-calibrated persistence null and map where its components hold in simulation
+(Section~\ref{sec:val-trap}). The null requires the six-spike reference, so the rejections above
+withdrew the pre-registered persistence hypotheses H1--H3.
+
+The paper makes five contributions:
 \begin{enumerate}
-\item We demonstrate the correlated-noise trap and map the calibration
-domain of a correlation-calibrated persistence null
-(Section~\ref{sec:val-trap}).
-\item We show that trained transformer weights, across Pythia-70M to
-12B and OLMo-1B, are inconsistent with the low-rank spiked MP
-reference such analyses assume, including two pre-registered tests at
-larger scale (Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
-\item We ran Gaussian-background controls with planted ranks set by the trained matrices'
-detected outlier counts. All 3600 failed the same bulk-fit gate. We show that this rejection cannot
-distinguish a non-MP background from high signal rank, and describe
-where trained spectra nonetheless differ from such controls, including controls matched
-on detected outlier count
-(Section~\ref{sec:res-rank-matched}).
-\item We report a functional test that preserves every singular value
-while randomizing bulk orientation, which fell short of its
-confirmatory criterion under the registered rule (24 of 72 units flagged at 160M, 36 required),
-and an A/A diagnostic showing that window-level bootstrapping does not
-account for variation across intervention draws, so those flags cannot
-be read as calibrated evidence (Section~\ref{sec:res-h5}).
+\item We show that a simulation-calibrated test of a six-spike reference rejects all 3600 Gaussian
+controls with planted ranks set by trained outlier counts, so its rejections cannot distinguish a
+non-Gaussian background from high signal rank (Section~\ref{sec:res-control}).
+\item We show that trained transformer weights, across Pythia-70M to 12B and OLMo-1B, are rejected
+by the same test, including in two pre-registered tests at larger scale, one met under the amended
+integrity rule and one that did not meet the registered criterion
+(Sections~\ref{sec:results-regime} and~\ref{sec:res-onset}).
+\item We describe where trained spectra nonetheless differ from these controls, in all 18 bands
+under a fixed-fraction statistic and in shape-dependent ways under the others, in comparisons
+declared as descriptive (Section~\ref{sec:res-what-fails}).
+\item We demonstrate the correlated-noise trap in simulation and map the calibration domain of a
+correlation-calibrated persistence null (Section~\ref{sec:val-trap}).
+\item We report a functional test that preserves every singular value while randomizing bulk
+orientation, which did not meet the registered criterion (24 of 72 units in one Pythia-160M run,
+36 required), and show that its window-level bootstrap tests the realized intervention draws, not
+the kind of intervention (Section~\ref{sec:res-h5}).
 \end{enumerate}
 
-We report the study through its dated amendments and pre-declared
-decision rules, including withdrawn hypotheses, a failed prediction
-and the narrowed claim, and we document integrity problems in the
-public checkpoints we read. Our spectral analyses cover Pythia models
-up to 12B parameters and OLMo-1B, with Pythia-2.8B counting as not meeting the
-confirmatory criteria after its step-0 check failed; the functional
-evidence comes from single-matrix interventions evaluated on
-WikiText-103.
+We report the study through its dated amendments and pre-declared decision rules, including
+withdrawn hypotheses, two predictions that did not meet the registered criterion and the narrowed
+claim, and we document integrity problems in the public checkpoints we read. Our spectral analyses
+cover Pythia models up to 12B parameters and OLMo-1B, with Pythia-2.8B counting as not meeting the
+confirmatory criteria after its step-0 check failed; the functional evidence comes from
+single-matrix interventions evaluated on WikiText-103.

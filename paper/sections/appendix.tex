@@ -222,7 +222,7 @@ Gaussian background is enough to fail gate (a) (Section~\ref{sec:res-control}).
   Wilson 95\% intervals that treat the dependent comparisons as independent) for each noise condition, for the Gaussian
   null and the resampled null, with rank fixed at 6 or chosen by
   parallel analysis (Appendix~\ref{app:coverage}). (b) Criterion (c)
-  on Pythia-160M residual noise ($w = 2$): four matrix types pass, and
+  on Pythia-160M residual noise (main run; $w = 2$): four matrix types pass, and
   both MLP types narrowly fail the 82/90 mark.}
   \label{fig:coverage}
 \end{figure}
@@ -333,7 +333,7 @@ where $r$ is the count above $\tau_{99}$. Bulk randomization
 replaces the bulk left and right singular vectors with
 Haar-random orthonormal bases in the complements of the
 top-$r$ subspaces, keeping all singular values and the
-top-$r$ singular pairs. The primary baseline adds
+top-$r$ singular pairs. The primary comparison intervention adds
 subspace-matched noise,
 \begin{equation}
     E=P_{U^\perp}GP_{V^\perp},
@@ -344,19 +344,19 @@ subspace-matched noise,
 where $G$ has independent Gaussian entries, the projectors
 remove the top-$r$ left and right subspaces, and $W'$ is
 the bulk-randomized matrix from the same draw. The secondary
-baseline adds isotropic noise with the same Frobenius norm.
+comparison intervention adds isotropic noise with the same Frobenius norm.
 We use three random draws per condition and record their
 seeds. Here, $r$ defines the intervention boundary; it is
 not an established signal--noise split.
 
-We use subspace-matched noise as the primary baseline
+We use subspace-matched noise as the primary comparison
 because equal Frobenius norms do not guarantee equal
 effects on activations. If activations concentrate outside
 the top-$r$ input directions, bulk randomization can perturb
 the output more than isotropic noise of the same norm, by a
 factor of up to $d_{\mathrm{in}}/(d_{\mathrm{in}}-r)$, even
 without functional information in the bulk orientation.
-Restricting the primary noise baseline to the same subspace
+Restricting the primary comparison noise to the same subspace
 controls for this geometric advantage.
 
 We measure each intervention's effect on 200 non-overlapping
@@ -411,11 +411,11 @@ outcome.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{h5_effects.pdf}
-  \caption{Bulk randomization is no more damaging than subspace-matched noise
-  in most units of every type except attention output, where it is more damaging
-  in all 12 units; the K and MLP-down medians are slightly higher under bulk
+  \caption{Bulk randomization raises perplexity no more than subspace-matched noise
+  in most units of every type except attention output, where it raises perplexity
+  more, in these draws, in all 12 units; the K and MLP-down medians are slightly higher under bulk
   randomization although most of their units go the other way.
-  Pythia-160M at step 143000, full bulk: relative perplexity
+  Pythia-160M (one run) at step 143000, full bulk: relative perplexity
   increase per unit (arithmetic mean and range over three draws) under bulk
   randomization, subspace-matched noise and isotropic noise, by
   matrix type. Descriptive; no significance is shown. The largest
@@ -429,7 +429,7 @@ outcome.
     \caption{Bulk randomization and matched noise produce
     broadly similar damage, with variation across matrix
     types. Values are median relative perplexity increases
-    over layers for Pythia-160M at step 143000, averaged over
+    over layers for Pythia-160M (one run) at step 143000, averaged over
     three draws in log-perplexity (a geometric mean).}
     \label{tab:h5-effects}
     \begin{tabular}{lrrr}
@@ -467,7 +467,7 @@ outcome and does not change the confirmatory decision.
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{Draw-level H5 effects at Pythia-160M step 143000, by matrix type. Relative
+  \caption{Draw-level H5 effects at Pythia-160M step 143000 (one run), by matrix type. Relative
   perplexity increase: the median over units in each of the three draws, given as the smallest
   and largest of the three. Paired $D$: each unit's mean over its three draws of the window-averaged
   difference in loss change (bulk randomization minus subspace-matched noise, nats), with the median
@@ -499,17 +499,6 @@ bulk orientation matters.
 \subsection{A/A diagnostic}
 \label{app:aa}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.5\linewidth]{aa_rates.pdf}
-  \caption{The window-level bootstrap is strongly anticonservative: comparing
-  two draws of the same intervention gives 35--41\% significant
-  comparisons at $p \leq 0.01$, against about 1\% expected. Fraction
-  significant per model and checkpoint, by family (intervention and
-  draw pair) and pooled; the dashed line marks the 0.05 rule of
-  Amendment~5.}
-  \label{fig:aa}
-\end{figure}
 
 For each model, checkpoint and unit, the A/A diagnostic compares
 every ordered pair of the three draws (six pairs) within each of
@@ -537,7 +526,7 @@ the other.
   \setlength{\tabcolsep}{2.5pt}
   \caption{A/A rates are high in every family. For each model, checkpoint, intervention and ordered
   draw pair ($j$--$k$ compares draw $j$ with draw $k$): the BH-significant fraction at $q=0.01$, the
-  unadjusted fraction with $p\le0.01$ and the median $p$, over 36 units (70M) or 72 units (160M).
+  unadjusted fraction with $p\le0.01$ and the median $p$, over 36 units (70M) or 72 units (160M), one run each.
   Generated by \texttt{scripts/figures/aa\_families\_table.py} from
   \texttt{results/h5/aa\_diagnostic.json}.}
   \label{tab:aa-families}
@@ -547,8 +536,8 @@ the other.
 \section{Amendments summary}
 \label{app:amendments}
 
-Table~\ref{tab:amendments} summarizes the twenty-one amendments to the
-pre-registration, dated October 26 to November 24, 2026. The pre-registration was committed before any
+Table~\ref{tab:amendments} summarizes the twenty-five amendments to the
+pre-registration, dated October 26 to December 3, 2026. The pre-registration was committed before any
 real-model weights were read. Each amendment is appended to
 \texttt{PREREGISTRATION.md} without editing earlier text, is
 dated, and opens by stating what had been read when it was
@@ -556,66 +545,79 @@ written; git commit timestamps give the chronology. Amendment~1
 is dated October 26, 2026 but was committed at 00:18 on
 October 27.
 
-Pre-registration fixed in advance the rule that withdrew H1--H3 when the gate failed. For
-H5, the registered 160M analysis flagged 24 of 72 units, short of 36; under the registered rule the
-verdict was pending until 410M was evaluated or November 22, 2026; 410M was not evaluated, so H5
-failed. Separately, an amendment written after the outcome had made the verdict immediate by
-restricting the decision to 70M and 160M. In the extension, H6 was supported under the amended integrity rule and H7 was not. Two
-extension rules were revised before their outcomes were computed (Table~\ref{tab:rules}), at
-different points: the integrity rule when, of the new models' weights, only the step-0 checkpoints and the
-format-check checkpoint (1B step 36000) had been read, and the
-restart rule before any restart statistic or H6 or H7 outcome of the new models had been
-computed (their only gate statistics were those of the 1B step-36000 format check, alongside the
-full-spectrum KS of the step-0 checks), but after the provenance test had read 12B's step-143000 shards.
-The first integrity rule, which declared every shared file invalid, would have invalidated
-Pythia-12B's final checkpoint, and H6 would have failed with at most three of five rather than
-met with four; it was replaced by a provenance test, whose criteria were fixed before any file in
-it was read, when only the step-0 checks, the format check and Hugging Face metadata of the new
-models had been read. The first restart rule would have flagged ordinary warmup as a restart at
-step 1000 in each of the four models with valid step-0 checks, so H7 would have failed with zero of
-five rather than two; it was revised after the cosine-only provenance test on 12B's final
-checkpoint and a step-0 cosine check of the Stage-1 models, but before any restart statistic or H6 or
-H7 outcome of the new models was computed. Later amendments, including the Gaussian
-controls, were informed by earlier results and by referee reports; the dated record of what had
+The pre-registration fixed in advance the rule that withdrew H1--H3 when the gate failed. H5 did
+not meet the registered criterion (Pythia-160M, one run: 24 of 72 units flagged, 36 required). In the
+extension, H6 was met under the amended integrity rule, and H7 did not meet the registered criterion.
+Table~\ref{tab:rules} gives, for each rule revised or clarified after the pre-registration, what had
+been read before the revision and the outcome under the original and the amended wording; the
+provenance test that replaced the first integrity rule is described in Appendix~\ref{app:integrity}.
+Later amendments, including the Gaussian
+controls, were informed by earlier results and by AI-generated critiques of the paper (Amendment~22); the dated record of what had
 been read at each point is what separates the decisions fixed in advance from the findings that
 remain exploratory.
 
 \begin{table}[ht]
   \centering
   \scriptsize
-  \caption{Twenty-one dated amendments, October 26 to November 24, 2026, record each change to the analysis or
+  \caption{Twenty-five dated amendments, October 26 to December 3, 2026, record each change to the analysis or
   its reporting, with what had been read before each was written; git commit timestamps give the
   chronology.}
   \label{tab:amendments}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}@{}}
     \toprule
     & Date & Recorded & Changed or declared & Commit \\
     \midrule
     Pre-reg. & Oct 2 & Hypotheses, kill criteria and analysis plan, before any real-model weights were read & --- & \texttt{f8f7f7b} \\
     A1 & Oct 26 & Stage 1b/1c synthetic coverage (Gaussian vs resampled null) & Fallback trigger; gate (a)--(c); $\hat\rho\pm0.01$; $w=2$ rule; H4 dropped; H1 outliers only & \texttt{b260048} \\
-    A2 & Oct 27 & 160M Stage 1: (a) fails all 144 trained matrix--checkpoints & H1--H3 withdrawn for 160M; 70M/410M gate and trajectory declared & \texttt{eaea2b7} \\
+    A2 & Oct 27 & 160M Stage 1 (one run): (a) fails all 144 trained matrix--checkpoints & H1--H3 withdrawn for 160M; 70M/410M gate and trajectory declared & \texttt{eaea2b7} \\
     A3 & Oct 27 & 70M, 410M: (a) fails all; trajectory & Best-case MP fit declared & \texttt{dfcba60} \\
-    A4 & Oct 27 & Best-case: 0/504 pass & H5 pre-registered; trap on real data, PolyPythia, OLMo declared & \texttt{65e926d} \\
-    A5 & Oct 29 & H5 fails (160M 24/72; 70M step-0 check failed) & A/A diagnostic, draw-level reanalysis declared; 410M demoted & \texttt{c2681b1} \\
+    A4 & Oct 27 & Best-case: 0/504 pass (three main runs) & H5 pre-registered; trap on real data, PolyPythia, OLMo declared & \texttt{65e926d} \\
+    A5 & Oct 29 & H5 did not meet the registered criterion (160M 24/72; 70M step-0 check failed) & A/A diagnostic, draw-level reanalysis declared; 410M demoted & \texttt{c2681b1} \\
     A6 & Oct 30 & 410M seeds 3/4 restarts; OLMo \texttt{main} = step 1454000 & Two-version reporting rule (A6.2); A6.4 note & \texttt{e93080d}; A6.4: \texttt{dc127ba} \\
     A7 & Oct 30 & OLMo step-0 copies in the checkpoint (99 of 112 distinct); 410M seed 6: no restart found & Per-model H5 analysis files with the A5 verdict (A7.3); seed 6 not excluded & \texttt{c4ea3ef} \\
     A8 & Nov 2 & Secondary H5 dose-response run only for 70M step 143000 (withheld); not run for 160M or 70M step 0 & No dose-response result reported; written after the H5 outcome & \texttt{b5f0964} \\
     A9 & Nov 3 & Stages 1--3 complete; no weights of Pythia-1B to 12B read & H6, H7 pre-registered; step-0 instrument check, format check, exploratory analyses declared & \texttt{43b7888} \\
-    A9.9 & Nov 7 & --- & Restart-rule matrix set clarified & \texttt{ecb20ac} \\
+    A9.9 & Nov 7 & A9; the format check of Pythia-1B step 36000, the only new-model weights read & Restart-rule matrix set clarified & \texttt{ecb20ac} \\
     A9.10 & Nov 9 & Step-0 checks (2.8B fails); LFS hash audit: stale 2.8B files, shared 12B step-143000 shards & File-integrity rule with provenance test, revised before data; 2.8B exploratory only & \texttt{d36ae6d} \\
     A9.11 & Nov 13 & Stage 1 cosine check: restart rule flags warmup; OLMo hash audit clean & Restart rule revised before any statistic it governs was computed & \texttt{5ba20b0} \\
-    A10 & Nov 14 & H6 supported (4 of 5; 2.8B counts as not meeting it); H7 fails (2 of 5) & Outcomes recorded; no rule changed & \texttt{61679ae} \\
-    A11 & Nov 14 & Referee reports; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & Gaussian controls with planted ranks set by trained outlier counts and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
-    A12 & Nov 16 & Pythia-2.8B exploratory records from verified files: sharded step-0 files pass the step-0 check; 137/192 fail (a) at step 1000; 192/192 fail best-case (a) at step 72000 & Descriptive record only; no verdict changed & \texttt{3f018c7} \\
+    A10 & Nov 14 & H6 met under the amended integrity rule (4 of 5; 2.8B counts as not meeting it); H7 did not meet the registered criterion (2 of 5) & Outcomes recorded; no rule changed & \texttt{61679ae} \\
+    A11 & Nov 14 & Two AI-generated critiques; audit of committed records: best-case optima within one grid step of the edge (10 Stage 1, 3 in 12B) & Gaussian controls with planted ranks set by trained outlier counts and two descriptive analyses declared, with interpretation fixed in advance; grid-edge audit note & \texttt{c5dd9b9} \\
+    A12 & Nov 16 & Pythia-2.8B exploratory records from verified files (one run): sharded step-0 files pass the step-0 check; 137/192 fail (a) at step 1000; 192/192 fail best-case (a) at step 72000 & Descriptive record only; no verdict changed & \texttt{3f018c7} \\
     A13 & Nov 16 & S2 strengths all above the BBP threshold (no sub-threshold spikes) & A11.1 tie-break revised before any control matrix: the family whose controls fail more decides & \texttt{ff317fd} \\
     A14 & Nov 20 & A11.1: all 3600 controls fail gate (a) (outcome 2); A11.2, A11.3 descriptive & Claim narrowed to ``inconsistent with a low-rank spiked MP reference''; no verdict changed & \texttt{c833c91} \\
     A15 & Nov 20 & A14; one development run of two control replicates & ECDF curves and fixed-fraction statistic on re-simulated controls declared (descriptive) & \texttt{c2ba73d} \\
     A16 & Nov 20 & The 36 A15 records (360 replicates, all passing the identity check) & Results recorded (descriptive); no rule or verdict changed & \texttt{0fb1408} \\
-    A17 & Nov 21 & A16; an external review; the renormalization effect in the ECDF curves & Controls matched on detected outlier count declared, with outcome rule and interpretation fixed in advance & \texttt{dd31beb} \\
+    A17 & Nov 21 & A16; an AI-generated critique; the renormalization effect in the ECDF curves & Controls matched on detected outlier count declared, with outcome rule and interpretation fixed in advance & \texttt{dd31beb} \\
     A18 & Nov 21 & A17 code and a scratch smoke test & A17 trained side reads the extension's stored singular values; no rule changed & \texttt{7fd78d7} \\
     A19 & Nov 24 & A17: 35 of 36 cells matched; outcome A at $\hat\sigma$, C at the best-case scale & Results recorded; the paper states C; no rule or verdict changed & \texttt{63f00b6} \\
-    A20 & Nov 24 & A19 records; a third external review; the threshold-interval code & Threshold intervals' coverage corrected (97.6\%, 85.0\%); H5 fails under A4.5; descriptive checks of A17 declared & \texttt{d7e2620} \\
+    A20 & Nov 24 & A19 records; an AI-generated critique; the threshold-interval code & Threshold intervals' coverage corrected (97.6\%, 85.0\%); H5 did not meet the registered criterion under A4.5; descriptive checks of A17 declared & \texttt{d7e2620} \\
     A21 & Nov 24 & The A20 record & A20 results recorded (descriptive); outcome C stands; no rule or verdict changed & \texttt{ce1bf8d} \\
+    A22 & Dec 3 & Everything through A21; the paper at \texttt{v1.0}; the faculty sponsor's review of it & The critiques cited in A11, A17 and A20 were AI-generated (ChatGPT, Claude), not human peer reviews; four critiques, not three; Nov 14 and Nov 24 not archived; reporting terms for H5--H7; no rule or verdict changed & \texttt{16d414a} \\
+    A23 & Dec 3 & Everything through A22; an AI-generated audit (Claude) of the revision's timestamps & The first A17 control sweep began about 10 s before A18 was committed (as A19 notes); A18 changed nothing in the procedure; the trained-side runs it governs began afterward; no rule or verdict changed & \texttt{b09f0c1} \\
+    A24 & Dec 3 & Everything through A23; a second AI-generated audit (Claude); the A17 records, logs and Mac output folder & A pre-A18 smoke test (a control sweep, the 160M trained extraction) was not committed and none of its output is used; the recorded 160M run is dated only from a file outside the repository; no rule or verdict changed & \texttt{6ef503a} \\
+    A25 & Dec 3 & Everything through A24; a third AI-generated audit (Claude) & A24's count corrected: 49 Mac A17 records, not 48; no rule or verdict changed & \texttt{3391ef1} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\begin{table}[ht]
+  \centering
+  \scriptsize
+  \caption{The amendments behind each verdict of Table~\ref{tab:verdicts}.}
+  \label{tab:verdict-amendments}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Hypothesis & Amendments \\
+    \midrule
+    H1 & A2.2, A3.1 \\
+    H2 & A2.2, A3.1 \\
+    H3 & A2.2, A3.1 \\
+    H4 & A1.6 \\
+    H5 & A4.5, A5.1, A5.2, A5.5 \\
+    H6 & A9.3, A9.5, A9.10.2, A10.1, A11.0 \\
+    H7 & A9.3, A9.6, A9.11, A10.2 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -691,7 +693,7 @@ seed 3's restart and from 24.1 to 2.7 at seed 4's, against 2.7 at
 step 0.
 
 The files themselves are intact: the SHA-256 hash of every
-checkpoint file equals its Hugging Face LFS hash, every commit used in the analysis matches the one recorded at the time, and each repository's
+checkpoint file equals its Hugging Face LFS hash, every commit recorded earlier matches its record (the four checkpoints either side of the restarts, steps 75000, 76000, 122000 and 123000, were read only for this check and have no earlier record), and each repository's
 155 branches share one configuration. The two seeds start from
 distinct initializations (cosine $-0.0007$ to $0.0013$ across all
 19 compared matrices). The restarts were first reported in a
@@ -727,8 +729,8 @@ tensor for every matrix at every checkpoint.
 
 Before any trained checkpoint of the five larger Pythia models was
 read for the hypotheses, we listed the hash of every published
-weight file at every branch of their repositories (155 branches
-each) and of OLMo-1B-0724 (1447 branches), excluding \texttt{main}.
+weight file at every branch of their repositories (154 branches
+each besides \texttt{main}, which was left out) and of OLMo-1B-0724 (1446 besides \texttt{main}).
 In Pythia-2.8B, the single \texttt{pytorch\_model.bin} read by the
 step-0 check is the same file at 39 branches (every branch from
 step 0 to step 26000, plus steps 53000 and 103000), and the single
@@ -736,7 +738,7 @@ step 0 to step 26000, plus steps 53000 and 103000), and the single
 steps 0 and 140000; its sharded safetensors, published up to step
 25000, are unique. At step 143000 both single files are shared with
 other branches, so 2.8B's final checkpoint has no verified file. A
-public report had described the stale safetensors; that the
+public report, a Hugging Face discussion opened by a third party on August 12, 2026, had described the stale safetensors (recorded in Amendment~9.10);\footnote{\url{https://huggingface.co/EleutherAI/pythia-2.8b/discussions/7}.} that the
 \texttt{.bin} is also stale is our own finding. In Pythia-12B, the
 three shards at step 143000 also appear at step 58000, and two of
 them at step 50000. In Pythia-1B, steps 0 and 1 share both files;
@@ -749,7 +751,10 @@ The provenance test assigned all three shared 12B shards to step
 143000. Their best median cosine with step 142000 exceeds 0.9998,
 and their distance ($1 - \text{cosine}$) is 0.00013 to 0.00015,
 against 0.062 to 0.095 at the other branches carrying them, more
-than 400 times larger and far beyond the required factor of five.
+than 400 times larger and far beyond the required factor of five. No checkpoint counted for H6
+or H7 is a restart, and every counted checkpoint was read from files unique to it, with two
+exceptions: Pythia-1B at step 0, read from a file it shares with step 1 and accepted as genuine,
+and Pythia-12B at step 143000, whose files the provenance test assigned to it.
 Two format checks, on Pythia-1B at step 36000 and Pythia-2.8B at
 step 72000, computed every gate statistic from both published file
 formats and found them identical.
@@ -778,21 +783,19 @@ code.
 
 We compare the representative trained matrices of Figure~\ref{fig:ecdf} (Section~\ref{sec:res-what-fails}) with the controls of Amendment~15,
 the first ten re-simulated replicates of each cell with planted ranks set by trained outlier counts.
-These also fail gate (a) and have the same sign pattern, with a largest positive difference of
-0.015 to 0.093 (cell medians). We compare three
+These also fail gate (a) and have the same sign pattern. Over the cells of the figure's panels (both
+families of each panel's $r/m$ band; 26 cells), the largest positive difference is 0.016 to 0.093
+(cell medians). We compare three
 features. First, peak location: in each of the six shapes, the trained excess peaks at smaller
 $\lambda$ than in every evaluated control replicate of its panels' cells, whose locations span 0.25
-to $0.68\,\lambda_+$ over single replicates (Table~\ref{tab:ecdf-peaks}
+to $0.65\,\lambda_+$ over single replicates (Table~\ref{tab:ecdf-peaks}
 gives them shape by shape). Second, amplitude relative to the excluded fraction
-$r/m$: the ratio of the largest positive difference to $r/m$ is 0.56 to 0.76 for controls (over
-single replicates) and 0.54 to 0.96 for the trained matrices (a quantity not declared in
+$r/m$: the ratio of the largest positive difference to $r/m$ is 0.59 to 0.76 for the controls of the
+panels' cells (over single replicates) and 0.54 to 0.96 for the trained matrices (a quantity not declared in
 Amendment~15, computed from two recorded ones), ranges that overlap. Third, the excluded fraction
 itself: the trained matrices exclude more of their spectrum (0.084 to 0.188) than the controls of
-their panel (cell medians 0.022 to 0.139), in all 18 panels. That gap is the rank-matching caveat of Amendment~14.2 seen within the bulk: the
-controls' detected counts were 0.43 to 0.56 (S1) and 0.64 to 0.87 (S2) of their planted ranks, so
-the trained matrices have higher observed outlier counts and exclude more of their spectrum than
-the controls of their band. Latent signal rank is not identified by this experiment, and the
-difference in observed counts may contribute to the differences in bulk-fit statistics.
+their panel (cell medians 0.022 to 0.139), in all 18 panels, the rank mismatch of
+Section~\ref{sec:res-control} seen within the bulk.
 
 \begin{table}[ht]
   \centering
@@ -857,8 +860,8 @@ type.
 
 The ratio of bulk KS to its threshold grows with model size
 (Figure~\ref{fig:scaling}a): at step 143000 its median by type
-ranges from 5 to 14 in Pythia-70M to 410M and from 30 to 52 in
-12B. The absolute bulk KS does not grow (Figure~\ref{fig:scaling}b):
+ranges from 5 to 14 in the main Pythia-70M to 410M runs and from 30 to 52 in
+12B (one run). The absolute bulk KS does not grow (Figure~\ref{fig:scaling}b):
 its median by type is 0.04 to 0.09 across Pythia-1B to 12B, lower overall than in the smaller models. The larger ratios therefore reflect
 the tighter thresholds of larger matrix shapes rather than a
 larger gridded bulk KS distance from MP at $\hat\sigma$, and ratios should not be compared
@@ -875,32 +878,14 @@ against an S2 maximum of 0.0188. In the square shapes, the control maxima are at
 the trained values at least 0.0169; in the MLP shapes, the control maxima are 0.0122 to 0.0188,
 against trained values of 0.0178 to 0.0474.
 
-With the bulk fixed by rank instead of by $\tau_{99}$, and judged against the fixed-fraction
-thresholds of Table~\ref{tab:ff-thresholds}, no trained matrix of these shapes passes
-at any retained fraction (0 of 1056, $f = 0.5$ to 0.9). Of the same 360 control replicates, evaluated at each $f$, 115 pass
-at $f = 0.5$, 57 at 0.6, 10 at 0.7 and none at 0.8 or 0.9. In 17 of the 36 control cells (all 12 cells with
-$m = 5120$, the four $2048\times8192$ cells at the 50th and 90th percentiles, and one $768\times3072$
-cell), none of the ten evaluated replicates passes at any $f$; in those shapes, failure at every
-$f$ is not specific to trained weights. Taking for each matrix or replicate its smallest ratio of KS
-to threshold over $f$, the smallest trained value in each of the 18 examined bands (1.29 to 33.23
-across bands) exceeds the largest control value of that band in either family (0.88 to 6.52). Ten replicates per cell describe typical curves and do not estimate pass rates,
-and each trained curve is one representative matrix.
+The fixed-fraction comparison, with the bulk fixed by rank instead of by $\tau_{99}$, is reported
+in Section~\ref{sec:res-what-fails} (Table~\ref{tab:ff-bands}). The 17 control cells in which none of
+the ten draws passes at any $f$ are all 12 cells with $m = 5120$, the four $2048\times8192$ cells
+at the 50th and 90th percentiles, and one $768\times3072$ cell. Ten draws per cell describe
+typical curves and do not estimate pass rates, and each trained curve in the figures is one
+representative matrix.
 
-\begin{table}[ht]
-  \centering
-  \scriptsize
-  \caption{In every examined band, the smallest trained value of the fixed-fraction statistic
-  exceeds the largest control value of either family. For each matrix or replicate, its smallest
-  ratio of KS to threshold over $f = 0.5, \ldots, 0.9$ (thresholds of Table~\ref{tab:ff-thresholds});
-  trained: the matrices of the band (tertiles of observed $r/m$, Pythia-160M, 1B, 1.4B and 12B at
-  steps 72000 and 143000), their $r/m$ range and smallest value; controls: the cell mapped to the
-  band (cell index and planted rank $r$) and the largest value over its ten replicates; Ratio is the
-  trained minimum over the larger control maximum. Sources:
-  \texttt{results/extension/a11\_ff\_\{160m,1b,1.4b,12b\}.json}, \texttt{a11\_control\_desc\_cell<ii>.json}.}
-  \label{tab:ff-bands}
-  \setlength{\tabcolsep}{3pt}
-  \input{tables/ff_bands}
-\end{table}
+
 
 
 
@@ -911,7 +896,7 @@ and each trained curve is one representative matrix.
   gate (a) at the step-1000 checkpoint and all at step 8000 (0.7\% and 5.6\% of the 143000-step
   schedule). Median and interquartile range of
   bulk KS over threshold across matrices, by training step, for the
-  main Pythia-70M, 160M and 410M runs; the dashed line marks the regime gate.
+  main Pythia-70M, 160M and 410M runs; the dashed line marks the bulk-fit threshold.
   Onset in Pythia-1B to 12B, including steps 128--512, is in
   Section~\ref{sec:res-onset}.}
   \label{fig:trajectory}
@@ -921,7 +906,7 @@ and each trained curve is one representative matrix.
   \centering
   \includegraphics[width=\linewidth]{replication.pdf}
   \caption{The failure replicates across seeds and in a second model family.
-  (a--c) Fraction of matrices passing gate (a) by training step for
+  (a--c) Fraction of matrices passing the bulk-fit test by training step for
   Pythia-70M, 160M and 410M, seeds 0--9; post-restart checkpoints
   are marked and excluded. (d) OLMo-1B bulk KS over threshold for
   its 112 matrices at each checkpoint: all pass at step 0 and none
@@ -932,9 +917,9 @@ and each trained curve is one representative matrix.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{h6_h7_outcome.pdf}
-  \caption{H6 is supported and H7 is not. (a) Fraction of matrices
-  failing gate (a) at both step 72000 and step 143000 under the best-case noise scale, for
-  Pythia-1B to 12B; the bar marks the required 95\%. (b) Fraction failing gate (a) at step
+  \caption{H6 was met under the amended integrity rule; H7 did not meet the registered criterion. Pythia-1B to 12B, one run each. (a) Fraction of matrices
+  failing the bulk-fit test at both step 72000 and step 143000 under the best-case noise scale, for
+  Pythia-1B to 12B; the bar marks the required 95\%. (b) Fraction failing the bulk-fit test at step
   1000; the bar marks the required majority. Filled markers: criterion holds; open markers:
   not met. Pythia-2.8B counts as not meeting either hypothesis because it failed its step-0
   check. Each criterion must hold in four of five models. For 12B, 216/216 is the original
@@ -947,9 +932,9 @@ and each trained curve is one representative matrix.
   \centering
   \includegraphics[width=\linewidth]{scaling.pdf}
   \caption{The ratio of bulk KS to its threshold grows with model size, but the bulk
-  KS itself does not. (a) Median and interquartile range over all matrices of each model at
-  step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the regime
-  gate. (b) The same for the absolute bulk KS, with the gate (a) thresholds of square
+  KS itself does not. (a) Median and interquartile range over all matrices of each model (main
+  run, one per model) at step 143000 of bulk KS divided by its shape's threshold; the dashed line marks the
+  bulk-fit threshold. (b) The same for the absolute bulk KS, with the gate (a) thresholds of square
   ($h \times h$) and MLP ($h \times 4h$) shapes drawn as step lines. Pythia-2.8B, which failed
   its step-0 check, is not shown.}
   \label{fig:scaling}
@@ -986,7 +971,7 @@ and each trained curve is one representative matrix.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{olmo_early_by_type.pdf}
-  \caption{In OLMo-1B, every matrix fails gate (a) at every analyzed checkpoint from step 17000; the MLP
+  \caption{In one OLMo-1B run, every matrix fails gate (a) at every analyzed checkpoint from step 17000; the MLP
   down projections are the first type in which a majority fails, all 16 at step 1000. Fraction of matrices passing gate (a) per matrix type over the
   first 62B training tokens (steps 1000 to 30000), with step 0 shown for reference.}
   \label{fig:olmo-early}
@@ -1025,6 +1010,7 @@ and each trained curve is one representative matrix.
   \label{fig:trajectory-type}
 \end{figure}
 
+\clearpage
 \section{Practitioner protocol}
 \label{app:protocol}
 

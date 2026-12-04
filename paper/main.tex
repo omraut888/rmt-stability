@@ -17,6 +17,8 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{array}
+\usepackage{enumitem}
+\usepackage{placeins}
 \usepackage[most]{tcolorbox}
 \usepackage{hyperref}      % loaded last
 \hypersetup{colorlinks=true, linkcolor=[rgb]{0.1,0.2,0.5}, citecolor=[rgb]{0.1,0.2,0.5}, urlcolor=[rgb]{0.1,0.2,0.5}}
@@ -44,7 +46,7 @@
 % figure placeholder for figures not built yet
 \newcommand{\placeholderfig}[2]{\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\small\color{black!60}#1}}}
 
-\title{On the Limits of Spiked Random Matrix Models for Transformer Weights}
+\title{What a Spiked Random-Matrix Test Can and Cannot Show About Transformer Weights}
 
 \author{%
   Om Raut\\
@@ -57,25 +59,37 @@
 \maketitle
 
 \begin{abstract}
-We test whether a low-rank spiked random matrix model supports inference about trained
-transformer weights. All 504 late-training matrix--checkpoint observations from the main
-Pythia-70M to 410M runs fail a simulation-calibrated test of bulk spectral fit, even after a
-bounded search over noise scales, and the late-training failure extends to four of five larger
-Pythia models (1B to 12B) under an amended checkpoint-integrity rule. All 3600
-Gaussian-background controls with planted ranks set by trained outlier counts also fail the test,
-so rejection leaves the background distribution unidentified. Against controls tuned to match
-median detected outlier fractions at the estimated noise scale, the trained spectral excess peaks
-at smaller normalized eigenvalues in all six examined shapes. After refitting, only 4 of 34
-band--family comparisons remain within the matching tolerance, and peak-location separation across
-every counted band holds only in the three rectangular shapes. In separate simulations, shared noise
-raises the overlap between signal-free directions to 5--23 times the independent-noise baseline,
-so exceeding that baseline alone does not establish persistence. A singular-value-preserving weight intervention fails its pre-registered
-criterion, and an A/A diagnostic exposes draw-to-draw variation that the window bootstrap misses.
+One random-matrix reference used to interpret neural-network weights is the low-rank spiked model:
+Gaussian noise plus a few signal outliers. We calibrated by simulation a test of whether a matrix's
+bulk spectrum fits one such reference, Gaussian noise plus six spikes, and asked what its
+rejections show. The test rejects all 3600 Gaussian control matrices whose planted ranks were set
+by the outlier counts of trained matrices (36 cells of 100 draws), so a rejection shows that the
+six-spike reference does not fit, not that the background is non-Gaussian, and it does not
+identify the signal rank. Trained transformer weights are rejected too: all 504 late-training
+matrix--checkpoint observations of three Pythia runs (70M to 410M), even after a bounded search
+over the noise scale; all but one of 9792 observations from step 8000 onward across 30 Pythia
+runs; and all 112 matrices at both trained checkpoints of one OLMo-1B run. For Pythia-1B to 12B
+(one run each), a pre-registered criterion that at least 95\% of matrices are rejected late in
+training was met under the amended integrity rule in four of five models, the minimum required;
+a first-draft integrity rule, described in the amendment that replaced it but never committed separately, would have made the criterion unmeetable (at most 3 of 5); a prediction that a majority of matrices is
+rejected by step 1000 did not meet the registered criterion (two of five models, four required). Trained
+weights and controls also differ beyond the decision: with the bulk fixed at retained fractions
+from 0.5 to 0.9, none of 1056 trained observations (four runs) passes at any fraction, and in each
+of 18 shape-and-rank bands the smallest trained statistic is 1.3 to 6.1 times the largest control
+value (ten control draws per cell). Against controls matched on median detected outlier fraction,
+the trained excess of small eigenvalues peaks at smaller normalized eigenvalues in all six shapes
+at the estimated scale; after refitting, only 4 of 34 comparisons stay matched, and the separation
+holds in every band only for the three rectangular shapes. Separately, in simulations, shared
+noise between checkpoints raises the overlap of signal-free directions to 5 to 23 times the
+independent-noise baseline, and a weight intervention preserving every singular value did not
+meet the registered criterion (24 of 72 units in one Pythia-160M run, 36 required); its bootstrap
+tests the realized intervention draws, not the kind of intervention.
 \end{abstract}
 
 \input{sections/introduction}
 \input{sections/background}
 \input{sections/method}
+\FloatBarrier % Method floats (Table~1) print before Section 4
 \input{sections/results}
 \input{sections/related_work}
 \input{sections/discussion}
@@ -84,21 +98,23 @@ criterion, and an A/A diagnostic exposes draw-to-draw variation that the window 
 \section*{Code and Data Availability}
 All code, tests and figure scripts are available at
 \url{https://github.com/omraut888/rmt-stability}; the version
-described here is tagged \texttt{v1.0}. Every number in the paper
+described here is tagged \texttt{v1.1}, and \texttt{v1.0} tags the pre-revision
+version. Every number in the paper
 comes from a tracked results file under \texttt{results/}, and every
 figure is regenerated from those files alone by the scripts in
 \texttt{scripts/figures/}; \texttt{scripts/reproduce\_paper.py} runs them all and checks the
 headline numbers against their results files. The pre-registration
 (\texttt{PREREGISTRATION.md}) was committed at \texttt{f8f7f7b}
-before any real-model weights were read, and Amendments 1--21 were
+before any real-model weights were read, and Amendments 1--25 were
 committed at \texttt{b260048}, \texttt{eaea2b7}, \texttt{dfcba60},
 \texttt{65e926d}, \texttt{c2681b1}, \texttt{e93080d} (with a note at
 \texttt{dc127ba}), \texttt{c4ea3ef}, \texttt{b5f0964}, \texttt{43b7888}
 (extended at \texttt{ecb20ac}, \texttt{d36ae6d} and \texttt{5ba20b0}),
 \texttt{61679ae}, \texttt{c5dd9b9}, \texttt{3f018c7}, \texttt{ff317fd}, \texttt{c833c91},
-\texttt{c2ba73d}, \texttt{0fb1408}, \texttt{dd31beb}, \texttt{7fd78d7}, \texttt{63f00b6}, \texttt{d7e2620} and \texttt{ce1bf8d}.
+\texttt{c2ba73d}, \texttt{0fb1408}, \texttt{dd31beb}, \texttt{7fd78d7}, \texttt{63f00b6}, \texttt{d7e2620}, \texttt{ce1bf8d}, \texttt{16d414a}, \texttt{b09f0c1}, \texttt{6ef503a} and \texttt{3391ef1}.
 Amendment~1 is dated October 26, 2026 and was committed at 00:18 on
-October 27. All models are public Hugging Face checkpoints (Pythia,
+October 27. The repository was private until the paper was posted, so these commit
+timestamps could not be checked independently before that date. All models are public Hugging Face checkpoints (Pythia,
 PolyPythia and OLMo-1B-0724) at the revisions recorded in the
 results files; no new weights are released.
 
@@ -110,15 +126,20 @@ thank EleutherAI and the Allen Institute for AI for releasing their
 training checkpoints, and the author of
 the public discussion that first reported the PolyPythia restarts.
 This work received no external funding.
-
-I directed this study and made the final decisions on its design,
-pre-registration, analyses and interpretation. I used an AI
-assistant (Claude, by Anthropic) for programming support, for
-checking reported numbers against the results files, for
-suggestions on analysis design, and for drafting and editing text,
-all of which I reviewed and revised. I take full responsibility for
-the content of this paper.
 \end{ack}
+
+\section*{AI Use}
+I directed this study and made the final decisions on its design,
+pre-registration, analyses and interpretation. I used two AI assistants, Claude (Anthropic) and
+ChatGPT (OpenAI). Claude provided programming support, checked reported numbers against the
+results files, suggested analysis designs, and drafted and edited text. ChatGPT was used only to
+generate critiques of the paper. The critiques that Amendments~11, 17 and~20 call referee reports
+or external reviews were AI-generated critiques I produced with ChatGPT and Claude, not human peer
+reviews; both tools were used across them, and which tool produced which critique was not
+recorded. Amendment~22 records this, and that the November~14 and November~24 critiques were not
+archived; the November~21 critique is in the repository (\texttt{docs/ai\_critiques/}). I
+reviewed and revised all of this work and take full responsibility for the content of this
+paper.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

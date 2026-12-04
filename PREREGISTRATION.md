@@ -2125,3 +2125,112 @@ None of this changes A17.6, and the paper continues to state the weaker outcome,
 ### A21.5 Paper
 
 Results 4.2 and Limitations report A21.1–A21.3 briefly, with the true-σ caveat of A21.3, and the appendix reports them in detail, all from `a20_descriptive.json`; the numbers are checked by the manifest (`5b03aa0`). The outcome the paper states remains C.
+
+## Amendment 22 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 21, is unchanged. This amendment corrects how three earlier amendments describe documents they list as read, records which of those documents were archived, and fixes the terms in which outcomes are reported. It changes no rule, threshold, statistic, target, count, hypothesis or verdict. H1 to H7, the A11.1 decision, the A17 outcomes and every earlier decision are unchanged.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 21 (`ce1bf8d`), and the paper as released at `v1.0` (`7ef3cb2`).
+- A review of `v1.0` by the study's faculty sponsor, received December 3, 2026. This one is a human review. It asks, among other things, who or what produced the documents the amendments call referee reports and external reviews, and that H6 and H5 be reported in the terms of A22.3.
+- No statistic has been computed for this amendment, and no weight or results file was read beyond those already cited in the paper.
+
+### A22.1 Provenance of the critiques
+
+- The "two referee reports on the paper" (A11), the "external reviewer's report on the paper, dated November 21, 2026" (A17) and the "third external review of the paper (November 24, 2026)" (A20) were **AI-generated critiques produced by the author with ChatGPT and Claude, not human peer reviews**. No human reviewer was involved in any of them.
+- There were four critiques across three dates: two read for A11 (November 14), one for A17 (November 21) and one for A20 (November 24). The critique A20 calls the "third" was therefore the fourth.
+- Both ChatGPT and Claude were used across the four critiques. Which tool produced which critique was not recorded and cannot now be determined, so no single critique is attributed to either tool.
+- Wherever Amendments 11, 17 and 20 say "referee report", "external reviewer's report" or "external review", read "AI-generated critique".
+- Their role is unchanged: they were inputs the author read before writing those amendments, as each amendment states. None of them computed or supplied a statistic.
+
+### A22.2 Archive status
+
+- **November 14** (the two critiques read for A11): not archived.
+- **November 21** (the critique read for A17): archived. It is committed with this amendment, verbatim, at `docs/ai_critiques/2026-11-21.md` (SHA-256 `26976498402bcfd8a28b9362e843a6f18763352c655dde022dd2295e2b340cb1`).
+- **November 24** (the critique read for A20): not archived. The file meant to hold it contains only the shell command that was meant to paste it.
+- For the two dates without an archive, the record of what the critiques raised survives only where the amendments themselves state it: A11 ("They raise the question that A11.1 tests…") and A20 ("through the author's list of the points it raises").
+
+### A22.3 Reporting terms
+
+- **H6** is reported as "met under the amended integrity rule" (A9.10.2), with the result under the original rule alongside it (at most 3 of 5). Where A10, A11 and later amendments say H6 is "supported", read it that way.
+- **H5 and H7** are reported as "did not meet the registered criterion". Where earlier amendments say they "fail" or "failed", read it that way.
+- **The H5 bootstrap** is described as testing the realized intervention draws: it resamples evaluation windows with each unit's draws held fixed, so it does not test bulk randomization as a kind of intervention.
+- **The A15 fixed-fraction comparison** (A11.3) stays a descriptive analysis, declared before it was computed. Reporting it as a main result of the paper changes its prominence, not its status.
+
+### A22.4 Paper
+
+The paper's references to these documents, and its statement of AI use, are revised to match A22.1, and its verdict wording to match A22.3. No number in the paper changes because of this amendment.
+
+## Amendment 23 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 22, is unchanged. This amendment records the timing of the first A17 run relative to Amendment 18. It changes no rule, threshold, statistic, target, count, hypothesis, outcome or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 22 (`16d414a`).
+- An audit of the branch `v1.1-revision` at `72177fc`, run on December 3, 2026 with Claude (an AI-generated audit, not a human review), which compared the start time of every committed A17 record with the commit time of Amendment 18.
+- No statistic has been computed for this amendment, and no weight or results file was read beyond the timestamps and logs already committed.
+
+### A23.1 The first A17 control sweep began before A18 was committed
+
+- Amendment 18 (`7fd78d7`) is timestamped 2026-11-21 20:50:48 −0500 and says it was written "before any A17 analysis is run".
+- The Mac sweep of control cell 0 (`results/extension/a17_sweep_cell00.json`, log `results/extension/cluster_logs/a17_mac/a17_cell00.log`) finished at 20:52:04 after 86.1 s, so it began at about 20:50:38, **about 10 s before A18 was committed**. Amendment 19 already records this.
+- A18 changed nothing in the A17 procedure. It clarified only where the trained side reads its singular values (A18.1) and the compute estimate (A18.2). The control sweeps, confirmations, targets, tolerance and outcome rule are those of A17 (`dd31beb`), committed before any A17 run.
+- The trained-side runs that A18.1 governs began afterward: the Explorer runs for Pythia-1B, 1.4B and 12B log their first timestamps at 20:51:57, 20:51:58 and 20:52:01 (`results/extension/cluster_logs/rmt-a17-trained-12053906_{0,1,2}.out`). The Pythia-160M trained extraction on the Mac logs no timestamps; Amendment 19 records it as starting after A18.
+- No A17 record was written before A18 was committed: the first, `a17_sweep_cell00.json`, was written at 20:52:04.
+
+### A23.2 Paper
+
+The paper states that A18 was committed seconds after the first control sweep began and that it changed no part of the procedure. The A17 outcomes (A at σ̂, C at the best-case scale; the paper states C) are unchanged.
+
+## Amendment 24 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 23, is unchanged. This amendment records that a smoke test ran before Amendment 18 was committed, whether any of its output is used, and how the recorded Pythia-160M trained-side run can be dated. It changes no rule, threshold, statistic, target, count, hypothesis, outcome or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 23 (`b09f0c1`).
+- A second audit of the branch `v1.1-revision` at `28676d4`, run on December 3, 2026 with Claude (an AI-generated audit, not a human review). It compared A18's own list of what had been read with the paper's statements about A18's timing.
+- The committed A17 records, logs and code, and the files and file times in the Mac output folder that the A17 logs name (`rmt-a17-out`).
+- No statistic has been computed for this amendment, and no weight or results file was read beyond those already cited in the paper.
+
+### A24.1 A smoke test ran before A18 was committed
+
+- Amendment 18 (`7fd78d7`, 2026-11-21 20:50:48 −0500) lists among what had been read "A smoke test of that code, run in a scratch folder outside `results/` before this amendment": cell 0's sweep with one replicate per grid point, two confirmation replicates, and the Pythia-160M trained extraction.
+- A control sweep and the Pythia-160M trained-side extraction therefore ran before A18 was committed. A23's "first A17 control sweep" and its statement that the trained-side runs began after A18 refer to the **recorded** runs, whose records are committed.
+
+### A24.2 No smoke-test output is used in any reported result
+
+- Every Mac A17 log (25 files in `results/extension/cluster_logs/a17_mac/`) names the output folder `rmt-a17-out`, not a scratch folder. All 48 committed Mac A17 records (the sweeps and confirmations of cells 0–23 and `a17_trained_160m.json`) are byte-identical to the files of the same names in that folder.
+- The committed sweep of cell 0 has 20 replicates at each of its 9 grid points, and its confirmation 100 replicates, against one per grid point and two in the smoke test. The Explorer records were written by jobs that started after A18: cells 24–35 between 20:51:58 and 20:58:28 (`cluster_logs/rmt-a17-control-12053905_{24..35}.out`), and the 1B, 1.4B and 12B trained side at 20:51:57, 20:51:58 and 20:52:01 (A23.1).
+- `a17_summary.json`, `a17_verify.json`, `a17_curves.json` and `a20_descriptive.json` are computed from the committed records (A19, A20, A21).
+- The only use of smoke-test output recorded anywhere is A18's own check that its six A11.2 representative matrices agreed exactly with the committed `a11_ecdf_160m.json`. That check enters no reported number.
+- The smoke-test outputs were not committed, and no copy of them was found on the Mac.
+
+### A24.3 Dating the recorded Pythia-160M trained-side run
+
+- The committed log `a17_mac/a17_trained_160m.log` has no timestamps. The record's `code_commit` (`2a62fc9`) is that of the Mac checkout used for every Mac A17 record, from 2026-11-21 20:52 to 2026-11-22 20:30, so it does not date the run.
+- The start of the run can be dated only from a file outside the repository. The Mac output `rmt-a17-out/a17_trained_160m.json`, byte-identical to the committed record, has modification time 2026-11-22 20:31:36 −0500; with the record's `runtime_s` of 78.8 s, the run began at about 20:30:17 on November 22, after A18. That file time is not committed and cannot be checked from the repository.
+
+### A24.4 Paper
+
+The paper states that A18 was committed about 10 s after the first recorded control sweep began, changed nothing in the procedure, and preceded every recorded trained-side run, citing this amendment. No number in the paper changes because of this amendment.
+
+## Amendment 25 — December 3, 2026
+
+Everything above this line, including Amendments 1 to 24, is unchanged. This amendment corrects one count stated in Amendment 24. It changes no rule, threshold, statistic, target, hypothesis, outcome or verdict.
+
+**What had been read when this was written.**
+- Everything listed in Amendment 24 (`6ef503a`).
+- A third audit of the branch `v1.1-revision` at `c7a845e`, run on December 3, 2026 with Claude (an AI-generated audit, not a human review). It counted the committed Mac A17 records that A24.2 lists.
+- The committed A17 records, and the files of the same names in the Mac output folder `rmt-a17-out`.
+- No statistic has been computed for this amendment, and no weight or results file was read beyond those already cited in the paper.
+
+### A25.1 Correction to A24.2
+
+- A24.2 states: "All 48 committed Mac A17 records (the sweeps and confirmations of cells 0–23 and `a17_trained_160m.json`) are byte-identical to the files of the same names in that folder."
+- The list it gives has **49** files: 24 sweeps (`a17_sweep_cell00.json` to `a17_sweep_cell23.json`), 24 confirmations (`a17_control_cell00.json` to `a17_control_cell23.json`) and the Pythia-160M trained record (`a17_trained_160m.json`). All 49 have `code_commit` `2a62fc9`. Forty-eight record the host of the Mac; `a17_control_cell04.json`, the record of the unmatched cell, records no host, and its log, `a17_mac/a17_cell04.log`, is a Mac log.
+- All 49 are byte-identical to the files of the same names in `rmt-a17-out` (compared with `cmp` on December 3, 2026). That folder is outside the repository, so the comparison cannot be checked from the repository.
+- "48" in A24.2 is a counting error. Every other statement of A24 is unchanged.
+
+### A25.2 Paper
+
+The paper does not state this count. No number, statement or verdict in the paper changes because of this amendment; the amendment count and the amendments table are updated.

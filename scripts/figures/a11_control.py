@@ -95,12 +95,12 @@ def main():
     style = {"trained": dict(color=S.INK, marker="s", ms=3.6, mfc=S.INK, mec=S.INK),
              "S1": dict(color=S.VIOLET, marker="o", ms=3.6, mfc=S.VIOLET, mec=S.VIOLET),
              "S2": dict(color=S.VIOLET, marker="o", ms=3.6, mfc="white", mec=S.VIOLET)}
-    label = {"trained": "trained, same shape and r/m band", "S1": "control S1 (spread strengths)",
-             "S2": "control S2 (empirical strengths)"}
+    label = {"trained": "trained, same shape and r/m band", "S1": "spread-strength controls",
+             "S2": "resampled-strength controls"}
     off = {"trained": -0.22, "S1": 0.0, "S2": 0.22}
 
     fig, axes = plt.subplots(2, 1, figsize=(S.FULL_WIDTH, 3.9), sharex=True, constrained_layout=True)
-    for k, (ax, name) in enumerate(zip(axes, ("gate (a) at $\\hat\\sigma$", "best-case (a)"))):
+    for k, (ax, name) in enumerate(zip(axes, ("bulk-fit test at $\\hat\\sigma$", "bulk-fit test, best-case scale"))):
         for i, s in enumerate(SHAPES):
             for j, lv in enumerate(LEVELS):
                 x = i * 3.6 + j

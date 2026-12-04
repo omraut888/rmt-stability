@@ -4,7 +4,7 @@
 
 We relate each of the three central findings to the closest existing results.
 
-\paragraph{Trained weights reject the low-rank spiked reference, and high-rank Gaussian deformations do too.}
+\paragraph{The calibrated test rejects a six-spike reference for trained weights and for high-rank Gaussian controls.}
 Random-matrix theory describes a finite number of spikes on an MP background: their outliers,
 the BBP threshold and the alignment of their singular vectors are known for low-rank
 perturbations~\citep{benaych2012singular}. Applied to networks, \citet{martin2021implicit}
@@ -25,8 +25,9 @@ identify layer-type-specific departures. These results establish that trained sp
 from random-matrix references in describable ways; they leave open whether a calibrated
 low-rank spiked MP reference, the one a persistence null requires, fits trained weights, and
 whether a failure of that fit identifies a non-MP background. We add a pre-registered gate,
-calibrated by simulation, that rejects this reference across two model families (30 Pythia runs
-from 70M to 410M, four larger Pythia models up to 12B with valid step-0 checks, and OLMo-1B), and a
+calibrated by simulation, that rejects one such reference, Gaussian noise plus six spikes, across two model families (30 Pythia runs
+from 70M to 410M, four larger Pythia models up to 12B with valid step-0 checks, one run each, and
+one OLMo-1B run), and a
 Gaussian control with planted ranks set by trained outlier counts that also fails it, so the
 rejection cannot distinguish a non-MP background from high signal rank
 (Section~\ref{sec:res-control}).
@@ -54,7 +55,7 @@ intersecting time periods. Joint limit theorems for overlapping Wishart and samp
 matrices concern their eigenvalues~\citep{kargin2015overlapping,dumitriu2018overlapping}. On
 the network side, \citet{yunis2024spectral} track singular-value and singular-vector dynamics
 during optimization, \citet{yu2026pretraining} report leading-vector stability under
-fine-tuning, \citet{zhang2026stability} find that the normalized singular-value distribution
+fine-tuning, \citet{zhang2026stability} find that the trace-normalized singular-value distribution
 stabilizes early, and \citet{xie2026intruder} apply spiked-deformation theory to the emergence of
 new directions under LoRA updates. Early training is a distinct phase in other respects too:
 networks change rapidly in their first few hundred to few thousand
@@ -64,13 +65,13 @@ small subspace~\citep{gurari2018tiny}. The random-matrix theory establishes the 
 correlated-noise trap, overlaps raised by shared noise rather than shared signal; the network
 studies measure stability without separating the two. Our setting differs in comparing left
 singular vectors of rectangular matrices with many spikes. We add the demonstration that noise
-alone raises overlap to 5--23 times the iid floor, a $\rho$-calibrated null that simulates the
+alone raises overlap to 5--23 times the independent-noise baseline, a $\rho$-calibrated null that simulates the
 effect instead of using these formulas (among the conditions checked, Gaussian, $t_5$, $t_3$
-and power-law noise, the Gaussian reference gave the closest agreement, and full plug-in calibration
+and power-law noise, coverage was closest to nominal under Gaussian noise, and full plug-in calibration
 remains open), and real-checkpoint ratios of up to about 119 that cannot be split into noise and
-structure without such a null. We first observe gate-(a) failures between steps 256 and 1000 in
+structure without such a null. We first observe failures of the bulk-fit test between steps 256 and 1000 in
 the analyzed Pythia runs, early by step count; step counts across different optimizers and
 schedules do not show that these are the same phase, and we did not test any link to these
-mechanisms. Our results identify limits of the Gaussian, MP-based persistence null for trained
+mechanisms. Our results show that the six-spike reference this persistence null requires does not fit trained
 base weights; they do not rule out deformation models that explicitly accommodate a non-MP
 background spectrum.

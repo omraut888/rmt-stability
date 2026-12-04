@@ -44,7 +44,7 @@ def rows():
 
 def main():
     lines = [r"\begin{tabular}{@{}llrcrrrrrr@{}}", r"\toprule",
-             r" & & \multicolumn{3}{c}{Trained} & \multicolumn{2}{c}{S1 control} & \multicolumn{2}{c}{S2 control} & \\",
+             r" & & \multicolumn{3}{c}{Trained} & \multicolumn{2}{c}{Spread-strength control} & \multicolumn{2}{c}{Resampled-strength control} & \\",
              r"\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}",
              r"Shape & Band & $n$ & $r/m$ range & min & cell ($r$) & max & cell ($r$) & max & Ratio \\", r"\midrule"]
     for r in rows():

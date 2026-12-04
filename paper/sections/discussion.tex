@@ -1,82 +1,63 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{What rejecting the spiked reference establishes.}
-The Gaussian controls, with planted ranks set by trained outlier counts, change what the gate
-failures establish. All 3600 controls fail gate (a) despite their Gaussian backgrounds, some by
-margins as large as those of the trained weights. The trained results therefore establish
-incompatibility with the calibrated low-rank spiked MP reference, and leave the background's
-distribution unresolved, because sufficiently high signal rank produces the same rejection; we
-narrow the claim accordingly. Removing detected outliers changes the bulk ECDF
-(Section~\ref{sec:method-theory}). The resulting discrepancy can reflect scale estimation,
-truncation and deformation of the full spectrum. In our controls, those effects together were
-enough to fail the gate even with an exactly Gaussian background. The gate remains a check on whether the persistence null is
-supported, but its failure cannot identify which assumption breaks. For the same reason, a ratio
-to a calibrated threshold measures how far a statistic lies beyond a decision boundary, not how
-large the underlying discrepancy is: in our extension, the ratio of bulk KS to its threshold
-rises with model size while the absolute bulk KS stays roughly flat, at about 0.04 to 0.09 across
-Pythia-1B to 12B, so reporting the raw statistic alongside its threshold makes clear whether the
-discrepancy itself has grown. The timing of the failure is also confounded: H7 fails because only
-two of the five larger Pythia models have a majority of matrices failing gate (a) at step 1000,
-and the two evaluable models that do not, Pythia-6.9B and 12B, also used a different initialization, remain
-closer to it at step 1000 (median cosine 0.999, against 0.986 and 0.990 in 1B and 1.4B) and first
-fail at a later analyzed checkpoint (step 512 against 256). These models differ in both size and
-initialization, and we did not vary the two independently; Pythia-2.8B, which shares the smaller
-models' initialization and crosses by step 1000 (Amendment~12), is consistent with, but cannot
-establish, a role for initialization.
+\paragraph{What rejecting the six-spike reference establishes.}
+The Gaussian controls set the size of the claim. All 3600 of them, with planted ranks set by
+trained outlier counts, are rejected by the calibrated test despite their Gaussian backgrounds,
+some by margins as large as those of the trained weights. The rejection of trained weights
+therefore establishes that they do not fit the six-spike reference under this calibration, and
+nothing more about their background: sufficiently high signal rank produces the same rejection
+(Section~\ref{sec:res-control}). Removing detected outliers changes the bulk ECDF
+(Section~\ref{sec:method-theory}), and the resulting discrepancy can reflect scale estimation,
+truncation and deformation of the full spectrum; in our controls, those effects together were
+enough to fail the gate with an exactly Gaussian background. The gate remains a check on whether
+the persistence null may be used, but its failure cannot identify which assumption breaks. For the
+same reason, a ratio to a calibrated threshold measures how far a statistic lies beyond a decision
+boundary, not how large the underlying discrepancy is: in our extension, the ratio of bulk KS to
+its threshold rises with model size while the absolute bulk KS stays roughly flat, at about 0.04 to
+0.09 across Pythia-1B to 12B, so reporting the raw statistic alongside its threshold makes clear
+whether the discrepancy itself has grown. When the larger models first fail is confounded with how
+they were initialized (Section~\ref{sec:res-onset}).
 
 \paragraph{What the shape-dependent differences suggest.}
 The fixed-fraction statistic separated trained matrices from the sampled controls in all 18
-examined bands. The best-case gate statistic separated them more consistently in square shapes.
-After refitting, the peak-location criterion held in every counted rectangular band and in one of
-eight square bands. Against controls tuned to match median detected outlier fractions at
-the estimated scale, the trained excess of small eigenvalues peaks at smaller normalized
-eigenvalues in every shape at that scale, but after refitting at the best-case scale only in the
-rectangular, 4:1 shapes, and at that scale the matching itself breaks down (4 of 34 band--family
-comparisons within the 10\% tolerance). Which statistic separates the two therefore depends on the
-shape and on the noise scale used to normalize the spectrum, and the observed separation depends
-on the fitting procedure. In this design the rectangular shapes are the MLP projections, so aspect
-ratio and matrix role are confounded, and the comparison cannot isolate aspect ratio as the
-cause. These observations motivate a targeted comparison of spectral shape. Their
-interpretation depends on the strength families examined and on how the controls are matched:
-with planted ranks set by trained outlier counts, the trained matrices have higher observed
-outlier counts than the controls of their band, whose detected counts were 0.43 to 0.56 (S1) and
-0.64 to 0.87 (S2) of their planted ranks; controls whose detected outlier counts match the trained
-matrices (Amendment~17) reduce the mismatch in median detected outlier fractions, for peak
-location only, though remaining differences in outlier fractions, strength distributions and
-fitted scales may contribute to the observed separation. Latent signal rank is not identified by
-either experiment.
+examined bands; the best-case gate statistic separated them in the square shapes;
+and after refitting, peak location separated them in every counted rectangular band and in one of
+eight square bands, while the matching itself broke down (4 of 34 band--family comparisons within
+the 10\% tolerance). Which statistic separates the two therefore depends on the shape and on the
+noise scale used to normalize the spectrum, and the observed separation depends on the fitting
+procedure. These observations motivate a targeted comparison of spectral shape. Their interpretation depends on the two strength families examined, on how
+the controls are matched (Section~\ref{sec:res-control}) and on a design in which aspect ratio and
+matrix role coincide (Section~\ref{sec:res-what-fails}).
 
 \paragraph{Why independent-noise overlap baselines are inadequate.}
 Shared checkpoint noise changes what apparent directional stability can establish. With
 projected-residual correlations $\hat{\rho}$ of 0.64--0.98 (Section~\ref{sec:res-real-trap}),
-exceeding the iid overlap floor cannot distinguish learned persistence from retained noise. This
+exceeding the independent-noise baseline cannot distinguish learned persistence from retained noise. This
 matters when relating small-direction stability to the functional findings of
 \citet{staats2024small}: damage from removing small singular values is evidence about that
-intervention, but apparent stability against an iid floor would not independently establish that
-those directions carry persistent learned structure. Our trap result does not overturn their
-removal experiments.
+intervention, but apparent stability against an independent-noise baseline would not independently establish that
+those directions carry persistent learned structure. Our trap result, which comes from
+simulations, does not overturn their removal experiments.
 
 \paragraph{What valid functional and persistence experiments require.}
 A persistence comparison requires a null calibrated for shared noise and a reference that fits the
-matrices it is applied to. The proposed null accounts for shared noise in the Gaussian component
-checks. Its full calibration with estimated parameters remains untested. A
-functional test requires replication across intervention draws. H5 does not establish a special
-functional role for bulk orientation at the single-matrix level in Pythia-160M: keeping every
-singular value while randomizing bulk directions generally causes damage comparable to
-subspace-matched noise, and the registered 160M analysis flagged 24 of 72 units, short of the 36
-required (Section~\ref{sec:res-h5}). This is not an equivalence test or proof that orientation is
-irrelevant. The A/A diagnostic (Section~\ref{sec:res-aa}) shows that the window-level bootstrap
-does not account for variation across intervention draws, so those flags are not calibrated
-evidence about the intervention procedure: resampling many evaluation windows can give narrow
+matrices it is applied to; the proposed null meets the first only in the component checks of
+Section~\ref{sec:val-trap}. A functional test requires replication across intervention draws. H5
+does not establish a special functional role for bulk orientation at the single-matrix level in
+Pythia-160M: keeping every singular value while randomizing bulk directions generally causes damage
+comparable to subspace-matched noise, and the registered analysis flagged 24 of 72 units, short of
+the 36 required (Section~\ref{sec:res-h5}). This is not an equivalence test or proof that
+orientation is irrelevant. Its bootstrap holds the intervention draws fixed, so it tests the
+realized draws, not the kind of intervention, and the A/A diagnostic (Section~\ref{sec:res-aa})
+shows that draw-to-draw variation is large: resampling many evaluation windows can give narrow
 uncertainty bands while missing substantial variation between random interventions. Future tests
 should include multiple independent draws and estimate uncertainty across them, rather than
-treating additional windows as a substitute for intervention replication. Attention output's
-consistent directional difference and the extreme sensitivity of layer-0 MLP matrices are leads
-for a pre-registered follow-up, the latter a substantial difference between the two
-interventions in two layer-0 MLP units that we found after looking at the results
-(Appendix~\ref{app:h5-effects}). Appendix~\ref{app:protocol} condenses these lessons into a
-four-step protocol for practitioners.
+treating additional windows as a substitute for intervention replication. Attention output's directional
+difference in most of its units and the extreme sensitivity of layer-0 MLP matrices, a
+substantial difference between the two interventions in two units that we found after looking at
+the results (Appendix~\ref{app:h5-effects}), are leads for a pre-registered follow-up.
+Appendix~\ref{app:protocol} condenses these lessons into a four-step protocol for practitioners.
 
 Decisions fixed in advance and those informed by earlier results are distinguished by the dated
 record of what had been read at each point (Appendix~\ref{app:amendments}).

@@ -104,8 +104,8 @@ def grid():
 def trained_vs_control(scale, name, load=S.load):
     rows = pairs(scale, load)
     fig, axes = grid()
-    style = {"S1": dict(color=S.VIOLET, lw=0.9, label="control S1"),
-             "S2": dict(color=S.VIOLET, lw=0.9, ls="--", label="control S2")}
+    style = {"S1": dict(color=S.VIOLET, lw=0.9, label="spread-strength control"),
+             "S2": dict(color=S.VIOLET, lw=0.9, ls="--", label="resampled-strength control")}
     for m, t, c, lv, cc in rows:
         ax = axes[MODELS.index(m), S.TYPES.index(t)]
         for f in FAMILIES:
@@ -114,7 +114,7 @@ def trained_vs_control(scale, name, load=S.load):
         draw(ax, c, color=S.INK, lw=1.1, label="trained, step 143000", zorder=3)
         unmatched = [f for f in FAMILIES if cc[f] is None]
         if unmatched:  # upper right, clear of the curves
-            only = "/".join(f for f in FAMILIES if cc[f] is not None)
+            only = "/".join({"S1": "spread-strength", "S2": "resampled-strength"}[f] for f in FAMILIES if cc[f] is not None)
             ax.annotate(f"{lv}\nnot counted\n({only} only)", (0.97, 0.95), xycoords="axes fraction", ha="right",
                         va="top", fontsize=5.5, color=S.GREY_DARK)
         else:
@@ -124,7 +124,7 @@ def trained_vs_control(scale, name, load=S.load):
         for hh, ll in zip(*ax.get_legend_handles_labels()):
             if ll not in lab:
                 h.append(hh), lab.append(ll)
-    order = [lab.index(x) for x in ("control S1", "control S2", "trained, step 143000")]
+    order = [lab.index(x) for x in ("spread-strength control", "resampled-strength control", "trained, step 143000")]
     h, lab = [h[i] for i in order], [lab[i] for i in order]
     fig.legend(h, lab, loc="outside upper center", ncol=3, fontsize=6.5)
     S.save(fig, name)

@@ -236,6 +236,35 @@ def h6_12b_a11_boundary():
                and all(r[st][k]["sigma_ratio"] > 0.251303 for st in r))
 
 
+def _a15_panel_stats():
+    """A15 controls of the cells of the fig:ecdf panels (both families of each representative's r/m band):
+    per-cell medians of the largest positive ECDF - MP difference at sigma_hat, and that difference over
+    the excluded fraction r/m for every replicate. Same band assignment as scripts/figures/ecdf_peaks_table.py."""
+    sys.path.insert(0, str(FIG_DIR))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import a11
+    from ecdf import FAMILIES, MODELS, band_for, cell_index
+    bands = json.loads((RES / "extension" / "a11_control_summary.json").read_text())["trained"]
+    cells = set()
+    for m in MODELS:
+        for v in json.loads((RES / "extension" / f"a11_ecdf_{m}.json").read_text())["matrices"].values():
+            c = a11.curve_summary(v["curves"]["step143000"]["sigma_hat"])
+            cells |= {cell_index(v["shape"], band_for(c["excluded_fraction"], bands[v["shape"]]), f) for f in FAMILIES}
+    med, amp = [], []
+    for i in sorted(cells):
+        reps = json.loads((RES / "extension" / f"a11_control_desc_cell{i:02d}.json").read_text())["replicates"]
+        med.append(float(np.median([r["sigma_hat"]["max_pos"] for r in reps])))
+        amp += [r["sigma_hat"]["max_pos"] / r["sigma_hat"]["excluded_fraction"] for r in reps]
+    return dict(cells=sorted(cells), max_pos_medians=med, amplitude=amp)
+
+
+def _ecdf_peak_rows():
+    """Per shape (tab:ecdf-peaks): control peak locations over the replicates of the cells of its panels."""
+    sys.path.insert(0, str(FIG_DIR))
+    from ecdf_peaks_table import rows
+    return rows()
+
+
 def _a11_band_ranges():
     """Per A11 band: (shape, smallest trained best-case KS / threshold, largest control value over both families)."""
     sys.path.insert(0, str(FIG_DIR))
@@ -294,6 +323,76 @@ def a20_rel(scale, agg):
     return agg(f["vs_trained"]["relative"] for b in a20_bands() for f in b["ii"][scale]["families"].values())
 
 
+def from_step8000(field):
+    """Matrix-checkpoint observations of the 30 Pythia runs (seed 0 from Stage 1, PolyPythia seeds 1-9) at
+    step >= 8000, without the two restarted final checkpoints (A6.2): their number (field="n") or the
+    number passing gate (a) (field="pass_a"). Read from the tracked summaries: seed 0 from
+    stage1/summary_trajectory_<size>.json, seeds 1-9 from exploratory/summary_polypythia_excl_restarts.json,
+    whose exclusions must be those of exploratory/gate_a_passes.json."""
+    poly = load("exploratory/summary_polypythia_excl_restarts.json")
+    assert sorted(poly["excluded"]) == sorted(load("exploratory/gate_a_passes.json")["excluded"])
+    total = 0
+    for s in ("70m", "160m", "410m"):
+        for steps in load(f"stage1/summary_trajectory_{s}.json")["summary"].values():
+            for st, v in steps.items():
+                if int(st[4:]) >= 8000:
+                    total += len(v["bulk_ks"]["per_layer"]) if field == "n" else v["pass_a"]
+    for types in poly["summary"].values():
+        for steps in types.values():
+            for st, v in steps.items():
+                if int(st[4:]) >= 8000:
+                    total += sum(c["n_layers"] if field == "n" else c["pass_a"] for c in v["per_seed"].values())
+    return total
+
+
+def olmo_trained(field):
+    """OLMo-1B matrices at the two trained checkpoints (steps 727000 and 1454000), from the tracked
+    exploratory/summary_olmo.json: the number at each (field="n", the same at both) or the total passing
+    gate (a) (field="pass_a")."""
+    d = load("exploratory/summary_olmo.json")["summary"]
+    revs = [r for r in next(iter(d.values())) if r.startswith(("step727000", "step1454000"))]
+    assert len(revs) == 2
+    if field == "n":
+        ns = {sum(len(v[r]["bulk_ks"]["per_layer"]) for v in d.values()) for r in revs}
+        assert len(ns) == 1
+        return ns.pop()
+    return sum(v[r]["pass_a"] for v in d.values() for r in revs)
+
+
+def trap_over_floor(rho):
+    """Synthetic bottom overlap over the exact independent-noise floor, mean over the three seeds."""
+    return load("exploratory/trap_exact_floor.json")["synthetic"]["by_rho"][rho]["mean_obs"]
+
+
+def _ff_bands():
+    sys.path.insert(0, str(FIG_DIR))
+    from ff_bands_table import rows
+    return rows()
+
+
+def ff_band(stat):
+    """Fixed-fraction comparison per band (tab:ff-bands): 'n' bands; 'ratio' smallest trained value over the
+    larger control maximum; 'tmin' smallest trained value; 'cmax' larger control maximum; 'fam_max' each
+    family's control maximum (two per band); and 'separated' the bands whose smallest trained value exceeds
+    the larger control maximum."""
+    r = _ff_bands()
+    cmax = [max(b["S1"][2], b["S2"][2]) for b in r]
+    if stat == "n":
+        return len(r)
+    if stat == "separated":
+        return sum(b["tmin"] > c for b, c in zip(r, cmax))
+    return {"ratio": [b["tmin"] / c for b, c in zip(r, cmax)], "tmin": [b["tmin"] for b in r], "cmax": cmax,
+            "fam_max": [b[f][2] for b in r for f in ("S1", "S2")]}[stat]
+
+
+def stage1_grid_edge(stat):
+    """Stage 1 trained best-case optima within the first grid step of the lower search edge
+    (sigma/sigma_hat <= 0.251303, A11.0): their number, or the min/max of their best KS over threshold."""
+    v = [x["best_ks"] / x["ks_threshold"] for xs in _stage1_trained_best().values() for x in xs
+         if round(x["sigma_ratio"], 6) <= 0.251303]  # the first grid point is stored as 0.2513034...
+    return len(v) if stat == "n" else (min(v) if stat == "min" else max(v))
+
+
 INIT_MODELS = ("70m", "160m", "410m", "1b", "1.4b", "2.8b", "6.9b", "12b")
 
 
@@ -304,6 +403,10 @@ def init_ratio(model):
 CHECKS = [
     ("Stage 1 trained matrix-checkpoints (best case)", 504, stage1_trained_count, None),
     ("Stage 1 best-case passes", 0, stage1_best_passes, None),
+    ("Stage 1 bulk-vector test passes at steps 72000 and 143000 (189 of 504)", 189,
+     lambda: sum(v[s]["pass_b"] for m in ("70m", "160m", "410m")
+                 for v in json.loads((RES / "stage1" / f"summary_{m}.json").read_text())["matrices"].values()
+                 for s in ("step72000", "step143000")), None),
     ("best-case KS / threshold median, 70M", 3.4, lambda: best_ratio_median("70m"), 1),
     ("best-case KS / threshold median, 160M", 4.3, lambda: best_ratio_median("160m"), 1),
     ("best-case KS / threshold median, 410M", 4.5, lambda: best_ratio_median("410m"), 1),
@@ -409,6 +512,10 @@ CHECKS = [
     ("A17 detected fraction vs target, highest (+5.7%)", 0.057, lambda: a17_detected_deviation(max), 3),
     ("A17 counted bands separated at sigma_hat", 17, lambda: len(a17_bands("sigma_hat", only=True)), None),
     ("A17 counted bands at sigma_hat", 17, lambda: len(a17_bands("sigma_hat")), None),
+    ("A17 trained matrices compared in the 17 counted bands, sigma_hat (1024)", 1024,
+     lambda: sum(b["n_trained"] for b in a17_bands("sigma_hat")), None),
+    ("A17 trained matrices compared in the 17 counted bands, best case (1024)", 1024,
+     lambda: sum(b["n_trained"] for b in a17_bands("best_case")), None),
     ("A17 sigma_hat, lowest fraction of trained below the control minimum (75%)", 0.75,
      lambda: min(b["frac_below_control_min"] for b in a17_bands("sigma_hat")), 2),
     ("A17 best-case, lowest fraction below the control minimum, MLP shapes (81%)", 0.81,
@@ -477,6 +584,46 @@ CHECKS = [
     ("init std ratio, output to other, 12B", 0.118, lambda: init_ratio("12b"), 3),
     ("init std ratio, output to other, smallest of 8", 0.099, lambda: min(init_ratio(m) for m in INIT_MODELS), 3),
     ("init std ratio, output to other, largest of 8", 0.527, lambda: max(init_ratio(m) for m in INIT_MODELS), 3),
+    # v1.1
+    ("matrix-checkpoints from step 8000, 30 runs, restarts excluded", 9792, lambda: from_step8000("n"), None),
+    ("of them passing gate (a)", 1, lambda: from_step8000("pass_a"), None),
+    ("OLMo-1B matrices per trained checkpoint", 112, lambda: olmo_trained("n"), None),
+    ("OLMo-1B matrices passing (a) at steps 727000 and 1454000", 0, lambda: olmo_trained("pass_a"), None),
+    ("real-checkpoint overlap over the exact floor, attention-type medians, smallest (3.8)", 3.8,
+     lambda: min(load("exploratory/trap_exact_floor.json")["real"]["attention_type_medians"]), 1),
+    ("real-checkpoint overlap over the exact floor, attention-type medians, largest (8.5)", 8.5,
+     lambda: max(load("exploratory/trap_exact_floor.json")["real"]["attention_type_medians"]), 1),
+    ("A15 control peak locations over the panels' cells, lowest (0.25)", 0.25, lambda: min(r["ctrl_min"] for r in _ecdf_peak_rows()), 2),
+    ("A15 control peak locations over the panels' cells, highest (0.65)", 0.65, lambda: max(r["ctrl_max"] for r in _ecdf_peak_rows()), 2),
+    ("A15 control largest positive difference, cell medians over the panels' cells, smallest (0.016)", 0.016,
+     lambda: min(_a15_panel_stats()["max_pos_medians"]), 3),
+    ("A15 control largest positive difference, cell medians over the panels' cells, largest (0.093)", 0.093,
+     lambda: max(_a15_panel_stats()["max_pos_medians"]), 3),
+    ("A15 control largest positive difference / r/m over the panels' cells' replicates, smallest (0.59)", 0.59,
+     lambda: min(_a15_panel_stats()["amplitude"]), 2),
+    ("A15 control largest positive difference / r/m over the panels' cells' replicates, largest (0.76)", 0.76,
+     lambda: max(_a15_panel_stats()["amplitude"]), 2),
+    ("synthetic bottom overlap over the exact floor, rho = 0.8 (5.2)", 5.2, lambda: trap_over_floor("0.8"), 1),
+    ("synthetic bottom overlap over the exact floor, rho = 0.95 (23)", 23, lambda: trap_over_floor("0.95"), 0),
+    ("fixed-fraction bands", 18, lambda: ff_band("n"), None),
+    ("fixed-fraction bands, trained minimum above the control maximum", 18, lambda: ff_band("separated"), None),
+    ("fixed-fraction ratio, trained minimum over control maximum, smallest (1.32)", 1.32, lambda: min(ff_band("ratio")), 2),
+    ("fixed-fraction ratio, trained minimum over control maximum, largest (6.14)", 6.14, lambda: max(ff_band("ratio")), 2),
+    ("fixed-fraction ratio, abstract rounding, smallest (1.3)", 1.3, lambda: min(ff_band("ratio")), 1),
+    ("fixed-fraction ratio, abstract rounding, largest (6.1)", 6.1, lambda: max(ff_band("ratio")), 1),
+    ("fixed-fraction trained minimum by band, smallest (1.29)", 1.29, lambda: min(ff_band("tmin")), 2),
+    ("fixed-fraction trained minimum by band, largest (33.23)", 33.23, lambda: max(ff_band("tmin")), 2),
+    ("fixed-fraction largest control value per band over both families, smallest (printed 0.98)", 0.98,
+     lambda: min(ff_band("cmax")), 2),
+    ("fixed-fraction largest control value per band over both families, largest (printed 6.52)", 6.52,
+     lambda: max(ff_band("cmax")), 2),
+    ("H6 1B required", 92, lambda: h67("H6", "1b", "required"), None),
+    ("H6 1.4B required", 137, lambda: h67("H6", "1.4b", "required"), None),
+    ("H6 6.9B required", 183, lambda: h67("H6", "6.9b", "required"), None),
+    ("trained best-case observations, Pythia-1B to 12B without 2.8B", 1296, lambda: len(_ext_trained()), None),
+    ("Stage 1 best-case optima within the first grid step", 10, lambda: stage1_grid_edge("n"), None),
+    ("of them, smallest best-case KS / threshold (3.26)", 3.26, lambda: stage1_grid_edge("min"), 2),
+    ("of them, largest best-case KS / threshold (8.45)", 8.45, lambda: stage1_grid_edge("max"), 2),
 ]
 
 

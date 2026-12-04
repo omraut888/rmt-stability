@@ -62,7 +62,7 @@ Because adding a rank-$r$ signal shifts each singular value's
 position in the sorted order by at most $r$, the median is
 robust to a small number of outliers; it can be biased upward
 when signal occupies much of the spectrum, which motivates the
-best-case analysis in Section~\ref{sec:regime-gate}.
+best-case analysis later in this section.
 
 We compare the normalized squared singular values
 $\lambda_i = s_i^2/(n\hat{\sigma}^2)$ with the MP law for the
@@ -133,18 +133,26 @@ calibrated, so we first require the matrix to pass a regime
 gate.
 
 We start at initialization to check the instrument itself.
-Every step-0 matrix must have KS $< 0.02$, and the number of
-matrices with a value above $\tau_{99}$ must be consistent with
-the 1\% expected under noise. This checks whether our analysis recognizes
-the expected noise spectrum before we apply it to trained
-weights.
+For the three main runs, the registered step-0 gate requires every step-0 matrix to have a
+full-spectrum KS $< 0.02$ and no value above $\tau_{99}$ (pre-registration, Section~6). Five
+of the 252 matrices had exactly one such value; Amendment~2 took the 160M check as passed because
+one exceedance in 72 matrices is consistent with chance at 1\% per matrix, and Amendment~3
+recorded the two at 70M and the two at 410M with their chance probabilities, as not affecting the
+outcome (Section~\ref{sec:res-control}; \texttt{results/stage1/summary\_\{70m,160m,410m\}.json}).
+For the larger models, Amendment~9.3 registered a binomial rule instead: every matrix must have
+KS $< 0.02$, and the number of matrices with a value above $\tau_{99}$ must be consistent with the
+1\% expected under noise, at most its binomial 99th percentile (4 of 96, 5 of 144, 6 of 192 and 6
+of 216; \texttt{results/extension/step0\_check\_<model>.json}). This checks whether our analysis
+recognizes the expected noise spectrum before we apply it to trained weights.
 
 The regime gate has three criteria. Criterion (a) requires
 the KS distance between the bulk (values at or below
 $\tau_{99}$) and MP to be at or below the threshold for
 that matrix shape. Criterion (b) requires the bulk IPR
 defined in Equation~\eqref{eq:bulk-ipr} to be at or below
-its shape-specific threshold. We use a bulk vector because
+its shape-specific threshold. Criterion (a) is also called gate (a); outside this section and the
+appendices, the paper calls it \emph{the bulk-fit test}, criterion (b) (gate (b)) \emph{the
+bulk-vector test}, and criterion (c) below \emph{the matched-noise check}. We use a bulk vector because
 localization in the top singular vectors could reflect
 learned structure rather than a failure of the noise bulk.
 Reports of outlier features and massive activations
@@ -202,8 +210,8 @@ then refining the search with 201 evenly spaced values between the two grid poin
 or below $\tau_{99}$ at that scale, so a smaller $\sigma$ moves more values out of the bulk.
 The search therefore changes both the scale and which values the fit is asked to match. At
 its optimum, the retained bulk is a median of 77\% of the spectrum over the 504 trained
-matrix--checkpoint observations of Pythia-70M to 410M at steps 72000 and 143000, and 83\% over
-the 1296 of 1B to 12B (without 2.8B), and as little as 37\% and 38\%. It reports the smallest KS over the searched
+matrix--checkpoint observations of the three main Pythia-70M to 410M runs at steps 72000 and 143000, and 83\% over
+the 1296 of 1B to 12B (one run each, without 2.8B), and as little as 37\% and 38\%. It reports the smallest KS over the searched
 scales, so it checks whether a matrix could pass with a scale chosen to improve the fit, rather than only with the median-based estimate; it is
 not a fit at a fixed bulk.
 
@@ -231,7 +239,7 @@ behaves in the tested high-rank ensembles.
 \label{sec:method-control}
 
 Gate (a)'s thresholds come from matrices with six spikes, while trained matrices have
-far more values above $\tau_{99}$ (median $r$ by type at step 143000 of 45 to 708). A gate failure could
+far more values above $\tau_{99}$ (the median $r$ by model and matrix type at step 143000 ranges from 45, Pythia-70M V, to 708, Pythia-12B MLP up). A gate failure could
 therefore reflect a non-MP background or only high signal rank. Amendment~11 declared a control
 to test whether the same gate failure could occur with a Gaussian background and high planted rank, with its interpretation fixed before any control matrix was simulated.
 Each control matrix is $Y = X + Z$, with $Z$ iid Gaussian with entries of variance $1/n$, so that
@@ -241,9 +249,9 @@ construction. The controls cover six
 shapes ($m \times m$ and $m \times 4m$ for $m = 768$, 2048 and 5120, the shapes of Pythia-160M,
 of 1B and 1.4B, and of 12B) and three planted ranks per shape, $r = \mathrm{round}(qm)$, with $q$ the
 10th, 50th and 90th percentile of the trained matrices' observed outlier fraction $r/m$ (their
-$\tau_{99}$ counts) at steps 72000 and 143000. Two families set the spike strengths. S1 spreads $x/x_c$ log-uniformly over
+$\tau_{99}$ counts) at steps 72000 and 143000. Two families set the spike strengths. S1, which Section~\ref{sec:results} calls \emph{the spread-strength controls}, spreads $x/x_c$ log-uniformly over
 $[0.5, 4]$, in units of the BBP threshold $x_c = \beta^{1/4}$, so about a third of its spikes lie
-below the threshold. S2 resamples the BBP estimates $\hat{x}$ of the real outliers of that shape
+below the threshold. S2, \emph{the resampled-strength controls}, resamples the BBP estimates $\hat{x}$ of the real outliers of that shape
 at step 143000, all of which lie above it. Each of the 36 cells (shape, rank and family) has 100
 replicates from fixed seeds and runs the unchanged pipeline against the existing thresholds.
 
@@ -265,7 +273,7 @@ compares the bulk ECDF, renormalized over the values at or below $\tau_{99}$, wi
 so excluding more of the spectrum by itself raises the curve across the bulk, including at small
 $\lambda$: removing $r$ of $m$ values multiplies the bulk ECDF by $m/(m-r)$ below $\tau_{99}$.
 The trained matrices exclude more of their spectrum than their controls in every band
-(Section~\ref{sec:res-what-fails}), so part of the difference between their curves may reflect
+(Section~\ref{sec:res-control}), so part of the difference between their curves may reflect
 this. The second fixes the bulk by rank instead of by $\tau_{99}$:
 the bulk is the $\lceil fm \rceil$ smallest normalized squared singular values, for
 $f = 0.5, 0.6, \ldots, 0.9$; the reference is the MP law truncated at its own $f$-quantile and
@@ -282,13 +290,16 @@ describe how the trained and control spectra differ; neither decides the outcome
 Amendment~17 declared, before any of its matrices were simulated, a second control
 matched on the detected rather than the planted outlier count. For each of the 36 cells, the target
 $t$ is the median observed $r/m$ of the trained matrices of its band (the tertiles of observed $r/m$
-in each shape). The planted rank is $\mathrm{round}(c\,t\,m)$, capped at $0.75m$, for nine
+in each shape). Matrices tied in $r/m$ at a tertile boundary are ordered by whether they pass
+gate (a) and then, for the fixed-fraction and matched-control comparisons (Tables~\ref{tab:ff-bands}
+and~\ref{tab:a17-bands}), by their best-case KS ratio, or, for the planted-rank comparison of
+Figure~\ref{fig:a11-control}, in the order of the records; this is the order in which the code sorts them. The planted rank is $\mathrm{round}(c\,t\,m)$, capped at $0.75m$, for nine
 multipliers $c$ from 1 to 3.5, with 20 replicates each; the multiplier whose median detected
 fraction is nearest $t$ is accepted if within $10\%$ of it, with one interpolation, and one
 extension to $c = 4$ and 5 if every multiplier detects too few, allowed before a cell is declared
 unmatched. A chosen rank is confirmed on 100 fresh replicates, and the cell is matched only if
 their median detected fraction is again within $10\%$ of $t$. Every trained matrix of the band
-(1056 in all) is then compared with the 200 confirmation replicates of the band's two cells, at
+(1024 in the 17 counted bands) is then compared with the 200 confirmation replicates of the band's two cells, at
 $\hat\sigma$ and at the best-case scale. Matching is assessed at $\hat\sigma$ only. The peak
 location is the $\lambda/\lambda_+$ at which the signed ECDF difference is largest; a curve with no
 positive value is assigned location 0. A band counts if both of its cells are matched and is
@@ -296,8 +307,11 @@ separated if the median trained peak location lies below the lowest control loca
 counts if at least two of its bands count, and a counted shape is separated if all its counted
 bands are. With at least four counted shapes, outcome A requires every counted shape to be
 separated, outcome B at most two, and outcome C covers the rest; if the two scales differ, the weaker
-outcome is stated. Amendment~18 clarified, before the runs, that the trained side of Pythia-1B,
-1.4B and 12B reads the singular values already stored by the extension.
+outcome is stated. Amendment~18 clarified that the trained side of Pythia-1B, 1.4B and 12B reads the singular values
+already stored by the extension; it was committed about 10\,s after the first recorded control sweep had
+begun, changed nothing in the procedure, and preceded every recorded trained-side run (Amendments~23
+and~24). A smoke test that ran before it, including a control sweep and the Pythia-160M trained-side
+extraction, was not committed, and none of its output is used (Amendment~24).
 
 \subsection{Extension design}
 \label{sec:method-extension}
@@ -308,8 +322,8 @@ at larger scales. We analyze nine checkpoints per model, adding
 steps 128, 256 and 512 to the six of
 Section~\ref{sec:models}. We also add the 31 published OLMo
 checkpoints in the first 2\% of its training (steps 1000 to
-30000) to track the analyzed checkpoints at which we first observe each matrix failing gate (a). Amendment~9 pre-registers the extension before any of
-the added weights were read.
+30000) to track the analyzed checkpoints at which we first observe each matrix failing gate (a). The extension was pre-registered before any of
+the added weights were read (Appendix~\ref{app:amendments}).
 
 Two confirmatory hypotheses test the regime finding at these
 scales. H6 predicts that, in each model, at least 95\% of
@@ -335,9 +349,12 @@ run on any matrix of those shapes; Pythia-1B and 1.4B share
 OLMo's shapes and reuse its thresholds. Second, a format check
 computed every gate statistic from both the 32-bit and the 16-bit
 published files of Pythia-1B at step 36000, a checkpoint neither
-hypothesis uses; the statistics were identical, so the 16-bit
-files, the only format published at every checkpoint, are used
-throughout. Third, each model's step-0 check tests whether the
+hypothesis uses; the statistics were identical. The 16-bit \texttt{.bin} files are the only format
+published at every checkpoint of Pythia-6.9B and 12B; Pythia-1B and 1.4B also publish 32-bit and
+Pythia-2.8B 16-bit safetensors at every step branch (\texttt{results/extension/hf\_meta.json},
+\texttt{lfs\_hash\_audit.json}). The 16-bit \texttt{.bin} files, the one format common to every
+checkpoint of all five models, are used throughout, so that every model is read from the same
+format; the format check supports this choice. Third, each model's step-0 check tests whether the
 instrument recognizes its initialization.
 
 Every file read is checked against a hash audit of the published
@@ -355,7 +372,8 @@ exploratory onset, best-case, early-OLMo and scaling analyses.
   \centering
   \scriptsize
   \caption{Five rules were revised or clarified after the pre-registration; for each, the
-  table gives the outcome under the original and the amended wording. The integrity rule was
+  table gives the outcome under the original and the amended wording. For the integrity rule,
+  a first-draft integrity rule, described in Amendment 9.10.2 but never committed separately, would have made the criterion unmeetable (at most 3 of 5). The integrity rule was
   replaced on November 9 (A9.10.2), after the step-0 checks, the format check on 1B step 36000 and a
   hash audit of Hugging Face metadata (no weight bytes), and before any other weights of the new
   models were read. The restart rule was revised on November 13 (A9.11) after, in
@@ -376,11 +394,11 @@ exploratory onset, best-case, early-OLMo and scaling analyses.
     \toprule
     Rule & Original (amendment) & Amended (amendment, date) & Read before the revision & Outcome, original & Outcome, amended \\
     \midrule
-    Integrity & A checkpoint with any file shared with another branch is invalid (A9.10.2, first wording) & Shared files assigned by a provenance test on cosines with neighboring checkpoints (A9.10.2, Nov 9) & Step-0 checks; format check (1B step 36000); Hugging Face metadata and hash audit; no other weights of the new models & 12B step 143000 invalid: H6 at most 3 of 5, fails & 12B files assigned to step 143000: H6 4 of 5, supported \\
-    Restart & Median sketch cosine with step 0 above 0.9 (A9.7 (v), A9.9) & Above 0.9 and more than 0.05 above the previous checkpoint (A9.11, Nov 13) & As for integrity, plus the cosine-only provenance test on 12B step 143000 and neighbors (no cosine with step 0), step-0 cosines of 70M to 410M and the OLMo hash audit; no restart statistic or H6/H7 outcome of the new models (gate statistics only from the 1B step-36000 format check; full-spectrum KS from the step-0 checks) & All four counted models restart at step 1000: H7 0 of 5 & No restart: H7 2 of 5; fails either way \\
+    Integrity & First draft, described in A9.10.2 but never committed separately: a checkpoint with any file shared with another branch is invalid & Shared files assigned by a provenance test on cosines with neighboring checkpoints (A9.10.2, Nov 9) & Step-0 checks; format check (1B step 36000); Hugging Face metadata and hash audit; no other weights of the new models & 12B step 143000 invalid: the criterion unmeetable (at most 3 of 5) & 12B files assigned to step 143000: H6 4 of 5, met \\
+    Restart & Median sketch cosine with step 0 above 0.9 (A9.7 (v), A9.9) & Above 0.9 and more than 0.05 above the previous checkpoint (A9.11, Nov 13) & As for integrity, plus the cosine-only provenance test on 12B step 143000 and neighbors (no cosine with step 0), step-0 cosines of 70M to 410M and the OLMo hash audit; no restart statistic or H6/H7 outcome of the new models (gate statistics only from the 1B step-36000 format check; full-spectrum KS from the step-0 checks) & All four counted models restart at step 1000: H7 0 of 5, did not meet the registered criterion & No restart: H7 2 of 5, did not meet the registered criterion \\
     Grid boundary & Optimum exactly at the edge of the $\sigma/\hat\sigma$ search (A9.5) & Within the first grid step, $\sigma/\hat\sigma \le 0.251303$ (A11.0, Nov 14) & H6 and H7 outcomes (A10) & 12B 216 of 216 fail & 12B 214 of 216 (needs 206): H6 unchanged \\
-    Step 0 and 2.8B & A model failing its step-0 check counts as not meeting H6 and H7 (A9.3) & Unchanged; 2.8B's verified files analyzed as an exploratory replication only (A9.10.3, Nov 9) & Step-0 checks; hash audit & 2.8B counts as not meeting H6 and H7 & Same. Were 2.8B counted from its verified files: 137 of 192 fail at step 1000 (97 needed), so H7 3 of 5, still fails; H6 cannot be assessed (no verified step-143000 file) \\
-    H5 decision set & Two of three sizes; 70M and 160M both if 410M is not evaluated by Nov 22 (A4.5) & 410M demoted to a descriptive replication; 70M and 160M both required (A5.5, Oct 29) & H5 outcome (160M 24 of 72; 70M step-0 check failed) & Pending until 410M was evaluated or Nov 22, 2026; 410M was not evaluated, so it failed (70M withheld; 160M 24 of 72 flagged) & Fails at once (A5.2) \\
+    Step 0 and 2.8B & A model failing its step-0 check counts as not meeting H6 and H7 (A9.3) & Unchanged; 2.8B's verified files analyzed as an exploratory replication only (A9.10.3, Nov 9) & Step-0 checks; hash audit & 2.8B counts as not meeting H6 and H7 & Same. Were 2.8B counted from its verified files: 137 of 192 fail at step 1000 (97 needed), so H7 3 of 5, still did not meet the registered criterion; H6 cannot be assessed (no verified step-143000 file) \\
+    H5 decision set & Two of three sizes; 70M and 160M both if 410M is not evaluated by Nov 22 (A4.5) & 410M demoted to a descriptive replication; 70M and 160M both required (A5.5, Oct 29) & H5 outcome (160M 24 of 72; 70M step-0 check failed) & Pending until 410M was evaluated or Nov 22, 2026; 410M was not evaluated, so it did not meet the registered criterion (70M withheld; 160M 24 of 72 flagged) & Did not meet the registered criterion, decided at once (A5.2) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -391,7 +409,7 @@ under both wordings.
 \paragraph{Amendments and integrity.}
 \label{sec:res-transparency}
 \label{sec:res-integrity}
-We record changes to the analysis and its reporting in twenty-one dated amendments (October 26 to November 24); the ninth was extended on November 7, 9 and 13. Each records what had
+We record changes to the analysis and its reporting in twenty-five dated amendments (October 26 to December 3); the ninth was extended on November 7, 9 and 13. Each records what had
 been read before it was written, with git timestamps providing
 the chronology. Appendix~\ref{app:amendments} summarizes the
 amendment history and Appendix~\ref{app:integrity} gives the
@@ -402,7 +420,7 @@ checkpoint checks.
 
 We compare singular directions between checkpoints against
 what correlated noise alone would produce. A naive
-independent-noise floor can make directions look persistent
+independent-noise baseline can make directions look persistent
 simply because the checkpoints share noise from the same
 training run. Our test instead uses a parametric null that
 accounts for the correlation between the two checkpoints' projected residuals, which estimates the
@@ -410,7 +428,9 @@ noise correlation under the reference model, and the signal
 strengths.
 
 Appendix~\ref{app:persistence} gives the procedure
-(Algorithm~\ref{alg:persistence}) and its details.
+(Algorithm~\ref{alg:persistence}) and its details. Its calibration under heavy-tailed and structured noise was checked in the
+synthetic runs the pre-registration calls Stage~1b, which Section~\ref{sec:results} calls \emph{the
+heavy-tailed-noise coverage runs} (Appendix~\ref{app:calibration-alt}).
 
 On real trained weights, this test was never run as a
 confirmatory test because the regime gate in

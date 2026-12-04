@@ -4,7 +4,7 @@ Reads the same records as a11_control.py (whose functions it reuses): the 36 con
 (results/extension/a11_control_cell<ii>.json, 100 matrices each) and the trained matrices of the six shapes
 (Pythia-160M, 1B, 1.4B and 12B at step72000 and step143000; 1056 in all). No weights are read.
 
-  gate_vs_controls.pdf   KS over the gate-(a) threshold at the median-based sigma_hat, per shape: every trained
+  gate_vs_controls.pdf   KS over the bulk-fit threshold at the median-based sigma_hat, per shape: every trained
                          matrix (ink) and every control matrix of the S1 and S2 families (violet, filled and
                          open), the controls pooled over the three r/m bands of the shape (300 per family).
                          Horizontal jitter only separates the points. Values above the line fail.
@@ -22,7 +22,7 @@ def main():
     style = {"trained": dict(color=S.INK, s=3, lw=0, alpha=0.6),
              "S1": dict(color=S.VIOLET, s=3, lw=0, alpha=0.5),
              "S2": dict(facecolors="none", edgecolors=S.VIOLET, s=3, lw=0.4, alpha=0.6)}
-    label = {"trained": "trained (Pythia-160M to 12B)", "S1": "Gaussian control S1", "S2": "Gaussian control S2"}
+    label = {"trained": "trained (Pythia-160M to 12B)", "S1": "spread-strength controls", "S2": "resampled-strength controls"}
     off = {"trained": -0.27, "S1": 0.0, "S2": 0.27}
     fig, ax = plt.subplots(figsize=(S.FULL_WIDTH, 2.1), constrained_layout=True)
     n_tr = n_ct = 0
@@ -39,7 +39,7 @@ def main():
     S.gate_line(ax)
     ax.set_yscale("log")
     ax.set_ylim(0.8, 400)
-    ax.set_ylabel("bulk KS / gate-(a) threshold\nat $\\hat\\sigma$")
+    ax.set_ylabel("bulk KS / bulk-fit threshold\nat $\\hat\\sigma$")
     ax.set_xticks(range(len(SHAPES)), [SHAPE_LABEL[s] for s in SHAPES])
     ax.set_xlim(-0.6, len(SHAPES) - 0.4)
     ax.legend(loc="upper left", ncol=3, fontsize=6.5, handletextpad=0.2, columnspacing=1.0, markerscale=2.5)
